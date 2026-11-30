@@ -377,3 +377,13 @@ normalise nodes (exact, coarser). Fits the objective (no hidden approximation). 
 - **bce_tomita2 finished (10:25):** chosen stage-3 exp006 (0 QK edges; stage 3 not tested in-run, metrics carried over, but
   its config is non-empty). Exhaustive check: stage-3 exp006 3,125 / 3,125 agree; stage-1 parent exp001 (2 edges)
   3,125 / 3,125 agree → exactly faithful on the full training domain (all 25 strings len 1-50 x all offsets).
+
+---
+
+## E009 — Selective LayerNorm linearisation, validation (2026-11-30)
+First experiment with OUR modified decompiler (`IB_DECOMPILER=ours`, branch selective-ln, commit 449ad3b).
+bce_aaaastar, stage 1, coef -1e-6 (keep everything), paper settings (linear_LN on, split MLPs, lengths 0-150) except
+`ln_modes`: L0.ln_1, L0.ln_2, L1.ln_1, ln_f = frozen (each failed the exhaustive one-at-a-time check, E008);
+L1.ln_2 = linear (passed). Result: **acc_match 0.999** (24,000 sampled inputs), 32 edges, vs **0.678** with the
+original all-linear assumption at the same setting. ⇒ selective linearisation removes the approximation error that
+blocked this model. Next: full coefficient search for aaaastar and ababstar with selective LN, then exhaustive check.
