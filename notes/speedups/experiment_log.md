@@ -42,3 +42,27 @@ sparser programs on 4/6 models (ib24, ib24pa, ib13 with linear; ib7 with geometr
 worse on ib103. Not a drop-in replacement: quality depends on ramp shape and is unstable mid-run. Promising variants:
 slower final descent (hold at each checkpoint before testing), restarts from the best checkpoint, or using the schedule
 to locate the sparse region and then 1-2 fixed-coefficient runs there.
+
+---
+
+## S1 + S2 — Attribution vs exact relevance; fast exact relevance (2026-11-30)
+`scripts/s1s2_relevance.py` on 8 InterpBench models (head-level single-swap relevance, 5 donor permutations; exhaustive
+for 24, 13, 14, 7, 24pa50, else 20k sampled inputs). Results: `results/S1S2_<model>.json`. CPU shared (approximate times).
+| model | heads | relevant (any flip) | naive exact | fast exact | speedup | verdicts identical | attribution time | Spearman | Pearson | perfect separation | relevant heads scoring <= an irrelevant one |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 24 | 8 | 3 | 41.8 s | 11.3 s | 3.7x | yes | 3.7 s | 0.63 | 0.99 | no | 1 |
+| 24pa50 | 8 | 2 | 103.8 s | 42.1 s | 2.5x | yes | 13.2 s | 0.76 | 0.97 | yes | 0 |
+| 13 | 8 | 2 | 104.3 s | 35.6 s | 2.9x | yes | 12.1 s | 0.76 | 0.97 | yes | 0 |
+| 14 | 8 | 3 | 27.2 s | 22.6 s | 1.2x | yes | 7.5 s | 0.87 | 1.00 | yes | 0 |
+| 7 | 8 | 8 | 97.5 s | 4.3 s | 22.9x | yes | 11.8 s | 0.95 | 1.00 | n/a (all relevant) | 0 |
+| 19 | 8 | 2 | 136.3 s | 42.0 s | 3.2x | yes | 10.0 s | 0.22 | 0.56 | no | 1 |
+| 103 | 12 | 9 | 226.8 s | 9.1 s | 25.0x | yes | 9.6 s | 0.05 | 0.99 | no | 8 |
+| 2 | 16 | 14 | 248.3 s | 19.9 s | 12.5x | yes | 12.7 s | -0.10 | 1.00 | no | 8 |
+**S2 (SH2):** fast exact relevance gave IDENTICAL verdicts on all 8 models, 1.2-25x faster (largest when many heads
+are relevant — early exit — or deep, where downstream-only recompute saves most). SH2 supported (speedup >= 3x on
+6/8; smallest on case 14 where few heads are relevant and most need the full sweep).
+**S1 (SH1):** attribution is cheap (one backward per input batch) and its Pearson correlation is high because one or
+two dominant heads drive it, but its RANK correlation is weak on deeper models (103: 0.05, 2: -0.10) and separation of
+relevant from irrelevant heads fails on 4/8 models (up to 8 relevant heads scoring at or below an irrelevant one).
+Many of those are the "barely relevant" heads that flip 0.02-0.4% of inputs (see main-project relevance tolerance).
+SH1 supported: usable to ORDER exact checks, not to certify irrelevance — matches the literature (R² 0.27, Syed et al.).

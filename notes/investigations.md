@@ -27,6 +27,13 @@ minimality (no edge whose single interchange never matters) — i.e. τ(V_P) = E
 agreement >= 1-ε (default ε = 0.1, as Huang et al.), worst-case and mean reported. Joint interventions (E*_2, E*_full)
 sampled and reported, not required: requiring them pulls in dormant pathways (E006: L0H3 relevant only in joint
 contexts) and is exponential.
+**Relevance tolerance (added 2026-11-30 after S1/S2 on case 2):** "relevant = flips ANY answer" is too strict on real
+weights: in case 2 (reverse), 14/16 heads flip some answer under single swaps, but 13 of them on only 0.02-0.4% of
+inputs (even SIIT-inert heads tip near-boundary inputs). Strict E*_1 would put nearly every head in the program.
+Define relevance with a minimum effect size: e ∈ E*_1(δ) iff its single swap changes answers on > δ of
+(input, donor) pairs; default δ chosen consistent with the 90% agreement tolerance (e.g. δ = 1%), with the
+per-edge effect sizes reported so the choice is visible. Completeness/minimality are then w.r.t. E*_1(δ), and the
+summed effect of all excluded edges must stay within the global tolerance (checked jointly, not just per edge).
 
 **Faithfulness hierarchy** (program P vs model M, alignment τ: program variables → model paths):
 L1 behavioural (same outputs on distribution) · L2 sufficiency (kept parts + constants reproduce M; current
@@ -131,6 +138,19 @@ Plan:
    interventions — cf. Méloux et al. 2025, "Everything, Everywhere, All at Once: Is Mechanistic
    Interpretability Identifiable?") / none (model does something else — likely case 13).
 First experiment: H7 on case 24 (after E002).
+
+## I4 — Decompile a known circuit in a real language model (proposed 2026-11-30)
+Goal: extend beyond toy/semi-synthetic models and show interventions on the decompiled program match interventions on
+the real circuit. Candidate: induction circuit in GPT-2 small (Elhage et al. 2021; Olsson et al. 2022): previous-token
+head + several induction heads (commonly reported L4H11; L5H1, L5H5, L6H9, L7H2, L7H10 — to verify by measurement).
+Finite domain for exhaustive checks: repeated sequences over ~10 single-token words, first half length 4-5
+(1e4-1e5 inputs). Ties in: natural redundancy test of Result 2 (multiple induction heads); real-model test of
+selective LayerNorm (GPT-2 has LN everywhere); GPT-2 is the decompiler's native format (no conversion).
+Plan: (1) measure circuit + redundancy scan on the domain; (2) per-LN exhaustive linearisation check; (3) decompile
+with our decompiler + speedups (depends on S1-S3; GPT-2 small = 144 heads, d 768 → CPU cost is the main risk);
+(4) compare program vs model under head ablations / swaps (G2/G3 agreement rate).
+Alternatives: IOI in GPT-2 small (Wang et al. 2022; larger), greater-than (Hanna et al. 2023; MLP-heavy), InterpBench's
+SIIT IOI model (bridge case with ground truth).
 
 ## Backlog
 - Compare decompilation as circuit discovery vs ACDC / EAP on InterpBench ground truth (H3).

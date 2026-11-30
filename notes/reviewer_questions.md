@@ -240,3 +240,10 @@ the actual stage-3 model outputs zero logits, 0% agreement, because stage-2/3 La
 untrained output constant). Exhaustive checking caught it; the stage-1 program is exactly faithful (6,275/6,275).
 **Implication:** independent re-evaluation of reported programs (our enumeration check) is worth doing as standard.
 **Status:** documented (E007).
+
+## Q26. Isn't "an edge is relevant if swapping it can change any answer" too strict on real models?
+**Short answer:** Yes. S1/S2 on InterpBench case 2: 14 of 16 heads flip some answer under single swaps, 13 of them on
+only 0.02-0.4% of inputs. We define relevance with a minimum effect size δ (default 1%, consistent with the 90%
+agreement tolerance), report every edge's effect size so δ is visible, and require the JOINT effect of all excluded
+edges to stay within the global tolerance (small per-edge effects can add up).
+**Status:** definition updated (notes/investigations.md, "Relevance tolerance"); δ to be calibrated across models.

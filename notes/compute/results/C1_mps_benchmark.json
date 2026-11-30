@@ -1,0 +1,51 @@
+{
+ "load_average": [
+  10.27978515625,
+  10.85400390625,
+  13.01220703125
+ ],
+ "results": [
+  {
+   "model": "InterpBench case 24 (d40, 2 layers), batch 120 x 11",
+   "mode": "fwd+bwd",
+   "cpu_ms": 49.1,
+   "mps_ms": 22.5,
+   "speedup": 2.18
+  },
+  {
+   "model": "InterpBench case 24 (d40, 2 layers), batch 120 x 11",
+   "mode": "fwd",
+   "cpu_ms": 15.8,
+   "mps_ms": 8.8,
+   "speedup": 1.8
+  },
+  {
+   "model": "paper bce_aaaastar (d64, 2 layers), batch 120 x 102",
+   "mode": "fwd+bwd",
+   "cpu_ms": 241.7,
+   "mps_ms": 72.3,
+   "speedup": 3.34
+  },
+  {
+   "model": "paper bce_aaaastar (d64, 2 layers), batch 120 x 102",
+   "mode": "fwd",
+   "cpu_ms": 214.2,
+   "mps_ms": 31.2,
+   "speedup": 6.87
+  },
+  {
+   "model": "GPT-2 small (d768, 12 layers), batch 256 x 9",
+   "mode": "fwd+bwd",
+   "cpu_ms": 10913.0,
+   "mps_ms": 3242.1,
+   "speedup": 3.37
+  },
+  {
+   "model": "GPT-2 small (d768, 12 layers), batch 256 x 9",
+   "mode": "fwd",
+   "cpu_ms": 3738.9,
+   "mps_ms": 951.5,
+   "speedup": 3.93
+  }
+ ]
+}

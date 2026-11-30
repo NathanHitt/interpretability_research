@@ -15,6 +15,9 @@ torch.set_num_threads(int(os.environ.get("IB_THREADS", "1")))
 import patching  # noqa: E402
 
 if __name__ == "__main__":
+    from ibdecomp.slots import job_slot  # machine-wide job cap (C2); no-op unless IB_MAX_JOBS is set
+
     cfg = Path(sys.argv[1]).resolve()
     os.chdir(ibdecomp.adapter.PATCHING)
-    patching.run([f"--config_path={cfg}"], standalone_mode=True)
+    with job_slot():
+        patching.run([f"--config_path={cfg}"], standalone_mode=False)

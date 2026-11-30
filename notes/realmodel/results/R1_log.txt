@@ -1,0 +1,5 @@
+Loaded pretrained model gpt2 into HookedTransformer
+domain: K=10 words, n=4, 5040 sequences of length 9
+restricted-readout accuracy: positions 0.9692, sequences 0.9097  (76.8s)
+top induction heads: [('L5H5', 0.833), ('L7H10', 0.73), ('L6H9', 0.722), ('L5H1', 0.489), ('L10H7', 0.428), ('L10H11', 0.325), ('L5H8', 0.298), ('L9H6', 0.27)]
+top previous-token heads: [('L4H11', 0.978), ('L3H7', 0.575), ('L2H2', 0.562), ('L5H6', 0.521), ('L6H8', 0.504)]
