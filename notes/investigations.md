@@ -178,3 +178,7 @@ the original decompiler's GPT-2 program needs a full pruning search (CPU days; M
 ## Backlog
 - Compare decompilation as circuit discovery vs ACDC / EAP on InterpBench ground truth (H3).
 - Does the decompiler recover programs from non-SIIT (plain-trained) models on the same tasks?
+
+**I5 level B v2 (planned 2026-11-30, E013).** Same intervention test on the readable D-RASP program (primitives), at head
+level (comparable with v1) and at the level of individual program variables (aggregate lines and MLP tables) with the
+matching path component swapped in the network.

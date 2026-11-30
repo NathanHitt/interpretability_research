@@ -515,3 +515,23 @@ outputs `runs/E012/{spurious14,spurious14_routes,repair_*,attn_*,valuedecomp_*,b
 **Conclusion.** The single-swap relevance check flags both kinds, but the right repair is opposite (remove a leaking head;
 add the backups of a hidden-backup head); only running the intervention on the program distinguishes them → the
 consistency test must be inside the construction loop (pipeline D13). Updates Result 2: hidden backups do occur naturally.
+
+## E013 — I5 level B v2: intervention consistency of the READABLE program (planned 2026-11-30, before running)
+**Question.** Does the D-RASP program a person reads (pruned graph + converted MLP lookup tables + named attention /
+logit primitives, i.e. `drasp_code.txt`) respond to interventions like the network? v1 (E012) tested the numeric
+pruned program; primitive matching was accepted on clean accuracy only (e.g. case 14: 0.99146 → 0.9915).
+**Program.** The decompiler's own primitive execution (`primitives_attention_forward`, `logits_primitives_hook.lm_head_hook`,
+primitives reloaded with `run_pretty_example.get_primitives_in_classes`). Its variables are computed symbolically along
+paths (`show_heatmap.get_product_for_one_side_multi_source`): one-hot token/position, attention weights, MLP lookup tables.
+**Interventions.**
+- Test 1 (head level, comparable with v1): swap head h in the network; in the program replace every path variable that
+  passes through h (`attn_output-l-h-...`) with its value on the donor input.
+- Test 2 (variable level, G2 proper): for each program variable — aggregate `attn_output-l-h-<src>` (a D-RASP
+  `aggregate` line) and MLP variable `mlp-l` — swap only that variable in the program; in the network swap the matching
+  component: head h's output part coming from source path <src> (exact path decomposition, no LayerNorm), resp. MLP l's
+  output.
+- Both: 2 donor permutations, all inputs; agreement = same answer at every position. Sanity check: clean agreement must
+  reproduce the post-processing `acc_match after`.
+**Models.** 24, 13, 14, 2, 7, 19n, 103, 24pa50, 24pc50 (where primitives exist).
+**Expectations.** v2 ≈ v1 where primitives are exact (24, 103); possible divergence where primitives are approximate
+(counting tasks); case 14's leak may shrink or grow depending on the named select primitive.
