@@ -1,0 +1,88 @@
+{
+    "result_patching_performance_global_iteration_0": {
+        "acc_match": 1.0,
+        "acc_task": 1.0,
+        "task_loss": 0.041774522755295036,
+        "kl_div": 0.00618488686857745,
+        "num_edges": 17,
+        "coef": 0.0001
+    },
+    "result_patching_config_global_iteration_0": {
+        "0": {
+            "k": {
+                "0": [
+                    "wpe"
+                ],
+                "1": [
+                    "wte"
+                ],
+                "2": [],
+                "3": [
+                    "wpe"
+                ]
+            },
+            "q": {
+                "0": [
+                    "wpe"
+                ],
+                "1": [
+                    "wte"
+                ],
+                "2": [],
+                "3": [
+                    "wte"
+                ]
+            },
+            "v": {
+                "0": [
+                    "wte"
+                ],
+                "1": [
+                    "wte"
+                ],
+                "2": [],
+                "3": [
+                    "wpe"
+                ]
+            },
+            "mlp": [
+                "attn_output-0-1",
+                "attn_output-0-3"
+            ]
+        },
+        "1": {
+            "k": {
+                "0": [],
+                "1": [],
+                "2": [],
+                "3": []
+            },
+            "q": {
+                "0": [],
+                "1": [],
+                "2": [],
+                "3": []
+            },
+            "v": {
+                "0": [],
+                "1": [],
+                "2": [],
+                "3": []
+            },
+            "mlp": [
+                "mlp-0"
+            ]
+        },
+        "lm_head": [
+            "attn_output-0-0",
+            "attn_output-0-1",
+            "attn_output-0-3",
+            "mlp-0",
+            "mlp-1"
+        ]
+    },
+    "acc_match": 1.0,
+    "acc_task": 1.0,
+    "kl_div": 0.00618488686857745,
+    "task_loss": 0.041774522755295036
+}

@@ -1,0 +1,24 @@
+{
+ "case": "13",
+ "layer": 0,
+ "head": 0,
+ "sides": "qk",
+ "mode": "mean",
+ "exhaustive": true,
+ "n": 19683,
+ "base_seq_acc": 0.00015241579027587258,
+ "results": {
+  "tok": {
+   "seq_acc_rasp": 0.0002,
+   "agree_pos": 1.0,
+   "agree_seq": 1.0,
+   "attn_tv": 0.0255
+  },
+  "pos": {
+   "seq_acc_rasp": 0.0002,
+   "agree_pos": 0.8726,
+   "agree_seq": 0.2566,
+   "attn_tv": 0.581
+  }
+ }
+}

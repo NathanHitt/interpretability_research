@@ -1,0 +1,27 @@
+1. s1 = select(q=pos, k=token) 	  # layer 0 head 1
+2. a1 = aggregate(s=s1, v=token) 	  # layer 0 head 1
+3. a2 = aggregate(s=s1, v=pos) 	  # layer 0 head 1
+4. s2 = select(q=pos, k=pos) 	  # layer 0 head 2
+5. a3 = aggregate(s=s2, v=token) 	  # layer 0 head 2
+6. a4 = aggregate(s=s2, v=pos) 	  # layer 0 head 2
+7. s3 = select(q=pos, k=pos) 	  # layer 0 head 3
+8. a5 = aggregate(s=s3, v=token) 	  # layer 0 head 3
+9. a6 = aggregate(s=s3, v=pos) 	  # layer 0 head 3
+10. s4 = select(q=token, k=pos) 	  # layer 1 head 2
+11. a7 = aggregate(s=s4, v=a3) 	  # layer 1 head 2
+12. a8 = aggregate(s=s4, v=token) 	  # layer 1 head 2
+13. a9 = aggregate(s=[], v=token) 	  # layer 1 head 3
+14. logits1 = proj_to_vocab(pos)
+15. logits2 = proj_to_vocab(a7)
+16. logits3 = proj_to_vocab(a8)
+17. logits4 = proj_to_vocab(a9)
+18. logits5 = proj_to_vocab(token)
+19. logits6 = proj_to_vocab(token)
+20. logits7 = proj_to_vocab(bias)
+21. prediction = softmax(logits1+
+			logits2+
+			logits3+
+			logits4+
+			logits5+
+			logits6+
+			logits7)

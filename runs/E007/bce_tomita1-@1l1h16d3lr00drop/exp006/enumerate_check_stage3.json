@@ -1,0 +1,91 @@
+{
+ "model": "bce_tomita1-@1l1h16d3lr00drop",
+ "exp": "exp006",
+ "stage": 3,
+ "n_strings": 50,
+ "n_inputs": 6275,
+ "n_agree": 0,
+ "agreement": 0.0,
+ "example_failures": [
+  {
+   "string": "1",
+   "offset": 0
+  },
+  {
+   "string": "1",
+   "offset": 1
+  },
+  {
+   "string": "1",
+   "offset": 2
+  },
+  {
+   "string": "11",
+   "offset": 0
+  },
+  {
+   "string": "11",
+   "offset": 1
+  },
+  {
+   "string": "11",
+   "offset": 2
+  },
+  {
+   "string": "111",
+   "offset": 0
+  },
+  {
+   "string": "111",
+   "offset": 1
+  },
+  {
+   "string": "111",
+   "offset": 2
+  },
+  {
+   "string": "1111",
+   "offset": 0
+  },
+  {
+   "string": "1111",
+   "offset": 1
+  },
+  {
+   "string": "1111",
+   "offset": 2
+  },
+  {
+   "string": "11111",
+   "offset": 0
+  },
+  {
+   "string": "11111",
+   "offset": 1
+  },
+  {
+   "string": "11111",
+   "offset": 2
+  },
+  {
+   "string": "111111",
+   "offset": 0
+  },
+  {
+   "string": "111111",
+   "offset": 1
+  },
+  {
+   "string": "111111",
+   "offset": 2
+  },
+  {
+   "string": "1111111",
+   "offset": 0
+  },
+  {
+   "string": "1111111",
+   "offset": 1
+  }
+ ]
+}

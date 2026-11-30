@@ -1,0 +1,6 @@
+1. s1 = select(q=token, k=token) 	  # layer 0 head 0
+2. a1 = aggregate(s=s1, v=token) 	  # layer 0 head 0
+3. logits1 = proj_to_vocab(a1)
+4. logits2 = proj_to_vocab(bias)
+5. prediction = softmax(logits1+
+			logits2)

@@ -1,0 +1,42 @@
+{
+    "result_patching_performance_global_iteration_0": {
+        "acc_match": 0.66775,
+        "acc_task": 0.651375,
+        "task_loss": 0.048173070987686514,
+        "kl_div": 0.009532156602945178,
+        "num_edges": 8,
+        "coef": 0.03
+    },
+    "result_patching_config_global_iteration_0": {
+        "0": {
+            "k": {
+                "0": [
+                    "wte",
+                    "wpe"
+                ]
+            },
+            "q": {
+                "0": [
+                    "wte",
+                    "wpe"
+                ]
+            },
+            "v": {
+                "0": [
+                    "wte"
+                ]
+            },
+            "mlp": [
+                "wte",
+                "attn_output-0-0"
+            ]
+        },
+        "lm_head": [
+            "mlp-0"
+        ]
+    },
+    "acc_match": 0.66775,
+    "acc_task": 0.651375,
+    "kl_div": 0.009532156602945178,
+    "task_loss": 0.048173070987686514
+}

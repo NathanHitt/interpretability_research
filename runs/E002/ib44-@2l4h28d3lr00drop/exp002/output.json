@@ -1,0 +1,133 @@
+{
+    "result_patching_performance_global_iteration_0": {
+        "acc_match": 0.0,
+        "acc_task": 0.0,
+        "task_loss": 358.1469566345215,
+        "kl_div": 23.926518926620485,
+        "num_edges": 53,
+        "coef": 0.001
+    },
+    "result_patching_config_global_iteration_0": {
+        "0": {
+            "k": {
+                "0": [
+                    "wte",
+                    "wpe"
+                ],
+                "1": [
+                    "wte",
+                    "wpe"
+                ],
+                "2": [],
+                "3": [
+                    "wte"
+                ]
+            },
+            "q": {
+                "0": [
+                    "wte",
+                    "wpe"
+                ],
+                "1": [
+                    "wte",
+                    "wpe"
+                ],
+                "2": [],
+                "3": [
+                    "wte",
+                    "wpe"
+                ]
+            },
+            "v": {
+                "0": [
+                    "wte",
+                    "wpe"
+                ],
+                "1": [
+                    "wte",
+                    "wpe"
+                ],
+                "2": [],
+                "3": [
+                    "wte",
+                    "wpe"
+                ]
+            },
+            "mlp": [
+                "wte",
+                "attn_output-0-0",
+                "attn_output-0-1",
+                "attn_output-0-3"
+            ]
+        },
+        "1": {
+            "k": {
+                "0": [
+                    "wte",
+                    "wpe",
+                    "attn_output-0-1"
+                ],
+                "1": [],
+                "2": [
+                    "wpe"
+                ],
+                "3": [
+                    "attn_output-0-1",
+                    "attn_output-0-3"
+                ]
+            },
+            "q": {
+                "0": [
+                    "attn_output-0-0",
+                    "attn_output-0-3",
+                    "mlp-0"
+                ],
+                "1": [],
+                "2": [
+                    "attn_output-0-0",
+                    "attn_output-0-1"
+                ],
+                "3": [
+                    "mlp-0"
+                ]
+            },
+            "v": {
+                "0": [
+                    "attn_output-0-1",
+                    "mlp-0"
+                ],
+                "1": [],
+                "2": [
+                    "attn_output-0-0",
+                    "attn_output-0-3"
+                ],
+                "3": [
+                    "attn_output-0-1",
+                    "mlp-0"
+                ]
+            },
+            "mlp": [
+                "attn_output-0-0",
+                "attn_output-0-3",
+                "attn_output-1-0",
+                "attn_output-1-2",
+                "attn_output-1-3",
+                "mlp-0"
+            ]
+        },
+        "lm_head": [
+            "wte",
+            "wpe",
+            "attn_output-0-1",
+            "attn_output-1-0",
+            "attn_output-1-2",
+            "attn_output-1-3",
+            "mlp-0",
+            "mlp-1"
+        ]
+    },
+    "acc_match": 0.0,
+    "acc_task": 0.0,
+    "kl_div": 23.926518926620485,
+    "task_loss": 358.1469566345215
+}

@@ -1,0 +1,33 @@
+{
+  "(('threshold_on_acc', 0.95), ('only_default_scalars', True))": {
+    "acc": 0.96,
+    "kl": 0.09326331452466548,
+    "acc_match": 0.96,
+    "task_loss": 1.4154970688745379,
+    "eval": {
+      "zero_parameters": [
+        2
+      ],
+      "total_parameters": [
+        9
+      ],
+      "is_fully_replaced": [
+        false
+      ]
+    },
+    "original_acc": 0.9908333333333333,
+    "original_kl": 0.06795459715649485,
+    "original_acc_match": 0.9908333333333333,
+    "primitives_names": {
+      "(0, 0, 'wte', 'wte')": "10000.0 * predefined_primitive: uniform_zeros; special_primitive=to_bos;",
+      "(0, 0, 'wpe', 'wte')": null,
+      "(0, 3, 'wpe', 'wte')": null,
+      "(0, 3, None, 'wte')": null,
+      "(1, 3, 'attn_output-0-3-wte', 'attn_output-0-3-wte')": "10000.0 * predefined_primitive: uniform_zeros; special_primitive=gradually_bigger;",
+      "attn_output-1-3-mlp-0": null,
+      "mlp-0": null,
+      "mlp-1": null,
+      "vocab_bias": null
+    }
+  }
+}

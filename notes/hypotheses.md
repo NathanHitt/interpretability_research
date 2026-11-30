@@ -1,0 +1,67 @@
+# Hypotheses
+
+Living document. Each hypothesis has an ID, statement, status, and the experiments bearing on it.
+Status: `open` | `supported` | `refuted` | `revised` | `untestable-yet`.
+
+## H1 — SIIT models decompile back to their Tracr program
+**Statement:** For InterpBench models where SIIT reached 100% IIA/SIIA, D-RASP decompilation + causal
+pruning recovers a short program whose structure (selects/aggregates/MLP roles) matches the original
+Tracr/RASP program the model was trained to implement.
+**Why plausible:** SIIT forces circuit nodes to match the Tracr causal model under interchange and
+forces non-circuit nodes to be causally inert — exactly what causal pruning should remove.
+**Status:** open. **Experiments:** E001+.
+
+## H2 — Decompiled program size tracks circuit size, not model width
+**Statement:** Pruned D-RASP line count correlates with the number of nodes in the ground-truth Tracr
+circuit and is roughly independent of d_model / n_heads of the SIIT model.
+**Status:** open.
+
+## H3 — Non-circuit heads are pruned away
+**Statement:** The causal pruning step removes all (or nearly all) low-level nodes that the SIIT
+alignment marks as non-circuit, i.e. the pruned program's surviving heads ⊆ ground-truth circuit.
+Gives a precision/recall metric of decompilation as a circuit-discovery method.
+**Status:** open.
+
+## H4 — Readability depends on task type (categorical vs numerical)
+**Statement:** Categorical Tracr tasks (one-hot MLP lookups, select-aggregate on tokens) yield readable
+programs via the primitive library; numerical tasks (numerical MLPs, frac_prevs-style mean aggregation)
+yield programs with non-primitive element-wise ops that are harder to read.
+**Status:** open.
+
+## H5 — Architecture mismatch limits applicability
+**Statement:** Some InterpBench models violate decompiler assumptions (absolute positional embedding,
+GPT-2 block, linearizable LayerNorm, next-token/per-position classification head). Where LayerNorm is
+present, linearizing it costs match accuracy.
+**Status:** mostly refuted (E001). All blockers (no LN, bidirectional attention, separate output vocab,
+unembedding bias, d_head·n_heads≠d_model, per-position labels, huge logits) had exact or argmax-preserving
+workarounds. Remaining real limit: the decompiler cannot handle numerical (regression) outputs (cases 3, 4, 39).
+
+## H6 — Unigram-baseline accuracy predicts "trivial" decompilations
+**Statement:** Cases whose unigram (token→output lookup) baseline already reaches ~100% match accuracy
+(e.g. case 24, "first occurrence" which is really `Aggregate(Select(idx,idx,EQ), tokens)` = identity) will decompile
+to programs with no attention at all, even when the Tracr ground truth contains an attention head — i.e. the
+decompiler finds the *simplest sufficient* program, not the *implemented* one. SIIT trained the head to carry
+the computation, so this probes whether causal pruning respects the model's actual mechanism.
+**Status:** refuted for case 24 as stated — the decompiled program DID keep the attention head (L0H0), and E003a
+shows the head is genuinely used (token-matching). Unigram-baseline acc 1.0 did not lead to an attention-free
+program. Keep open for case 8 (identity) where the search budget issue confounds.
+
+## H7 — Decompiled programs may implement a different but equivalent algorithm (PRIORITY after E002)
+**Statement:** When a task has several equally short, behaviourally equivalent RASP implementations, the decompiled
+program can differ from the Tracr ground truth (e.g. case 24: decompiler `select(token, token, k==q)` vs ground
+truth `Select(indices, indices, EQ)` — identical outputs on every input). The decompiler's pruning tests
+*sufficiency under optimal ablation* + sparsity, so with redundant mechanisms it keeps whichever is cheapest;
+SIIT constrains only whole-node outputs (interchange interventions on head/MLP outputs), not a head's internal
+selector, so the model itself may also deviate from Tracr internally.
+**Test (necessity, on the ORIGINAL model):** for each kept head, ablate its q/k input paths separately
+(token path only, pos path only, both) with mean / resample ablation and with interchange (swap pos embeddings
+between inputs in the q/k path). Outcomes: token-only ⇒ decompiler right about mechanism; pos-only ⇒ decompiler
+picked a non-used equivalent; both-needed-jointly / either-suffices ⇒ redundant implementation.
+Start with case 24, then any case whose program differs structurally from Tracr.
+**Status:** supported for case 24 (E003a): model uses token-matching as decompiled; Tracr's index-matching is not
+used (position route unnecessary, shuffle-invariant); residual position effect is a behaviourally-irrelevant
+self-preference (L5 gap). Next: repeat on other heads/cases (13's neighbour heads, 103, 2).
+**Failure mode confirmed on planted ground truth (E004):** with a planted alternative mechanism that alone suffices,
+the decompiler drops it from every sparse program and recruits an unnecessary head instead; with a planted copy it
+keeps both but as additive (apparently jointly needed) contributions. The decompiled program can therefore differ
+from what the model implements whenever the model is redundant.

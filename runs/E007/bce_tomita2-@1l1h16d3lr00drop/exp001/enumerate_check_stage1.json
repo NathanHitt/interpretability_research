@@ -1,0 +1,10 @@
+{
+ "model": "bce_tomita2-@1l1h16d3lr00drop",
+ "exp": "exp001",
+ "stage": 1,
+ "n_strings": 25,
+ "n_inputs": 3125,
+ "n_agree": 3125,
+ "agreement": 1.0,
+ "example_failures": []
+}

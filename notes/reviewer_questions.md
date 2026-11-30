@@ -1,0 +1,242 @@
+# Anticipated reviewer questions
+
+Questions Nathan raised during the project (2026-11-29 onward). Each is a likely reviewer comment to address in
+the write-up. Living document: add new questions as they come up, and update answers and evidence as experiments land.
+"Evidence" points to `experiment_log.md` entries; "Status" says how well we can answer today.
+
+---
+
+## Q1. Can't two different algorithms give the same outputs (bubble sort vs quicksort)? How do you know which one you found?
+**Short answer:** Yes, and it happens in our data. Case 24's documented algorithm matches on equal *positions*; the
+decompiled program matches on equal *tokens*. Outputs are identical on every input. Behaviour alone cannot separate
+them, so we use interventions inside the model.
+**Evidence:** E001b (decompiled program), E003a (path test: token route necessary, position route irrelevant).
+**Status:** answered for case 24; needs the same test on more cases (13, 103, 2).
+
+## Q2. The decompiler paper already uses causal interventions. What is different here?
+**Short answer:** Their intervention tests *sufficiency*: a small subgraph, with every removed edge replaced by a
+learned constant (optimal ablation), reproduces the outputs at >=90% match. It does not test *necessity* (is each kept
+part actually used?), cannot show redundancy (it keeps one of two backup routes arbitrarily), judges only on the
+training distribution, and accepts primitives approximately. We add necessity and interchange tests on the original
+model, exhaustively over the input space.
+**Status:** conceptual answer complete; ICCD is the constructive version (not yet built).
+
+## Q3. What causal analysis does the RASP decompilation use, precisely?
+**Short answer:** Learned edge masks with optimal ablation (Li & Janson 2024); objective KL(original || pruned) +
+lambda * expected number of kept edges; three granularities (components, full paths, query x key path products);
+then primitive replacement accepted at ~0.9-0.96x match accuracy. Supports a sufficiency claim only.
+**Status:** answered (see `code_maps/decomp-pruning.md`).
+
+## Q4. How does the path test (H7) work?
+**Short answer:** A head's attention score is a sum of token x token, token x position, position x token and
+position x position terms. On the original model we remove one input route at a time from that head's query/key
+(mean-ablate, shuffle), and read which removals break the output. Four outcomes: token-only, position-only,
+redundant (either suffices), or jointly necessary.
+**Evidence:** E003a, `scripts/h7_path_test.py`.
+**Status:** implemented for layer-0 heads; needs extension to deeper heads.
+
+## Q5. Why these specific InterpBench cases? Is the sample cherry-picked?
+**Short answer:** Batch 1 is a purposive sample, chosen to cover each kind of RASP mechanism (token moving, counting,
+neighbour comparison, MLP-only controls, one anomalous model) on small models that run on a laptop. Excluded:
+numerical-output cases (decompiler cannot handle them), IOI models (too large), ~40 single-lookup MLP cases
+(no attention structure to recover). It is not a random or complete sample.
+**Status:** weakness. Batch 2 (remaining attention cases) is needed before making benchmark-wide claims.
+
+## Q6. Does the method recover the exact algorithm, or just something similar?
+**Short answer:** So far: the right components, and a behaviourally equivalent algorithm, which in the two cases we
+tested turned out to be the model's actual mechanism rather than the documented one. Not yet shown in general.
+**Evidence:** cases 24 and 13 (E002 interim, E003a). Cases 19 and 8 gave unreadable or bloated programs.
+**Status:** partial; thin evidence (2 clean cases).
+
+## Q7. Has this been done before?
+**Short answer:** We found no published work applying this decompiler to InterpBench, certifying decompiled RASP
+programs beyond sufficiency, or giving a faithful-by-construction decompiler for dense weights. Closest neighbours:
+RaspFormer (GitHub, own decompiler on 6 InterpBench cases), Hadad et al. ICLR 2026 (certified *circuits*),
+Lzicar NeurIPS 2026 (same function, different mechanism), Meloux et al. and Sutter et al. (limits).
+**Status:** based on a targeted sweep, not an exhaustive search. Re-check before submission.
+
+## Q8. Isn't it impossible to identify "the" algorithm (Sutter et al.; Meloux et al.)?
+**Short answer:** Impossible without conditions. Sutter: with arbitrarily flexible read-outs, any algorithm can be
+"found" in any network. Meloux: even with standard criteria, several explanations often fit. So our claim is
+relative: under a fixed, simple way of reading the model (the exact D-RASP rewrite) and a fixed set of interventions,
+on every input, the program matches the model's internal causal structure, and ties are reported, not hidden.
+**Status:** framing settled; needs non-vacuity controls on random-init models (X7).
+
+## Q9. The model does one concrete thing. Shouldn't interventions always reveal it?
+**Short answer:** Usually yes. Ambiguity remains in three situations: (1) the model uses both routes as backups
+(the honest answer is "both"); (2) the candidates differ only on inputs the model never sees; (3) a variable is
+spread across neurons and many labellings fit. Case 24 resolved cleanly (situation none of these: single mechanism).
+**Evidence:** E003a.
+**Status:** answered conceptually; situations 1-2 need planted-mechanism tests (X4).
+
+## Q9b. Example of "differ only on inputs the model never sees" (from E003b)
+Cases 103 (swap) and 2 (reverse) are trained only on length-9 inputs, so the target-position lookup is a constant
+permutation. "Compute length, then index" (Tracr) vs "hard-coded permutation" cannot be separated by any
+intervention that resamples real inputs; only off-distribution probes (other lengths) could, and the model was
+never trained there. Honest answer: not identifiable from this training distribution.
+
+## Q10. Variables are in superposition and any carving of neurons is arbitrary. Is a carving-independent
+"higher-level algorithm" even well defined?
+**Short answer:** Yes, if carvings are restricted to a reasonable class. Then either all valid carvings give the
+same algorithm (well defined), or they share a coarser common story (that part is well defined), or they disagree
+(only input-output is). D-RASP already avoids neuron carvings: its variables are in token/position terms. ICCD's
+canonical program merges internal states that no intervention can tell apart, so it needs no carving.
+**Status:** conceptual; the canonical-program construction is a per-case checked property, not yet a proved theorem.
+
+## Q11. What does a certified decompiler (ICCD) add over the existing one? Does it help build more interpretable networks?
+**Short answer:** Trust (a stated, checked guarantee), visible redundancy, exact rather than ~90% rules, a
+carving-independent description, and a way to audit benchmarks. It does not make networks more interpretable by
+itself, but a certified program could be compiled back into a clean network proven equivalent to the original.
+**Limits to state:** exhaustive proofs only at small scale; a faithful program can still be an unreadable table.
+**Status:** claims from the design; untested.
+
+## Q12. Is D-RASP expressive enough? Why not a richer language (RASP, C-RASP, ALTA)?
+**Short answer:** As a base language it is exactly as expressive as the transformer (it is an exact rewrite), and that
+exactness is what makes proofs possible. The limit is the library of readable primitives: no `k==q+1`, no counting
+primitive, no symbolic form for MLPs, no numerical outputs.
+**Planned:** an ablation adding counting (`selector_width`-style) and future-offset primitives. Likely future work.
+**Status:** gaps observed (case 13 selectors, counting cases 7/14/44/63); ablation not run.
+
+## Q13. The unpruned D-RASP program is already an exact description of the model. What exactly are you guaranteeing?
+**Short answer:** The exact program is the model in other notation (up to millions of lines), so it explains nothing.
+The guarantee is about the *shortening*: that the few-line program is a correct summary, meaning interventions on any
+step of the short program and on the matching place in the model give the same result on every input, and nothing
+the model relies on was dropped.
+**Status:** conceptual answer complete.
+
+## Q14. What if the model isn't running an algorithm at all, just a conditional probability sampler / lookup, so the program's intermediate variables mean nothing? (raised by Sarang, 2026-11-29)
+**Short answer:** That is a possible outcome, and the method can detect it rather than assume it away. Interventions on
+the model site where the program places a variable must change the output as the program predicts; for a structureless
+input-to-output map they would not, and the only faithful description left would be a large table (no compression).
+Any model computes its output distribution somehow; the empirical question is whether that computation compresses
+into a few reusable steps.
+**Evidence:** case 24 (removing token info into one head: 100% -> 3% sequences correct; removing position: no change);
+case 13 (program's prev/next-token heads led to an exact rule at interior positions).
+**Scope caveat:** InterpBench models are trained to have meaningful intermediates (friendly case). No evidence yet on
+ordinary language models, where "partly algorithm, partly lookup" is plausible.
+**Needed:** non-vacuity controls (X7): random-init models and deliberately wrong programs must FAIL the tests.
+**Status:** conceptual answer; controls not yet run.
+
+## Q15. Did the planted-redundancy test (E004) show the decompiler recovers the WRONG algorithm?
+**Short answer:** No, more nuanced: it recovers an incomplete and structurally misleading one. Every mechanism it
+reported is real and sufficient (the kept token head works alone), and outputs match 100%. What is wrong:
+(1) omission of a planted alternative mechanism that also suffices alone; (2) inclusion of a head (L0H3) the model
+does not need for its answers (it may still affect confidence, which the KL objective tracks); (3) two
+interchangeable copies presented as jointly required. Accurate claim: under redundancy the program is a sufficient
+sub-algorithm, not the model's full algorithm.
+**Not shown:** a program asserting a mechanism the model doesn't use (e.g. "matches tokens" when interventions show
+positions). Natural models tested so far (24, 13) show the opposite.
+**Limits:** planted (artificial) redundancy; one base model; one seed; redundancy label depends on ablation type.
+**Status:** answered for planted models; needs natural-model evidence and more seeds/cases.
+
+## Q16. Is redundancy even part of an "algorithm"? What did E004 set out to show?
+**Short answer:** Depends on the question the explanation answers. (1) Which function: no. (2) How the output is
+produced on normal inputs: yes for parallel redundancy, since both routes are active and each supplies part of the
+signal (dormant backups are a harder case). (3) What happens under change/damage (robustness, editing, safety): yes,
+centrally. Our definition of "the model's algorithm" is causal abstraction, i.e. question (3).
+**What E004 tested:** whether a sufficiency-based decompiler can detect redundancy, using models whose structure is
+known by construction ("A or B").
+**How results fit:** programs are perfect on (1) but make wrong interventional predictions on (3): pa's program
+predicts removing the token head breaks the model (it doesn't; the position route takes over) and that L0H3 matters
+(it doesn't); pc's program presents interchangeable copies as additive. Precise claim: behaviourally faithful, not
+causally faithful, under redundancy.
+**Limit:** planted redundancy; natural precedent exists (IOI backup name movers, Wang et al. 2022; Hydra effect,
+McGrath et al. 2023) but our natural cases (24, 13) did not show it.
+**Status:** answered for planted models.
+
+## Q17. Case 103 / Result 3: what does "indistinguishable at fixed length" mean, and why does it matter?
+**Short answer:** Documented program: (1) length via head L0H0 + MLP; (2) partner index via MLP (needs length for the
+odd last position); (3) head L2H0 fetches the partner's token. Decompiled program: only (3), with a fixed swap pattern
+(query 1→2, 2→1, …, 9→9). InterpBench trains only on length-9 inputs, so (1)-(2) output the same table on every input;
+interventions that resample real inputs cannot move a constant (path tests: removing any input of L2H0's q/k changes
+nothing). The two algorithms are behaviourally AND interventionally identical on the training domain.
+**Significance:** (a) a concrete, data-induced identifiability limit (Meloux et al.), not a decompiler flaw;
+(b) a benchmark-validity issue: InterpBench lists the length head/MLPs as ground-truth circuit, but its full-length-only
+SIIT training never tested those alignments (interchange swaps 9 with 9), so circuit-discovery methods are penalised
+for omitting components with no effect on any training input; (c) a certified decompiler must report
+"constant on this domain / not identifiable" rather than silently choosing the short program.
+**Link to Huang et al.:** they decompile length-generalising models (variable-length training), where positional
+mechanisms must generalise; fixed-length InterpBench removes that pressure.
+**Evidence:** E002 case 103 program (exp032; L2H0 argmax pattern [_,2,1,4,3,6,5,8,7,9]); E003b path tests (103 L2H0,
+2 L3H0). Training-length fact VERIFIED: `circuits_benchmark/commands/train/iit/iit_train.py:309` calls
+`case.get_clean_data(min_samples=20000, max_samples=120_000, seed=args.seed)`; `variable_length_seqs` defaults to False
+(`tracr_benchmark_case.py:140`), which sets min_seq_len = max_seq_len (`:147-150`) → all training inputs full length.
+**Status:** answered.
+
+## Q18. If the decompiler simply prunes position heads ("doesn't like position heads"), isn't that equivalent to — or worse than — the redundancy failure?
+**Short answer:** Different claim, both alarming. Redundancy failure (Result 2): the decompiler can see all mechanisms
+but, under sparsity, keeps one of several sufficient routes — a structural limit of sufficiency-based methods; fix =
+redundancy-aware criterion. Position bias: systematic under-weighting of position mechanisms — would mis-report even
+single-route models (broader impact) but is a narrower, method-specific bias, fixable by rebalancing; says nothing
+general about sufficiency. Existing evidence argues against a general position bias: natural cases 13 (pos x pos
+selectors, confirmed by path tests) and 103 (fixed position pattern) keep position mechanisms.
+**Test:** E004c single-route control (`ib24ps`: position head is the only route). Keeps it → omission in `pa` is
+caused by redundancy. Drops it → investigate head-specific bias; weaken Result 2's causal attribution.
+**Status:** control running.
+
+## Q19. Is there a natural (non-planted) analogue of Result 2?
+**Short answer:** Half of it. "Program includes components the model doesn't need": yes — case 19 (extra heads L1H1,
+L1H2 unnecessary under zero and mean ablation); cases 14/7/8 extra heads unnecessary for their information (mean) but
+supply needed constant offsets (zero). "Program hides a working alternative route": not in SIIT models — pairwise scan of
+7 models finds no information-level (mean-ablation) redundancy; only constant-offset redundancy among inert heads under
+zero ablation, which optimal ablation absorbs by design. SIIT trains non-circuit nodes inert, suppressing backups.
+**Needed:** conventionally trained models with spare heads (cf. IOI backup name movers, Wang et al. 2022; Hydra effect,
+McGrath et al. 2023): scan for redundant routes, then decompile.
+**Evidence:** E005a/b (`runs/E005_*.json`).
+**Status:** partial; natural "hidden route" analogue open.
+
+## Q20. What exactly does the proposed decompiler aim to guarantee? Can it be stated formally?
+**Short answer:** The program must include everything the model depends on and nothing else, and must predict the
+model's response to interventions. Formally (notes/investigations.md, "Formal target"): G1 behaviour; G2 interventional
+faithfulness P(x;σ_P) = M(x;τ(σ_P)); G3 completeness (edges outside the program have no effect, even jointly with
+program interventions; catches hidden backups); G4 minimality (every variable has a causal effect; no smaller program
+satisfies G1-G3; catches useless heads). Compact form: τ(V_P) = E*, the unique interchange-relevant edge set.
+"No redundant parts" means no useless parts, not "one route only": real backup routes must be shown as OR.
+**Relativity:** finite domain X, interchange interventions with real-input donors, D-RASP edge basis, argmax metric.
+**Status:** definition settled; implementation (certifier / ICCD) not yet built.
+
+## Q21. Do you guarantee 100% agreement? Won't exactness blow up program size or become intractable? Why not keep 90%?
+**Short answer:** We keep an approximate tolerance (default 90%, as Huang et al.) for output and intervention agreement,
+and report the actual worst-case/mean numbers; what changes is WHAT is measured. Hard requirements are structural and
+cheap: completeness and minimality at the single-edge level (every edge whose single real-input swap can change an
+answer is included; none whose swap never matters). Requiring exactness under all intervention combinations is avoided:
+it is exponential and pulls in dormant pathways that only matter in combinations no real input produces (E006: head L0H3
+irrelevant alone, relevant up to 23% only when a route head is also swapped; cf. Makelov et al.). Formal backing:
+approximate causal abstraction with explicit error (Beckers, Eberhardt & Halpern 2019).
+**Tractability:** single-edge relevance costs |E| x |X| x draws forward passes (minutes on 19,683 inputs for 4 heads).
+**Status:** decided; implemented as a test script for layer-0 heads; full certifier not built.
+
+## Q22. Is the "interpretable digital twin" motivation justified (nearly lossless, recompilable, predicts interventions)?
+**Short answer:** Reasonable as motivation, not yet a result. Behaviour: largely shown (>= 98% sequence match for most
+models; ~100% for 24, 103, 13; counting 90-99%; 63/44 no sparse program yet). Readability: partial (token-moving tasks
+yes, counting no). Recompilation: untested as a standalone transformer (the simplified program already runs as a network
+inside the decompiler's evaluation). Intervention prediction: the goal; current decompiler fails it under redundancy
+(pa omits a head whose single swap changes 96% of answers); program-side predictions not yet computed quantitatively.
+**Next:** (1) compute program-vs-model intervention predictions quantitatively; (2) compile a program to standalone
+weights and test.
+**Status:** framing settled; two capabilities untested.
+
+## Q23. Does the certified decompiler work on the models the original paper used, not just InterpBench?
+**Plan (X10):** evaluate on all 48 released models of Huang et al. (algorithmic tasks + formal languages). These are
+conventionally trained (natural redundancy possible: natural test of Result 2), use LayerNorm (linear-LN approximation
+error must be reported), are trained on variable lengths (Result-3 ambiguities become testable), and are too large to
+enumerate (how to extend guarantees there is deferred until the method exists). No ground truth: compare against the
+paper's reported programs.
+**Status:** planned after the certified decompiler is built.
+
+## Q24. Why does LayerNorm add error to the decompilation?
+**Short answer:** The exact RASP rewrite needs the residual stream to be a sum of separable contributions (embeddings,
+head outputs, MLP outputs). LayerNorm divides by the standard deviation of the whole vector, so each contribution's
+downstream effect depends on all the others; paths stop being independent units. Huang et al.'s linear-LayerNorm
+assumption replaces the input-dependent variance with a per-layer constant, which restores linearity but is exact only
+if the variance is the same on every input; otherwise the rewritten program already differs from the model before any
+pruning. Our InterpBench models have no LayerNorm, so the rewrite is exact.
+**Status:** answered; magnitude on Huang et al.'s models to be measured in X10.
+
+## Q25. Are the original decompiler's reported accuracies reliable?
+**Short answer:** Mostly, with one edge case found: when a pruned graph is empty, stages 2-3 skip both training and
+testing and copy the previous stage's metrics, so a reported stage-3 accuracy can be stale (bce_tomita1: reported 1.0;
+the actual stage-3 model outputs zero logits, 0% agreement, because stage-2/3 LayerNorm drops its bias and relies on an
+untrained output constant). Exhaustive checking caught it; the stage-1 program is exactly faithful (6,275/6,275).
+**Implication:** independent re-evaluation of reported programs (our enumeration check) is worth doing as standard.
+**Status:** documented (E007).

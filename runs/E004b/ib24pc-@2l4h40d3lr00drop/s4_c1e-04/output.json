@@ -1,0 +1,89 @@
+{
+    "result_patching_performance_global_iteration_0": {
+        "acc_match": 1.0,
+        "acc_task": 1.0,
+        "task_loss": 0.018641603142023087,
+        "kl_div": 0.002509712390601635,
+        "num_edges": 18,
+        "coef": 0.0001
+    },
+    "result_patching_config_global_iteration_0": {
+        "0": {
+            "k": {
+                "0": [
+                    "wte"
+                ],
+                "1": [
+                    "wte"
+                ],
+                "2": [
+                    "wte"
+                ],
+                "3": []
+            },
+            "q": {
+                "0": [
+                    "wte"
+                ],
+                "1": [
+                    "wte"
+                ],
+                "2": [
+                    "wte"
+                ],
+                "3": []
+            },
+            "v": {
+                "0": [
+                    "wte"
+                ],
+                "1": [
+                    "wte"
+                ],
+                "2": [
+                    "wte"
+                ],
+                "3": []
+            },
+            "mlp": [
+                "attn_output-0-0"
+            ]
+        },
+        "1": {
+            "k": {
+                "0": [],
+                "1": [],
+                "2": [],
+                "3": []
+            },
+            "q": {
+                "0": [],
+                "1": [],
+                "2": [],
+                "3": []
+            },
+            "v": {
+                "0": [],
+                "1": [],
+                "2": [],
+                "3": []
+            },
+            "mlp": [
+                "attn_output-0-0",
+                "attn_output-0-1",
+                "mlp-0"
+            ]
+        },
+        "lm_head": [
+            "attn_output-0-0",
+            "attn_output-0-1",
+            "attn_output-0-2",
+            "mlp-0",
+            "mlp-1"
+        ]
+    },
+    "acc_match": 1.0,
+    "acc_task": 1.0,
+    "kl_div": 0.002509712390601635,
+    "task_loss": 0.018641603142023087
+}

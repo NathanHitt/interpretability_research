@@ -1,0 +1,5 @@
+1. s1 = select(q=pos, k=pos, op=\circled{a})	# layer 2 head 0
+2. a1 = aggregate(s=s1, v=token) 	  # layer 2 head 0
+3. logits1 = project(inp=a1, op=(inp==out),
+		special_op=(uniform selection))
+4. prediction = softmax(logits1)

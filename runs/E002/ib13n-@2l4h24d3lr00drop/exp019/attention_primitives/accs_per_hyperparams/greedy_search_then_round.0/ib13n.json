@@ -1,0 +1,28 @@
+{
+  "(('threshold_on_acc', 0.95), ('only_default_scalars', True))": {
+    "acc": 0.0,
+    "kl": 0.007155254995450377,
+    "acc_match": 0.9741666666666666,
+    "task_loss": 11.662083721160888,
+    "eval": {
+      "zero_parameters": [
+        1
+      ],
+      "total_parameters": [
+        4
+      ],
+      "is_fully_replaced": [
+        false
+      ]
+    },
+    "original_acc": 0.0,
+    "original_kl": 0.0004134315036935732,
+    "original_acc_match": 0.9858333333333333,
+    "primitives_names": {
+      "(0, 0, 'wpe', 'wpe')": null,
+      "(0, 1, 'wpe', 'wpe')": null,
+      "mlp-1": null,
+      "vocab_bias": "10000.0 * predefined_primitive: uniform_zeros;"
+    }
+  }
+}

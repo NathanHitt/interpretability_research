@@ -1,0 +1,134 @@
+{
+  "primitives": {
+    "0": {
+      "0": {
+        "qk_interactions": [
+          {
+            "activation_name_to_keep_k": "wte",
+            "activation_name_to_keep_q": "wte",
+            "primitive": "10000.0 * predefined_primitive: diag; special_primitive=uniform_zeros;",
+            "predefined_primitive": "diag",
+            "predefined_special_primitive": "uniform_zeros",
+            "scaling_factor_primitive": 10000.0
+          }
+        ],
+        "k_interactions": []
+      },
+      "1": {
+        "qk_interactions": [],
+        "k_interactions": []
+      },
+      "2": {
+        "qk_interactions": [],
+        "k_interactions": []
+      },
+      "3": {
+        "qk_interactions": [],
+        "k_interactions": []
+      }
+    },
+    "1": {
+      "0": {
+        "qk_interactions": [],
+        "k_interactions": []
+      },
+      "1": {
+        "qk_interactions": [],
+        "k_interactions": []
+      },
+      "2": {
+        "qk_interactions": [],
+        "k_interactions": []
+      },
+      "3": {
+        "qk_interactions": [],
+        "k_interactions": []
+      }
+    },
+    "lm_head": [
+      {
+        "activation_name_to_keep": "attn_output-0-0-wte",
+        "primitive": "10000.0 * predefined_primitive: diag; special_primitive=uniform_zeros;",
+        "predefined_primitive": "diag",
+        "predefined_special_primitive": "uniform_zeros",
+        "scaling_factor_primitive": 10000.0
+      },
+      {
+        "activation_name_to_keep": "vocab_bias",
+        "primitive": "10000.0 * predefined_primitive: uniform_zeros;",
+        "predefined_primitive": "uniform_zeros",
+        "scaling_factor_primitive": 10000.0
+      }
+    ]
+  },
+  "config": {
+    "0": {
+      "v": {
+        "0": [
+          "wte"
+        ],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "k": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "qk": {
+        "0": [
+          [
+            "wte",
+            "wte"
+          ]
+        ],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "mlp": []
+    },
+    "1": {
+      "v": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "k": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "qk": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "mlp": []
+    },
+    "lm_head": [
+      "attn_output-0-0-wte"
+    ]
+  },
+  "accuracy": {
+    "before": 1.0,
+    "after": 1.0
+  },
+  "kl": {
+    "before": 0.032786211697384715,
+    "after": 0.6194803550839424
+  },
+  "acc_match": {
+    "before": 1.0,
+    "after": 1.0
+  },
+  "task_loss": {
+    "before": 0.23068536452949048,
+    "after": 0.0
+  }
+}

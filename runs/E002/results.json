@@ -1,0 +1,690 @@
+[
+ {
+  "case": "2",
+  "model": "ib2-@4l4h60d3lr00drop",
+  "desc": "Reverse the input sequence.",
+  "causal": false,
+  "baseline_acc": 0.0,
+  "n_runs": 32,
+  "stage1_min_edges_at_0.9": 9,
+  "stage3_best_acc": 0.998375,
+  "chosen_exp": "exp038",
+  "chosen_acc": 0.9890833333333333,
+  "chosen_edges": 1,
+  "status": "ok",
+  "drasp_code": "1. token_x_pos = Cartesian_product(token, pos) \t  # layer 0 mlp\n2. s1 = select(q=token_x_pos, k=token_x_pos, op=\\circled{a})\t# layer 3 head 0\n3. a1 = aggregate(s=s1, v=token_x_pos) \t  # layer 3 head 0\n4. a2 = aggregate(s=s1, v=token_x_pos) \t  # layer 3 head 0\n5. logits1 = project(inp=a1, op=\\circled{b})\n6. logits2 = project(inp=a2, op=\\circled{c})\n7. prediction = softmax(logits1+\n\t\t\tlogits2)\n",
+  "drasp_code_noprims": "1. token_x_pos = Cartesian_product(token, pos) \t  # layer 0 mlp\n2. s1 = select(q=token_x_pos, k=token_x_pos) \t  # layer 3 head 0\n3. a1 = aggregate(s=s1, v=token_x_pos) \t  # layer 3 head 0\n4. a2 = aggregate(s=s1, v=token_x_pos) \t  # layer 3 head 0\n5. a3 = aggregate(s=s1, v=token_x_pos) \t  # layer 3 head 0\n6. logits1 = proj_to_vocab(a1)\n7. logits2 = proj_to_vocab(a2)\n8. logits3 = proj_to_vocab(a3)\n9. logits4 = proj_to_vocab(bias)\n10. prediction = softmax(logits1+\n\t\t\tlogits2+\n\t\t\tlogits3+\n\t\t\tlogits4)\n",
+  "loc": 7,
+  "n_nonprimitive": 3,
+  "acc_after_primitives": 0.9902916666666667,
+  "acc_match_after_primitives": {
+   "before": 0.9888333333333333,
+   "after": 0.99025
+  },
+  "circuit": {
+   "gt": {
+    "heads": [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "mlps": [
+     0,
+     1,
+     2
+    ]
+   },
+   "pruned": {
+    "heads": [
+     [
+      3,
+      0
+     ]
+    ],
+    "mlps": [
+     0,
+     1,
+     2
+    ]
+   },
+   "heads_tp": 1,
+   "heads_fp": [],
+   "heads_fn": [
+    [
+     0,
+     0
+    ]
+   ],
+   "mlps_tp": 3,
+   "mlps_fp": [],
+   "mlps_fn": []
+  }
+ },
+ {
+  "case": "7",
+  "model": "ib7-@2l4h20d3lr00drop",
+  "desc": "Returns the number of times each token occurs in the input.",
+  "causal": false,
+  "baseline_acc": 0.0,
+  "n_runs": 30,
+  "stage1_min_edges_at_0.9": 25,
+  "stage3_best_acc": 0.9027916666666667,
+  "chosen_exp": "exp051",
+  "chosen_acc": 0.9027916666666667,
+  "chosen_edges": 10,
+  "status": "ok",
+  "drasp_code": "1. s1 = select(q=token, k=token, op=\\circled{a})\t# layer 0 head 0\n2. s2 = select(q=token, k=pos, op=\\circled{b})\t# layer 0 head 0\n3. s3 = select(q=pos, k=token, op=\\circled{c})\t# layer 0 head 0\n4. s4 = select(q=pos, k=pos, op=\\circled{d})\t# layer 0 head 0\n5. s5 = select(k=token, op=\\circled{e})\n6. a1 = aggregate(s=s1+s2+s3+s4+s5, v=token) \t  # layer 0 head 0\n7. a2 = aggregate(s=s1+s2+s3+s4+s5, v=pos) \t  # layer 0 head 0\n8. a3 = aggregate(s=[], v=token) \t  # layer 0 head 2\n9. a4 = aggregate(s=[], v=pos) \t  # layer 0 head 2\n10. s6 = select(q=token, k=token, op=(k==SEP),\n\t\tspecial_op=(k==BOS))\t# layer 0 head 3\n11. s7 = select(q=pos, k=token, op=(k==SEP))\t# layer 0 head 3\n12. s8 = select(k=token, op=\\circled{h})\n13. a5 = aggregate(s=s6+s7+s8, v=token) \t  # layer 0 head 3\n14. m1 = mlp(token+pos+a1+a2+a3+a4+a5) \t  # layer 0 mlp\n15. m2 = mlp(a1+m1) \t  # layer 1 mlp\n16. logits1 = project(inp=pos, op=\\circled{i})\n17. logits2 = project(inp=a1, op=\\circled{j})\n18. logits3 = project(inp=a2, op=\\circled{k})\n19. logits4 = project(inp=a3, op=\\circled{l})\n20. logits5 = project(inp=a4, op=\\circled{m})\n21. logits6 = project(inp=m1, op=(inp==out))\n22. logits7 = project(inp=m2, op=(inp==out))\n23. logits8 = project(op=\\circled{n})\n24. prediction = softmax(logits1+\n\t\t\tlogits2+\n\t\t\tlogits3+\n\t\t\tlogits4+\n\t\t\tlogits5+\n\t\t\tlogits6+\n\t\t\tlogits7+\n\t\t\tlogits8)\n",
+  "drasp_code_noprims": "1. s1 = select(q=token, k=token) \t  # layer 0 head 0\n2. s2 = select(q=token, k=pos) \t  # layer 0 head 0\n3. s3 = select(q=pos, k=token) \t  # layer 0 head 0\n4. s4 = select(q=pos, k=pos) \t  # layer 0 head 0\n5. s5 = select(k=token) \t  # layer 0 head 0\n6. s6 = select(k=pos) \t  # layer 0 head 0\n7. a1 = aggregate(s=s1+s2+s3+s4+s5+s6, v=token) \t  # layer 0 head 0\n8. a2 = aggregate(s=s1+s2+s3+s4+s5+s6, v=pos) \t  # layer 0 head 0\n9. s7 = select(k=token) \t  # layer 0 head 2\n10. a3 = aggregate(s=s7, v=token) \t  # layer 0 head 2\n11. a4 = aggregate(s=s7, v=pos) \t  # layer 0 head 2\n12. s8 = select(q=token, k=token) \t  # layer 0 head 3\n13. s9 = select(q=pos, k=token) \t  # layer 0 head 3\n14. s10 = select(k=token) \t  # layer 0 head 3\n15. a5 = aggregate(s=s8+s9+s10, v=token) \t  # layer 0 head 3\n16. m1 = mlp(token+pos+a1+a2+a3+a4+a5) \t  # layer 0 mlp\n17. m2 = mlp(a1+m1) \t  # layer 1 mlp\n18. logits1 = proj_to_vocab(pos)\n19. logits2 = proj_to_vocab(a1)\n20. logits3 = proj_to_vocab(a2)\n21. logits4 = proj_to_vocab(a3)\n22. logits5 = proj_to_vocab(a4)\n23. logits6 = proj_to_vocab(m1)\n24. logits7 = proj_to_vocab(m2)\n25. logits8 = proj_to_vocab(bias)\n26. prediction = softmax(logits1+\n\t\t\tlogits2+\n\t\t\tlogits3+\n\t\t\tlogits4+\n\t\t\tlogits5+\n\t\t\tlogits6+\n\t\t\tlogits7+\n\t\t\tlogits8)\n",
+  "loc": 24,
+  "n_nonprimitive": 14,
+  "acc_after_primitives": 0.8752083333333334,
+  "acc_match_after_primitives": {
+   "before": 0.9005416666666667,
+   "after": 0.8750416666666667
+  },
+  "circuit": {
+   "gt": {
+    "heads": [
+     [
+      0,
+      0
+     ]
+    ],
+    "mlps": [
+     0
+    ]
+   },
+   "pruned": {
+    "heads": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "mlps": [
+     0,
+     1
+    ]
+   },
+   "heads_tp": 1,
+   "heads_fp": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "heads_fn": [],
+   "mlps_tp": 1,
+   "mlps_fp": [
+    1
+   ],
+   "mlps_fn": []
+  }
+ },
+ {
+  "case": "8",
+  "model": "ib8-@2l4h8d3lr00drop",
+  "desc": "Identity",
+  "causal": true,
+  "baseline_acc": 1.0,
+  "n_runs": 8,
+  "stage1_min_edges_at_0.9": 36,
+  "stage3_best_acc": 1.0,
+  "chosen_exp": "exp008",
+  "chosen_acc": 1.0,
+  "chosen_edges": 4,
+  "status": "ok",
+  "drasp_code": "1. a1 = aggregate(s=[], v=token) \t  # layer 0 head 1\n2. a2 = aggregate(s=[], v=pos) \t  # layer 0 head 1\n3. a3 = aggregate(s=[], v=token) \t  # layer 0 head 2\n4. a4 = aggregate(s=[], v=pos) \t  # layer 0 head 2\n5. a5 = aggregate(s=[], v=token) \t  # layer 0 head 3\n6. a6 = aggregate(s=[], v=pos) \t  # layer 0 head 3\n7. s1 = select(q=token, k=pos, op=(k is last))\t# layer 1 head 2\n8. a7 = aggregate(s=s1, v=a3) \t  # layer 1 head 2\n9. a8 = aggregate(s=s1, v=token) \t  # layer 1 head 2\n10. a9 = aggregate(s=[], v=token) \t  # layer 1 head 3\n11. logits1 = project(inp=pos, op=\\circled{b})\n12. logits2 = project(inp=a7, op=\\circled{c})\n13. logits3 = project(inp=a8, op=\\circled{d})\n14. logits4 = project(inp=token, op=(inp==out))\n15. prediction = softmax(logits1+\n\t\t\tlogits2+\n\t\t\tlogits3+\n\t\t\tlogits4)\n",
+  "drasp_code_noprims": "1. s1 = select(q=pos, k=token) \t  # layer 0 head 1\n2. a1 = aggregate(s=s1, v=token) \t  # layer 0 head 1\n3. a2 = aggregate(s=s1, v=pos) \t  # layer 0 head 1\n4. s2 = select(q=pos, k=pos) \t  # layer 0 head 2\n5. a3 = aggregate(s=s2, v=token) \t  # layer 0 head 2\n6. a4 = aggregate(s=s2, v=pos) \t  # layer 0 head 2\n7. s3 = select(q=pos, k=pos) \t  # layer 0 head 3\n8. a5 = aggregate(s=s3, v=token) \t  # layer 0 head 3\n9. a6 = aggregate(s=s3, v=pos) \t  # layer 0 head 3\n10. s4 = select(q=token, k=pos) \t  # layer 1 head 2\n11. a7 = aggregate(s=s4, v=a3) \t  # layer 1 head 2\n12. a8 = aggregate(s=s4, v=token) \t  # layer 1 head 2\n13. a9 = aggregate(s=[], v=token) \t  # layer 1 head 3\n14. logits1 = proj_to_vocab(pos)\n15. logits2 = proj_to_vocab(a7)\n16. logits3 = proj_to_vocab(a8)\n17. logits4 = proj_to_vocab(a9)\n18. logits5 = proj_to_vocab(token)\n19. logits6 = proj_to_vocab(token)\n20. logits7 = proj_to_vocab(bias)\n21. prediction = softmax(logits1+\n\t\t\tlogits2+\n\t\t\tlogits3+\n\t\t\tlogits4+\n\t\t\tlogits5+\n\t\t\tlogits6+\n\t\t\tlogits7)\n",
+  "loc": 15,
+  "n_nonprimitive": 3,
+  "acc_after_primitives": 1.0,
+  "acc_match_after_primitives": {
+   "before": 1.0,
+   "after": 1.0
+  },
+  "circuit": {
+   "gt": {
+    "heads": [],
+    "mlps": [
+     0
+    ]
+   },
+   "pruned": {
+    "heads": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "mlps": [
+     0,
+     1
+    ]
+   },
+   "heads_tp": 0,
+   "heads_fp": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "heads_fn": [],
+   "mlps_tp": 1,
+   "mlps_fp": [
+    1
+   ],
+   "mlps_fn": []
+  }
+ },
+ {
+  "case": "13",
+  "model": "ib13n-@2l4h24d3lr00drop",
+  "desc": "Analyzes the trend (increasing, decreasing, constant) of numeric tokens.",
+  "causal": false,
+  "baseline_acc": 0.0716875,
+  "n_runs": 20,
+  "stage1_min_edges_at_0.9": 11,
+  "stage3_best_acc": 0.9809166666666667,
+  "chosen_exp": "exp019",
+  "chosen_acc": 0.9809166666666667,
+  "chosen_edges": 2,
+  "status": "ok",
+  "drasp_code": "1. s1 = select(q=pos, k=pos, op=\\circled{a})\t# layer 0 head 0\n2. a1 = aggregate(s=s1, v=token) \t  # layer 0 head 0\n3. s2 = select(q=pos, k=pos, op=\\circled{b})\t# layer 0 head 1\n4. a2 = aggregate(s=s2, v=token) \t  # layer 0 head 1\n5. m1 = mlp(token+a1+a2) \t  # layer 0 mlp\n6. m2 = mlp(m1) \t  # layer 1 mlp\n7. logits1 = project(inp=m2, op=(inp==out))\n8. prediction = softmax(logits1)\n",
+  "drasp_code_noprims": "1. s1 = select(q=pos, k=pos) \t  # layer 0 head 0\n2. a1 = aggregate(s=s1, v=token) \t  # layer 0 head 0\n3. s2 = select(q=pos, k=pos) \t  # layer 0 head 1\n4. a2 = aggregate(s=s2, v=token) \t  # layer 0 head 1\n5. m1 = mlp(token+a1+a2) \t  # layer 0 mlp\n6. m2 = mlp(m1) \t  # layer 1 mlp\n7. logits1 = proj_to_vocab(m2)\n8. logits2 = proj_to_vocab(bias)\n9. prediction = softmax(logits1+\n\t\t\tlogits2)\n",
+  "loc": 8,
+  "n_nonprimitive": 4,
+  "acc_after_primitives": 0.00020833333333333335,
+  "acc_match_after_primitives": {
+   "before": 0.9788333333333333,
+   "after": 0.9989583333333333
+  },
+  "circuit": {
+   "gt": {
+    "heads": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "mlps": [
+     0,
+     1
+    ]
+   },
+   "pruned": {
+    "heads": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "mlps": [
+     0,
+     1
+    ]
+   },
+   "heads_tp": 2,
+   "heads_fp": [],
+   "heads_fn": [],
+   "mlps_tp": 2,
+   "mlps_fp": [],
+   "mlps_fn": []
+  }
+ },
+ {
+  "case": "13",
+  "model": "ib13-@2l4h24d3lr00drop",
+  "desc": "Analyzes the trend (increasing, decreasing, constant) of numeric tokens.",
+  "causal": false,
+  "baseline_acc": 0.09671875,
+  "n_runs": 20,
+  "stage1_min_edges_at_0.9": 11,
+  "stage3_best_acc": 0.9979166666666667,
+  "chosen_exp": "exp022",
+  "chosen_acc": 0.9979166666666667,
+  "chosen_edges": 2,
+  "status": "ok",
+  "drasp_code": "1. s1 = select(q=pos, k=pos, op=\\circled{a})\t# layer 0 head 0\n2. a1 = aggregate(s=s1, v=token) \t  # layer 0 head 0\n3. s2 = select(q=pos, k=pos, op=\\circled{b})\t# layer 0 head 1\n4. a2 = aggregate(s=s2, v=token) \t  # layer 0 head 1\n5. m1 = mlp(token+a1+a2) \t  # layer 0 mlp\n6. m2 = mlp(m1) \t  # layer 1 mlp\n7. logits1 = project(inp=m2, op=(inp==out))\n8. prediction = softmax(logits1)\n",
+  "drasp_code_noprims": "1. s1 = select(q=pos, k=pos) \t  # layer 0 head 0\n2. a1 = aggregate(s=s1, v=token) \t  # layer 0 head 0\n3. s2 = select(q=pos, k=pos) \t  # layer 0 head 1\n4. a2 = aggregate(s=s2, v=token) \t  # layer 0 head 1\n5. m1 = mlp(token+a1+a2) \t  # layer 0 mlp\n6. m2 = mlp(m1) \t  # layer 1 mlp\n7. logits1 = proj_to_vocab(m2)\n8. logits2 = proj_to_vocab(bias)\n9. prediction = softmax(logits1+\n\t\t\tlogits2)\n",
+  "loc": 8,
+  "n_nonprimitive": 4,
+  "acc_after_primitives": 8.333333333333333e-05,
+  "acc_match_after_primitives": {
+   "before": 0.998,
+   "after": 1.0
+  },
+  "circuit": {
+   "gt": {
+    "heads": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "mlps": [
+     0,
+     1
+    ]
+   },
+   "pruned": {
+    "heads": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "mlps": [
+     0,
+     1
+    ]
+   },
+   "heads_tp": 2,
+   "heads_fp": [],
+   "heads_fn": [],
+   "mlps_tp": 2,
+   "mlps_fp": [],
+   "mlps_fn": []
+  }
+ },
+ {
+  "case": "14",
+  "model": "ib14-@2l4h12d3lr00drop",
+  "desc": "Returns the count of 'a' in the input sequence.",
+  "causal": false,
+  "baseline_acc": 0.271859375,
+  "n_runs": 24,
+  "stage1_min_edges_at_0.9": 17,
+  "stage3_best_acc": 0.9912083333333334,
+  "chosen_exp": "exp027",
+  "chosen_acc": 0.9912083333333334,
+  "chosen_edges": 5,
+  "status": "ok",
+  "drasp_code": "1. s1 = select(q=token, k=token, op=(uniform selection),\n\t\tspecial_op=(k==BOS))\t# layer 0 head 0\n2. s2 = select(q=pos, k=token, op=\\circled{b})\t# layer 0 head 0\n3. a1 = aggregate(s=s1+s2, v=token) \t  # layer 0 head 0\n4. a2 = aggregate(s=s1+s2, v=pos) \t  # layer 0 head 0\n5. s3 = select(q=pos, k=token, op=\\circled{c})\t# layer 0 head 3\n6. s4 = select(k=token, op=\\circled{d})\n7. a3 = aggregate(s=s3+s4, v=token) \t  # layer 0 head 3\n8. s5 = select(q=a3, k=a3, op=(uniform selection),\n\t\tspecial_op=(k is last))\t# layer 1 head 3\n9. a4 = aggregate(s=s5, v=a1) \t  # layer 1 head 3\n10. logits1 = project(inp=a4, op=\\circled{f})\n11. logits2 = project(inp=a1, op=\\circled{g})\n12. logits3 = project(inp=a4, op=\\circled{h})\n13. logits4 = project(op=\\circled{i})\n14. prediction = softmax(logits1+\n\t\t\tlogits2+\n\t\t\tlogits3+\n\t\t\tlogits4)\n",
+  "drasp_code_noprims": "1. s1 = select(q=token, k=token) \t  # layer 0 head 0\n2. s2 = select(q=pos, k=token) \t  # layer 0 head 0\n3. a1 = aggregate(s=s1+s2, v=token) \t  # layer 0 head 0\n4. a2 = aggregate(s=s1+s2, v=pos) \t  # layer 0 head 0\n5. s3 = select(q=pos, k=token) \t  # layer 0 head 3\n6. s4 = select(k=token) \t  # layer 0 head 3\n7. a3 = aggregate(s=s3+s4, v=token) \t  # layer 0 head 3\n8. s5 = select(q=a3, k=a3) \t  # layer 1 head 3\n9. a4 = aggregate(s=s5, v=a1) \t  # layer 1 head 3\n10. logits1 = proj_to_vocab(a4)\n11. logits2 = proj_to_vocab(a1)\n12. logits3 = proj_to_vocab(a4)\n13. logits4 = proj_to_vocab(bias)\n14. prediction = softmax(logits1+\n\t\t\tlogits2+\n\t\t\tlogits3+\n\t\t\tlogits4)\n",
+  "loc": 14,
+  "n_nonprimitive": 7,
+  "acc_after_primitives": 0.9915,
+  "acc_match_after_primitives": {
+   "before": 0.9914583333333333,
+   "after": 0.9915
+  },
+  "circuit": {
+   "gt": {
+    "heads": [
+     [
+      0,
+      0
+     ]
+    ],
+    "mlps": [
+     0
+    ]
+   },
+   "pruned": {
+    "heads": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "mlps": [
+     0,
+     1
+    ]
+   },
+   "heads_tp": 1,
+   "heads_fp": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "heads_fn": [],
+   "mlps_tp": 1,
+   "mlps_fp": [
+    1
+   ],
+   "mlps_fn": []
+  }
+ },
+ {
+  "case": "19",
+  "model": "ib19-@2l4h36d3lr00drop",
+  "desc": "Removes consecutive duplicate tokens from a sequence.",
+  "causal": true,
+  "baseline_acc": 1.0,
+  "n_runs": 14,
+  "stage1_min_edges_at_0.9": 21,
+  "stage3_best_acc": 0.99975,
+  "chosen_exp": "exp015",
+  "chosen_acc": 0.978625,
+  "chosen_edges": 5,
+  "status": "ok",
+  "drasp_code": "1. s1 = select(q=token, k=pos, op=\\circled{a})\t# layer 0 head 0\n2. s2 = select(q=pos, k=token, op=\\circled{b})\t# layer 0 head 0\n3. s3 = select(q=pos, k=pos, op=\\circled{c})\t# layer 0 head 0\n4. a1 = aggregate(s=s1+s2+s3, v=token) \t  # layer 0 head 0\n5. a2 = aggregate(s=s1+s2+s3, v=pos) \t  # layer 0 head 0\n6. m1 = mlp(token+pos+a1+a2) \t  # layer 0 mlp\n7. a3 = aggregate(s=[], v=m1) \t  # layer 1 head 1\n8. m2 = mlp(a3+m1) \t  # layer 1 mlp\n9. logits1 = project(inp=m1, op=(inp==out))\n10. logits2 = project(inp=m2, op=(inp==out))\n11. prediction = softmax(logits1+\n\t\t\tlogits2)\n",
+  "drasp_code_noprims": "1. s1 = select(q=token, k=pos) \t  # layer 0 head 0\n2. s2 = select(q=pos, k=token) \t  # layer 0 head 0\n3. s3 = select(q=pos, k=pos) \t  # layer 0 head 0\n4. a1 = aggregate(s=s1+s2+s3, v=token) \t  # layer 0 head 0\n5. a2 = aggregate(s=s1+s2+s3, v=pos) \t  # layer 0 head 0\n6. m1 = mlp(token+pos+a1+a2) \t  # layer 0 mlp\n7. s4 = select(q=m1, k=m1) \t  # layer 1 head 1\n8. a3 = aggregate(s=s4, v=m1) \t  # layer 1 head 1\n9. s5 = select(q=m1, k=m1) \t  # layer 1 head 2\n10. a4 = aggregate(s=s5, v=m1) \t  # layer 1 head 2\n11. m2 = mlp(a3+m1) \t  # layer 1 mlp\n12. logits1 = proj_to_vocab(a3)\n13. logits2 = proj_to_vocab(a4)\n14. logits3 = proj_to_vocab(m1)\n15. logits4 = proj_to_vocab(m2)\n16. logits5 = proj_to_vocab(bias)\n17. prediction = softmax(logits1+\n\t\t\tlogits2+\n\t\t\tlogits3+\n\t\t\tlogits4+\n\t\t\tlogits5)\n",
+  "loc": 11,
+  "n_nonprimitive": 5,
+  "acc_after_primitives": 0.9420416666666667,
+  "acc_match_after_primitives": {
+   "before": 0.97975,
+   "after": 0.9420416666666667
+  },
+  "circuit": {
+   "gt": {
+    "heads": [
+     [
+      0,
+      0
+     ]
+    ],
+    "mlps": [
+     0
+    ]
+   },
+   "pruned": {
+    "heads": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "mlps": [
+     0,
+     1
+    ]
+   },
+   "heads_tp": 1,
+   "heads_fp": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "heads_fn": [],
+   "mlps_tp": 1,
+   "mlps_fp": [
+    1
+   ],
+   "mlps_fn": []
+  }
+ },
+ {
+  "case": "19",
+  "model": "ib19n-@2l4h36d3lr00drop",
+  "desc": "Removes consecutive duplicate tokens from a sequence.",
+  "causal": true,
+  "baseline_acc": 0.023796875,
+  "n_runs": 24,
+  "stage1_min_edges_at_0.9": 12,
+  "stage3_best_acc": 0.9832083333333334,
+  "chosen_exp": "exp021",
+  "chosen_acc": 0.9832083333333334,
+  "chosen_edges": 3,
+  "status": "ok",
+  "drasp_code": "1. s1 = select(q=pos, k=pos, op=\\circled{a})\t# layer 0 head 0\n2. s2 = select(k=pos, op=\\circled{b})\n3. a1 = aggregate(s=s1+s2, v=token) \t  # layer 0 head 0\n4. token_x_a1 = Cartesian_product(token, a1) \t  # layer 0 mlp\n5. s3 = select(q=token_x_a1, k=token_x_a1, op=\\circled{c})\t# layer 1 head 1\n6. a2 = aggregate(s=s3, v=token_x_a1) \t  # layer 1 head 1\n7. logits1 = project(inp=a2, op=\\circled{d})\n8. logits2 = project(inp=token_x_a1, op=\\circled{e})\n9. logits3 = project(inp=token_x_a1, op=\\circled{f})\n10. prediction = softmax(logits1+\n\t\t\tlogits2+\n\t\t\tlogits3)\n",
+  "drasp_code_noprims": "1. s1 = select(q=pos, k=pos) \t  # layer 0 head 0\n2. s2 = select(k=pos) \t  # layer 0 head 0\n3. a1 = aggregate(s=s1+s2, v=token) \t  # layer 0 head 0\n4. token_x_a1 = Cartesian_product(token, a1) \t  # layer 0 mlp\n5. s3 = select(q=token_x_a1, k=token_x_a1) \t  # layer 1 head 1\n6. a2 = aggregate(s=s3, v=token_x_a1) \t  # layer 1 head 1\n7. logits1 = proj_to_vocab(a2)\n8. logits2 = proj_to_vocab(token_x_a1)\n9. logits3 = proj_to_vocab(token_x_a1)\n10. logits4 = proj_to_vocab(bias)\n11. prediction = softmax(logits1+\n\t\t\tlogits2+\n\t\t\tlogits3+\n\t\t\tlogits4)\n",
+  "loc": 10,
+  "n_nonprimitive": 6,
+  "acc_after_primitives": 0.9732916666666667,
+  "acc_match_after_primitives": {
+   "before": 0.9985833333333334,
+   "after": 0.9732916666666667
+  },
+  "circuit": {
+   "gt": {
+    "heads": [
+     [
+      0,
+      0
+     ]
+    ],
+    "mlps": [
+     0
+    ]
+   },
+   "pruned": {
+    "heads": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "mlps": [
+     0,
+     1
+    ]
+   },
+   "heads_tp": 1,
+   "heads_fp": [
+    [
+     1,
+     1
+    ]
+   ],
+   "heads_fn": [],
+   "mlps_tp": 1,
+   "mlps_fp": [
+    1
+   ],
+   "mlps_fn": []
+  }
+ },
+ {
+  "case": "24",
+  "model": "ib24-@2l4h40d3lr00drop",
+  "desc": "Identifies the first occurrence of each token in a sequence.",
+  "causal": true,
+  "baseline_acc": 1.0,
+  "n_runs": 8,
+  "stage1_min_edges_at_0.9": 12,
+  "stage3_best_acc": 1.0,
+  "chosen_exp": "exp009",
+  "chosen_acc": 1.0,
+  "chosen_edges": 1,
+  "status": "ok",
+  "drasp_code": "1. s1 = select(q=token, k=token, op=(k==q),\n\t\tspecial_op=(uniform selection))\t# layer 0 head 0\n2. a1 = aggregate(s=s1, v=token) \t  # layer 0 head 0\n3. logits1 = project(inp=a1, op=(inp==out),\n\t\tspecial_op=(uniform selection))\n4. prediction = softmax(logits1)\n",
+  "drasp_code_noprims": "1. s1 = select(q=token, k=token) \t  # layer 0 head 0\n2. a1 = aggregate(s=s1, v=token) \t  # layer 0 head 0\n3. logits1 = proj_to_vocab(a1)\n4. logits2 = proj_to_vocab(bias)\n5. prediction = softmax(logits1+\n\t\t\tlogits2)\n",
+  "loc": 4,
+  "n_nonprimitive": 0,
+  "acc_after_primitives": 1.0,
+  "acc_match_after_primitives": {
+   "before": 1.0,
+   "after": 1.0
+  },
+  "circuit": {
+   "gt": {
+    "heads": [
+     [
+      0,
+      0
+     ]
+    ],
+    "mlps": []
+   },
+   "pruned": {
+    "heads": [
+     [
+      0,
+      0
+     ]
+    ],
+    "mlps": []
+   },
+   "heads_tp": 1,
+   "heads_fp": [],
+   "heads_fn": [],
+   "mlps_tp": 0,
+   "mlps_fp": [],
+   "mlps_fn": []
+  }
+ },
+ {
+  "case": "53",
+  "model": "ib53-@2l4h8d3lr00drop",
+  "desc": "Increment elements at odd indices by 1",
+  "causal": true,
+  "baseline_acc": 0.0,
+  "n_runs": 24,
+  "stage1_min_edges_at_0.9": 3,
+  "stage3_best_acc": 0.6826666666666666,
+  "status": "no stage-3 run with acc>=0.9"
+ },
+ {
+  "case": "103",
+  "model": "ib103-@3l4h28d3lr00drop",
+  "desc": "Swap consecutive numbers in a list",
+  "causal": false,
+  "baseline_acc": 6.25e-05,
+  "n_runs": 22,
+  "stage1_min_edges_at_0.9": 6,
+  "stage3_best_acc": 0.9999583333333333,
+  "chosen_exp": "exp032",
+  "chosen_acc": 0.9999583333333333,
+  "chosen_edges": 1,
+  "status": "ok",
+  "drasp_code": "1. s1 = select(q=pos, k=pos, op=\\circled{a})\t# layer 2 head 0\n2. a1 = aggregate(s=s1, v=token) \t  # layer 2 head 0\n3. logits1 = project(inp=a1, op=(inp==out),\n\t\tspecial_op=(uniform selection))\n4. prediction = softmax(logits1)\n",
+  "drasp_code_noprims": "1. s1 = select(q=pos, k=pos) \t  # layer 2 head 0\n2. a1 = aggregate(s=s1, v=token) \t  # layer 2 head 0\n3. logits1 = proj_to_vocab(a1)\n4. logits2 = proj_to_vocab(bias)\n5. prediction = softmax(logits1+\n\t\t\tlogits2)\n",
+  "loc": 4,
+  "n_nonprimitive": 1,
+  "acc_after_primitives": 1.0,
+  "acc_match_after_primitives": {
+   "before": 0.9998333333333334,
+   "after": 1.0
+  },
+  "circuit": {
+   "gt": {
+    "heads": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "mlps": [
+     0,
+     1
+    ]
+   },
+   "pruned": {
+    "heads": [
+     [
+      2,
+      0
+     ]
+    ],
+    "mlps": [
+     0,
+     1
+    ]
+   },
+   "heads_tp": 1,
+   "heads_fp": [],
+   "heads_fn": [
+    [
+     0,
+     0
+    ]
+   ],
+   "mlps_tp": 2,
+   "mlps_fp": [],
+   "mlps_fn": []
+  }
+ }
+]

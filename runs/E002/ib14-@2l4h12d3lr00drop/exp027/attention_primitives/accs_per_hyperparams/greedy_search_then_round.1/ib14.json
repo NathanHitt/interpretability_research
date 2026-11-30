@@ -1,0 +1,155 @@
+{
+  "(('training_lambda', 0.1), ('lr', 0.0001), ('threshold_on_acc', 0.9), ('train_scalar', False), ('two_stages', True), ('average_over_pixels', True), ('num_steps', 2000), ('round_loss_coef', 1.0), ('scalar_loss_coef', 1.0), ('to_zero_loss_coef', 1.0), ('to_zero_loss_penalty', 'l1'), ('round_loss_penalty', 'l1'))": {
+    "acc": 0.9958333333333333,
+    "kl": 0.03230789857916534,
+    "acc_match": 0.9958333333333333,
+    "task_loss": 0.3739330040290952,
+    "eval": {
+      "zero_parameters": [
+        228,
+        236,
+        228,
+        10,
+        177,
+        143,
+        13
+      ],
+      "total_parameters": [
+        289,
+        289,
+        289,
+        17,
+        187,
+        187,
+        17
+      ],
+      "is_fully_replaced": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "original_acc": 0.9908333333333333,
+    "original_kl": 0.06795459715649485,
+    "original_acc_match": 0.9908333333333333,
+    "primitives_names": {
+      "(0, 0, 'wte', 'wte')": "10000.0 * predefined_primitive: uniform_zeros; special_primitive=to_bos;",
+      "(0, 0, 'wpe', 'wte')": "projection[non-zero=10 out of 187][round]",
+      "(0, 3, 'wpe', 'wte')": "projection[non-zero=44 out of 187][round]",
+      "(0, 3, None, 'wte')": "projection[non-zero=4 out of 17][round]",
+      "(1, 3, 'attn_output-0-3-wte', 'attn_output-0-3-wte')": "10000.0 * predefined_primitive: uniform_zeros; special_primitive=gradually_bigger;",
+      "attn_output-1-3-mlp-0": "projection[non-zero=61 out of 289][round]",
+      "mlp-0": "projection[non-zero=53 out of 289][round]",
+      "mlp-1": "projection[non-zero=61 out of 289][round]",
+      "vocab_bias": "projection[non-zero=7 out of 17][round]"
+    }
+  },
+  "(('training_lambda', 0.01), ('lr', 0.0001), ('threshold_on_acc', 0.9), ('train_scalar', False), ('two_stages', True), ('average_over_pixels', True), ('num_steps', 2000), ('round_loss_coef', 1.0), ('scalar_loss_coef', 1.0), ('to_zero_loss_coef', 1.0), ('to_zero_loss_penalty', 'l1'), ('round_loss_penalty', 'l1'))": {
+    "acc": 0.995,
+    "kl": 0.05111347706988454,
+    "acc_match": 0.995,
+    "task_loss": 0.6487166672945023,
+    "eval": {
+      "zero_parameters": [
+        228,
+        236,
+        228,
+        10,
+        177,
+        143,
+        13
+      ],
+      "total_parameters": [
+        289,
+        289,
+        289,
+        17,
+        187,
+        187,
+        17
+      ],
+      "is_fully_replaced": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "original_acc": 0.9908333333333333,
+    "original_kl": 0.06795459715649485,
+    "original_acc_match": 0.9908333333333333,
+    "primitives_names": {
+      "(0, 0, 'wte', 'wte')": "10000.0 * predefined_primitive: uniform_zeros; special_primitive=to_bos;",
+      "(0, 0, 'wpe', 'wte')": "projection[non-zero=10 out of 187][round]",
+      "(0, 3, 'wpe', 'wte')": "projection[non-zero=44 out of 187][round]",
+      "(0, 3, None, 'wte')": "projection[non-zero=4 out of 17][round]",
+      "(1, 3, 'attn_output-0-3-wte', 'attn_output-0-3-wte')": "10000.0 * predefined_primitive: uniform_zeros; special_primitive=gradually_bigger;",
+      "attn_output-1-3-mlp-0": "projection[non-zero=61 out of 289][round]",
+      "mlp-0": "projection[non-zero=53 out of 289][round]",
+      "mlp-1": "projection[non-zero=61 out of 289][round]",
+      "vocab_bias": "projection[non-zero=7 out of 17][round]"
+    }
+  },
+  "(('training_lambda', 0.0001), ('lr', 0.0001), ('threshold_on_acc', 0.9), ('train_scalar', False), ('two_stages', True), ('average_over_pixels', True), ('num_steps', 2000), ('round_loss_coef', 1.0), ('scalar_loss_coef', 1.0), ('to_zero_loss_coef', 1.0), ('to_zero_loss_penalty', 'l1'), ('round_loss_penalty', 'l1'))": {
+    "acc": 0.9933333333333333,
+    "kl": 0.04643661482259631,
+    "acc_match": 0.9933333333333333,
+    "task_loss": 0.5862505979835987,
+    "eval": {
+      "zero_parameters": [
+        228,
+        236,
+        228,
+        10,
+        176,
+        143,
+        13
+      ],
+      "total_parameters": [
+        289,
+        289,
+        289,
+        17,
+        187,
+        187,
+        17
+      ],
+      "is_fully_replaced": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "original_acc": 0.9908333333333333,
+    "original_kl": 0.06795459715649485,
+    "original_acc_match": 0.9908333333333333,
+    "primitives_names": {
+      "(0, 0, 'wte', 'wte')": "10000.0 * predefined_primitive: uniform_zeros; special_primitive=to_bos;",
+      "(0, 0, 'wpe', 'wte')": "projection[non-zero=11 out of 187][round]",
+      "(0, 3, 'wpe', 'wte')": "projection[non-zero=44 out of 187][round]",
+      "(0, 3, None, 'wte')": "projection[non-zero=4 out of 17][round]",
+      "(1, 3, 'attn_output-0-3-wte', 'attn_output-0-3-wte')": "10000.0 * predefined_primitive: uniform_zeros; special_primitive=gradually_bigger;",
+      "attn_output-1-3-mlp-0": "projection[non-zero=61 out of 289][round]",
+      "mlp-0": "projection[non-zero=53 out of 289][round]",
+      "mlp-1": "projection[non-zero=61 out of 289][round]",
+      "vocab_bias": "projection[non-zero=7 out of 17][round]"
+    }
+  }
+}

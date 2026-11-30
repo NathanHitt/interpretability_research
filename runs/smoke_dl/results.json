@@ -1,0 +1,51 @@
+[
+ {
+  "case": "24",
+  "model": "ib24-@2l4h40d3lr00drop",
+  "desc": "Identifies the first occurrence of each token in a sequence.",
+  "causal": true,
+  "baseline_acc": 1.0,
+  "n_runs": 6,
+  "stage1_min_edges_at_0.9": 12,
+  "stage3_best_acc": 1.0,
+  "chosen_exp": "exp005",
+  "chosen_acc": 1.0,
+  "chosen_edges": 1,
+  "status": "ok",
+  "drasp_code": "1. s1 = select(q=token, k=token, op=(k==q),\n\t\tspecial_op=(uniform selection))\t# layer 0 head 0\n2. a1 = aggregate(s=s1, v=token) \t  # layer 0 head 0\n3. logits1 = project(inp=a1, op=(inp==out),\n\t\tspecial_op=(uniform selection))\n4. prediction = softmax(logits1)\n",
+  "drasp_code_noprims": "1. s1 = select(q=token, k=token) \t  # layer 0 head 0\n2. a1 = aggregate(s=s1, v=token) \t  # layer 0 head 0\n3. logits1 = proj_to_vocab(a1)\n4. logits2 = proj_to_vocab(bias)\n5. prediction = softmax(logits1+\n\t\t\tlogits2)\n",
+  "loc": 4,
+  "n_nonprimitive": 0,
+  "acc_after_primitives": 1.0,
+  "acc_match_after_primitives": {
+   "before": 1.0,
+   "after": 1.0
+  },
+  "circuit": {
+   "gt": {
+    "heads": [
+     [
+      0,
+      0
+     ]
+    ],
+    "mlps": []
+   },
+   "pruned": {
+    "heads": [
+     [
+      0,
+      0
+     ]
+    ],
+    "mlps": []
+   },
+   "heads_tp": 1,
+   "heads_fp": [],
+   "heads_fn": [],
+   "mlps_tp": 0,
+   "mlps_fp": [],
+   "mlps_fn": []
+  }
+ }
+]

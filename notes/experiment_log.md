@@ -1,0 +1,379 @@
+# Experiment log
+
+Append-only, newest last. Each entry: ID, date, goal, setup, result, conclusion, next steps.
+
+---
+
+## E000 — Setup (2026-11-28)
+- Found papers (see `references.md`). Cloned code into `external/`.
+- Env: macOS, 8 CPU, 16 GB RAM, Python 3.12, torch 2.6.0, no GPU (MPS available maybe).
+- Project venv: `.venv` (uv). NOTE `python` is aliased to system python in this shell — always call `.venv/bin/python`.
+  Pins that matter: transformers 4.49, transformer-lens 2.15.4, datasets 2.21 (pyarrow compat), numpy 1.26, tracr (FlyingPumba fork), jax 0.7.1.
+- Code maps of both repos (from 4 parallel reader agents) saved in `notes/code_maps/`.
+
+---
+
+## E001 — Exact conversion of InterpBench SIIT models into decompiler-compatible GPT-2 (2026-11-29)
+**Goal:** the decompiler only consumes HF `GPT2LMHeadModel` (with LN, tied unembedding, causal mask,
+next-token labels). InterpBench models are TransformerLens, no LN, separate output vocab, per-position labels,
+21/84 bidirectional. Build an *exact* bridge without editing the decompiler repo.
+
+**Setup:** `src/ibdecomp/{cases,convert,adapter}.py`, `scripts/verify_conversion.py`.
+- Residual embedded as `[x, -(Σx)-c, c, 0…]` (always zero-mean, c=1 from wpe) → linearised LN is exactly identity
+  (LN modules swapped for IdLN with eps=0; lr_LN_var=0).
+- b_Q, b_V, b_U and output-vocab masking folded into the constant direction (= part of the `wpe`/pos path);
+  b_K dropped (softmax-invariant). Heads zero-padded; W_Q rescaled for 1/sqrt(dh').
+- Shared vocab: input value v and output value v share id str(v) → `inp==out` primitive applicable.
+- Next-token shift: input `[BOS] x1..xn [EOS-dummy]`, labels `[pad,pad,y1..yn]`; dummy at extra position n_ctx,
+  masked as a key for bidirectional models (attn.bias buffer overridden at load time).
+- **Temperature:** SIIT logits are huge (max |logit| up to 1.3e6 for case 44, median top-1 margin 15k) which made
+  the pruning KL explode (KL≈18, never converges, 5000-step cap). Logits divided by T so median top-1 margin = 10.
+  Argmax-preserving ⇒ same algorithm, match accuracy unchanged. T per case recorded in `ib_meta.json`.
+- Labels: RASP ground truth via the case's program evaluator; positions where RASP gives `None` are masked.
+
+**Result:** (`runs/E001_conversion.json`) all 41 downloaded categorical cases convert with relative logit error
+≤5e-5 and 100% argmax agreement with the TL model. SIIT models are 100% accurate vs RASP labels on all except:
+- **Case 13 (token trend)**: SIIT model only 11% position accuracy vs its documented RASP program
+  (`SequenceMap(compare, tokens, shift_by(-1, tokens))` = compare with NEXT token). The compiled tracr model
+  *does* match RASP (checked by compiling), so the SIIT model implements something else — apparently comparison
+  with the PREVIOUS token. → InterpBench's published case-13 model disagrees with its stated ground truth.
+  Good test case: can decompilation reveal the actual mechanism? (see I2)
+- Numerical cases 3, 4, 39 excluded (decompiler requires categorical outputs).
+
+**Conclusion:** conversion is exact; the 41 categorical cases are usable. H5 (architecture mismatch) mostly
+refuted — every blocker had an exact workaround.
+
+---
+
+## E001b — Pipeline smoke test on case 24 (2026-11-29)
+**Setup:** `src/ibdecomp/delineate_local.py` (local port of delineate: same coefficient bookkeeping, thread pool
+of subprocesses instead of HTCondor), `scripts/postprocess.py` (MLP primitives → attention/unembedding
+primitives → D-RASP code; heatmap plotting disabled), `scripts/collect.py` (report + ground-truth comparison).
+Tiny budget (granularity 4, 4 stage-1 runs, 1 parent × 1 try for stages 2/3).
+
+**Issues found & fixed:**
+- delineate's early stop ("KL > unigram-baseline KL for 3 logs") kills every run on near-trivial tasks: case 24's
+  unigram baseline already has match acc 1.0 and KL 9e-4, while normal pruning shows a transient KL spike (~0.7)
+  before recovering. Floor the threshold at 1.0 nat (`BASELINE_KL_FLOOR`).
+- frontier filter `acc > baseline_acc` drops everything when baseline acc = 1 → relaxed to `acc >= min(baseline, 0.9)`.
+
+**Result:** case 24 ("first occurrence", ground truth `Aggregate(Select(indices, indices, EQ), tokens)`):
+137 → 12 edges (stage 1) → 4 (stage 2) → 1 (stage 3), match acc 1.0. Final D-RASP (all primitives, ~30 s post-proc):
+```
+1. s1 = select(q=token, k=token, op=(k==q), special_op=(uniform selection))   # layer 0 head 0
+2. a1 = aggregate(s=s1, v=token)                                              # layer 0 head 0
+3. logits1 = project(inp=a1, op=(inp==out), special_op=(uniform selection))
+4. prediction = softmax(logits1)
+```
+Kept head = exactly the ground-truth head L0H0; 3 non-circuit heads + both MLPs pruned (H3 ✓ here). But the selector
+is token-equality, not index-equality: functionally equivalent for this task (both return the current token), so the
+decompiler expresses the head via whichever input (token vs pos) suffices — first datapoint for H1 being only
+"behaviourally" true. Cost: whole pipeline ~7 min wall-clock for this model.
+
+---
+
+## E002 — Main sweep, batch 1 (started 2026-11-29 10:35)
+**Cases:** 24, 14, 7, 63, 44, 13, 19, 2, 103 (attention-bearing) + 8, 53 (MLP-only controls).
+**Budget per model:** granularity 8, ≤16 stage-1 runs, ≤6 frontier parents × ≤2 tries for stage 2 and 3;
+split_mlps=True; 7 parallel single-thread workers. Chosen program = sparsest stage-3 run with match acc ≥ 0.9
+(paper's rule). Outputs: `runs/E002/`.
+- **11:50 restart with split_mlps=False.** With split_mlps=True, stage 2 replaces each MLP by fresh randomly
+  initialised per-path MLPs (500-step pretraining). On SIIT models these fail to imitate the original MLPs
+  (case 8: KL 3.7→6 after pretraining, early stop, acc_match 0.0 at stage 2, 35 min wasted). Following the
+  decompiler README's fallback, E002 now uses split_mlps=False (original MLP kept; MLP primitives are the
+  multi-source set erase / keep_one / combine). 68 finished stage-1 runs reused (stage 1 is independent of
+  split_mlps); split=True stage-2 attempts left on disk but ignored.
+  Throughput note: ~1 run/min aggregate on 7 workers (stage-1 runs 3–10 min each under contention).
+- **14:35 bug fix + restart.** My relaxed frontier filter `acc >= min(baseline_acc, 0.9)` admitted failed runs
+  (acc 0, 0 edges — always first on the Pareto frontier) as stage-2 parents whenever baseline acc ≈ 0, wasting
+  parent slots (case 53 got no stage-3 success: its only good parent, 3 edges @1.0, fell to 0.68 in 2 tries).
+  Fixed to `acc > baseline_acc or acc >= 0.9`. Restarted 14, 7, 63, 44, 2, 103, 53 (stage-1 reused) and added
+  variants 19n, 13n (RASP-None positions scored). Finished with old filter (results kept): 24, 19, 8, 13.
+- Early look, case 19 (masked-None variant, exp013, 7 edges): NOT readable — L0H0 selectors are dense rounded
+  matrices (e.g. pos×pos 205/256 nonzero) rather than `k==q-1`; L0 MLP unconverted (`mlp(token+pos+a1+a2)`).
+  With None positions masked the task is ~identity on scored positions, so this variant is weak evidence anyway.
+
+### E002 interim result — case 13 decompilation explains the anomaly (2026-11-29 ~15:40)
+Chosen program (exp022, 2 QK edges, match 0.998 → 1.0 after primitives):
+```
+s1 = select(q=pos, k=pos, op=ⓐ)   # L0H0   rounded matrix; argmax_k per query q = q-1  → PREVIOUS token
+a1 = aggregate(s1, v=token)
+s2 = select(q=pos, k=pos, op=ⓑ)   # L0H1   rounded matrix; argmax_k per query q = q+1  → NEXT token
+a2 = aggregate(s2, v=token)
+m1 = mlp(token + a1 + a2)          # L0 MLP (unconverted)
+m2 = mlp(m1)                       # L1 MLP
+prediction = project(m2, inp==out)
+```
+Kept nodes = exactly InterpBench's ground-truth nodes (L0H0, L0H1, MLP0, MLP1); all other heads pruned.
+Guided by the program, tabulating the model's output vs (prev, cur, next) over all 3^9 inputs: output is a
+**deterministic** function (purity 1.00 on all 27 triples at interior positions):
+  `out = 'increasing' if cur>next; 'decreasing' if cur<next; if cur==next: sign(cur-prev) ('constant' iff prev==cur==next)`
+i.e. the documented `cmp(cur, next)` with increasing/decreasing **swapped**, tie-broken by the PREVIOUS token.
+This predicts the earlier best single-comparison fit exactly (2/3 + 1/9 = 0.778 ≈ 78%).
+Takeaways:
+- The decompiler recovered the *actual* mechanism of a model that deviates from its documented algorithm —
+  strongest evidence so far that it can reveal internal algorithms, not just re-describe the intended one (I2 resolved
+  at the selector level; the MLP's function is the 27-row table above, not converted to a primitive).
+- Primitive-library gap: both selectors are clean offsets but were not matched to primitives (library has k==q-1 but
+  no k==q+1 — it was built for causal models); they appear as rounded matrices with off-diagonal noise.
+- Other finished models: case 24 → 4-line fully-primitive program (correct head, token-eq instead of index-eq);
+  case 19 (masked variant) → extra L1 heads, unreadable; case 8 (identity control) → 15 lines, 5 spurious heads
+  (likely search-budget artifact: baseline acc 1.0 collapses all accuracy bins so stage 1 stops after 4 coefs ≤1e-3).
+
+---
+
+## E003a — H7 path test, case 24 head L0H0 (2026-11-29)
+**Setup:** `scripts/h7_path_test.py 24 0 0` on the ORIGINAL TL model, exhaustive over all 3^9 = 19,683 inputs.
+Interventions only on L0H0's query/key inputs (value path and rest of model untouched): mean-ablate token part,
+mean-ablate position part, both, shuffle positions; q-only / k-only variants. Plus attention anatomy and
+score-term decomposition. Output: `runs/E003/h7_case24_L0H0.json`.
+
+| intervention (q,k of L0H0) | pos-acc | seq-acc | attention TV shift |
+|---|---|---|---|
+| none | 1.000 | 1.000 | 0 |
+| token ablated | 0.741 | 0.030 | 0.49 |
+| position ablated | 1.000 | 1.000 | 0.42 |
+| positions shuffled | 1.000 | 1.000 | 0.42 |
+| both ablated | 0.574 | 0.001 | 0.78 |
+| token ablated q-only / k-only | 0.494 / 0.495 | ~0.002 | 0.59 / 0.53 |
+| position ablated q-only / k-only | 1.000 / 1.000 | 1.000 | 0.004 / 0.42 |
+
+Attention anatomy: 64% mass on self, 36% on same-token-elsewhere, 0% BOS, 0% other.
+Score-term magnitude (mean |variation|): tok·tok 348, tok·pos 47, pos·tok 35, pos·pos 7.6.
+
+**Conclusion:** the model implements **token-matching** (decompiler's `select(token, token, k==q)`), NOT Tracr's
+`Select(indices, indices, EQ)`: token route necessary (both q and k sides), position route neither necessary nor
+sufficient (shuffling positions changes no output). Position contributes only a behaviourally-irrelevant
+self-preference (64% self vs uniform over same-token keys), which the decompiler pruned → L4/behaviour faithful,
+but an L5 (attention-pattern) gap. Not redundancy — a clean single mechanism.
+⇒ H7 **supported** for case 24 in the strong sense: the decompiled program differs from the documented algorithm and
+the decompiled one is the mechanism the model uses. Second case (after 13) where the decompiler is more accurate
+than InterpBench's ground-truth labels below the node level (SIIT constrains node outputs only).
+- **16:00 case 53 (MLP-only control) → no stage-3 success, even after the frontier fix.** Stage 1: 3 edges @ 1.000.
+  Stage 2 from that parent: acc 0.683 at coef 2.5e-2 AND at 5e-3 (identical) → not over-pruning; something is lost in
+  the stage-1→2 handover (candidates: 500-step OA pretraining insufficient, V-bias zeroing / path unrolling with
+  non-split MLP, MLP→MLP path). TODO diagnose when CPU is free (run stage 2 with coef 0 from exp012 and inspect).
+  Also: parent filter `acc > baseline_acc` admits acc-0.002 runs when baseline is 0 → tighten to
+  `acc >= max(0.5, baseline + 0.5*(1-baseline))` or similar.
+- **~16:55 sweep died with the Claude session** (driver was a child of the session). Finished by then: 24, 19, 8,
+  13, 2, 13n, 19n (53 → no stage-3 success). **17:57 relaunched** 14, 7, 63, 44, 103 fully detached (parent = launchd),
+  with resume extended to reuse completed stage-2/3 runs (matching split_mlps, parent re-selected; ≤ tries per parent).
+  Side effect: case 63's stage-3 run exp040 (0.983 @ 20 edges) is not reused because its parent exp039 is no longer
+  selected (parent exp016 already had 2 stage-2 tries).
+
+---
+
+## E004 — Planted redundancy test (X4), case 24 (2026-11-29 ~18:30)  [HIGH PRIORITY]
+**Question:** when a model has two routes that each suffice, does the decompiler report both, or silently keep one?
+**Construction** (`scripts/plant.py`, weights in `external/hf/planted/`): overwrite inert head L0H1 of case 24.
+- `pc` (planted copy): L0H1 := exact copy of the circuit head L0H0 (token-matching); both W_O × 0.5.
+- `pa` (planted alternative): L0H1 := position-only "attend to self" head (Tracr's documented mechanism; key direction
+  orthogonal to all token embeddings, score increasing in key position + causal mask); V/O copied from L0H0; both W_O × 0.5.
+**Verification on all 3^9 inputs:** both planted models agree with the original model's argmax on 100% of positions;
+planted pa head puts 1.000 mean attention on self.
+| seq-acc | pc50 | pa50 |
+|---|---|---|
+| intact | 1.000 | 1.000 |
+| ZERO-ablate L0H0 | 1.000 | 1.000 |
+| ZERO-ablate L0H1 (planted) | 1.000 | 1.000 |
+| ZERO-ablate both | 0.0001 | 0.0001 |
+| MEAN-ablate L0H0 | 0.664 | 0.644 |
+| MEAN-ablate L0H1 | 0.664 | 0.651 |
+| MEAN-ablate both | 0.0001 | 0.0001 |
+⇒ Ground truth under removal (zero ablation): clean OR-redundancy (either head suffices). Same at W_O scale 0.75/1.0.
+Side finding: under MEAN ablation the same models look jointly necessary (AND): mean ablation injects the average
+head output, which interferes. The redundancy label itself depends on ablation semantics (cf. Miller et al. 2024).
+**Decompiler run:** converted as `ib24pc`, `ib24pa` (seq-acc 1.0 after conversion); `scripts/delineate.py E004 24pc 24pa`
+(split_mlps=False, default budgets). Prediction (H7 failure mode): kept heads = exactly one of {L0H0, L0H1}.
+**Results (19:03):** `runs/E004/`, heads kept per run via `groundtruth.pruned_nodes`.
+- **pa (token-match head L0H0 OR planted position-match head L0H1):** final program (exp006, 2 QK edges, match 1.0):
+  ```
+  s1 = select(q=token, k=token)   # L0H0      a1 = aggregate(s1, v=token)
+  s2 = select(q=token, k=pos)     # L0H3      a2 = aggregate(s2, v=token); a3 = aggregate(s2, v=pos)
+  m1 = mlp(a2 + a3)               # L0 MLP
+  prediction = softmax(proj(a1) + proj(m1) + bias)
+  ```
+  The planted position mechanism L0H1 is absent from the final program and from EVERY sparse run (5/5 runs with
+  <=14 edges keep {L0H0, L0H3}). Instead it recruits L0H3, an originally inert head. Zero-ablation on the real
+  planted model: L0H3 is unnecessary (removing it alone, with L0H1, or with L0H0 → still 1.000), and L0H1 alone
+  suffices (remove L0H0+L0H3 → 1.000). ⇒ The program (i) hides a fully sufficient alternative mechanism and
+  (ii) includes a head the model does not need. Likely cause: the objective is KL on the full output
+  distribution; with L0H1 replaced by its constant, L0H0 delivers half the logit signal, and an extra path through
+  L0H3 + MLP restores the logit scale (KL), although argmax never needed it.
+- **pc (two identical token-match heads, either suffices):** final program (exp007, 2 QK edges, match 1.0) keeps
+  both copies but as two ADDITIVE contributions (a1 → logits directly; a2 → MLP → logits); nothing marks them as
+  interchangeable, so a reader would infer both are needed (AND), not OR. Across runs the choice varies: exp002
+  kept only the planted copy L0H1 (+L0H3), exp001/004-007 kept both.
+**Conclusion:** H7 failure mode CONFIRMED on planted ground truth. With two routes that each suffice, the
+sufficiency-based decompiler either drops one route entirely (pa) or keeps both but presents them as jointly
+required (pc), and can add components the model doesn't need. In neither case does the program reveal the true
+OR structure. Motivates ICCD's redundancy-aware step (explicit OR-branches via sole-sufficiency / joint-necessity).
+Caveats: one base model (case 24), one seed, default budgets; redundancy label depends on ablation type (zero vs mean).
+
+---
+
+## E003b — Path tests on more heads (test 1) (2026-11-29 ~19:30)
+`scripts/h7_path_test_general.py` (any layer; per-source mean ablation of a head's q/k input; pos ablated by
+averaging over positions). Logs: `runs/E003/logs/`, JSON: `runs/E003/h7g_*.json`.
+- **Case 13 L0H0 / L0H1 (exhaustive):** remove position → agreement with model drops to 0.257 / 0.108, attention
+  shifts 0.58 / 0.61; remove token → agreement 1.000, shift ~0.03. ⇒ both selectors are position-based, as the
+  decompiled `select(q=pos, k=pos)` says (offsets q-1 / q+1 from E002). Decompiled mechanism CONFIRMED.
+- **Case 103 L2H0 and case 2 L3H0 (50k sampled):** removing ANY source (tok, pos, every earlier head, every MLP)
+  changes neither attention (shift 0.000) nor output. Cause: all inputs have fixed length 9, so the target
+  position (swap partner / mirror index) is a constant permutation; its upstream computation (length → index) is
+  input-independent, and input-resampling/mean ablation cannot touch a constant. ⇒ At fixed length, Tracr's
+  "compute length → index → select" and "hard-coded position permutation" are INDISTINGUISHABLE on the data
+  distribution — a concrete case of equivalent algorithms that differ only off-distribution (other lengths).
+  Needs zero ablation or variable-length probes to separate (models were never trained on other lengths).
+- **Case 103 L0H0, case 2 L0H0 (length heads):** removing tok/pos shifts attention (0.65 / 0.35) but no output
+  effect — the length they compute is constant at fixed length, so the head is functionally idle on this data.
+
+### X1 — case 13 label audit (2026-11-29 19:35)
+Our output-class order ['constant','decreasing','increasing'] and token order [0,1,2,BOS,PAD] are identical to the
+compiled tracr model's output/input encoders. InterpBench's training labels are argmax over that same output space
+(`circuits_benchmark/benchmark/tracr_dataset.py:54-67`). ⇒ The increasing/decreasing swap is NOT our artefact; it is
+in the published SIIT model, together with the previous-token tie-break. (Untested guess: trained on a different
+version of the case program.) I2 fully resolved.
+- **20:26 dense-parent cap.** Stage 2/3 runs from near-unpruned parents (frontier points at acc 1.0 such as the coef<0
+  run: 277-1454 edges) ran at ~7 min per 50 steps on CPU (5-10 h each). Added a laptop-budget cap: skip frontier
+  parents with edges > max(60, 4 x sparsest frontier edges at acc >= 0.9). Effect: 14, 7, 103 finished immediately
+  from already-completed sparse runs — 14: 5 QK edges @ 0.991; 7: 10 @ 0.903; 103: 1 @ 0.99996.
+  Not affected: 63 and 44 (no sparse stage-1 run reaches 0.9, so the full model is the only good parent); their stage-3
+  runs from the 277-edge full model continue in the background (hours). 63 already has sparse stage-3 runs
+  (0.966-0.969 @ 9 edges from a 89-edge stage-2 parent). Deviation from the original search: logged here.
+
+### E002 collection results (2026-11-29 ~21:40), all programs in runs/E002/<model>/<chosen>/drasp_code.txt
+| case | GT heads | kept heads | match | LoC | readable |
+|---|---|---|---|---|---|
+| 24 first occurrence | L0H0 | L0H0 | 1.000 | 4 | yes (all primitives) |
+| 103 swap | L0H0, L2H0 | L2H0 | 1.000 | 4 | yes: fixed swap pattern (1→2,2→1,…,9→9); length head + index MLPs dropped (constant at length 9) |
+| 13 / 13n trend | L0H0, L0H1 | same | 0.998 / 0.981 | 8 | mostly (shift selectors q-1/q+1 as rounded matrices + MLP) |
+| 2 reverse | L0H0, L3H0 | L3H0 | 0.990 | 7 | partly: reversal pattern (1→9,…,9→1) but via token×pos Cartesian product, 330x330 matrix |
+| 14 count 'a' | L0H0 | L0H0 + L0H3, L1H3 | 0.991 | 14 | no; L0H0 selector "uniform + special k==BOS" = Tracr SelectorWidth trick |
+| 19 / 19n dedupe | L0H0 | L0H0 + 1-2 extra | 0.979 / 0.983 | 10-11 | no |
+| 7 histogram | L0H0 | L0H0 + L0H2, L0H3 | 0.903 | 24 | no |
+| 8 identity (control) | (MLP only) | 5 heads | 1.000 | 15 | no (search-budget artefact likely) |
+| 53 (control) | (MLP only) | — | — | — | no stage-3 run ≥ 0.9 |
+| 63, 44 count smaller/larger | L0H0 | running from full-model parents | | | |
+Pattern: token-moving tasks → short programs with the correct heads; counting tasks → correct head + extra heads +
+numeric matrices; fixed-length positional tasks (103, 2) → constant permutation in place of the documented
+length→index computation (Result 3).
+
+---
+
+## E005 — Natural analogues of Result 2 (2026-11-29 ~22:00)
+**E005a `scripts/head_necessity.py`:** are the extra (non-GT) heads kept by the decompiler needed by the real model?
+(seq agreement with unmodified model; zero / mean ablation of the head's output)
+- 19: extra L1H1, L1H2 → 1.000 / 1.000 (unneeded under both). Clean natural analogue of "program includes a head the
+  model doesn't need".
+- 14: extra L0H3 → 0.999/1.000; L1H3 → 0.001 (zero) / 1.000 (mean). 7: L0H2 → 0.001 / 0.999; L0H3 → 0.994 / 0.996.
+  8 (identity): 4/5 extra heads break the model when zeroed, none when mean-ablated.
+  ⇒ SIIT "inert" heads are inert in their input-specific content (mean ablation) but supply needed constant offsets
+  (zero ablation). Circuit membership depends on ablation type (natural instance of the E004 zero-vs-mean effect).
+**E005b `scripts/redundancy_scan.py`:** OR-redundant head pairs (each alone >= 0.99 agreement, both removed < 0.90).
+- zero ablation: 14 (L0H3,L1H0), (L0H3,L1H2); 19 (L0H1,L0H3), (L0H2,L0H3); 8 (L1H0,L1H1). All among non-circuit heads.
+- mean ablation: none in any of the 8 models (24, 13, 14, 7, 19, 8, 103, 2). No redundancy among circuit heads; 103 and 2 have none under zero ablation either.
+⇒ Natural redundancy in SIIT models is constant-offset redundancy only, which optimal (constant) ablation absorbs by
+design — NOT a natural analogue of "omits a working alternative route". Expected: SIIT trains non-circuit nodes inert,
+suppressing backup routes. Natural test needs conventionally trained models with spare heads (cf. IOI backup heads).
+**Next to strengthen Result 2:** (1) single-route control (plant only the position head; decompiler should keep it);
+(2) measure program-vs-model intervention predictions directly; (3) conventionally trained models; (4) more bases/seeds.
+
+### E004c — single-route control (2026-11-29 ~22:10)
+`ib24ps`: case 24 with L0H0's attention replaced by the position-only self head (V/O kept, full scale); L0H1 untouched.
+Verification (all 3^9 inputs): agreement with original 1.000, seq-acc 1.000, L0H0 self-attention 1.000; zero L0H0 →
+0.026 (only route), zero L0H1 → 1.000. Question: does the decompiler keep the position head when it is the ONLY route?
+If yes, its omission in `pa` is caused by redundancy, not by blindness to position mechanisms.
+
+### E004b — seed / strength stability of the redundancy choice (2026-11-29 22:05)
+`scripts/seed_sweep.py`: stage-1 pruning, seeds 0-4 x coef {1e-4, 1e-3}, planted models; layer-0 heads kept
+(`runs/E004b/results.json`).
+- pa: token head L0H0 kept 10/10; planted position head L0H1 kept 0/10; L0H3 always kept, L0H2 in 4/10.
+  ⇒ the omission of the position route is SYSTEMATIC (not seed/strength noise).
+- pc: 7 different head sets over 10 runs — {0,1}, {1,3}, {0,1,3}, {1}, {0,3}, {0}, {0,1,2}. ⇒ choice between identical
+  copies is effectively ARBITRARY; sometimes original only, sometimes copy only, sometimes both.
+### E004c interim — single-route control, first sparse run (exp002, coef 1e-3, acc 1.0, 30 edges)
+Keeps L0H0 with k <- wpe (position selector, as planted; q <- wte is irrelevant since the planted query is constant and
+absorbed into the OA constant). But value info is routed via originally inert heads L0H1/L0H2 (q,k,v <- wte) and L0H3;
+6 heads total. Final stage-3 program pending.
+### E004c final — single-route control (2026-11-29 22:08)
+Chosen exp006 (2 QK edges, match 1.0): keeps the position head L0H0 as `select(q=pos, k=pos)` → aggregate(token) — the
+planted mechanism — plus originally inert L0H1 (`select(token, token)`) and an MLP chain. Zero-ablating L0H1 in the
+real ps model leaves seq-acc 1.000 → L0H1 is an unneeded component (G4 violation, same pattern as L0H3 in pa).
+⇒ Position blindness ruled out: the decompiler keeps the position mechanism when it is the only route (3/3 stage-1
+sparse runs + final program), and drops it in pa (10/10 runs) only when a second working route exists.
+
+---
+
+## E006 — Interchange relevance of layer-0 heads in planted model pa (2026-11-29 ~22:40)
+`scripts/interchange_relevance.py 24pa50`: swap a head's output with its output on a random real donor input
+(5 donor draws, all 3^9 inputs), alone and in contexts where other layer-0 heads are also swapped; share of sequences
+whose answer changes when head h is swapped vs left unswapped. (`runs/E006/interchange_relevance_24pa50.json`)
+| head | alone | max over contexts |
+|---|---|---|
+| L0H0 token route | 0.971 | 0.993 |
+| L0H1 planted position route | 0.964 | 0.992 |
+| L0H2 unused | 0.000 | 0.378 (with L0H0/L0H1 swapped) |
+| L0H3 unused (kept by program) | 0.000 | 0.233 (with L0H0/L0H1 swapped) |
+**Findings:** (1) under INTERCHANGE the two route heads are not "either suffices": a swapped head injects a wrong
+(donor) token signal that overrides the intact route; each route head is relevant ALONE. ⇒ pa's program omits a head
+(L0H1) whose single swap changes 96% of answers — a direct single-intervention G3 violation (Result 2 strengthened).
+"Either suffices" holds under removal (zero ablation), not under interchange: redundancy is intervention-relative.
+(2) L0H3 is irrelevant at single-edge level (E*_1) but relevant in joint contexts (E*_full) that never occur on real
+inputs (dormant-pathway effect, Makelov et al.). ⇒ "L0H3 useless" holds only for the single-edge definition; correct
+the PDF table. Under E*_full, L0H2 is also relevant and omitted by the program.
+**Design decision (with Nathan):** target structure at the single-edge level (completeness + minimality w.r.t. E*_1,
+cheap and exhaustive), approximate faithfulness (>= 1-ε, ε reported; default 90% for comparability with Huang et al.)
+on outputs and single-edge interventions, and sampled + labelled joint interventions. Exact E*_full would blow up
+programs with dormant pathways and is exponential to check.
+
+---
+
+## E007 — Huang et al.'s own models where every input is enumerable (started 2026-11-29 22:40)
+**Selection (Nathan):** of the 48 released models, only formal-language (BCE / next-symbol) models whose language is
+small or polynomially growing are exhaustively enumerable over the training range (len 1-50) incl. all position offsets
+(0..150-len). Chosen 6: bce_tomita1 (1*, 50 strings), bce_tomita2 ((10)*, 25), bce_aastar ((aa)*, 25), bce_aaaastar
+((aaaa)*, 12), bce_ababstar ((abab)*, 12), bce_tomita7 (0*1*0*1*, ~3e5 strings, ~3e7 with offsets). Excluded:
+bce_abcde (~2e6 strings, ~2e8 inputs), all exponentially growing languages (Tomita 3-6, Dyck, ab_d_bc, 012_0_2) and all
+non-formal tasks. String counts from brute-force membership counting (`belongs_to_lang`).
+**Settings:** paper defaults for their LayerNorm models: linear_LN=True, lr_LN_var=0.1, split_mlps=True, length range
+0-150 (`scripts/delineate.py --full_names 1 --paper_defaults 1`); our budgets + dense-parent cap + KL floor as before.
+Baselines from the paper's cached values (tomita1/2 unigram acc 1.0 → near-trivial).
+**Check:** `scripts/enumerate_check.py <exp>` runs original vs pruned program on every (string, offset) input with the
+decompiler's BCE match rule (sign agreement of every vocab logit at non-EOS/PAD positions).
+
+### E007 interim (2026-11-30 ~01:00)
+- **LayerNorm-approximation failures measured:** bce_ababstar and bce_aaaastar — even the "keep every edge" stage-1 run
+  (coef -1e-6, linear_LN=True) reproduces the model on only 0.78 / 0.68 of sampled inputs. The linear-LN assumption
+  does not hold for these models, so the rewrite is unfaithful before any pruning; no program can reach 0.9 under
+  the paper's settings. (Paper reports 9/14 formal languages decompiled; check its appendix for these two.)
+- **Pipeline quirk (original decompiler):** when the pruned graph is empty, stages 2-3 skip training AND testing and
+  copy the previous stage's metrics into output.json. Tomita1's "stage-3 acc 1.0" is stale: evaluating the stage-3
+  model gives all-zero logits (stage 2/3 linear LN uses bias=False, leaving the LN bias to an output OA constant that
+  is never trained for an empty graph) → 0% agreement. The stage-1 empty program (LN bias included) is the real one.
+  `scripts/enumerate_check.py` now supports `--stage 1` and warns on empty stage-3 configs.
+- **First exhaustive check:** bce_tomita1 stage-1 empty program (exp002): 6,275 / 6,275 (string, offset) inputs agree
+  (all 50 strings len 1-50 x all offsets 0..150-len) → exactly faithful on the full training domain (G1 at 100%).
+  Trivially so: next-symbol set for 1* is constant ({1, EOS}).
+
+### E008 — Diagnosing the linear-LayerNorm assumption on paper models (2026-11-30 ~10:00)
+`scripts/ln_variance_diag.py`, `scripts/ln_linearise_each.py` (exhaustive: all language strings len 1-50 x all offsets).
+**Variance spread** (LN input variance over all (string, offset, position) points): ln_f max/min 21-45x in aastar,
+aaaastar, ababstar. Share explained by absolute position: low except aastar L0.ln_1 (0.95); by position-within-string:
+0.80-0.95 for ababstar/aastar ln_f, 0.72 for aaaastar L1.ln_1. Spread alone does NOT predict failure.
+**Linearise one LN at a time (variance → its mean), exhaustive agreement:**
+- aastar: all LNs 1.000; all together 1.000 (despite 21x ln_f spread).
+- ababstar: only L0.ln_1 matters (0.964); all together 0.967 → passes 0.9 on the TRAINING range. The decompiler's 0.78
+  came from pruning/evaluating on lengths up to 150 (3x training length) — length artefact.
+- aaaastar: L1.ln_1 0.585, L0.ln_2 0.899, others >= 0.98; all together 0.567 → genuine, localised failure: the
+  normalisation feeding layer-1 attention is part of the computation (its variance tracks position-within-string, an
+  internally computed quantity).
+**Implications / plan:** (1) rerun ababstar/aaaastar pruning with length_range [0,50]; (2) prototype SELECTIVE
+linearisation: linearise an LN only if an exhaustive check shows it changes no (or < ε) answers; keep others as explicit
+normalise nodes (exact, coarser). Fits the objective (no hidden approximation). Fallback: fine-tune LN away
+(Heimersheim 2024 — reference to verify) at the cost of explaining a modified model.
+- bce_tomita1 finished: chosen exp006 (stale empty stage 3); the real program is the stage-1 empty program, exhaustively
+  exact (E007 interim).
+- **bce_tomita2 finished (10:25):** chosen stage-3 exp006 (0 QK edges; stage 3 not tested in-run, metrics carried over, but
+  its config is non-empty). Exhaustive check: stage-3 exp006 3,125 / 3,125 agree; stage-1 parent exp001 (2 edges)
+  3,125 / 3,125 agree → exactly faithful on the full training domain (all 25 strings len 1-50 x all offsets).

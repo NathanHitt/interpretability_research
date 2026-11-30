@@ -1,0 +1,94 @@
+22:40:49 [bce_tomita1-@1l1h16d3lr00drop] baseline {'kl': 0.008153964128810913, 'acc': 1.0}
+22:40:49 [bce_aastar-@1l2h16d3lr01drop] baseline {'kl': 0.14345939234644176, 'acc': 0.0}
+22:40:49 [bce_aaaastar-@2l1h64d4lr01drop] baseline {'kl': 0.1191895402111113, 'acc': 0.008015625}
+22:40:49 [bce_ababstar-@1l1h64d3lr00drop] baseline {'kl': 0.06268642069585621, 'acc': 0.0}
+22:40:49 [bce_tomita7-@2l1h16d3lr01drop] baseline {'kl': 0.06287697586975992, 'acc': 0.335828125}
+22:40:50 [bce_tomita2-@1l1h16d3lr00drop] baseline {'kl': 0.007244067153660581, 'acc': 1.0}
+22:44:17 [bce_tomita1-@1l1h16d3lr00drop] stage1 exp002 coef=1.00e-03 acc=1.000 edges=0
+22:45:28 [bce_tomita1-@1l1h16d3lr00drop] stage1 exp003 coef=1.00e-05 acc=1.000 edges=8
+22:45:31 [bce_tomita1-@1l1h16d3lr00drop] stage1 exp000 coef=-1.00e-06 acc=1.000 edges=13
+22:47:24 [bce_aastar-@1l2h16d3lr01drop] stage1 exp000 coef=-1.00e-06 acc=1.000 edges=21
+22:47:41 [bce_tomita1-@1l1h16d3lr00drop] stage1 exp001 coef=1.00e-04 acc=1.000 edges=0
+22:47:41 [bce_tomita1-@1l1h16d3lr00drop] stage2: 1 parents from frontier of 1
+22:49:05 [bce_aastar-@1l2h16d3lr01drop] stage1 exp001 coef=1.00e-04 acc=1.000 edges=10
+22:51:43 [bce_aastar-@1l2h16d3lr01drop] stage1 exp003 coef=1.00e-05 acc=1.000 edges=12
+23:04:09 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp000 coef=-1.00e-06 acc=0.778 edges=13
+23:06:54 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp001 coef=1.00e-04 acc=0.785 edges=13
+23:10:38 [bce_aastar-@1l2h16d3lr01drop] stage1 exp002 coef=1.00e-03 acc=0.018 edges=3
+23:14:42 [bce_aaaastar-@2l1h64d4lr01drop] stage1 exp000 coef=-1.00e-06 acc=0.678 edges=32
+23:17:15 [bce_aaaastar-@2l1h64d4lr01drop] stage1 exp003 coef=1.00e-05 acc=0.648 edges=32
+23:20:22 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp002 coef=1.00e-03 acc=0.800 edges=10
+23:21:00 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp000 coef=-1.00e-06 acc=1.000 edges=32
+23:36:54 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp003 coef=1.00e-05 acc=0.779 edges=13
+23:39:37 [bce_aaaastar-@2l1h64d4lr01drop] stage1 exp001 coef=1.00e-04 acc=0.680 edges=30
+23:43:52 [bce_tomita2-@1l1h16d3lr00drop] stage1 exp000 coef=-1.00e-06 acc=1.000 edges=12
+23:44:35 [bce_tomita2-@1l1h16d3lr00drop] stage1 exp001 coef=1.00e-04 acc=1.000 edges=2
+23:44:38 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp001 coef=1.00e-04 acc=1.000 edges=15
+23:44:49 [bce_tomita1-@1l1h16d3lr00drop] stage2 exp004 <- exp002 coef=1.00e-03 acc=1.000 edges=0
+23:45:09 [bce_tomita2-@1l1h16d3lr00drop] stage1 exp002 coef=1.00e-03 acc=1.000 edges=2
+23:45:52 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp002 coef=1.00e-03 acc=1.000 edges=9
+23:50:22 [bce_tomita2-@1l1h16d3lr00drop] stage1 exp003 coef=1.00e-05 acc=1.000 edges=8
+23:50:22 [bce_tomita2-@1l1h16d3lr00drop] stage2: 1 parents from frontier of 1
+23:52:18 [bce_aastar-@1l2h16d3lr01drop] stage1 exp004 coef=-2.00e-07 acc=1.000 edges=21
+23:58:34 [bce_aastar-@1l2h16d3lr01drop] stage1 exp006 coef=4.17e-04 acc=0.083 edges=4
+23:59:04 [bce_aastar-@1l2h16d3lr01drop] stage1 exp005 coef=5.00e-04 acc=0.209 edges=4
+00:01:09 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp003 coef=1.00e-05 acc=1.000 edges=14
+00:01:23 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp004 coef=-2.00e-07 acc=0.779 edges=13
+00:07:02 [bce_aastar-@1l2h16d3lr01drop] stage1 exp007 coef=3.16e-04 acc=0.007 edges=4
+00:12:07 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp005 coef=5.00e-04 acc=0.781 edges=11
+00:13:11 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp004 coef=-2.00e-07 acc=1.000 edges=32
+00:14:07 [bce_aaaastar-@2l1h64d4lr01drop] stage1 exp002 coef=1.00e-03 acc=0.605 edges=17
+00:14:22 [bce_tomita1-@1l1h16d3lr00drop] stage2 exp005 <- exp002 coef=5.00e-03 acc=1.000 edges=0
+00:14:22 [bce_tomita1-@1l1h16d3lr00drop] stage3: 1 parents from frontier of 1
+00:19:45 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp006 coef=5.00e-03 acc=0.741 edges=9
+00:23:36 [bce_tomita2-@1l1h16d3lr00drop] stage2 exp004 <- exp001 coef=1.00e-04 acc=1.000 edges=2
+00:23:56 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp007 coef=6.00e-03 acc=0.764 edges=9
+00:25:44 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp005 coef=5.00e-04 acc=1.000 edges=11
+00:26:30 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp006 coef=5.00e-03 acc=1.000 edges=7
+00:30:31 [bce_aaaastar-@2l1h64d4lr01drop] stage1 exp004 coef=-2.00e-07 acc=0.695 edges=32
+00:31:08 [bce_aaaastar-@2l1h64d4lr01drop] stage1 exp005 coef=-5.00e-06 acc=0.695 edges=32
+00:31:10 [bce_aastar-@1l2h16d3lr01drop] stage1 exp008 coef=2.64e-04 acc=1.000 edges=10
+00:32:14 [bce_aastar-@1l2h16d3lr01drop] stage1 exp009 coef=2.04e-04 acc=1.000 edges=10
+00:33:37 [bce_aastar-@1l2h16d3lr01drop] stage1 exp010 coef=4.23e-04 acc=1.000 edges=9
+00:38:53 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp007 coef=4.17e-03 acc=1.000 edges=7
+00:39:04 [bce_tomita1-@1l1h16d3lr00drop] stage3 exp006 <- exp004 coef=1.00e-03 acc=1.000 edges=0
+00:44:53 [bce_aastar-@1l2h16d3lr01drop] stage1 exp011 coef=5.31e-04 acc=0.041 edges=4
+00:45:53 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp008 coef=6.00e-03 acc=1.000 edges=7
+01:18:02 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp008 coef=7.20e-03 acc=0.741 edges=9
+02:06:07 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp009 coef=4.17e-03 acc=0.745 edges=9
+02:06:13 [bce_tomita2-@1l1h16d3lr00drop] stage2 exp005 <- exp001 coef=5.00e-04 acc=1.000 edges=2
+02:06:13 [bce_tomita2-@1l1h16d3lr00drop] stage3: 1 parents from frontier of 1
+06:08:54 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp010 coef=-5.00e-06 acc=0.777 edges=13
+07:27:09 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp009 coef=7.20e-03 acc=1.000 edges=7
+08:43:37 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp010 coef=2.50e-02 acc=1.000 edges=7
+09:18:14 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp011 coef=3.00e-02 acc=0.668 edges=8
+09:50:29 [bce_aastar-@1l2h16d3lr01drop] stage1 exp013 coef=3.46e-04 acc=1.000 edges=10
+09:51:27 [bce_aastar-@1l2h16d3lr01drop] stage1 exp014 coef=2.12e-04 acc=1.000 edges=10
+09:51:37 [bce_tomita1-@1l1h16d3lr00drop] stage3 exp007 <- exp004 coef=5.00e-03 acc=1.000 edges=0
+09:51:37 [bce_tomita1-@1l1h16d3lr00drop] chosen (1.0, 0.001, 0, 'exp006')
+09:55:03 [bce_aastar-@1l2h16d3lr01drop] stage1 exp012 coef=2.89e-04 acc=0.479 edges=4
+10:00:52 [bce_aastar-@1l2h16d3lr01drop] stage1 exp015 coef=1.76e-04 acc=1.000 edges=10
+10:00:52 [bce_aastar-@1l2h16d3lr01drop] stage2: 3 parents from frontier of 3
+10:01:32 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp011 coef=2.08e-02 acc=1.000 edges=7
+10:01:57 [bce_aaaastar-@2l1h64d4lr01drop] stage1 exp008 coef=-6.00e-06 acc=0.695 edges=32
+10:02:08 [bce_tomita2-@1l1h16d3lr00drop] stage3 exp006 <- exp004 coef=1.00e-04 acc=1.000 edges=0
+10:08:53 [bce_aaaastar-@2l1h64d4lr01drop] stage1 exp009 coef=-2.50e-05 acc=0.700 edges=32
+10:11:09 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp012 coef=3.00e-02 acc=0.331 edges=0
+10:14:56 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp013 coef=3.60e-02 acc=0.331 edges=0
+10:15:10 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp014 coef=1.25e-01 acc=0.330 edges=0
+10:18:59 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp012 coef=3.60e-02 acc=0.665 edges=8
+10:19:49 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp013 coef=-6.00e-06 acc=0.777 edges=13
+10:20:32 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp014 coef=2.50e-02 acc=0.668 edges=8
+10:23:15 [bce_aastar-@1l2h16d3lr01drop] stage2 exp016 <- exp002 coef=1.00e-03 acc=0.000 edges=2
+10:25:01 [bce_tomita7-@2l1h16d3lr01drop] stage1 exp015 coef=1.04e-01 acc=0.330 edges=0
+10:25:01 [bce_tomita7-@2l1h16d3lr01drop] stage2: 1 parents from frontier of 1
+10:25:23 [bce_tomita2-@1l1h16d3lr00drop] stage3 exp007 <- exp004 coef=5.00e-04 acc=1.000 edges=0
+10:25:23 [bce_tomita2-@1l1h16d3lr00drop] chosen (1.0, 0.0001, 0, 'exp006')
+10:27:40 [bce_aastar-@1l2h16d3lr01drop] stage2 exp017 <- exp012 coef=2.89e-04 acc=0.009 edges=5
+10:27:50 [bce_aaaastar-@2l1h64d4lr01drop] stage1 exp006 coef=5.00e-04 acc=0.549 edges=18
+10:46:53 [bce_aaaastar-@2l1h64d4lr01drop] stage1 exp007 coef=5.00e-03 acc=0.544 edges=10
+10:46:59 [bce_aastar-@1l2h16d3lr01drop] stage2 exp019 <- exp002 coef=2.00e-04 acc=0.004 edges=4
+10:55:47 [bce_ababstar-@1l1h64d3lr00drop] stage1 exp015 coef=1.50e-01 acc=0.000 edges=2
+10:55:47 [bce_ababstar-@1l1h64d3lr00drop] stage2: 3 parents from frontier of 3
+11:18:24 [bce_tomita7-@2l1h16d3lr01drop] stage2 exp016 <- exp006 coef=5.00e-03 acc=1.000 edges=7
+11:18:28 [bce_aastar-@1l2h16d3lr01drop] stage2 exp018 <- exp010 coef=4.23e-04 acc=0.202 edges=5

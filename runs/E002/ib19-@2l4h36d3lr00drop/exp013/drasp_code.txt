@@ -1,0 +1,12 @@
+1. s1 = select(q=token, k=pos, op=\circled{a})	# layer 0 head 0
+2. s2 = select(q=pos, k=token, op=\circled{b})	# layer 0 head 0
+3. s3 = select(q=pos, k=pos, op=\circled{c})	# layer 0 head 0
+4. a1 = aggregate(s=s1+s2+s3, v=token) 	  # layer 0 head 0
+5. a2 = aggregate(s=s1+s2+s3, v=pos) 	  # layer 0 head 0
+6. m1 = mlp(token+pos+a1+a2) 	  # layer 0 mlp
+7. a3 = aggregate(s=[], v=m1) 	  # layer 1 head 1
+8. m2 = mlp(a3+m1) 	  # layer 1 mlp
+9. logits1 = project(inp=m1, op=(inp==out))
+10. logits2 = project(inp=m2, op=(inp==out))
+11. prediction = softmax(logits1+
+			logits2)

@@ -1,0 +1,42 @@
+{
+  "(('threshold_on_acc', 0.95), ('only_default_scalars', True))": {
+    "acc": 0.865,
+    "kl": 0.009617354115471244,
+    "acc_match": 0.865,
+    "task_loss": 0.16696910783648491,
+    "eval": {
+      "zero_parameters": [
+        3
+      ],
+      "total_parameters": [
+        18
+      ],
+      "is_fully_replaced": [
+        false
+      ]
+    },
+    "original_acc": 0.9058333333333334,
+    "original_kl": 0.008332619676366448,
+    "original_acc_match": 0.9058333333333334,
+    "primitives_names": {
+      "(0, 0, 'wte', 'wte')": null,
+      "(0, 0, 'wte', 'wpe')": null,
+      "(0, 0, 'wpe', 'wte')": null,
+      "(0, 0, 'wpe', 'wpe')": null,
+      "(0, 0, None, 'wte')": null,
+      "(0, 0, None, 'wpe')": null,
+      "(0, 2, None, 'wte')": "10000.0 * predefined_primitive: uniform_zeros;",
+      "(0, 3, 'wte', 'wte')": "10000.0 * predefined_primitive: to_sep; special_primitive=to_bos;",
+      "(0, 3, 'wpe', 'wte')": "10000.0 * predefined_primitive: to_sep;",
+      "(0, 3, None, 'wte')": null,
+      "wpe": null,
+      "attn_output-0-0-wte": null,
+      "attn_output-0-0-wpe": null,
+      "attn_output-0-2-wte": null,
+      "attn_output-0-2-wpe": null,
+      "mlp-0": null,
+      "mlp-1": null,
+      "vocab_bias": null
+    }
+  }
+}

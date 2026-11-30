@@ -1,0 +1,319 @@
+{
+  "primitives": {
+    "0": {
+      "0": {
+        "qk_interactions": [],
+        "k_interactions": []
+      },
+      "1": {
+        "qk_interactions": [],
+        "k_interactions": []
+      },
+      "2": {
+        "qk_interactions": [],
+        "k_interactions": []
+      },
+      "3": {
+        "qk_interactions": [],
+        "k_interactions": []
+      }
+    },
+    "1": {
+      "0": {
+        "qk_interactions": [],
+        "k_interactions": []
+      },
+      "1": {
+        "qk_interactions": [],
+        "k_interactions": []
+      },
+      "2": {
+        "qk_interactions": [],
+        "k_interactions": []
+      },
+      "3": {
+        "qk_interactions": [],
+        "k_interactions": []
+      }
+    },
+    "2": {
+      "0": {
+        "qk_interactions": [
+          {
+            "activation_name_to_keep_k": "mlp-1",
+            "activation_name_to_keep_q": "mlp-1",
+            "primitive": "projection[non-zero=99 out of 121][round]",
+            "replacement_matrix": [
+              [
+                -2.0,
+                -36.0,
+                -17.0,
+                -46.0,
+                -4.0,
+                -22.0,
+                32.0,
+                -9.0,
+                44.0,
+                40.0,
+                0.0
+              ],
+              [
+                -41.0,
+                38.0,
+                116.0,
+                29.0,
+                20.0,
+                -104.0,
+                14.0,
+                -1.0,
+                -121.0,
+                -53.0,
+                0.0
+              ],
+              [
+                1.0,
+                145.0,
+                66.0,
+                47.0,
+                38.0,
+                72.0,
+                -21.0,
+                -17.0,
+                34.0,
+                38.0,
+                0.0
+              ],
+              [
+                -45.0,
+                15.0,
+                25.0,
+                -21.0,
+                55.0,
+                -93.0,
+                12.0,
+                -65.0,
+                -9.0,
+                -78.0,
+                0.0
+              ],
+              [
+                -16.0,
+                10.0,
+                16.0,
+                55.0,
+                -7.0,
+                -20.0,
+                -49.0,
+                5.0,
+                -113.0,
+                -106.0,
+                0.0
+              ],
+              [
+                -27.0,
+                -116.0,
+                25.0,
+                -97.0,
+                -14.0,
+                -148.0,
+                95.0,
+                -0.0,
+                -5.0,
+                49.0,
+                0.0
+              ],
+              [
+                34.0,
+                43.0,
+                -23.0,
+                21.0,
+                -25.0,
+                114.0,
+                -25.0,
+                24.0,
+                52.0,
+                71.0,
+                0.0
+              ],
+              [
+                3.0,
+                19.0,
+                -23.0,
+                -62.0,
+                27.0,
+                24.0,
+                39.0,
+                -40.0,
+                140.0,
+                89.0,
+                0.0
+              ],
+              [
+                21.0,
+                -119.0,
+                -10.0,
+                -8.0,
+                -97.0,
+                -19.0,
+                13.0,
+                88.0,
+                -97.0,
+                40.0,
+                0.0
+              ],
+              [
+                54.0,
+                6.0,
+                16.0,
+                -60.0,
+                -57.0,
+                103.0,
+                74.0,
+                62.0,
+                142.0,
+                273.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        ],
+        "k_interactions": []
+      },
+      "1": {
+        "qk_interactions": [],
+        "k_interactions": []
+      },
+      "2": {
+        "qk_interactions": [],
+        "k_interactions": []
+      },
+      "3": {
+        "qk_interactions": [],
+        "k_interactions": []
+      }
+    },
+    "lm_head": [
+      {
+        "activation_name_to_keep": "attn_output-2-0-wte",
+        "primitive": "10000.0 * predefined_primitive: diag; special_primitive=uniform_zeros;",
+        "predefined_primitive": "diag",
+        "predefined_special_primitive": "uniform_zeros",
+        "scaling_factor_primitive": 10000.0
+      },
+      {
+        "activation_name_to_keep": "vocab_bias",
+        "primitive": "10000.0 * predefined_primitive: uniform_zeros;",
+        "predefined_primitive": "uniform_zeros",
+        "scaling_factor_primitive": 10000.0
+      }
+    ]
+  },
+  "config": {
+    "0": {
+      "v": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "k": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "qk": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "mlp": [
+        "wpe"
+      ]
+    },
+    "1": {
+      "v": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "k": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "qk": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "mlp": [
+        "mlp-0"
+      ]
+    },
+    "2": {
+      "v": {
+        "0": [
+          "wte"
+        ],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "k": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "qk": {
+        "0": [
+          [
+            "mlp-1",
+            "mlp-1"
+          ]
+        ],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "mlp": []
+    },
+    "lm_head": [
+      "attn_output-2-0-wte"
+    ]
+  },
+  "accuracy": {
+    "before": 1.0,
+    "after": 1.0
+  },
+  "kl": {
+    "before": 0.08352531742304564,
+    "after": 0.13805935945361852
+  },
+  "acc_match": {
+    "before": 0.9998333333333334,
+    "after": 1.0
+  },
+  "task_loss": {
+    "before": 1.25462437748909,
+    "after": 0.0
+  }
+}

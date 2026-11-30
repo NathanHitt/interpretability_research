@@ -1,0 +1,87 @@
+{
+ "case": "24",
+ "layer": 0,
+ "head": 0,
+ "exhaustive": true,
+ "n_inputs": 19683,
+ "interventions": {
+  "none": {
+   "pos_acc": 1.0,
+   "seq_acc": 1.0,
+   "agree_with_orig": 1.0,
+   "attn_TV_shift": 0.0
+  },
+  "tok-ablate (q,k)": {
+   "pos_acc": 0.7407,
+   "seq_acc": 0.0302,
+   "agree_with_orig": 0.7407,
+   "attn_TV_shift": 0.4933
+  },
+  "pos-ablate (q,k)": {
+   "pos_acc": 1.0,
+   "seq_acc": 1.0,
+   "agree_with_orig": 1.0,
+   "attn_TV_shift": 0.4191
+  },
+  "both-ablate (q,k)": {
+   "pos_acc": 0.5742,
+   "seq_acc": 0.0008,
+   "agree_with_orig": 0.5742,
+   "attn_TV_shift": 0.7843
+  },
+  "pos-shuffle (q,k)": {
+   "pos_acc": 1.0,
+   "seq_acc": 1.0,
+   "agree_with_orig": 1.0,
+   "attn_TV_shift": 0.4201
+  },
+  "tok-ablate q only": {
+   "pos_acc": 0.494,
+   "seq_acc": 0.0019,
+   "agree_with_orig": 0.494,
+   "attn_TV_shift": 0.5855
+  },
+  "tok-ablate k only": {
+   "pos_acc": 0.4945,
+   "seq_acc": 0.0018,
+   "agree_with_orig": 0.4945,
+   "attn_TV_shift": 0.5309
+  },
+  "pos-ablate q only": {
+   "pos_acc": 1.0,
+   "seq_acc": 1.0,
+   "agree_with_orig": 1.0,
+   "attn_TV_shift": 0.0037
+  },
+  "pos-ablate k only": {
+   "pos_acc": 1.0,
+   "seq_acc": 1.0,
+   "agree_with_orig": 1.0,
+   "attn_TV_shift": 0.4191
+  }
+ },
+ "attention_anatomy": {
+  "self": 0.6406815715726205,
+  "same_token_elsewhere": 0.3593184187801127,
+  "bos": 0.0,
+  "other": 9.647266817953452e-09
+ },
+ "score_terms": {
+  "tok.tok": {
+   "pattern_TV_vs_actual_if_alone": 0.4191,
+   "mean_abs_score_variation": 348.33
+  },
+  "tok(q).pos(k)": {
+   "pattern_TV_vs_actual_if_alone": 0.5498,
+   "mean_abs_score_variation": 46.831
+  },
+  "pos(q).tok(k)": {
+   "pattern_TV_vs_actual_if_alone": 0.7248,
+   "mean_abs_score_variation": 35.155
+  },
+  "pos.pos": {
+   "pattern_TV_vs_actual_if_alone": 0.4744,
+   "mean_abs_score_variation": 7.559
+  }
+ }
+}

@@ -1,0 +1,12 @@
+accuracy: {'before': 1.0, 'after': 1.0}  acc_match: {'before': 1.0, 'after': 1.0}
+
+## L0H0 qk: q=wte k=wte
+   primitive: 10000.0 * predefined_primitive: diag; special_primitive=uniform_zeros;
+
+## lm_head: q=None k=attn_output-0-0-wte
+   primitive: 10000.0 * predefined_primitive: diag; special_primitive=uniform_zeros;
+
+## lm_head: q=None k=vocab_bias
+   primitive: 10000.0 * predefined_primitive: uniform_zeros;
+
+vocab: {"a": 0, "b": 1, "c": 2, "<bos>": 3, "<sep>": 4, "<eos>": 5, "<pad>": 6}

@@ -1,0 +1,32 @@
+1. s1 = select(q=token, k=token, op=\circled{a})	# layer 0 head 0
+2. s2 = select(q=token, k=pos, op=\circled{b})	# layer 0 head 0
+3. s3 = select(q=pos, k=token, op=\circled{c})	# layer 0 head 0
+4. s4 = select(q=pos, k=pos, op=\circled{d})	# layer 0 head 0
+5. s5 = select(k=token, op=\circled{e})
+6. a1 = aggregate(s=s1+s2+s3+s4+s5, v=token) 	  # layer 0 head 0
+7. a2 = aggregate(s=s1+s2+s3+s4+s5, v=pos) 	  # layer 0 head 0
+8. a3 = aggregate(s=[], v=token) 	  # layer 0 head 2
+9. a4 = aggregate(s=[], v=pos) 	  # layer 0 head 2
+10. s6 = select(q=token, k=token, op=(k==SEP),
+		special_op=(k==BOS))	# layer 0 head 3
+11. s7 = select(q=pos, k=token, op=(k==SEP))	# layer 0 head 3
+12. s8 = select(k=token, op=\circled{h})
+13. a5 = aggregate(s=s6+s7+s8, v=token) 	  # layer 0 head 3
+14. m1 = mlp(token+pos+a1+a2+a3+a4+a5) 	  # layer 0 mlp
+15. m2 = mlp(a1+m1) 	  # layer 1 mlp
+16. logits1 = project(inp=pos, op=\circled{i})
+17. logits2 = project(inp=a1, op=\circled{j})
+18. logits3 = project(inp=a2, op=\circled{k})
+19. logits4 = project(inp=a3, op=\circled{l})
+20. logits5 = project(inp=a4, op=\circled{m})
+21. logits6 = project(inp=m1, op=(inp==out))
+22. logits7 = project(inp=m2, op=(inp==out))
+23. logits8 = project(op=\circled{n})
+24. prediction = softmax(logits1+
+			logits2+
+			logits3+
+			logits4+
+			logits5+
+			logits6+
+			logits7+
+			logits8)

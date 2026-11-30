@@ -1,0 +1,18 @@
+1. a1 = aggregate(s=[], v=token) 	  # layer 0 head 1
+2. a2 = aggregate(s=[], v=pos) 	  # layer 0 head 1
+3. a3 = aggregate(s=[], v=token) 	  # layer 0 head 2
+4. a4 = aggregate(s=[], v=pos) 	  # layer 0 head 2
+5. a5 = aggregate(s=[], v=token) 	  # layer 0 head 3
+6. a6 = aggregate(s=[], v=pos) 	  # layer 0 head 3
+7. s1 = select(q=token, k=pos, op=(k is last))	# layer 1 head 2
+8. a7 = aggregate(s=s1, v=a3) 	  # layer 1 head 2
+9. a8 = aggregate(s=s1, v=token) 	  # layer 1 head 2
+10. a9 = aggregate(s=[], v=token) 	  # layer 1 head 3
+11. logits1 = project(inp=pos, op=\circled{b})
+12. logits2 = project(inp=a7, op=\circled{c})
+13. logits3 = project(inp=a8, op=\circled{d})
+14. logits4 = project(inp=token, op=(inp==out))
+15. prediction = softmax(logits1+
+			logits2+
+			logits3+
+			logits4)

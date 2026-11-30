@@ -1,0 +1,101 @@
+{
+  "(('training_lambda', 0.1), ('lr', 0.0001), ('threshold_on_acc', 0.9), ('train_scalar', False), ('two_stages', True), ('average_over_pixels', True), ('num_steps', 2000), ('round_loss_coef', 1.0), ('scalar_loss_coef', 1.0), ('to_zero_loss_coef', 1.0), ('to_zero_loss_penalty', 'l1'), ('round_loss_penalty', 'l1'))": {
+    "acc": 0.0,
+    "kl": 0.00040442523022647946,
+    "acc_match": 0.9983333333333333,
+    "task_loss": 12.247533226013184,
+    "eval": {
+      "zero_parameters": [
+        0,
+        62,
+        58
+      ],
+      "total_parameters": [
+        240,
+        121,
+        121
+      ],
+      "is_fully_replaced": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "original_acc": 0.0,
+    "original_kl": 0.0004134315036935732,
+    "original_acc_match": 0.9858333333333333,
+    "primitives_names": {
+      "(0, 0, 'wpe', 'wpe')": "projection[non-zero=59 out of 121][round]",
+      "(0, 1, 'wpe', 'wpe')": "projection[non-zero=63 out of 121][round]",
+      "mlp-1": "projection[non-zero=240 out of 240]",
+      "vocab_bias": "10000.0 * predefined_primitive: uniform_zeros;"
+    }
+  },
+  "(('training_lambda', 0.01), ('lr', 0.0001), ('threshold_on_acc', 0.9), ('train_scalar', False), ('two_stages', True), ('average_over_pixels', True), ('num_steps', 2000), ('round_loss_coef', 1.0), ('scalar_loss_coef', 1.0), ('to_zero_loss_coef', 1.0), ('to_zero_loss_penalty', 'l1'), ('round_loss_penalty', 'l1'))": {
+    "acc": 0.0016666666666666668,
+    "kl": 0.00016869272367330267,
+    "acc_match": 1.0,
+    "task_loss": 11.394486236572266,
+    "eval": {
+      "zero_parameters": [
+        0,
+        62,
+        59
+      ],
+      "total_parameters": [
+        240,
+        121,
+        121
+      ],
+      "is_fully_replaced": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "original_acc": 0.0,
+    "original_kl": 0.0004134315036935732,
+    "original_acc_match": 0.9858333333333333,
+    "primitives_names": {
+      "(0, 0, 'wpe', 'wpe')": "projection[non-zero=59 out of 121][round]",
+      "(0, 1, 'wpe', 'wpe')": "projection[non-zero=62 out of 121][round]",
+      "mlp-1": "projection[non-zero=240 out of 240]",
+      "vocab_bias": "10000.0 * predefined_primitive: uniform_zeros;"
+    }
+  },
+  "(('training_lambda', 0.0001), ('lr', 0.0001), ('threshold_on_acc', 0.9), ('train_scalar', False), ('two_stages', True), ('average_over_pixels', True), ('num_steps', 2000), ('round_loss_coef', 1.0), ('scalar_loss_coef', 1.0), ('to_zero_loss_coef', 1.0), ('to_zero_loss_penalty', 'l1'), ('round_loss_penalty', 'l1'))": {
+    "acc": 0.0,
+    "kl": 0.00014893923071213067,
+    "acc_match": 0.9975,
+    "task_loss": 11.128743648529053,
+    "eval": {
+      "zero_parameters": [
+        0,
+        58,
+        56
+      ],
+      "total_parameters": [
+        240,
+        121,
+        121
+      ],
+      "is_fully_replaced": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "original_acc": 0.0,
+    "original_kl": 0.0004134315036935732,
+    "original_acc_match": 0.9858333333333333,
+    "primitives_names": {
+      "(0, 0, 'wpe', 'wpe')": "projection[non-zero=63 out of 121][round]",
+      "(0, 1, 'wpe', 'wpe')": "projection[non-zero=65 out of 121][round]",
+      "mlp-1": "projection[non-zero=240 out of 240]",
+      "vocab_bias": "10000.0 * predefined_primitive: uniform_zeros;"
+    }
+  }
+}

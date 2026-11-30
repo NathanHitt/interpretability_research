@@ -1,0 +1,137 @@
+{
+  "(('training_lambda', 0.1), ('lr', 0.0001), ('threshold_on_acc', 0.9), ('train_scalar', False), ('two_stages', True), ('average_over_pixels', True), ('num_steps', 2000), ('round_loss_coef', 1.0), ('scalar_loss_coef', 1.0), ('to_zero_loss_coef', 1.0), ('to_zero_loss_penalty', 'l1'), ('round_loss_penalty', 'l1'))": {
+    "acc": 0.9716666666666667,
+    "kl": 0.009905725810676813,
+    "acc_match": 0.9716666666666667,
+    "task_loss": 0.0700033225119114,
+    "eval": {
+      "zero_parameters": [
+        318,
+        307,
+        320,
+        52,
+        11,
+        2232
+      ],
+      "total_parameters": [
+        343,
+        343,
+        343,
+        256,
+        16,
+        2401
+      ],
+      "is_fully_replaced": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "original_acc": 1.0,
+    "original_kl": 0.004888275777921081,
+    "original_acc_match": 1.0,
+    "primitives_names": {
+      "(0, 0, 'wpe', 'wpe')": "projection[non-zero=204 out of 256][round]",
+      "(0, 0, None, 'wpe')": "projection[non-zero=5 out of 16][round]",
+      "(1, 1, 'mlp-0', 'mlp-0')": "projection[non-zero=169 out of 2401][round]",
+      "attn_output-1-1-mlp-0": "projection[non-zero=25 out of 343][round]",
+      "mlp-0": "projection[non-zero=36 out of 343][round]",
+      "mlp-1": "projection[non-zero=23 out of 343][round]",
+      "vocab_bias": "10000.0 * predefined_primitive: uniform_zeros;"
+    }
+  },
+  "(('training_lambda', 0.01), ('lr', 0.0001), ('threshold_on_acc', 0.9), ('train_scalar', False), ('two_stages', True), ('average_over_pixels', True), ('num_steps', 2000), ('round_loss_coef', 1.0), ('scalar_loss_coef', 1.0), ('to_zero_loss_coef', 1.0), ('to_zero_loss_penalty', 'l1'), ('round_loss_penalty', 'l1'))": {
+    "acc": 0.9741666666666666,
+    "kl": 0.009638415835797786,
+    "acc_match": 0.9741666666666666,
+    "task_loss": 0.06809096336364746,
+    "eval": {
+      "zero_parameters": [
+        316,
+        306,
+        315,
+        52,
+        11,
+        2232
+      ],
+      "total_parameters": [
+        343,
+        343,
+        343,
+        256,
+        16,
+        2401
+      ],
+      "is_fully_replaced": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "original_acc": 1.0,
+    "original_kl": 0.004888275777921081,
+    "original_acc_match": 1.0,
+    "primitives_names": {
+      "(0, 0, 'wpe', 'wpe')": "projection[non-zero=204 out of 256][round]",
+      "(0, 0, None, 'wpe')": "projection[non-zero=5 out of 16][round]",
+      "(1, 1, 'mlp-0', 'mlp-0')": "projection[non-zero=169 out of 2401][round]",
+      "attn_output-1-1-mlp-0": "projection[non-zero=27 out of 343][round]",
+      "mlp-0": "projection[non-zero=37 out of 343][round]",
+      "mlp-1": "projection[non-zero=28 out of 343][round]",
+      "vocab_bias": "10000.0 * predefined_primitive: uniform_zeros;"
+    }
+  },
+  "(('training_lambda', 0.0001), ('lr', 0.0001), ('threshold_on_acc', 0.9), ('train_scalar', False), ('two_stages', True), ('average_over_pixels', True), ('num_steps', 2000), ('round_loss_coef', 1.0), ('scalar_loss_coef', 1.0), ('to_zero_loss_coef', 1.0), ('to_zero_loss_penalty', 'l1'), ('round_loss_penalty', 'l1'))": {
+    "acc": 0.9941666666666666,
+    "kl": 0.008447203505784272,
+    "acc_match": 0.9941666666666666,
+    "task_loss": 0.05973688624799252,
+    "eval": {
+      "zero_parameters": [
+        314,
+        306,
+        314,
+        49,
+        10,
+        2232
+      ],
+      "total_parameters": [
+        343,
+        343,
+        343,
+        256,
+        16,
+        2401
+      ],
+      "is_fully_replaced": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "original_acc": 1.0,
+    "original_kl": 0.004888275777921081,
+    "original_acc_match": 1.0,
+    "primitives_names": {
+      "(0, 0, 'wpe', 'wpe')": "projection[non-zero=207 out of 256][round]",
+      "(0, 0, None, 'wpe')": "projection[non-zero=6 out of 16][round]",
+      "(1, 1, 'mlp-0', 'mlp-0')": "projection[non-zero=169 out of 2401][round]",
+      "attn_output-1-1-mlp-0": "projection[non-zero=29 out of 343][round]",
+      "mlp-0": "projection[non-zero=37 out of 343][round]",
+      "mlp-1": "projection[non-zero=29 out of 343][round]",
+      "vocab_bias": "10000.0 * predefined_primitive: uniform_zeros;"
+    }
+  }
+}

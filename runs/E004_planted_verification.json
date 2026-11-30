@@ -1,0 +1,54 @@
+{
+ "pc50": {
+  "agree_with_original": 1.0,
+  "planted_head_self_attention": 0.6406815648078918,
+  "seq_acc": {
+   "none": 1.0,
+   "ablate L0H0": 0.6642280140222527,
+   "ablate L0H1 (planted)": 0.6642280140222527,
+   "ablate both": 5.080526342529086e-05,
+   "ZERO L0H0": 1.0,
+   "ZERO L0H1 (planted)": 1.0,
+   "ZERO both": 5.080526342529086e-05
+  }
+ },
+ "pa50": {
+  "agree_with_original": 1.0,
+  "planted_head_self_attention": 1.0,
+  "seq_acc": {
+   "none": 1.0,
+   "ablate L0H0": 0.643499466544734,
+   "ablate L0H1 (planted)": 0.6511202560585276,
+   "ablate both": 5.080526342529086e-05,
+   "ZERO L0H0": 1.0,
+   "ZERO L0H1 (planted)": 1.0,
+   "ZERO both": 5.080526342529086e-05
+  }
+ },
+ "pc100": {
+  "agree_with_original": 1.0,
+  "planted_head_self_attention": 0.6406815648078918,
+  "seq_acc": {
+   "none": 1.0,
+   "ablate L0H0": 0.6647868719199309,
+   "ablate L0H1 (planted)": 0.6647868719199309,
+   "ablate both": 5.080526342529086e-05,
+   "ZERO L0H0": 1.0,
+   "ZERO L0H1 (planted)": 1.0,
+   "ZERO both": 5.080526342529086e-05
+  }
+ },
+ "pa100": {
+  "agree_with_original": 1.0,
+  "planted_head_self_attention": 1.0,
+  "seq_acc": {
+   "none": 1.0,
+   "ablate L0H0": 0.644363156022964,
+   "ablate L0H1 (planted)": 0.6478179139358837,
+   "ablate both": 5.080526342529086e-05,
+   "ZERO L0H0": 1.0,
+   "ZERO L0H1 (planted)": 1.0,
+   "ZERO both": 5.080526342529086e-05
+  }
+ }
+}

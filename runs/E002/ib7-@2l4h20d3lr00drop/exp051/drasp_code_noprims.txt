@@ -1,0 +1,33 @@
+1. s1 = select(q=token, k=token) 	  # layer 0 head 0
+2. s2 = select(q=token, k=pos) 	  # layer 0 head 0
+3. s3 = select(q=pos, k=token) 	  # layer 0 head 0
+4. s4 = select(q=pos, k=pos) 	  # layer 0 head 0
+5. s5 = select(k=token) 	  # layer 0 head 0
+6. s6 = select(k=pos) 	  # layer 0 head 0
+7. a1 = aggregate(s=s1+s2+s3+s4+s5+s6, v=token) 	  # layer 0 head 0
+8. a2 = aggregate(s=s1+s2+s3+s4+s5+s6, v=pos) 	  # layer 0 head 0
+9. s7 = select(k=token) 	  # layer 0 head 2
+10. a3 = aggregate(s=s7, v=token) 	  # layer 0 head 2
+11. a4 = aggregate(s=s7, v=pos) 	  # layer 0 head 2
+12. s8 = select(q=token, k=token) 	  # layer 0 head 3
+13. s9 = select(q=pos, k=token) 	  # layer 0 head 3
+14. s10 = select(k=token) 	  # layer 0 head 3
+15. a5 = aggregate(s=s8+s9+s10, v=token) 	  # layer 0 head 3
+16. m1 = mlp(token+pos+a1+a2+a3+a4+a5) 	  # layer 0 mlp
+17. m2 = mlp(a1+m1) 	  # layer 1 mlp
+18. logits1 = proj_to_vocab(pos)
+19. logits2 = proj_to_vocab(a1)
+20. logits3 = proj_to_vocab(a2)
+21. logits4 = proj_to_vocab(a3)
+22. logits5 = proj_to_vocab(a4)
+23. logits6 = proj_to_vocab(m1)
+24. logits7 = proj_to_vocab(m2)
+25. logits8 = proj_to_vocab(bias)
+26. prediction = softmax(logits1+
+			logits2+
+			logits3+
+			logits4+
+			logits5+
+			logits6+
+			logits7+
+			logits8)

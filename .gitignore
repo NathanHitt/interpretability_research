@@ -1,0 +1,15 @@
+# environment and third-party code (versions recorded in notes/environment.md)
+.venv/
+external/
+__pycache__/
+*.pyc
+.DS_Store
+# large run artefacts kept locally only (results: *.json, *.yaml, drasp_code*.txt, driver.log, summaries are tracked)
+runs/**/stdout.txt
+runs/**/logs.txt
+runs/**/post_process_logs.txt
+runs/**/primitives_logs.txt
+runs/**/*.pt
+runs/**/incomplete/
+runs/*_nohup*.out
+runs/*collect*.out

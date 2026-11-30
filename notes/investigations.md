@@ -1,0 +1,137 @@
+# Investigations
+
+## GOAL (set 2026-11-29)
+Given a transformer and a RASP decompilation method: (A) can we *prove* the decompiled program is a faithful
+representation of the model's internal algorithm — not merely behaviourally similar? (B) can we construct a
+decompilation method that, by construction, recovers the faithful internal algorithm?
+
+**Formal target (refined 2026-11-29).** "Everything the model depends on, nothing else; must survive interventions."
+Setup: finite input set X; edges E = paths of the exact D-RASP rewrite; M(x) = per-position argmax; interchange
+intervention σ: chosen edges e take their value on donor input σ(e) (no learned constants); M(x;σ). Program P with
+variables V_P and alignment τ: v ↦ τ(v) ⊆ E (disjoint); P(x), P(x;σ_P).
+- (G1) behaviour: ∀x∈X: P(x) = M(x).
+- (G2) interventional faithfulness (causal abstraction): ∀x, ∀σ_P: P(x;σ_P) = M(x; τ(σ_P)).
+- (G3) completeness — nothing outside matters, even jointly: ∀x, ∀σ_P, ∀σ' supported on E∖τ(V_P):
+       M(x; τ(σ_P) ∪ σ') = P(x;σ_P).   (catches hidden backup routes, e.g. pa)
+- (G4) minimality — no useless parts: ∀v∈V_P ∃x,x': P(x; v←v(x')) ≠ P(x), and no smaller program meets G1–G3.
+       (catches L0H3-type extras)
+Compact edge-level form: E* = {e : ∃x,σ: M(x;σ) ≠ M(x; σ with e unswapped)}; target τ(V_P) = E*. Under interchange
+semantics, exact matching and finite X, E* is unique (design doc Prop 1); redundant routes ∈ E*, useless heads ∉ E*.
+Note the tension resolved: "no redundant things" = no USELESS parts (G4), NOT "only one route" — genuine backup
+routes must be shown (as OR), else G2/G3 fail.
+Relativity: claims hold w.r.t. X, intervention class (interchange, real-input donors), edge basis (D-RASP paths),
+argmax metric. Exhaustive for single/pair edge interventions; larger joint interventions sampled and labelled.
+**Operational target (decided 2026-11-29 after E006):** NOT 100% / all-combinations. Hard structural requirements at
+the single-edge level: completeness (every edge whose single interchange can change an answer is in the program) and
+minimality (no edge whose single interchange never matters) — i.e. τ(V_P) = E*_1. Approximate faithfulness for G1/G2:
+agreement >= 1-ε (default ε = 0.1, as Huang et al.), worst-case and mean reported. Joint interventions (E*_2, E*_full)
+sampled and reported, not required: requiring them pulls in dormant pathways (E006: L0H3 relevant only in joint
+contexts) and is exponential.
+
+**Faithfulness hierarchy** (program P vs model M, alignment τ: program variables → model paths):
+L1 behavioural (same outputs on distribution) · L2 sufficiency (kept parts + constants reproduce M; current
+decompiler) · L3 necessity/minimality (every kept part is used; removing breaks M) · L4 interventional / causal
+abstraction (interchange on every program variable ↔ τ-aligned intervention in M gives P-predicted outputs) ·
+L5 representational (each program variable's value — attention pattern, aggregate — present per input in τ's
+activations). "Internal algorithm" = L4 + L5 (Geiger et al. causal abstraction); L1 = abstraction with no interventions.
+
+**Why (A) is tractable here:** D-RASP step 1 is an *exact* reparameterisation (Thm 3.2; exact for our conversion),
+so faithfulness can only be lost at pruning and primitive replacement — finite, local edits. InterpBench input
+spaces are small (e.g. 3^9 = 19,683) → L1–L3 provable by exhaustive enumeration; L4 over input pairs (~4e8)
+feasible for tiny models; larger vocabularies → [DEFERRED 2026-11-29] statistical certificates or bound propagation (cf. Gross et al.
+2024, compact proofs). Not provable in principle: uniqueness under genuine redundancy; and "the true algorithm"
+is relative to the variable ontology (D-RASP basis; distributed/rotated encodings need DAS-style alignment).
+
+**Faithful-by-construction decompiler (B) — design sketch:** keep exact reparameterisation; then
+1. worst-case (certified) path pruning instead of average-KL optimal ablation;
+2. redundancy-aware search: sole-sufficiency / joint-necessity per path set → explicit OR-branches, no
+   sparsity tie-breaking between equivalent mechanisms;
+3. exact primitive matching (selector pattern / unembedding argmax reproduced on every input);
+4. built-in interchange validation of every named program variable (refine split/merge on failure);
+5. emit a certificate (which levels proven exhaustively; where redundancy is). [statistical variant deferred]
+Validate on InterpBench: should recover Tracr structure where SIIT forced it, and *report* deviations (cases 24, 13).
+
+**Design workflow output (2026-11-29):** full write-up in `notes/faithful_decompilation_design.md` (3 independent
+designs scored by a judge, synthesized into **ICCD — Interchange-Canonical Certified Decompilation**; 38 verified refs
+added to `references.md`). Core ideas: fix the alignment class (D-RASP path / QK-product / attention-pattern sites)
+and intervention family (per-edge *interchange* = resample from real inputs, no learned constants) a priori;
+then (Prop 1) the interchange-relevant edge set E* is UNIQUE and needs no optimisation — redundancy cannot make it
+non-unique; (Prop 2) the full OR/AND redundancy structure is certifiable by monotone dualisation (per-edge
+independent resampling makes sufficiency monotone); (Prop 3, checked per case) a canonical coarsest "quotient"
+program Q exists (Myhill–Nerode-like); remaining non-uniqueness = primitive *rendering* aliases and choice among
+minimal sufficient sets → reported as equivalence classes + separating experiments. Experiments X1–X9 in that doc
+(X1 label audit of case 13; X2 certifier on E002 programs 24/13; X3 Tracr-compiled positive control; X4 planted
+redundancy surgeries; X5 certified pruning on all E002 cases vs ground truth; X6 full method; X7 Sutter non-vacuity
+controls on random-init models; X8 ablation-semantics invariance; X9 generalisation / vocab-30 via weight certificates).
+Caveat flagged by the judge for case 13: the increasing/decreasing swap COULD be an output-class-order artefact
+(X1); but the previous-token tie-break cannot be produced by any label permutation, so the deviation is real.
+
+**Planned evaluation X10 (added 2026-11-29, Nathan): re-run on the original paper's models.** After the certified
+decompiler exists, evaluate it on Huang et al.'s 48 released models (`external/decompiling_transformers/share/saved_models`:
+algorithmic — sort, count, unique/bigram/reverse copy, (bin_)majority(_interleave), parity, addition, repeat_copy;
+formal languages — Tomita 1-7, Dyck D2/D3/D4/D12, aastar, aaaastar, ababstar, abcde, ab_d_bc, 012_0_2).
+Differences from InterpBench: no ground truth (compare with the paper's reported programs); CONVENTIONAL training (no
+SIIT) → natural backup routes possible → natural test of Result 2 (run redundancy scan, then check whether the original
+programs hide backups); LayerNorm present (rewrite relies on the linear-LN approximation; measure its error); VARIABLE
+length (train <= 50, test to 150) → Result-3-type ambiguities (length→index vs fixed pattern) become distinguishable;
+larger (d up to 256, up to 4 layers) → inputs not enumerable. How to extend guarantees to non-enumerable domains is
+DEFERRED (Nathan, 2026-11-29): keep the objective as stated (G1-G4, single-swap structure, >= 90% tolerance with numbers
+reported) and improve the decompiler first; no statistical-certificate design until a method exists. Success: on each model, report original vs certified program (lines, faithfulness levels, single-swap
+completeness/minimality, intervention-prediction agreement), and whether any original program omits a relevant edge.
+
+**Roadmap:** E003 faithfulness certifier (score existing decompilations at L1–L5; first use = H7 on case 24) →
+E004 certified + redundancy-aware pruning vs original decompiler → E005 exact primitives + built-in interchange
+validation (closes the loop).
+
+Open threads / questions, larger than a single experiment. Link to hypotheses (H#) and experiments (E###).
+
+## I1 — Can the RASP decompiler be applied to InterpBench SIIT models? (active)
+Goal: run the Huang et al. decompilation pipeline on InterpBench semi-synthetic transformers and see
+which compile to easily readable D-RASP. Tests H1, H3, H4, H5.
+Sub-questions:
+- What architectures do InterpBench models have (LN? pos-emb? output head)? Compatible with decompiler?
+- How to adapt the decompiler's data/task interface to Tracr task inputs (BOS token, vocab, per-position labels)?
+- How to score readability: line count, fraction of ops matched by primitives, match accuracy.
+- How to compare to ground truth: Tracr RASP source in InterpBench `cases/`.
+
+## I2 — InterpBench case 13 model ≠ its documented circuit  [RESOLVED 2026-11-29, see E002 interim]
+E001 found the SIIT model for case 13 has 11% accuracy vs its RASP program (compare token with *next*), while the
+compiled tracr model matches RASP. Hypothesis: the model compares with the *previous* token (maybe trained from an
+older version of the case). Test: (a) direct behavioural check of the "previous token" hypothesis; (b) decompile
+and see whether the recovered select is `k==q-1` (previous) rather than `k==q+1`.
+
+**Update 2026-11-29 (exhaustive behavioural check, all 3^9 inputs):** no single neighbour comparison explains the model.
+Best per-position fit is `cmp(x[i+1], x[i])` (documented comparison with increasing/decreasing *swapped*) at 78%,
+runner-up `cmp(x[i-1], x[i])` at 70%; documented `cmp(x[i], x[i+1])` only 12%. Position 0 and 8 are fit at ~84%.
+So the published SIIT model for case 13 implements neither its documented circuit nor a clean variant — it looks
+like a mixture of next/previous comparisons. (Caveat to rule out: output-class ordering. Our mapping uses tracr's sorted
+output basis ['constant','decreasing','increasing'], which gives 100% on every other case, so a mapping error is
+unlikely.) Decompilation of case 13 is in E002 — see whether the program needs both k==q+1 and k==q-1 selectors.
+
+## I3 — Which of several behaviourally-equivalent algorithms does the model actually use? (KEY QUESTION)
+Behavioural (input/output) data cannot distinguish programs that agree on the training distribution; the
+decompiler's causal test is *sufficiency under optimal (constant) ablation* + sparsity, so among equivalent
+mechanisms it returns the cheapest, not necessarily the used one. Identification needs internal evidence.
+Research question: when does the decompiled program coincide with the interventionally-identified algorithm,
+and when does it pick a non-used equivalent? InterpBench supplies one strong candidate (Tracr) per case.
+Plan:
+1. **Candidate set per case:** Tracr program; decompiled program; other Pareto-frontier / other-λ / other-seed
+   decompilations (different runs may land on different equivalents — informative in itself); hand-written
+   alternatives (e.g. case 24: select-by-index vs select-by-token vs both).
+2. **Internal predictions per candidate:** attention patterns, which input paths each head needs, how named
+   intermediate variables respond to counterfactual inputs.
+3. **Discriminator battery (cheap → strong):**
+   a. attention-pattern agreement (candidate-predicted vs actual), no intervention;
+   b. path necessity: ablate individual q/k/v input paths of a head (mean / resample) — this is **H7**;
+   c. interchange interventions / causal abstraction per candidate (IIA), including *inside* heads (q/k paths),
+      the level SIIT left unconstrained; DAS if variables are distributed;
+   d. component-level off-distribution probes (e.g. query gets pos-embedding of another position);
+   e. redundancy accounting: fraction of effect through each candidate's paths (path-specific effects).
+4. **Outcomes:** unique survivor (identified) / several (redundant or non-identifiable with these
+   interventions — cf. Méloux et al. 2025, "Everything, Everywhere, All at Once: Is Mechanistic
+   Interpretability Identifiable?") / none (model does something else — likely case 13).
+First experiment: H7 on case 24 (after E002).
+
+## Backlog
+- Compare decompilation as circuit discovery vs ACDC / EAP on InterpBench ground truth (H3).
+- Does the decompiler recover programs from non-SIIT (plain-trained) models on the same tasks?

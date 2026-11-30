@@ -1,0 +1,11 @@
+10:26:53 [ib24-@2l4h40d3lr00drop] baseline {'kl': 0.0009035824191232678, 'acc': 1.0}
+10:28:15 [ib24-@2l4h40d3lr00drop] stage1 exp000 coef=-1.00e-06 acc=1.000 edges=137
+10:30:45 [ib24-@2l4h40d3lr00drop] stage1 exp002 coef=1.00e-03 acc=1.000 edges=12
+10:32:28 [ib24-@2l4h40d3lr00drop] stage1 exp003 coef=1.00e-05 acc=1.000 edges=31
+10:32:32 [ib24-@2l4h40d3lr00drop] stage1 exp001 coef=1.00e-04 acc=1.000 edges=13
+10:32:32 [ib24-@2l4h40d3lr00drop] stage2: 1 parents from frontier of 1
+10:33:12 [ib24-@2l4h40d3lr00drop] stage2 exp004 <- exp002 coef=1.00e-03 acc=1.000 edges=4
+10:33:12 [ib24-@2l4h40d3lr00drop] stage3: 1 parents from frontier of 1
+10:33:35 [ib24-@2l4h40d3lr00drop] stage3 exp005 <- exp004 coef=1.00e-03 acc=1.000 edges=1
+10:33:35 [ib24-@2l4h40d3lr00drop] chosen (1.0, 0.001, 1, 'exp005')
+10:33:35 ALL DONE
