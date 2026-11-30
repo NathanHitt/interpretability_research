@@ -165,6 +165,9 @@ kept, apply the same swap inside the program; if h is dropped, the program predi
 from `relevance.py` (δ = 1%), i.e. the original repaired by adding missing relevant heads and dropping irrelevant ones.
 **Level B (later):** run the full D-RASP program (paths + primitives) as the program, via the decompiler's
 primitive-substituted forward; needed to make the claim about readable programs, not just head sets.
+**Level A result (E010):** natural models — near-perfect consistency under swaps for compact programs (24, 13, 14, 2);
+redundant/planted — original fails (13%), ours 80% with context-dependence gap; δ-only selection can break G1 (19n).
+Next: closure-built programs (E011).
 **Toy targets:** planted pa/pc (known answer), case 24, 13, 14, 7, 19, 103, 2. **GPT-2:** head set from R1 vs E*_1(δ);
 the original decompiler's GPT-2 program needs a full pruning search (CPU days; MPS slower) → compute is the blocker.
 

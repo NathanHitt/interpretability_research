@@ -387,3 +387,50 @@ bce_aaaastar, stage 1, coef -1e-6 (keep everything), paper settings (linear_LN o
 L1.ln_2 = linear (passed). Result: **acc_match 0.999** (24,000 sampled inputs), 32 edges, vs **0.678** with the
 original all-linear assumption at the same setting. ⇒ selective linearisation removes the approximation error that
 blocked this model. Next: full coefficient search for aaaastar and ababstar with selective LN, then exhaustive check.
+
+---
+
+## E010 — I5 level A: intervention consistency of head-level programs (2026-11-30)
+`scripts/i5_head_consistency.py`. Program = head set; heads outside it replaced by their mean output. For every head:
+swap (3 donors) and mean-ablate, applied identically to program and network; agreement = share of (input, donor) pairs
+with identical answers. ORIGINAL = heads kept by the original decompiler's chosen program; OURS = heads relevant at
+δ = 1% by exact single swaps (`relevance.py`). Results: `runs/E010/i5_head_<model>.json`.
+**Planted pa (19,683 inputs):** original {L0H0, L0H3}: clean 17.8%, mean over 16 interventions 15.1%, worst 0.1%
+(ablate L0H0). Ours {L0H0, L0H1}: clean 100%, mean 80.6%, worst 19.3% (swap L0H0).
+Notes: (1) the original's clean failure comes from this test's mean replacement of the dropped position-route head;
+the decompiler's own learned constants avoid it → comparison is harsher on the original than its own semantics.
+(2) OUR program fails when its own kept head is swapped: heads L0H2/L0H3 are irrelevant alone but matter once a
+route head is perturbed (as E006 showed). ⇒ single-swap relevance (operational target, D3) is NOT sufficient for
+interventional consistency; the formal G3 condition (outside edges inert jointly with program interventions) is
+what's needed. Candidate fix: context-aware relevance — add any head whose swap changes answers when a kept head is
+also swapped, iterate to a fixed point (|kept| x |others| pair swaps).
+
+**All 9 models** (`runs/E010/`), split by intervention type. Swaps = interchange (values from real inputs; the class in
+our formal target); mean ablations = off-distribution (informational only).
+| model | program | heads | clean | swaps mean / worst | ablations mean / worst |
+|---|---|---|---|---|---|
+| 24 | both {L0H0} | 1 | 1.000 | 1.000 / 1.000 | 0.917 / 0.333 |
+| 13 | both {L0H0,L0H1} | 2 | 1.000 | 1.000 / 0.999 | 0.981 / 0.879 |
+| 14 | orig {L0H0,L0H3,L1H3} / ours {L0H0} | 3 / 1 | 1.000 / 1.000 | 1.000 / 1.000 both | 1.000 / 1.000 both |
+| 2 | both {L3H0} | 1 | 1.000 | 1.000 / 0.999 | 0.937 / 0.000 |
+| 103 | orig {L2H0} / ours {L0H0,L2H0} | 1 / 2 | 1.000 / 1.000 | 0.997/0.971 vs 0.918/0.022 | 0.917 / 0.000 both |
+| 7 | orig {L0H0,L0H2,L0H3} / ours {L0H0,L1H1,L1H3} | 3 / 3 | 0.925 / 0.995 | 0.909/0.873 vs 0.978/0.918 | 0.929/0.887 vs 0.982/0.922 |
+| 19n | orig {L0H0,L1H1} / ours {L0H0} | 2 / 1 | 0.860 / 0.006 | 0.697/0.020 vs 0.008/0.006 | 0.646/0.000 vs 0.006/0.000 |
+| planted pa | orig {L0H0,L0H3} / ours {L0H0,L0H1} | 2 / 2 | 0.178 / 1.000 | 0.132/0.013 vs 0.800/0.193 | 0.169/0.001 vs 0.812/0.232 |
+| planted pc | both {L0H0,L0H1} | 2 | 1.000 | 0.795 / 0.182 | 0.824 / 0.297 |
+**Findings:**
+1. POSITIVE: on natural models, under on-distribution swaps, compact head-level programs predict the network's response
+   almost perfectly (24, 13, 14, 2: mean and worst >= 0.999), INCLUDING swaps that change ~100% of the network's answers
+   (case 2 swap L3H0: network changes 99.99%, program agrees 99.9%; case 24 swap L0H0 likewise).
+2. Under redundancy the original program fails badly (planted pa: 13% on swaps, 18% even clean under mean replacement);
+   ours is much better (80%) but not complete: heads irrelevant alone (L0H2, L0H3) matter once a kept head is swapped
+   (context dependence, E006) → need a G3 "context closure".
+3. Single-swap relevance with δ can break plain behaviour: case 19n, ours {L0H0} → 0.6% clean agreement — many heads
+   each below δ are jointly essential. The joint-effect check of D3 must be ENFORCED when building a program.
+4. Including a marginal head (103 L0H0, 2.9% effect) without its mediating context makes the program over-react to its
+   swap (worst 0.022 vs original 0.971) → inclusion should be driven by the consistency check itself, not a threshold.
+5. Mean ablations: no compact program predicts a broken network's outputs (worst ~0 on 2, 103, 19n) — consistent with
+   restricting G2 to interchange interventions (formal target).
+**Next (E011):** build programs by closure: start from E*_1(δ); add heads until (a) clean agreement >= 1-ε (joint check),
+(b) for every kept head k and dropped head j, swapping j alongside k changes answers on < δ (context closure);
+re-measure consistency; report program sizes.
