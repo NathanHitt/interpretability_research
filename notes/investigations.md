@@ -152,6 +152,22 @@ with our decompiler + speedups (depends on S1-S3; GPT-2 small = 144 heads, d 768
 Alternatives: IOI in GPT-2 small (Wang et al. 2022; larger), greater-than (Hanna et al. 2023; MLP-heavy), InterpBench's
 SIIT IOI model (bridge case with ground truth).
 
+## I5 — Intervention consistency: does perturbing the program predict perturbing the network? (MAIN CLAIM, planned 2026-11-30)
+Claim to demonstrate: for our programs, an intervention on a program variable and the same intervention on the real
+network give the same answers (G2/G3); for the original decompiler's programs this can fail (Result 2 predicts it
+fails under redundancy). Test first on toy networks, then GPT-2 induction.
+**Program semantics for the test (level A, head level):** a program = the set of heads it keeps; every dropped head is
+replaced by a constant (its mean output; the decompiler uses a learned constant). Intervention family: for every head h,
+(i) swap h's output with its value on a donor input, (ii) ablate h; plus sampled pairs. Program prediction: if h is
+kept, apply the same swap inside the program; if h is dropped, the program predicts NO change. Metric: share of
+(input, donor) pairs on which program and network give the same answers, per intervention and overall.
+**Programs compared:** (a) heads kept by the ORIGINAL decompiler (E002/E004/E007 runs); (b) OUR head set = E*_1(δ)
+from `relevance.py` (δ = 1%), i.e. the original repaired by adding missing relevant heads and dropping irrelevant ones.
+**Level B (later):** run the full D-RASP program (paths + primitives) as the program, via the decompiler's
+primitive-substituted forward; needed to make the claim about readable programs, not just head sets.
+**Toy targets:** planted pa/pc (known answer), case 24, 13, 14, 7, 19, 103, 2. **GPT-2:** head set from R1 vs E*_1(δ);
+the original decompiler's GPT-2 program needs a full pruning search (CPU days; MPS slower) → compute is the blocker.
+
 ## Backlog
 - Compare decompilation as circuit discovery vs ACDC / EAP on InterpBench ground truth (H3).
 - Does the decompiler recover programs from non-SIIT (plain-trained) models on the same tasks?

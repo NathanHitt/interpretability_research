@@ -1,4 +1,25 @@
-# Pipeline decisions (living document)
+# Pipeline (living document)
+
+## What the pipeline does, at a high level
+Input: a trained transformer and a finite input domain. Output: a short D-RASP program plus a report of how faithful
+it is. Steps (current state; ✅ built, ◐ partial, ☐ not built):
+1. ✅ **Load / convert the model** into the decompiler's GPT-2 format, exactly (InterpBench via `convert.py`, verified
+   to 1e-5 relative error; the paper's and GPT-2's own models load natively).
+2. ✅ **Exact rewrite** into a (very long) D-RASP program — the decompiler's own first step, exact when there is no
+   LayerNorm; ◐ with LayerNorm, each LayerNorm is either linearised or kept "frozen" after an exhaustive check (D6).
+3. ✅ **Prune** with the decompiler's causal mask learning (coefficient sweep over three stages; local driver, D5/D7),
+   producing a small subgraph that reproduces the model's answers on >= 90% of inputs.
+4. ✅ **Name the parts** (primitive matching → readable D-RASP code; the decompiler's post-processing).
+5. ✅ **Check behaviour on every input** (`enumerate_check.py`, G1) where the domain is enumerable.
+6. ◐ **Check structure by interventions**: fast exact single-swap relevance of every head with tolerance δ
+   (`relevance.py`, D1-D4) → which heads the model actually depends on (E*_1(δ)). Built at head level for no-LN models.
+7. ☐ **Repair / construct the program from the relevance check** (add missing relevant parts, drop irrelevant ones;
+   show redundancy explicitly) — the core of our method, not built yet.
+8. ☐ **Intervention-consistency test**: perturb the program and the real network the same way and measure agreement
+   (G2/G3) — the main claim, not yet run (see `investigations.md`, I5).
+Original decompiler = steps 1-4 (with its own 90% behavioural check). Our method adds 2◐, 5, 6, 7, 8.
+
+# Pipeline decisions
 
 Each decision states what the pipeline now does, why, and the experiment(s) it rests on. Experiment IDs: main project
 E-series in `experiment_log.md`; speedups S-series in `speedups/experiment_log.md`; compute C-series in
