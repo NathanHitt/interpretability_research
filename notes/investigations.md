@@ -163,8 +163,12 @@ kept, apply the same swap inside the program; if h is dropped, the program predi
 (input, donor) pairs on which program and network give the same answers, per intervention and overall.
 **Programs compared:** (a) heads kept by the ORIGINAL decompiler (E002/E004/E007 runs); (b) OUR head set = E*_1(δ)
 from `relevance.py` (δ = 1%), i.e. the original repaired by adding missing relevant heads and dropping irrelevant ones.
-**Level B (later):** run the full D-RASP program (paths + primitives) as the program, via the decompiler's
-primitive-substituted forward; needed to make the claim about readable programs, not just head sets.
+**Level B (started 2026-11-30):** the program is the decompiler's ACTUAL pruned path-level graph with its own learned
+constants (stage-3 PruningModelWithHooksForQK + oa_vecs) — what the readable D-RASP code is written from; v2 adds the
+named primitives. Intervention: swap network head h with its value on a donor input; in the program, swap every
+program activation flowing out of head h (names `attn_output-l-h-*`) with the program's own value on the donor input;
+if no program path passes through h, the program predicts no change. Metric as E010/E011. Fairer to the original
+method than level A (its own constants, not means).
 **Level A result (E010):** natural models — near-perfect consistency under swaps for compact programs (24, 13, 14, 2);
 redundant/planted — original fails (13%), ours 80% with context-dependence gap; δ-only selection can break G1 (19n).
 Next: closure-built programs (E011).

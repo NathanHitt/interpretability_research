@@ -466,3 +466,17 @@ Closure trajectory (worst kept-head swap agreement as heads are added), e.g. pa:
    curve (the closure trajectory), not a single program — the interventional analogue of the decompiler's
    size-vs-behaviour Pareto frontier. Caveats: head-level granularity (path-level / D-RASP programs may be more compact
    for the same consistency → level B); results depend on ε.
+
+## E012 — I5 level B v1: intervention consistency of the decompiler's actual program (2026-11-30)
+**Question.** Does the decompiler's real pruned program (stage-3 path graph + its learned OA constants, the object the
+D-RASP code is written from) respond to head swaps the way the network does? (Level A, E010/E011, used head sets
+inside the network instead.)
+**Method.** `scripts/e012_levelB.py`. Program = `PruningModelWithHooksForQK(config_iter2, oa_vecs)` of the chosen
+E002/E004 run. For each network head h and 2 donor permutations: network swap of h's output (TL forward); program swap of
+every program activation created by h (`attn_output-l-h-*`) with the program's own donor value, downstream recomputed;
+no program path through h → program predicts no change. Agreement = share of inputs with identical answers at all
+positions. Models: 24, 13, 14, 2, 24pa50, 24pc50, 7, 19n, 103. Output `runs/E012/levelB_<model>.json`.
+**Expectation.** Close to E010's ORIGINAL column where the program is clean-accurate; planted pa fails (dropped route).
+**Results.**
+- 24: program = {L0H0}; clean agreement 1.0; every swap 1.0 (L0H0 swap changes the network on 99.99% of inputs and the
+  program predicts each change).
