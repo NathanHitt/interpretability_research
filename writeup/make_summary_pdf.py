@@ -150,9 +150,10 @@ S += [Paragraph("<b>The result is stable, and the omission is caused by the redu
  Paragraph(
  "<b>Natural counterparts.</b> One part of the failure, programs that include heads the model does not need, also appears "
  "without planting: in the \"remove duplicates\" model the program keeps two extra heads whose removal leaves the model 100% "
- "correct. The other part, hiding a working backup route, does not appear in InterpBench models, and should not: their "
- "training explicitly makes every non-circuit head carry no information. A scan of all head pairs in 8 models found no "
- "information-carrying redundancy. Backup routes are, however, well documented in conventionally trained networks: GPT-2 "
+ "correct. We first expected the other part, hiding a working backup route, not to occur in InterpBench models, since their "
+ "training pushes every non-circuit head to carry no information, and a scan of head pairs whose joint removal breaks the "
+ "model found none. The intervention test of Result 5 later found one anyway, in the same \"remove duplicates\" model: a "
+ "backup that only swaps reveal. Backup routes are also well documented in conventionally trained networks: GPT-2 "
  "has backup heads that take over when the main heads of a circuit are removed (Wang et al. 2022), and self-repair after "
  "ablation is common enough to have a name, the Hydra effect (McGrath et al. 2023). The failure shown here is therefore "
  "expected to matter for real models.", body),
@@ -209,6 +210,52 @@ S += [Paragraph("Result 4: on the original paper's models, a LayerNorm problem a
  "One caveat: kept LayerNorms use the full network's scale at each position, so the program is exact but not yet "
  "self-contained there. The full pruning search with selective linearisation is the next step.", body)])]
 
+S += [Paragraph("Result 5: programs can depend on heads the network ignores", h), Paragraph(
+ "So far, the decompiler's own check asks only whether the program gives the same answers as the network. We added the "
+ "test the overall goal requires: <b>change something inside, and check that program and network respond the same way</b>. "
+ "For every attention head of the network, we replace its output with its value on a different real input (a swap), once in "
+ "the network and once in the decompiled program (the actual pruned program with its learned constants, the object its RASP "
+ "code is written from), and count the inputs on which the two still agree. For \"first occurrence\" they agree on every "
+ "input under every swap, although swapping its one head changes the network's answer on 99.99% of inputs; for \"reverse\" "
+ "and \"swap neighbours\" they agree on at least 97%.", body), Paragraph(
+ "Three of the seven natural programs, however, contain heads that the network does not depend on at all: swapping them "
+ "changes at most 0.4% of the network's answers, but changes the program's answers on 6% to 98% of inputs (Figure 7, left). "
+ "Each of these programs passes the decompiler's own check (90% to 99% same answers), so the problem is visible only under "
+ "interventions. The two clearest cases have different causes, and they call for opposite repairs.", body),
+ Paragraph("<b>Cause 1: an approximation leaks a signal (count of 'a').</b> In the network, head L1H3 does essentially "
+ "nothing: every position attends 97% to the start token, whose content never changes, so swapping the head changes no "
+ "answer. The program rebuilds this head's attention from a single upstream head (L0H3) instead of from everything the "
+ "network uses, and the approximation is imperfect: about 10% of the attention spreads over the input tokens (Figure 6, left). "
+ "Through that leak the head imports the strongly varying count signal. Swapping it now shifts the program's output scores by "
+ "more than the winning margin (75 against 66), whereas in the network the same swap shifts them by 2 against 92 (Figure 6, "
+ "middle). The extra heads are not only unnecessary but harmful: they are the source of all of the program's error. Removing "
+ "both raises agreement with the network from 99.2% to 99.99%, and under the worst swap from 93.5% to 99.98% (Figure 6, "
+ "right).", body),
+ figure("fig6_leak14.png", "<b>Figure 6.</b> Count of 'a'. Left: average attention of head L1H3 over all 19,683 inputs, in "
+ "the network and in the decompiled program (colour scale capped at 12%). Middle: the median winning margin of the output "
+ "scores, and how far swapping L1H3 moves them. Right: agreement with the network before and after removing L0H3 and L1H3 "
+ "from the program."),
+ Paragraph("<b>Cause 2: a natural backup route (remove duplicates).</b> Here the program's head L1H1 has exactly the network's "
+ "attention pattern, yet swapping it breaks 98% of the program's answers and none of the network's. The reason is redundancy: "
+ "in the network, heads L1H0 and L1H2 together carry the same information. If both are replaced by their average output, "
+ "the network still answers every input correctly, but swapping L1H1 now changes 94.6% of its answers (Figure 7, right). "
+ "The program kept L1H1 and dropped its backups, so in the program L1H1 is the only route. Removing it from the program "
+ "is therefore the wrong repair (agreement collapses to 11.5%); the right one is to add the backups, after which a "
+ "head-level program built by our closure procedure agrees with the network under every single swap. This is the failure of "
+ "Result 2, the hidden backup route, occurring in a model nobody planted it in. Our earlier scan missed it because it looked "
+ "for heads whose joint <i>removal</i> breaks the answer, and here removal breaks nothing; only swaps reveal it.", body),
+ figure("fig7_backup19n.png", "<b>Figure 7.</b> Left: for every program head whose swap changes less than 1% of the "
+ "network's answers, the share of network answers the swap changes (blue) and the share of inputs on which the swapped "
+ "program then disagrees with the network (orange); 19,683 to 20,000 inputs, two donor orderings. Right: in the \"remove "
+ "duplicates\" network, swapping L1H1 matters only once L1H0 and L1H2 are replaced by their average output."),
+ Paragraph("<b>What this means.</b> Matching answers does not imply matching internals: here, programs with 98% to 99% "
+ "agreement contain heads that do something the network's heads do not. Both causes are found by the same single-swap "
+ "relevance check (pipeline step 6), which flags exactly these heads, but the check alone does not say which repair is "
+ "right: a leaking head should be removed, while a head with a hidden backup needs its backups added. Telling the two apart "
+ "requires running the intervention on the program itself, which is why the intervention-consistency test belongs in "
+ "the construction loop and not only in the final evaluation. (The \"histogram\" program, the third case, is in between: "
+ "removing its two flagged heads lowers its agreement from 90% to 76%.)", body)]
+
 S += [KeepTogether([Paragraph("All decompiled models so far", h), table([
  ["Task (case)", "Ground-truth heads", "Heads kept", "Match", "Lines", "Readable?"],
  ["First occurrence (24)", "L0H0", "L0H0", "100%", "4", "Yes: all named primitives"],
@@ -232,11 +279,13 @@ S += [KeepTogether([Paragraph("Where things stand", h), table([
   "\"First occurrence\": interventions show token, not position, matching. \"Trend\": model computes a different function.",
   "Supported (2 of 2 cases checked)"],
  ["The decompiled program uses a mechanism the model does not use",
-  "Not observed on natural models; the decompiled mechanism was confirmed in both cases checked.", "Not observed"],
+  "Count of 'a': the program's version of a head that the network parks on the start token leaks a signal the network's head "
+  "does not carry; removing it makes the program more accurate (Result 5).", "Observed (1 model)"],
  ["The decompiled program mispredicts the model's response to interventions",
   "Planted redundancy: a working route omitted in 10/10 runs, an unneeded head added, an \"either\" shown as \"both\". "
-  "Single-route control: the same head is kept when it is the only route.",
-  "Shown on planted models; unneeded heads also seen naturally; backups documented in the literature"],
+  "Single-route control: the same head is kept when it is the only route. Natural models: 3 of 7 programs mispredict "
+  "swaps of heads the network ignores; one is a natural hidden backup (Result 5).",
+  "Shown on planted and natural models"],
  ["Some equivalent mechanisms are not identifiable from the training data",
   "Fixed-length inputs make the key heads of \"swap\" and \"reverse\" untestable.", "Observed (2 models)"],
  ["The benchmark lists circuit components its own training never tested",
@@ -294,9 +343,10 @@ S += [KeepTogether([Paragraph("How close are we to an interpretable twin?", h), 
   "The simplified program already runs as a network (that is how its match accuracy is measured), but no standalone "
   "transformer has been built from a program and tested.", "Not tested"],
  ["Predicts the effect of interventions on the real network",
-  "Agrees with our intervention tests on the natural models checked; on planted redundancy the current programs omit a head "
-  "whose swap changes 96% of answers. Program-side predictions not yet computed quantitatively.",
-  "The goal; fails under redundancy today"],
+  "Tested on the actual programs, swapping each head: 100% agreement for first occurrence and at least 97% for reverse and "
+  "swap neighbours; 3 of 7 natural programs mispredict swaps of heads the network ignores (to 2% agreement), and on planted "
+  "redundancy the programs omit a head whose swap changes 96% of answers.",
+  "The goal; fails for some programs today"],
  ], [1.6, 3.6, 1.3]), Spacer(1, 4), Paragraph(
  "The certified decompiler is aimed at the last row: a program that passes its conditions would, by construction, predict "
  "the network's response to single interventions to within a stated tolerance.", body)])]

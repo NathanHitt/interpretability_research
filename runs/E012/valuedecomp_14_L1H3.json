@@ -1,0 +1,17 @@
+{
+ "model": "14",
+ "head": "L1H3",
+ "total": 3184.632,
+ "parts": {
+  "token emb": 0.011,
+  "position emb": 0.008,
+  "L0H0": 0.225,
+  "L0H1": 0.001,
+  "L0H2": 0.432,
+  "L0H3": 0.0,
+  "L0 attn bias": 0.0,
+  "MLP0": 3147.939,
+  "value bias": 0.0
+ },
+ "output_logit_spread": 5872264.0
+}

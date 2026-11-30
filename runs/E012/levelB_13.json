@@ -1,0 +1,57 @@
+{
+ "model": "13",
+ "task": "Analyzes the trend (increasing, decreasing, constant) of numeric tokens.",
+ "inputs": 19683,
+ "donors": 2,
+ "program": "E002/ib13-@2l4h24d3lr00drop/exp022",
+ "program_heads": [
+  "L0H0",
+  "L0H1"
+ ],
+ "clean_agreement": 0.9588,
+ "per_head": {
+  "L0H0": {
+   "agreement": 0.9529,
+   "network_change": 0.8156,
+   "in_program": true
+  },
+  "L0H1": {
+   "agreement": 0.957,
+   "network_change": 0.9419,
+   "in_program": true
+  },
+  "L0H2": {
+   "agreement": 0.9588,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L0H3": {
+   "agreement": 0.9587,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L1H0": {
+   "agreement": 0.9588,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H1": {
+   "agreement": 0.9588,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H2": {
+   "agreement": 0.9588,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H3": {
+   "agreement": 0.9588,
+   "network_change": 0.0,
+   "in_program": false
+  }
+ },
+ "swap_mean": 0.9578,
+ "swap_worst": 0.9529,
+ "worst_head": "L0H0"
+}

@@ -156,3 +156,74 @@ for sp in ["top", "right", "left"]: ax.spines[sp].set_visible(False)
 ax.legend(frameon=False, fontsize=7.5, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.16))
 fig.savefig(OUT / "fig5_stability.png"); plt.close(fig)
 print("fig5 ok", frac)
+
+# ---------------- Fig 6: spurious dependence, case 14 (attention leak) — E012b
+RED = "#ec4647"
+d = torch.load(ROOT / "writeup" / "fig_spurious_data.pt", weights_only=False)
+rt = _json.load(open(ROOT / "runs" / "E012" / "spurious14_routes.json"))
+rep = _json.load(open(ROOT / "runs" / "E012" / "repair_14.json"))
+fig = plt.figure(figsize=(6.5, 2.3)); gs = fig.add_gridspec(1, 4, width_ratios=[1, 1, 1.0, 1.0], wspace=0.6)
+lab = ["BOS"] + [str(i) for i in range(1, 10)]
+for i, (A, t) in enumerate([(d["A_net_mean"], "Network: head L1H3\n(97% on BOS)"), (d["A_prog_mean"], "Program: head L1H3\n(~10% leaks to tokens)")]):
+    a = fig.add_subplot(gs[i]); a.imshow(A.numpy(), cmap=SEQ, vmin=0, vmax=0.12)
+    a.set_xticks(range(10)); a.set_yticks(range(10)); a.set_xticklabels(lab, fontsize=5.5, rotation=90); a.set_yticklabels(lab, fontsize=5.5)
+    a.tick_params(length=0); a.set_title(t, fontsize=7.5, color=INK, pad=4)
+    a.set_xlabel("attends to", fontsize=7);
+    if i == 0: a.set_ylabel("position", fontsize=7)
+    for sp in a.spines.values(): sp.set_color(AXIS)
+a = fig.add_subplot(gs[2])
+xs = np.arange(2); w = 0.36
+mg = [rt["median_margin"]["network"], rt["median_margin"]["program"]]
+chg = [rt["median_logit_change_under_L1H3_swap"]["network"], rt["median_logit_change_under_L1H3_swap"]["program"]]
+a.bar(xs - w / 2 - 0.02, mg, w, color=GRID, label="winning margin"); a.bar(xs + w / 2 + 0.02, chg, w, color=ORANGE, label="shift when swapped")
+for xi, v in zip(xs - w / 2 - 0.02, mg): a.text(xi, v + 2, f"{v:.0f}", ha="center", fontsize=7)
+for xi, v in zip(xs + w / 2 + 0.02, chg): a.text(xi, v + 2, f"{v:.0f}", ha="center", fontsize=7)
+a.set_xticks(xs); a.set_xticklabels(["network", "program"], fontsize=7.5, color=INK); a.set_ylim(0, 118); a.set_yticks([0, 50, 100])
+a.yaxis.grid(True, color=GRID, lw=0.6); a.set_axisbelow(True); a.tick_params(length=0)
+for sp in ["top", "right", "left"]: a.spines[sp].set_visible(False)
+a.set_ylim(0, 118); a.legend(frameon=False, fontsize=6.2, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=1, handlelength=1)
+a.set_ylabel("logit units (median)", fontsize=7); a.set_title("Effect of swapping L1H3", fontsize=7.5, color=INK, pad=4)
+a = fig.add_subplot(gs[3])
+cats = ["none", "worst swap"]
+b = [100 * rep["before"]["clean"], 100 * rep["before"]["swap_worst"]]; af = [100 * rep["after"]["clean"], 100 * rep["after"]["swap_worst"]]
+xs = np.arange(2); w = 0.36
+a.bar(xs - w / 2 - 0.02, b, w, color=ORANGE, label="as decompiled"); a.bar(xs + w / 2 + 0.02, af, w, color=BLUE, label="L0H3, L1H3 removed")
+for xi, v in zip(xs - w / 2 - 0.02, b): a.text(xi, v + 0.3, f"{v:.1f}", ha="center", fontsize=6.6)
+for xi, v in zip(xs + w / 2 + 0.02, af): a.text(xi, v + 0.3, f"{v:.2f}", ha="center", fontsize=6.0)
+a.set_xticks(xs); a.set_xticklabels(cats, fontsize=7, color=INK); a.set_ylim(85, 104); a.set_yticks([85, 90, 95, 100])
+a.yaxis.grid(True, color=GRID, lw=0.6); a.set_axisbelow(True); a.tick_params(length=0)
+for sp in ["top", "right", "left"]: a.spines[sp].set_visible(False)
+a.legend(frameon=False, fontsize=6.2, loc="upper center", bbox_to_anchor=(0.5, -0.14), handlelength=1)
+a.set_xlabel("intervention", fontsize=6.6, labelpad=1)
+a.set_ylabel("% same answers as network\n(axis starts at 85)", fontsize=6.6); a.set_title("Removing the two heads", fontsize=7.5, color=INK, pad=4)
+fig.savefig(OUT / "fig6_leak14.png"); plt.close(fig)
+
+# ---------------- Fig 7: spurious dependence across models + natural backup in 19n — E012, E012f
+fig = plt.figure(figsize=(6.5, 2.4)); gs = fig.add_gridspec(1, 2, width_ratios=[1.15, 1], wspace=0.95)
+rows = []
+for m, task in [("14", "count"), ("7", "histogram"), ("19n", "dedupe")]:
+    r = _json.load(open(ROOT / "runs" / "E012" / f"levelB_{m}.json"))
+    for k, v in r["per_head"].items():
+        if v["in_program"] and v["network_change"] < 0.01:
+            rows.append((f"{task}: {k}", 100 * v["network_change"], 100 * (1 - v["agreement"])))
+a = fig.add_subplot(gs[0]); y = np.arange(len(rows))[::-1]; hh = 0.36
+a.barh(y + hh / 2 + 0.02, [r[1] for r in rows], hh, color=BLUE, label="network: answers changed by the swap")
+a.barh(y - hh / 2 - 0.02, [r[2] for r in rows], hh, color=ORANGE, label="program: answers that now disagree with the network")
+for yi, r in zip(y, rows):
+    a.text(r[1] + 1.5, yi + hh / 2 + 0.02, f"{r[1]:.1f}%", va="center", fontsize=6.5)
+    a.text(r[2] + 1.5, yi - hh / 2 - 0.02, f"{r[2]:.0f}%", va="center", fontsize=6.5)
+a.set_yticks(y); a.set_yticklabels([r[0] for r in rows], fontsize=7, color=INK); a.set_xlim(0, 112); a.set_xticks([0, 50, 100])
+a.xaxis.grid(True, color=GRID, lw=0.6); a.set_axisbelow(True); a.tick_params(length=0)
+for sp in ["top", "right", "left"]: a.spines[sp].set_visible(False)
+a.legend(frameon=False, fontsize=6.3, loc="upper center", bbox_to_anchor=(0.35, -0.12), ncol=1, handlelength=1)
+a.set_xlim(0, 118); a.set_title("Swapping a program head\nthat the network ignores", fontsize=7.8, color=INK, pad=6)
+bk = _json.load(open(ROOT / "runs" / "E012" / "backup19n.json"))
+a = fig.add_subplot(gs[1]); labs = list(bk); vals = [100 * bk[k]["L1H1_swap_changes"] for k in labs]
+y = np.arange(len(labs))[::-1]; a.barh(y, vals, height=0.45, color=BLUE)
+for yi, v in zip(y, vals): a.text(v + 2, yi, f"{v:.1f}%", va="center", fontsize=7)
+a.set_yticks(y); a.set_yticklabels(labs, fontsize=7, color=INK); a.set_xlim(0, 118); a.set_xticks([0, 50, 100])
+a.xaxis.grid(True, color=GRID, lw=0.6); a.set_axisbelow(True); a.tick_params(length=0)
+for sp in ["top", "right", "left"]: a.spines[sp].set_visible(False)
+a.set_title("Dedupe network: answers changed\nby swapping L1H1", fontsize=7.8, color=INK, pad=6)
+fig.savefig(OUT / "fig7_backup19n.png"); plt.close(fig)
+print("fig6/7 ok", rows)

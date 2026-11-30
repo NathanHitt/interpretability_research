@@ -15,8 +15,9 @@ it is. Steps (current state; ✅ built, ◐ partial, ☐ not built):
    (`relevance.py`, D1-D4) → which heads the model actually depends on (E*_1(δ)). Built at head level for no-LN models.
 7. ☐ **Repair / construct the program from the relevance check** (add missing relevant parts, drop irrelevant ones;
    show redundancy explicitly) — the core of our method, not built yet.
-8. ☐ **Intervention-consistency test**: perturb the program and the real network the same way and measure agreement
-   (G2/G3) — the main claim, not yet run (see `investigations.md`, I5).
+8. ◐ **Intervention-consistency test**: perturb the program and the real network the same way and measure agreement
+   (G2/G3). Level A (head sets in the network, E010/E011) and level B v1 (the decompiler's actual pruned program, E012)
+   built; level B v2 (named primitives) pending.
 Original decompiler = steps 1-4 (with its own 90% behavioural check). Our method adds 2◐, 5, 6, 7, 8.
 
 # Pipeline decisions
@@ -88,3 +89,11 @@ landed on different programs (12 vs 4 edges).
 **D12. Re-check reported programs independently on every input where feasible** (`scripts/enumerate_check.py`).
 *Why:* E007 — the original pipeline copies stale accuracy for empty graphs (Tomita 1: reported 1.0, actual stage-3
 model 0%); exhaustive checks caught it. Reviewer question Q25.
+
+## Intervention consistency
+**D13. Run the intervention test on the program itself, inside the construction loop, and choose repairs by it.**
+A head flagged by single-swap relevance as "in the program but irrelevant to the network" can need opposite repairs:
+remove it (it leaks a signal the network's head does not carry) or add its backups (it is one of several redundant
+routes). *Why:* E012 — count of 'a': removing the flagged heads raises agreement 99.2→99.99% and worst-swap 93.6→99.98%;
+dedupe: removing the flagged head drops agreement 98.3→11.5%, while adding its backups (L1H0, L1H2) gives full
+consistency (E011). Reviewer question on spurious dependence.

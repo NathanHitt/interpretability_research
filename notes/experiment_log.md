@@ -480,3 +480,38 @@ positions. Models: 24, 13, 14, 2, 24pa50, 24pc50, 7, 19n, 103. Output `runs/E012
 **Results.**
 - 24: program = {L0H0}; clean agreement 1.0; every swap 1.0 (L0H0 swap changes the network on 99.99% of inputs and the
   program predicts each change).
+- Full run (2 donors; agreement = same answer at every position):
+
+| model | program heads | clean | swap mean | swap worst | notes |
+|---|---|---|---|---|---|
+| 24 | L0H0 | 1.000 | 1.000 | 1.000 | exact |
+| 2 reverse | L3H0 | 0.990 | 0.990 | 0.989 | = clean |
+| 103 swap | L2H0 | 1.000 | 0.997 | 0.972 | worst = omitted L0H0 (network change 2.8%) |
+| 13 trend | L0H0, L0H1 | 0.959 | 0.958 | 0.953 | = clean (clean counts None positions the decompiler does not score) |
+| 14 count | L0H0, L0H3, L1H3 | 0.992 | 0.972 | 0.936 | **spurious** L0H3 (net 0%), L1H3 (net 0.01%) |
+| 7 histogram | L0H0, L0H2, L0H3 | 0.903 | 0.836 | 0.622 | spurious L0H2/L0H3 (net 0.2/0.4%); omits L1H1 (net 6.4%); L0H0 response wrong (0.62) |
+| 19n dedupe | L0H0, L1H1 | 0.983 | 0.864 | **0.016** | **spurious** L1H1 (net 0%) |
+| 24pa50 | L0H0, L0H3 | 1.000 | 0.757 | 0.021 | omits route L0H1; L0H0 response wrong (as E010) |
+| 24pc50 | L0H0, L0H1 | 1.000 | 0.773 | 0.085 | copies treated as jointly required |
+
+## E012b-f — Spurious dependence: program heads the network ignores (2026-11-30)
+**Definition.** A program head whose swap changes < δ=1% of the network's answers but whose program-side swap makes the
+program disagree with the network. Found in 3/7 natural models (14, 7, 19n). Scripts `e012_spurious14.py`,
+`e012_spurious14_routes.py`, `e012_repair.py`, `e012_attn_routes.py`, `e012_value_decomp.py`, `e012_backup19n.py`;
+outputs `runs/E012/{spurious14,spurious14_routes,repair_*,attn_*,valuedecomp_*,backup19n}.json`.
+- Ruled out: learned per-path LayerNorm scales (all LN_var = 1.0 in 14, 7, 19n); value-source cancellation inside the
+  network head (network L1H3 of 14 and L1H1 of 19n draw ~99% of their logit variance from MLP0, same as the program).
+- **Cause 1, attention leak (14).** Network L1H3 attends 97% to BOS (≈ no-op; swap moves logits 2.5 vs median margin 92).
+  Program L1H3's QK is rebuilt from L0H3·L0H3 only: 9.9% of attention leaks onto tokens (network 2.7%), importing the
+  MLP0 count signal; swap moves program logits 75 vs margin 66 (network units, × temperature 9.23). Flips concentrate at
+  counts 6-7 (14-25%). Repairs: L1H3 replaced by its mean → clean 0.990→1.000, swap flips 6.9%→0; L1H3 given the
+  network's attention → same. Removing L0H3+L1H3 (repair_14): clean 0.9917→0.9999, swap worst 0.936→0.9998.
+- **Cause 2, natural hidden backup (19n).** Program L1H1 attention = network's (BOS 0.795 both). Removing L1H1 from the
+  program: clean 0.983→0.115 (load-bearing). Network: swap L1H1 changes 0% with all heads; 0.2% with L1H0 mean-ablated;
+  51.8% with L1H2 ablated; **94.6% with L1H0+L1H2 ablated** (accuracy still 100%). So L1H0+L1H2 jointly back up L1H1;
+  the program dropped them. E011 closure added exactly L1H2, L1H0 to fix L1H1's swap (0.03→0.35→0.997). The E005b pair
+  scan (joint *removal* breaks answers) cannot see this: removal breaks nothing, only swaps do.
+- **7 (mixed).** L0H2/L0H3 attention close to the network's; removing them: clean 0.903→0.758 (partly load-bearing).
+**Conclusion.** The single-swap relevance check flags both kinds, but the right repair is opposite (remove a leaking head;
+add the backups of a hidden-backup head); only running the intervention on the program distinguishes them → the
+consistency test must be inside the construction loop (pipeline D13). Updates Result 2: hidden backups do occur naturally.

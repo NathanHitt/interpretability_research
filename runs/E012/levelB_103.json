@@ -1,0 +1,76 @@
+{
+ "model": "103",
+ "task": "Swap consecutive numbers in a list",
+ "inputs": 20000,
+ "donors": 2,
+ "program": "E002/ib103-@3l4h28d3lr00drop/exp032",
+ "program_heads": [
+  "L2H0"
+ ],
+ "clean_agreement": 0.9999,
+ "per_head": {
+  "L0H0": {
+   "agreement": 0.9717,
+   "network_change": 0.0284,
+   "in_program": false
+  },
+  "L0H1": {
+   "agreement": 0.9987,
+   "network_change": 0.0013,
+   "in_program": false
+  },
+  "L0H2": {
+   "agreement": 0.9995,
+   "network_change": 0.0006,
+   "in_program": false
+  },
+  "L0H3": {
+   "agreement": 0.9983,
+   "network_change": 0.0017,
+   "in_program": false
+  },
+  "L1H0": {
+   "agreement": 0.9999,
+   "network_change": 0.0002,
+   "in_program": false
+  },
+  "L1H1": {
+   "agreement": 0.9999,
+   "network_change": 0.0002,
+   "in_program": false
+  },
+  "L1H2": {
+   "agreement": 1.0,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L1H3": {
+   "agreement": 1.0,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L2H0": {
+   "agreement": 0.9999,
+   "network_change": 0.9999,
+   "in_program": true
+  },
+  "L2H1": {
+   "agreement": 0.9999,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L2H2": {
+   "agreement": 0.9999,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L2H3": {
+   "agreement": 0.9999,
+   "network_change": 0.0,
+   "in_program": false
+  }
+ },
+ "swap_mean": 0.9973,
+ "swap_worst": 0.9717,
+ "worst_head": "L0H0"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "19n",
+ "head": "L1H1",
+ "total": 201.23,
+ "parts": {
+  "token emb": 0.016,
+  "position emb": 0.003,
+  "L0H0": 0.725,
+  "L0H1": 0.068,
+  "L0H2": 0.009,
+  "L0H3": 0.002,
+  "L0 attn bias": 0.0,
+  "MLP0": 171.067,
+  "value bias": 0.0
+ },
+ "output_logit_spread": 3721.9
+}

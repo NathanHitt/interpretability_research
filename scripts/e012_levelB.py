@@ -70,12 +70,12 @@ class ProgramRunner:
                 for k, v in acts.items():
                     if k.startswith(f"attn_output-{layer}-"):
                         self.record[k] = v.clone()
-            if self.patch is not None:
-                hl, hh, donor = self.patch
-                if layer == hl:
-                    for k in list(acts):
-                        if k.startswith(f"attn_output-{hl}-{hh}-") and k in donor:
-                            acts[k] = donor[k]
+            if self.patch is not None:  # (l, h, donor_acts) or a list of them; donor values may broadcast over batch
+                for hl, hh, donor in (self.patch if isinstance(self.patch, list) else [self.patch]):
+                    if layer == hl:
+                        for k in list(acts):
+                            if k.startswith(f"attn_output-{hl}-{hh}-") and k in donor:
+                                acts[k] = donor[k].expand_as(acts[k])
             return r
 
         hooked.attention_forward = af

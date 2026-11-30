@@ -1,0 +1,57 @@
+{
+ "model": "19n",
+ "task": "Removes consecutive duplicate tokens from a sequence.",
+ "inputs": 20000,
+ "donors": 2,
+ "program": "E002/ib19n-@2l4h36d3lr00drop/exp021",
+ "program_heads": [
+  "L0H0",
+  "L1H1"
+ ],
+ "clean_agreement": 0.9833,
+ "per_head": {
+  "L0H0": {
+   "agreement": 0.9924,
+   "network_change": 0.9915,
+   "in_program": true
+  },
+  "L0H1": {
+   "agreement": 0.9833,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L0H2": {
+   "agreement": 0.9832,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L0H3": {
+   "agreement": 0.9833,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H0": {
+   "agreement": 0.9833,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H1": {
+   "agreement": 0.0163,
+   "network_change": 0.0,
+   "in_program": true
+  },
+  "L1H2": {
+   "agreement": 0.9833,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H3": {
+   "agreement": 0.9833,
+   "network_change": 0.0,
+   "in_program": false
+  }
+ },
+ "swap_mean": 0.8635,
+ "swap_worst": 0.0163,
+ "worst_head": "L1H1"
+}

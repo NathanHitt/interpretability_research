@@ -1,0 +1,18 @@
+{
+ "all heads present": {
+  "accuracy_vs_full_network": 1.0,
+  "L1H1_swap_changes": 0.0
+ },
+ "L1H0 removed": {
+  "accuracy_vs_full_network": 1.0,
+  "L1H1_swap_changes": 0.002
+ },
+ "L1H2 removed": {
+  "accuracy_vs_full_network": 1.0,
+  "L1H1_swap_changes": 0.5183
+ },
+ "L1H0 and L1H2 removed": {
+  "accuracy_vs_full_network": 1.0,
+  "L1H1_swap_changes": 0.9463
+ }
+}

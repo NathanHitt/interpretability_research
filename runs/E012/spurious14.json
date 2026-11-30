@@ -1,0 +1,68 @@
+{
+ "program": "E002/ib14-@2l4h12d3lr00drop/exp027",
+ "flips": {
+  "L0H0": {
+   "network": 0.8002,
+   "program": 0.7637,
+   "program_only": 0.0,
+   "newly_wrong": 0.0577
+  },
+  "L0H3": {
+   "network": 0.0,
+   "program": 0.0659,
+   "program_only": 0.0659,
+   "newly_wrong": 0.0576
+  },
+  "L1H3": {
+   "network": 0.0001,
+   "program": 0.0728,
+   "program_only": 0.0727,
+   "newly_wrong": 0.0645
+  },
+  "L0H1": {
+   "network": 0.0,
+   "program": 0.0,
+   "program_only": 0.0,
+   "newly_wrong": 0.0
+  },
+  "L1H0": {
+   "network": 0.0,
+   "program": 0.0,
+   "program_only": 0.0,
+   "newly_wrong": 0.0
+  }
+ },
+ "decomposition_rel_error": 1.1560742763094822e-07,
+ "network_L1H3_logit_variance": {
+  "TOTAL": 3184.6318,
+  "token emb": 0.0108,
+  "position emb": 0.0077,
+  "L0H0": 0.2252,
+  "L0H1": 0.001,
+  "L0H2": 0.4322,
+  "L0H3": 0.0002,
+  "MLP0": 3147.9387,
+  "L0 attn bias": 0.0,
+  "value bias": 0.0
+ },
+ "network_mlp0_direct_logit_variance": 5458403.5,
+ "program_L1H3_logit_variance": 195.5737,
+ "attention": {
+  "network_mean_entropy": 0.0,
+  "program_mean_entropy": 0.479,
+  "network_input_std": 0.0326,
+  "program_input_std": 0.0256
+ },
+ "example_input": [
+  "BOS",
+  "a",
+  "a",
+  "b",
+  "c",
+  "a",
+  "a",
+  "c",
+  "a",
+  "b"
+ ]
+}

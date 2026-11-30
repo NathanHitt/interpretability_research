@@ -255,3 +255,13 @@ intervention-consistency curve makes this explicit: it says how much of the netw
 original decompiler's single compact program can badly mispredict interventions on redundant models (pa 13%).
 Also open: path-level D-RASP programs may achieve the same consistency with less (level B).
 **Status:** partial; level B and GPT-2 pending.
+
+## Q28 — If the program gives the same answers, how can it depend on something the network does not?
+**Asked as:** "tell me more about this spurious dependence?" (Nathan, 2026-11-30, after E012).
+**Short answer:** Same answers on clean inputs constrain only the sum of the program's routes, not which route carries the
+information. Two mechanisms observed (E012): (1) the program approximates a head that the network parks on BOS, and the
+approximation leaks ~10% of attention onto tokens, importing a signal the network's head never carries (count of 'a';
+removing the head makes the program *more* accurate, 99.2→99.99%); (2) the network has a backup (L1H1 vs L1H0+L1H2 in
+dedupe), the program keeps only one copy, so in the program that copy is load-bearing while in the network swapping it does
+nothing. Only interventions expose either; and the repair differs (remove vs add backups), so it has to be decided by
+testing the program itself. Result 5 in the summary PDF.

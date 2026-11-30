@@ -1,0 +1,96 @@
+{
+ "model": "2",
+ "task": "Reverse the input sequence.",
+ "inputs": 20000,
+ "donors": 2,
+ "program": "E002/ib2-@4l4h60d3lr00drop/exp038",
+ "program_heads": [
+  "L3H0"
+ ],
+ "clean_agreement": 0.9902,
+ "per_head": {
+  "L0H0": {
+   "agreement": 0.989,
+   "network_change": 0.0013,
+   "in_program": false
+  },
+  "L0H1": {
+   "agreement": 0.9899,
+   "network_change": 0.0004,
+   "in_program": false
+  },
+  "L0H2": {
+   "agreement": 0.9896,
+   "network_change": 0.0009,
+   "in_program": false
+  },
+  "L0H3": {
+   "agreement": 0.9903,
+   "network_change": 0.0002,
+   "in_program": false
+  },
+  "L1H0": {
+   "agreement": 0.9903,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L1H1": {
+   "agreement": 0.9902,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L1H2": {
+   "agreement": 0.9903,
+   "network_change": 0.0002,
+   "in_program": false
+  },
+  "L1H3": {
+   "agreement": 0.9903,
+   "network_change": 0.0002,
+   "in_program": false
+  },
+  "L2H0": {
+   "agreement": 0.9903,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L2H1": {
+   "agreement": 0.9902,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L2H2": {
+   "agreement": 0.9903,
+   "network_change": 0.0002,
+   "in_program": false
+  },
+  "L2H3": {
+   "agreement": 0.9902,
+   "network_change": 0.0002,
+   "in_program": false
+  },
+  "L3H0": {
+   "agreement": 0.9891,
+   "network_change": 0.9999,
+   "in_program": true
+  },
+  "L3H1": {
+   "agreement": 0.9902,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L3H2": {
+   "agreement": 0.9902,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L3H3": {
+   "agreement": 0.9902,
+   "network_change": 0.0,
+   "in_program": false
+  }
+ },
+ "swap_mean": 0.99,
+ "swap_worst": 0.989,
+ "worst_head": "L0H0"
+}

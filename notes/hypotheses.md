@@ -75,3 +75,11 @@ needed for 99% swap consistency.
 **Open:** does path-level (D-RASP) granularity give smaller programs at the same consistency (level B)? Does GPT-2's
 induction circuit (documented backups) behave like the distributed or the compact case?
 **Status:** supported at head level.
+
+## H9 — Sufficient programs can depend on components the network ignores (added 2026-11-30, E012)
+**Claim.** A program that matches the network's answers can contain components whose intervention changes the program's
+answers but not the network's ("spurious dependence"), by (a) an approximation that turns a no-op head into a signal
+carrier (attention leak), or (b) keeping one of several redundant routes (hidden backup).
+**Evidence:** E012 — 3/7 natural programs (14, 7, 19n): network change ≤0.4%, program disagreement 6-98%. 14 = leak
+(removing the heads fixes everything), 19n = backup L1H1 ⟂ {L1H0, L1H2} (removing breaks the program; adding backups fixes).
+**Status:** supported. Implication: repair must be chosen by program-side interventions, not by relevance alone.

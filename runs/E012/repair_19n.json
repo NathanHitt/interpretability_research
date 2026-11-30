@@ -1,0 +1,27 @@
+{
+ "model": "19n",
+ "spurious_heads": [
+  "L1H1"
+ ],
+ "before": {
+  "clean": 0.9833,
+  "swap_mean": 0.8635,
+  "swap_worst": 0.0163
+ },
+ "after": {
+  "clean": 0.1151,
+  "swap_mean": 0.118,
+  "swap_worst": 0.1151,
+  "worst_head": "L0H1"
+ },
+ "per_head_after": {
+  "L0H0": 0.1383,
+  "L0H1": 0.1151,
+  "L0H2": 0.1151,
+  "L0H3": 0.1151,
+  "L1H0": 0.1151,
+  "L1H1": 0.1151,
+  "L1H2": 0.1151,
+  "L1H3": 0.1151
+ }
+}
