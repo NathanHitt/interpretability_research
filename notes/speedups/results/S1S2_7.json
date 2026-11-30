@@ -1,0 +1,61 @@
+{
+ "model": "7",
+ "task": "Returns the number of times each token occurs in the input.",
+ "inputs": 19683,
+ "exhaustive": true,
+ "donors": 5,
+ "heads": 8,
+ "n_relevant": 8,
+ "t_naive_s": 97.51,
+ "t_fast_s": 4.26,
+ "speedup_fast": 22.9,
+ "fast_verdicts_identical": true,
+ "t_attr_s": 11.85,
+ "spearman": 0.952,
+ "pearson": 0.995,
+ "r2": 0.989,
+ "perfect_separation": null,
+ "relevant_heads_scoring_at_or_below_an_irrelevant_head": [],
+ "per_head": {
+  "L0H0": {
+   "exact_change_frac": 1.0,
+   "attribution": 372.745,
+   "fast_relevant": true
+  },
+  "L0H1": {
+   "exact_change_frac": 0.0003,
+   "attribution": 0.2622,
+   "fast_relevant": true
+  },
+  "L0H2": {
+   "exact_change_frac": 0.0033,
+   "attribution": 5.3901,
+   "fast_relevant": true
+  },
+  "L0H3": {
+   "exact_change_frac": 0.0091,
+   "attribution": 9.8198,
+   "fast_relevant": true
+  },
+  "L1H0": {
+   "exact_change_frac": 0.0005,
+   "attribution": 5.5106,
+   "fast_relevant": true
+  },
+  "L1H1": {
+   "exact_change_frac": 0.1513,
+   "attribution": 22.3296,
+   "fast_relevant": true
+  },
+  "L1H2": {
+   "exact_change_frac": 0.0133,
+   "attribution": 8.5725,
+   "fast_relevant": true
+  },
+  "L1H3": {
+   "exact_change_frac": 0.0329,
+   "attribution": 14.5521,
+   "fast_relevant": true
+  }
+ }
+}

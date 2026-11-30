@@ -1,0 +1,3 @@
+/Users/nathanhittesdorf/Desktop/interpretability_research/runs/S3/ib103_geo/config.yaml
+/Users/nathanhittesdorf/Desktop/interpretability_research/runs/S3/ib14_geo/config.yaml
+/Users/nathanhittesdorf/Desktop/interpretability_research/runs/S3/ib7_geo/config.yaml

@@ -1,0 +1,6 @@
+/Users/nathanhittesdorf/Desktop/interpretability_research/runs/S3/ib24_s0/config.yaml
+/Users/nathanhittesdorf/Desktop/interpretability_research/runs/S3/ib103_s0/config.yaml
+/Users/nathanhittesdorf/Desktop/interpretability_research/runs/S3/ib13_s0/config.yaml
+/Users/nathanhittesdorf/Desktop/interpretability_research/runs/S3/ib14_s0/config.yaml
+/Users/nathanhittesdorf/Desktop/interpretability_research/runs/S3/ib7_s0/config.yaml
+/Users/nathanhittesdorf/Desktop/interpretability_research/runs/S3/ib24pa_s0/config.yaml

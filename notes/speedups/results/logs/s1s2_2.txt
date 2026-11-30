@@ -1,0 +1,2 @@
+WARNING:absl:Creating a SequenceMap with both inputs being the same SOp is discouraged. You should use a Map instead.
+{"model": "2", "task": "Reverse the input sequence.", "inputs": 20000, "exhaustive": false, "donors": 5, "heads": 16, "n_relevant": 14, "t_naive_s": 248.3, "t_fast_s": 19.88, "speedup_fast": 12.49, "fast_verdicts_identical": true, "t_attr_s": 12.73, "spearman": -0.102, "pearson": 0.999, "r2": 0.997, "perfect_separation": false, "relevant_heads_scoring_at_or_below_an_irrelevant_head": ["L0H0", "L0H1", "L0H2", "L0H3", "L1H0", "L1H1", "L1H2", "L1H3"]}

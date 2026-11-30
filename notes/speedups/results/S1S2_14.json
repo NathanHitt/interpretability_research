@@ -1,0 +1,61 @@
+{
+ "model": "14",
+ "task": "Returns the count of 'a' in the input sequence.",
+ "inputs": 19683,
+ "exhaustive": true,
+ "donors": 5,
+ "heads": 8,
+ "n_relevant": 3,
+ "t_naive_s": 27.24,
+ "t_fast_s": 22.55,
+ "speedup_fast": 1.21,
+ "fast_verdicts_identical": true,
+ "t_attr_s": 7.45,
+ "spearman": 0.873,
+ "pearson": 1.0,
+ "r2": 1.0,
+ "perfect_separation": true,
+ "relevant_heads_scoring_at_or_below_an_irrelevant_head": [],
+ "per_head": {
+  "L0H0": {
+   "exact_change_frac": 0.9993,
+   "attribution": 2799.421,
+   "fast_relevant": true
+  },
+  "L0H1": {
+   "exact_change_frac": 0.0,
+   "attribution": 11.9124,
+   "fast_relevant": false
+  },
+  "L0H2": {
+   "exact_change_frac": 0.0,
+   "attribution": 10.2883,
+   "fast_relevant": false
+  },
+  "L0H3": {
+   "exact_change_frac": 0.0,
+   "attribution": 3.3319,
+   "fast_relevant": false
+  },
+  "L1H0": {
+   "exact_change_frac": 0.0,
+   "attribution": 0.8537,
+   "fast_relevant": false
+  },
+  "L1H1": {
+   "exact_change_frac": 0.0,
+   "attribution": 2.6987,
+   "fast_relevant": false
+  },
+  "L1H2": {
+   "exact_change_frac": 0.0009,
+   "attribution": 44.4012,
+   "fast_relevant": true
+  },
+  "L1H3": {
+   "exact_change_frac": 0.0003,
+   "attribution": 29.8977,
+   "fast_relevant": true
+  }
+ }
+}

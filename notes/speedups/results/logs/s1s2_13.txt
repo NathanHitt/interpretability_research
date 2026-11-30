@@ -1,0 +1,2 @@
+WARNING:absl:Creating a SequenceMap with both inputs being the same SOp is discouraged. You should use a Map instead.
+{"model": "13", "task": "Analyzes the trend (increasing, decreasing, constant) of numeric tokens.", "inputs": 19683, "exhaustive": true, "donors": 5, "heads": 8, "n_relevant": 2, "t_naive_s": 104.32, "t_fast_s": 35.64, "speedup_fast": 2.93, "fast_verdicts_identical": true, "t_attr_s": 12.08, "spearman": 0.764, "pearson": 0.969, "r2": 0.938, "perfect_separation": true, "relevant_heads_scoring_at_or_below_an_irrelevant_head": []}

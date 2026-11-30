@@ -1,0 +1,90 @@
+{
+ "model": "103",
+ "task": "Swap consecutive numbers in a list",
+ "inputs": 20000,
+ "exhaustive": false,
+ "donors": 5,
+ "heads": 12,
+ "n_relevant": 9,
+ "t_naive_s": 226.83,
+ "t_fast_s": 9.09,
+ "speedup_fast": 24.95,
+ "fast_verdicts_identical": true,
+ "t_attr_s": 9.56,
+ "spearman": 0.049,
+ "pearson": 0.99,
+ "r2": 0.98,
+ "perfect_separation": false,
+ "relevant_heads_scoring_at_or_below_an_irrelevant_head": [
+  "L0H0",
+  "L0H1",
+  "L0H2",
+  "L0H3",
+  "L1H0",
+  "L1H1",
+  "L1H2",
+  "L1H3"
+ ],
+ "per_head": {
+  "L0H0": {
+   "exact_change_frac": 0.1168,
+   "attribution": 4.5882,
+   "fast_relevant": true
+  },
+  "L0H1": {
+   "exact_change_frac": 0.0049,
+   "attribution": 2.322,
+   "fast_relevant": true
+  },
+  "L0H2": {
+   "exact_change_frac": 0.0022,
+   "attribution": 2.3746,
+   "fast_relevant": true
+  },
+  "L0H3": {
+   "exact_change_frac": 0.0066,
+   "attribution": 2.4852,
+   "fast_relevant": true
+  },
+  "L1H0": {
+   "exact_change_frac": 0.0005,
+   "attribution": 2.0905,
+   "fast_relevant": true
+  },
+  "L1H1": {
+   "exact_change_frac": 0.0006,
+   "attribution": 1.9958,
+   "fast_relevant": true
+  },
+  "L1H2": {
+   "exact_change_frac": 0.0002,
+   "attribution": 1.1687,
+   "fast_relevant": true
+  },
+  "L1H3": {
+   "exact_change_frac": 0.0003,
+   "attribution": 1.6052,
+   "fast_relevant": true
+  },
+  "L2H0": {
+   "exact_change_frac": 1.0,
+   "attribution": 239.0773,
+   "fast_relevant": true
+  },
+  "L2H1": {
+   "exact_change_frac": 0.0,
+   "attribution": 9.9508,
+   "fast_relevant": false
+  },
+  "L2H2": {
+   "exact_change_frac": 0.0,
+   "attribution": 7.2953,
+   "fast_relevant": false
+  },
+  "L2H3": {
+   "exact_change_frac": 0.0,
+   "attribution": 19.7534,
+   "fast_relevant": false
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "model": "19",
+ "task": "Removes consecutive duplicate tokens from a sequence.",
+ "inputs": 20000,
+ "exhaustive": false,
+ "donors": 5,
+ "heads": 8,
+ "n_relevant": 2,
+ "t_naive_s": 136.34,
+ "t_fast_s": 42.04,
+ "speedup_fast": 3.24,
+ "fast_verdicts_identical": true,
+ "t_attr_s": 10.02,
+ "spearman": 0.218,
+ "pearson": 0.557,
+ "r2": 0.311,
+ "perfect_separation": false,
+ "relevant_heads_scoring_at_or_below_an_irrelevant_head": [
+  "L0H2"
+ ],
+ "per_head": {
+  "L0H0": {
+   "exact_change_frac": 1.0,
+   "attribution": 139.2584,
+   "fast_relevant": true
+  },
+  "L0H1": {
+   "exact_change_frac": 0.0,
+   "attribution": 33.0852,
+   "fast_relevant": false
+  },
+  "L0H2": {
+   "exact_change_frac": 0.0004,
+   "attribution": 30.486,
+   "fast_relevant": true
+  },
+  "L0H3": {
+   "exact_change_frac": 0.0,
+   "attribution": 26.9182,
+   "fast_relevant": false
+  },
+  "L1H0": {
+   "exact_change_frac": 0.0,
+   "attribution": 50.7047,
+   "fast_relevant": false
+  },
+  "L1H1": {
+   "exact_change_frac": 0.0,
+   "attribution": 110.6883,
+   "fast_relevant": false
+  },
+  "L1H2": {
+   "exact_change_frac": 0.0,
+   "attribution": 137.611,
+   "fast_relevant": false
+  },
+  "L1H3": {
+   "exact_change_frac": 0.0,
+   "attribution": 44.0479,
+   "fast_relevant": false
+  }
+ }
+}

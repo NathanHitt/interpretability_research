@@ -1,0 +1,2 @@
+WARNING:absl:Creating a SequenceMap with both inputs being the same SOp is discouraged. You should use a Map instead.
+{"model": "103", "task": "Swap consecutive numbers in a list", "inputs": 20000, "exhaustive": false, "donors": 5, "heads": 12, "n_relevant": 9, "t_naive_s": 226.83, "t_fast_s": 9.09, "speedup_fast": 24.95, "fast_verdicts_identical": true, "t_attr_s": 9.56, "spearman": 0.049, "pearson": 0.99, "r2": 0.98, "perfect_separation": false, "relevant_heads_scoring_at_or_below_an_irrelevant_head": ["L0H0", "L0H1", "L0H2", "L0H3", "L1H0", "L1H1", "L1H2", "L1H3"]}

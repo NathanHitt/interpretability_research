@@ -1,0 +1,61 @@
+{
+ "model": "13",
+ "task": "Analyzes the trend (increasing, decreasing, constant) of numeric tokens.",
+ "inputs": 19683,
+ "exhaustive": true,
+ "donors": 5,
+ "heads": 8,
+ "n_relevant": 2,
+ "t_naive_s": 104.32,
+ "t_fast_s": 35.64,
+ "speedup_fast": 2.93,
+ "fast_verdicts_identical": true,
+ "t_attr_s": 12.08,
+ "spearman": 0.764,
+ "pearson": 0.969,
+ "r2": 0.938,
+ "perfect_separation": true,
+ "relevant_heads_scoring_at_or_below_an_irrelevant_head": [],
+ "per_head": {
+  "L0H0": {
+   "exact_change_frac": 0.9642,
+   "attribution": 145.2817,
+   "fast_relevant": true
+  },
+  "L0H1": {
+   "exact_change_frac": 0.9995,
+   "attribution": 235.3167,
+   "fast_relevant": true
+  },
+  "L0H2": {
+   "exact_change_frac": 0.0,
+   "attribution": 1.1,
+   "fast_relevant": false
+  },
+  "L0H3": {
+   "exact_change_frac": 0.0,
+   "attribution": 3.8915,
+   "fast_relevant": false
+  },
+  "L1H0": {
+   "exact_change_frac": 0.0,
+   "attribution": 2.5555,
+   "fast_relevant": false
+  },
+  "L1H1": {
+   "exact_change_frac": 0.0,
+   "attribution": 4.7302,
+   "fast_relevant": false
+  },
+  "L1H2": {
+   "exact_change_frac": 0.0,
+   "attribution": 2.9417,
+   "fast_relevant": false
+  },
+  "L1H3": {
+   "exact_change_frac": 0.0,
+   "attribution": 4.6306,
+   "fast_relevant": false
+  }
+ }
+}

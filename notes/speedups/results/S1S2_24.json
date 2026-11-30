@@ -1,0 +1,63 @@
+{
+ "model": "24",
+ "task": "Identifies the first occurrence of each token in a sequence.",
+ "inputs": 19683,
+ "exhaustive": true,
+ "donors": 5,
+ "heads": 8,
+ "n_relevant": 3,
+ "t_naive_s": 41.79,
+ "t_fast_s": 11.26,
+ "speedup_fast": 3.71,
+ "fast_verdicts_identical": true,
+ "t_attr_s": 3.66,
+ "spearman": 0.627,
+ "pearson": 0.991,
+ "r2": 0.982,
+ "perfect_separation": false,
+ "relevant_heads_scoring_at_or_below_an_irrelevant_head": [
+  "L0H1"
+ ],
+ "per_head": {
+  "L0H0": {
+   "exact_change_frac": 1.0,
+   "attribution": 21907.5952,
+   "fast_relevant": true
+  },
+  "L0H1": {
+   "exact_change_frac": 0.0001,
+   "attribution": 1250.0486,
+   "fast_relevant": true
+  },
+  "L0H2": {
+   "exact_change_frac": 0.0,
+   "attribution": 367.8972,
+   "fast_relevant": false
+  },
+  "L0H3": {
+   "exact_change_frac": 0.0,
+   "attribution": 315.509,
+   "fast_relevant": false
+  },
+  "L1H0": {
+   "exact_change_frac": 0.0001,
+   "attribution": 3486.052,
+   "fast_relevant": true
+  },
+  "L1H1": {
+   "exact_change_frac": 0.0,
+   "attribution": 1295.2146,
+   "fast_relevant": false
+  },
+  "L1H2": {
+   "exact_change_frac": 0.0,
+   "attribution": 1676.8133,
+   "fast_relevant": false
+  },
+  "L1H3": {
+   "exact_change_frac": 0.0,
+   "attribution": 1416.8078,
+   "fast_relevant": false
+  }
+ }
+}
