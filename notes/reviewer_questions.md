@@ -256,7 +256,7 @@ original decompiler's single compact program can badly mispredict interventions 
 Also open: path-level D-RASP programs may achieve the same consistency with less (level B).
 **Status:** partial; level B and GPT-2 pending.
 
-## Q28 — If the program gives the same answers, how can it depend on something the network does not?
+## Q28. If the program gives the same answers, how can it depend on something the network does not?
 **Asked as:** "tell me more about this spurious dependence?" (Nathan, 2026-11-30, after E012).
 **Short answer:** Same answers on clean inputs constrain only the sum of the program's routes, not which route carries the
 information. Two mechanisms observed (E012): (1) the program approximates a head that the network parks on BOS, and the
