@@ -181,6 +181,34 @@ S += [Paragraph("Result 3: some mechanisms cannot be told apart on the training 
  "carries the length. A circuit-discovery method scored against InterpBench is penalised for leaving out a component that has "
  "no effect on any training input.", body)]
 
+S += [Paragraph("Result 4: on the original paper's models, a LayerNorm problem and a fix", h), Paragraph(
+ "We also ran the decompiler on models from the original paper. Of its 48 models, six formal-language models have "
+ "few enough inputs to check <i>every</i> input (each string of the language up to length 50, at every position offset): "
+ "Tomita 1 and 2, (aa)*, (aaaa)*, (abab)* and Tomita 7. Two results so far:", body),
+ bullets([
+ "<b>Exhaustive checks.</b> The decompiled programs for Tomita 1 and Tomita 2 agree with the network on every input "
+ "(6,275 of 6,275 and 3,125 of 3,125). Both tasks are nearly trivial, but the check also exposed a quirk in the original "
+ "pipeline: when a pruned graph is empty, later stages skip testing and copy the earlier accuracy, so a reported score "
+ "can be stale.",
+ "<b>LayerNorm.</b> The decompiler assumes each LayerNorm behaves linearly (a fixed scale instead of the true, "
+ "input-dependent one). For (aaaa)* and (abab)* this alone breaks the rewrite: even with nothing pruned, the program "
+ "matches the network on only 68% and 78% of inputs. Checking each LayerNorm separately on every input showed where it "
+ "fails: in (aaaa)*, linearising a single LayerNorm (the one feeding the second layer's attention) drops agreement to "
+ "59%, while others are harmless; in (aa)* every LayerNorm can be linearised with no loss.",
+ ]), Spacer(1, 4), Paragraph(
+ "This suggested a fix, <b>selective linearisation</b>: linearise a LayerNorm only if an exhaustive check shows it changes "
+ "no answers, and otherwise keep its true per-input scale. It is our first change to the decompiler itself (kept on a "
+ "separate branch, with the original preserved for reference). On (aaaa)*, with nothing pruned, it raises agreement "
+ "with the network from 67.8% to 99.9%:", body),
+ KeepTogether([table([
+ ["Model, nothing pruned", "Original (all LayerNorms linear)", "Selective linearisation"],
+ ["(aaaa)*", "67.8%", "99.9%"],
+ ["(abab)*", "78% (lengths up to 150); 96.7% on training lengths", "to be run"],
+ ["(aa)*", "100%", "same (all LayerNorms pass the check)"],
+ ], [1.6, 2.6, 2.3]), Spacer(1, 4), Paragraph(
+ "One caveat: kept LayerNorms use the full network's scale at each position, so the program is exact but not yet "
+ "self-contained there. The full pruning search with selective linearisation is the next step.", body)])]
+
 S += [KeepTogether([Paragraph("All decompiled models so far", h), table([
  ["Task (case)", "Ground-truth heads", "Heads kept", "Match", "Lines", "Readable?"],
  ["First occurrence (24)", "L0H0", "L0H0", "100%", "4", "Yes: all named primitives"],
@@ -260,7 +288,7 @@ S += [KeepTogether([Paragraph("How close are we to an interpretable twin?", h), 
  ["Capability", "Evidence so far", "Status"],
  ["Same behaviour as the network",
   "Programs match the model on 98% or more of sequences for most models, about 100% for first occurrence, swap and trend; "
-  "counting tasks 90 to 99%, and two have no sparse program yet.", "Largely shown"],
+  "counting tasks 90 to 99%, and two have no sparse program yet. Two of the paper's models verified on every input.", "Largely shown"],
  ["Readable", "Short readable programs for token-moving tasks; numeric matrices for counting tasks.", "Partly shown"],
  ["Compiles back into a transformer",
   "The simplified program already runs as a network (that is how its match accuracy is measured), but no standalone "
