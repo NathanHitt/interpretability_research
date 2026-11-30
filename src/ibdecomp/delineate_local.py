@@ -104,7 +104,7 @@ class Series:
         d = self.dir / name
         with open(d / "stdout.txt", "w") as f:
             p = subprocess.run([PY, str(ROOT / "scripts" / "run_patching.py"), str(d / "config.yaml")],
-                               stdout=f, stderr=subprocess.STDOUT, env={"OMP_NUM_THREADS": "1", "IB_THREADS": "1", "PATH": "/usr/bin:/bin"})
+                               stdout=f, stderr=subprocess.STDOUT, env={"OMP_NUM_THREADS": "1", "IB_THREADS": "1", "PATH": "/usr/bin:/bin", "IB_DECOMPILER": adapter.DECOMPILER})
         out = d / "output.json"
         if p.returncode != 0 or not out.exists():
             self.log(f"{name} FAILED (rc={p.returncode})")
@@ -122,7 +122,7 @@ class Series:
         f = self.dir / "baseline.json"
         if not f.exists():
             p = subprocess.run([PY, str(ROOT / "scripts" / "baseline.py"), self.model_name, str(f)],
-                               capture_output=True, text=True, env={"OMP_NUM_THREADS": "1", "PATH": "/usr/bin:/bin"})
+                               capture_output=True, text=True, env={"OMP_NUM_THREADS": "1", "PATH": "/usr/bin:/bin", "IB_DECOMPILER": adapter.DECOMPILER})
             if p.returncode != 0:
                 raise RuntimeError(p.stderr[-2000:])
         b = json.load(open(f))

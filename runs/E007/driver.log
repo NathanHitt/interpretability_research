@@ -92,3 +92,4 @@
 10:55:47 [bce_ababstar-@1l1h64d3lr00drop] stage2: 3 parents from frontier of 3
 11:18:24 [bce_tomita7-@2l1h16d3lr01drop] stage2 exp016 <- exp006 coef=5.00e-03 acc=1.000 edges=7
 11:18:28 [bce_aastar-@1l2h16d3lr01drop] stage2 exp018 <- exp010 coef=4.23e-04 acc=0.202 edges=5
+11:21:44 [bce_aastar-@1l2h16d3lr01drop] stage2 exp020 <- exp012 coef=5.77e-05 acc=0.010 edges=5
