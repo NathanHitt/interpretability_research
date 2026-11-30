@@ -247,3 +247,11 @@ only 0.02-0.4% of inputs. We define relevance with a minimum effect size δ (def
 agreement tolerance), report every edge's effect size so δ is visible, and require the JOINT effect of all excluded
 edges to stay within the global tolerance (small per-edge effects can add up).
 **Status:** definition updated (notes/investigations.md, "Relevance tolerance"); δ to be calibrated across models.
+
+## Q27. If interventional faithfulness requires nearly the whole network, what is gained over just reading the network?
+**Short answer:** That is the case only where the model's behaviour under perturbation is distributed (E011: planted
+models, histogram, dedupe, swap); for non-redundant models 1-2 heads are exactly consistent. Reporting a size-vs-
+intervention-consistency curve makes this explicit: it says how much of the network a faithful account needs, and the
+original decompiler's single compact program can badly mispredict interventions on redundant models (pa 13%).
+Also open: path-level D-RASP programs may achieve the same consistency with less (level B).
+**Status:** partial; level B and GPT-2 pending.

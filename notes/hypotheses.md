@@ -65,3 +65,13 @@ self-preference (L5 gap). Next: repeat on other heads/cases (13's neighbour head
 the decompiler drops it from every sparse program and recruits an unnecessary head instead; with a planted copy it
 keeps both but as additive (apparently jointly needed) contributions. The decompiled program can therefore differ
 from what the model implements whenever the model is redundant.
+
+## H8 — Compactness and interventional faithfulness trade off (added 2026-11-30, E010/E011)
+**Statement:** for models whose behaviour under perturbation is distributed (redundancy, backups, context-dependent
+heads), no program much smaller than the network predicts its response to interventions on the program's own parts;
+for non-redundant models, small programs do. So decompilation should output a size-vs-intervention-consistency curve.
+**Evidence:** E011 — 24, 13, 14, 2: 1-2 heads exactly consistent; pa, pc, 7, 19n, 103: 7-12 heads (≈ whole network)
+needed for 99% swap consistency.
+**Open:** does path-level (D-RASP) granularity give smaller programs at the same consistency (level B)? Does GPT-2's
+induction circuit (documented backups) behave like the distributed or the compact case?
+**Status:** supported at head level.

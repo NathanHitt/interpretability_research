@@ -434,3 +434,35 @@ our formal target); mean ablations = off-distribution (informational only).
 **Next (E011):** build programs by closure: start from E*_1(δ); add heads until (a) clean agreement >= 1-ε (joint check),
 (b) for every kept head k and dropped head j, swapping j alongside k changes answers on < δ (context closure);
 re-measure consistency; report program sizes.
+
+---
+
+## E011 — Closure-built head-level programs: intervention consistency vs size (2026-11-30)
+`scripts/e011_closure.py` (δ = 1%, ε = 1%, 3 donors; heads outside a program replaced by mean output). Construction:
+single-swap relevant heads → joint check (clean >= 99%) → context closure (each kept head's swap agreement >= 99%;
+add the dropped head that most improves the worst one) → minimality pass. Results: `runs/E011/closure_<model>.json`.
+| model | heads | original: n, swap mean/worst | single-swap: n, swap | closure: n, clean, swap mean/worst, ablate mean/worst |
+|---|---|---|---|---|
+| 24 | 8 | 1, 1.00/1.00 | 1, same | 1 (unchanged), 1.000, 1.000/1.000, 0.917/0.333 |
+| 13 | 8 | 2, 1.000/0.999 | 2, same | 2 (unchanged), 1.000, 1.000/0.999, 0.981/0.879 |
+| 14 | 8 | 3, 1.000/1.000 | 1, same | 1 (unchanged), 1.000, 1.000/1.000, 1.000/1.000 |
+| 2 | 16 | 1, 1.000/0.999 | 1, same | 1 (unchanged), 1.000, 1.000/0.999, 0.937/0.000 |
+| 7 | 8 | 3, 0.909/0.873 | 3, 0.978/0.918 | 7, 1.000, 1.000/0.999, 1.000/0.999 |
+| 19n | 8 | 2, 0.697/0.020 | 1, 0.008/0.006 | 7, 1.000, 1.000/1.000, 0.998/0.983 |
+| 103 | 12 | 1, 0.997/0.971 | 2, 0.918/0.022 | 12 (all), 1.000, 1.000/1.000, 1.000/1.000 |
+| planted pa | 8 | 2, 0.132/0.013 | 2, 0.800/0.193 | 8 (all), 1.000, 1.000/1.000, 1.000/1.000 |
+| planted pc | 8 | 2, 0.795/0.182 | 2, 0.795/0.182 | 8 (all), 1.000, 1.000/1.000, 1.000/1.000 |
+Closure trajectory (worst kept-head swap agreement as heads are added), e.g. pa: 2 heads 0.19 → 3: 0.24 → 4: 0.33 →
+5: 0.49 → 6: 0.66 → 7: 0.81 → 8: 1.00; 103: 2 heads 0.02 → ... → 9: 0.92 → 12: 1.00. At a 90% tolerance instead of 99%:
+7 → 3 heads, 19n → ~6, 103 → ~9, pa/pc → 8.
+**Findings:**
+1. Non-redundant natural models (24, 13, 14, 2): compact programs (1-2 heads) are exactly intervention-consistent; the
+   closure adds nothing. The main causal claim holds cleanly at head level.
+2. Where behaviour under perturbation is distributed (planted pa/pc, 7, 19n, 103), exact consistency under swaps of
+   kept heads requires (nearly) the whole network: heads with no clean-input effect shape the network's response once a
+   main head is swapped. The original decompiler's compact programs miss this (pa 13%, 19n 70%, 7 91% mean swap
+   agreement).
+3. ⇒ Compactness and interventional faithfulness trade off. The honest output is a size-vs-intervention-consistency
+   curve (the closure trajectory), not a single program — the interventional analogue of the decompiler's
+   size-vs-behaviour Pareto frontier. Caveats: head-level granularity (path-level / D-RASP programs may be more compact
+   for the same consistency → level B); results depend on ε.
