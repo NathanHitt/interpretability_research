@@ -7,7 +7,8 @@ recovered program match the Tracr circuit they were trained to implement?
 
 ## Layout
 - `notes/` — `references.md` (papers, links), `hypotheses.md`, `investigations.md`, `experiment_log.md`
-  (append-only), `code_maps/` (technical maps of both codebases).
+  (append-only), `reviewer_questions.md`, **`pipeline.md` (current pipeline decisions + rationale)**, `code_maps/`;
+  sub-projects: `speedups/` (S-series), `compute/` (C-series), `realmodel/` (R-series), `lit_speedups/`.
 - `external/` — cloned `decompiling_transformers` (unmodified) and `InterpBench`; `external/hf/` InterpBench weights.
   Converted models are written into `external/decompiling_transformers/share/saved_models/ib<case>[variant]-*`
   (several decompiler scripts hard-code that location).
@@ -18,6 +19,8 @@ recovered program match the Tracr circuit they were trained to implement?
   - `adapter.py` — runtime patches so the unmodified decompiler runs on converted models (`import` it first).
   - `delineate_local.py` — local port of the decompiler's sparsity-coefficient search (no HTCondor).
   - `groundtruth.py` — InterpBench ground-truth circuit nodes; comparison with pruned configs.
+  - `relevance.py` — fast exact head-level single-swap relevance with tolerance δ (pipeline decisions D1-D4).
+  - `slots.py` — optional machine-wide cap on concurrent pruning jobs (IB_MAX_JOBS).
 - `scripts/`
   - `verify_conversion.py` — E001 exactness check.
   - `run_patching.py <config.yaml>` — one pruning job.

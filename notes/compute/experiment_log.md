@@ -33,3 +33,7 @@ exhaustive enumeration checks with big batches), not for pruning small models.
 `src/ibdecomp/slots.py`: each pruning job (`scripts/run_patching.py`) takes one of N lock-file slots before starting;
 enabled with env IB_MAX_JOBS=N, otherwise no-op. Planned test: 14 identical short stage-1 jobs, all at once vs capped
 at 7, total wall-clock; best run when the machine is otherwise quiet (current background load confounds it).
+
+## Adoption (2026-11-30)
+Pruning stays on CPU (D8), MPS for large plain workloads (D9), device recorded (D10), job cap optional (D11).
+Rationale: `../pipeline.md`.

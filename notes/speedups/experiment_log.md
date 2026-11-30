@@ -66,3 +66,7 @@ two dominant heads drive it, but its RANK correlation is weak on deeper models (
 relevant from irrelevant heads fails on 4/8 models (up to 8 relevant heads scoring at or below an irrelevant one).
 Many of those are the "barely relevant" heads that flip 0.02-0.4% of inputs (see main-project relevance tolerance).
 SH1 supported: usable to ORDER exact checks, not to certify irrelevance — matches the literature (R² 0.27, Syed et al.).
+
+## Adoption (2026-11-30)
+S2 adopted as `src/ibdecomp/relevance.py` (re-validated: zero mismatches vs S2 reference on cases 24, 2), with
+attribution ordering (S1) and the δ tolerance; S3 schedule kept optional. Rationale: `../pipeline.md` D1-D5.
