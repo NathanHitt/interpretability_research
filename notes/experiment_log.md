@@ -787,3 +787,27 @@ Rejected rungs:
 - Since position = offset + j, it depends on the offset. The task itself is offset-invariant, so this is the network
   using its position embeddings in a way that interacts with the count.
 - Open: is the offset-dependence compressible (e.g. smooth in offset) without losing the decision-critical points?
+
+## E015f — LayerNorm scale as a small linear regression (planned 2026-11-30, before running)
+**Form.** log scale = β·features(count j, position), for the two LayerNorms that need declared inputs (L0.ln_2, L1.ln_1).
+The other three LayerNorms are constants (E015e). The BOS position is handled by a start-flag feature. The line stays a
+fixed function of its declared inputs (D15).
+
+**Feature ladder** (cumulative; coefficients per LayerNorm incl. intercept):
+
+| step | adds | coefficients |
+|---|---|---|
+| F1 | start flag | 2 |
+| F2 | + [j mod 4 = 1, 2, 3] | 5 |
+| F3 | + pos, pos², pos³ | 8 |
+| F4 | + j, j² | 10 |
+| F5 | + pos·[j mod 4 = r] | 13 |
+| F6 | + pos·j | 14 |
+
+**Fits.**
+(a) OLS on the log variance, sequential (each LayerNorm fitted on the program's own residual, forward order).
+(b) The same features, coefficients fitted to the network's outputs: Adam on BCE between the program's and the
+network's logits through the rest of the model; initialised from (a).
+
+**Report.** Exhaustive agreement vs number of coefficients; the coefficients of the smallest passing model.
+**Pass.** ≥ 0.90; then line-level swap check of j and position on that model.
