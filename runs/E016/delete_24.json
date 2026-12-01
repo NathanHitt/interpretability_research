@@ -1,0 +1,23 @@
+{
+ "model": "24",
+ "program": "E002/ib24-@2l4h40d3lr00drop/exp009",
+ "unedited": {
+  "per_position": 1.0,
+  "sequence": 1.0
+ },
+ "delete_output_line": {
+  "attn_output-0-0-wte": {
+   "per_position": 1.0,
+   "sequence": 1.0,
+   "network_change": 0.9997
+  }
+ },
+ "delete_intermediate_line": {
+  "attn_output-0-0-wte": {
+   "per_position": 0.3345,
+   "sequence": 0.0,
+   "network_change": 0.9997,
+   "program_change": 1.0
+  }
+ }
+}

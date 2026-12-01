@@ -979,3 +979,10 @@ token; network answers changed by the edit.
 **Implications.**
 - Define what reading the start token means: an explicit sink / default value, cf. `.or_sink()`.
 - Report per-position agreement alongside whole-sequence agreement.
+**E016-G case 24 (2026-12-01)** (`runs/E016/delete_24.json`).
+- Deleting the output line (project a1): network changes 99.97%; the program predicts it at 1.000 per position.
+- Deleting the aggregate line a1 (average value): 0.33 per position. The network's L0H0 output also feeds MLP0, a route
+  the program lacks (E014: lm_head ← mlp-0, 98.5%), so averaging a1 is not equivalent.
+
+Same gap as the E016-E value intervention. A path-aware program including MLP0 should fix both. Running 13 / 2 (P4b),
+14, 19n.
