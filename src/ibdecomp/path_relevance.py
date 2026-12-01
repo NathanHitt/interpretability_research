@@ -249,13 +249,13 @@ class PathRelevance:
         cs += [("mlp", l) for l in range(self.L)]
         return cs + [("lm_head",)]
 
-    def run(self, max_depth=4, anchored=True):
+    def run(self, max_depth=4, anchored=True, extra_anchor_nodes=()):
         """anchored: test input paths only for nodes whose whole-output swap is relevant (D14); swapping an input path
         of an inert node can push it into states no real input produces (E014, case 24: L1H2 key <- MLP0 changes 77% of
         answers, L1H2's whole output 0.2%)."""
         res = {}
         self.nodes = self.node_relevance()
-        rel_nodes = {k for k, v in self.nodes.items() if v[0]} if anchored else None
+        rel_nodes = ({k for k, v in self.nodes.items() if v[0]} | set(extra_anchor_nodes)) if anchored else None
         for c in self.consumers(rel_nodes):
             key = cname(c)
             res[key] = {}

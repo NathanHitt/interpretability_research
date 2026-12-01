@@ -1,0 +1,21 @@
+{
+ "model": "24",
+ "clean_agreement": 1.0,
+ "single_head_swaps": {
+  "L0H0": 1.0,
+  "L0H1": 1.0,
+  "L0H2": 1.0,
+  "L0H3": 1.0,
+  "L1H0": 1.0,
+  "L1H1": 1.0,
+  "L1H2": 1.0,
+  "L1H3": 1.0
+ },
+ "swap_mean": 1.0,
+ "swap_worst": 1.0,
+ "program_heads": [
+  "L0H0"
+ ],
+ "size_paths": 6,
+ "seconds": 268.4
+}

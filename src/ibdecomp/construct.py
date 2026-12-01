@@ -1,0 +1,155 @@
+"""Path-aware decompiler v1, construction (notes/decompiler_v1_design.md, steps S1-S2 and the injection into the
+decompiler's stage 3). No-LayerNorm (InterpBench) models first; LayerNorm models need LN variances (see make_stage3_input).
+
+S1 relevance: PathRelevance (anchored, δ) + backup groups (joint swaps of individually irrelevant nodes, greedy minimal).
+S2 structure: relevant paths per consumer -> the decompiler's stage-2 (full-path) config
+     {layer: {"q": {h: [p]}, "k": {h: [p]}, "v": {h: [p]}, "mlp": [p]}, "lm_head": [p]}
+   * a relevant path ending in a whole head with no relevant child ("distributed") is expanded into all its children;
+   * closure: every path through head g needs its tail in g's value list; every path ending in mlp-l needs MLP l's inputs.
+Injection: a fake stage-2 run dir (output.json + OptimalAblationVectors for the config) consumed by stage 3 with sparsity
+coefficient 0, i.e. the decompiler only fits its constants (output OA vectors, query biases) for OUR structure.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import torch
+
+from .path_relevance import PAT, PathRelevance, cname, relevant_leaf_paths
+
+LEAF = re.compile(r"^(wte|wpe|mlp-\d+)$")
+
+
+# ----------------------------------------------------------------------------- S1
+def backup_members(R: PathRelevance, max_candidates=14):
+    """Individually irrelevant nodes whose JOINT whole-output swap is relevant -> greedy minimal subset(s)."""
+    nodes = R.node_relevance()
+    irrelevant = sorted(k for k, v in nodes.items() if not v[0])
+    if not irrelevant or not R.check_nodes(irrelevant)[0]:
+        return nodes, [], []
+    groups, pool = [], list(irrelevant)
+    while pool and R.check_nodes(pool)[0] and len(groups) < 4:
+        S = list(pool)
+        for n in sorted(pool):  # greedy elimination -> one minimal group
+            T = [x for x in S if x != n]
+            if T and R.check_nodes(T)[0]:
+                S = T
+        groups.append(S)
+        pool = [x for x in pool if x not in S]
+    members = sorted({m for g in groups for m in g})
+    return nodes, groups, members
+
+
+def relevance(sd, cfg, toks, delta=0.01, n_donors=5):
+    R = PathRelevance(sd, cfg, toks, delta=delta, n_donors=n_donors)
+    nodes, groups, members = backup_members(R)
+    res = R.run(anchored=True, extra_anchor_nodes=members)
+    return R, res, dict(node_relevance={k: v[0] for k, v in nodes.items()}, backup_groups=groups, anchors_added=members)
+
+
+# ----------------------------------------------------------------------------- S2
+def _expand(R: PathRelevance, path):
+    """expand a path ending in a whole head into all leaf-terminated paths (wte / wpe / mlp-l)"""
+    last = PAT.findall(path)[-1]
+    if not last.startswith("attn_output"):
+        return [path]
+    out = []
+    for ch in R.children(path):
+        out += _expand(R, ch)
+    return out
+
+
+def consumer_leaf_paths(R: PathRelevance, res, consumer_name):
+    """relevant, leaf-terminated paths into a consumer (distributed whole-head leaves expanded)"""
+    leaves = relevant_leaf_paths({consumer_name: res.get(consumer_name, {})}).get(consumer_name, [])
+    out = []
+    for l_ in leaves:
+        out += _expand(R, l_["path"]) if l_["distributed"] else [l_["path"]]
+    return sorted(set(out))
+
+
+def build_stage2_config(R: PathRelevance, res):
+    L, H = R.L, R.H
+    cfg = {l: {"q": {h: [] for h in range(H)}, "k": {h: [] for h in range(H)}, "v": {h: [] for h in range(H)}, "mlp": []}
+           for l in range(L)}
+    cfg["lm_head"] = []
+    for c in res:
+        paths = consumer_leaf_paths(R, res, c)
+        if c == "lm_head":
+            cfg["lm_head"] = paths
+        elif c.startswith("mlp"):
+            cfg[int(c[4:])]["mlp"] = paths
+        else:
+            hd, side = c.split(".")
+            l, h = map(int, hd[1:].split("H"))
+            cfg[l][side][h] = paths
+    _close(R, res, cfg)
+    return cfg
+
+
+def _close(R, res, cfg):
+    """closure: tails of head paths in the head's value list; MLP inputs for every MLP used as a source"""
+    changed = True
+    while changed:
+        changed = False
+        used = list(cfg["lm_head"])
+        for l in range(R.L):
+            used += cfg[l]["mlp"]
+            for side in "qkv":
+                for h in range(R.H):
+                    used += cfg[l][side][h]
+        for p in used:
+            nodes = PAT.findall(p)
+            for i, nd in enumerate(nodes[:-1]):                     # head nodes along the path
+                _, l_, h_ = nd.split("-")
+                tail = "-".join(nodes[i + 1:])
+                if tail not in cfg[int(l_)]["v"][int(h_)]:
+                    cfg[int(l_)]["v"][int(h_)].append(tail); changed = True
+            if nodes[-1].startswith("mlp"):
+                ml = int(nodes[-1][4:])
+                if not cfg[ml]["mlp"]:
+                    # MLP used as a source but not anchored: take its relevant inputs (computed on demand)
+                    con = ("mlp", ml)
+                    paths = []
+                    for s_ in R.first_order_sources(con):
+                        if R.check(con, s_)[0]:
+                            paths += _expand(R, s_)
+                    cfg[ml]["mlp"] = sorted(set(paths)) or [s for s in R.first_order_sources(con) if LEAF.match(s)]
+                    changed = True
+
+
+def config_size(cfg):
+    n = len(cfg["lm_head"])
+    for l, v in cfg.items():
+        if l == "lm_head":
+            continue
+        n += len(v["mlp"]) + sum(len(x) for side in "qkv" for x in v[side].values())
+    return n
+
+
+# ----------------------------------------------------------------------------- injection into stage 3
+def make_stage3_input(model, cfg, out_dir: Path, ln_var_log=None):
+    """Write a fake stage-2 run (output.json + oa_vecs.pt) for `cfg`. ln_var_log: None (no-LN models: log var 0) or a
+    function vertex -> log variance."""
+    from pruning_model import MaskSamplerFullPaths, OptimalAblationVectors
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ms = MaskSamplerFullPaths(cfg, False)
+    init = torch.zeros(len(ms.all_output_vertex))
+    if ln_var_log is not None:
+        init = torch.tensor([ln_var_log(v) for v in ms.all_output_vertex], dtype=torch.float)
+    oa = OptimalAblationVectors(ms.input_vertex, ms.output_vertex, ms.all_output_vertex, ms.mlp_output_vertex, model.config, init)
+    torch.save(oa, out_dir / "oa_vecs.pt")
+    js = {str(k): ({kk: ({str(h): p for h, p in vv.items()} if isinstance(vv, dict) else vv) for kk, vv in v.items()}
+                   if isinstance(v, dict) else v) for k, v in cfg.items()}
+    json.dump({"result_patching_config_global_iteration_1": js, "acc_match": 0.0, "acc_task": 0.0, "kl_div": 0.0,
+               "task_loss": 0.0}, open(out_dir / "output.json", "w"), indent=1)
+    return out_dir
+
+
+def stage3_yaml(base_yaml: dict, input_dir: Path, out_root: Path, exp_name: str, steps=300):
+    y = dict(base_yaml)
+    y.update(start_stage=3, end_stage=3, input_exp_path=str(input_dir), output_dir=str(out_root), exp_name=exp_name,
+             sparsity_coef2_for_pruning=0.0, training_steps2_for_pruning=steps, split_mlps=False)
+    return y

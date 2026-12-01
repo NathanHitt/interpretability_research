@@ -1099,3 +1099,25 @@ stand-ins ("inert unless …", guarded constants) or must be included.
 
 Open goal choice (for Nathan): require exact program-level robustness up to pairs (closure: 0.94) and report larger
 combinations with bounds, versus requiring any size.
+
+## V1 — Path-aware decompiler v1, first runs (2026-12-01)
+`src/ibdecomp/construct.py`, `scripts/decompile_v1.py`. Pipeline so far: S1 relevance (+ backup groups) → S2
+stage-2 config (closed) → injection → decompiler stage 3 with sparsity coefficient 0 (constants only) → quick check.
+
+**Case 24.**
+- Structure from relevance: L0H0 (q, k, v ← wte), MLP0 ← L0H0's token aggregate, lm_head ← {L0H0 aggregate, MLP0}.
+  6 paths; no backups. **Includes the MLP0 route the original program lacked.**
+- Stage-3 fit kept everything: acc_match 1.0.
+- Quick check: clean 1.000; every single-head swap 1.000. About 4.5 min end to end.
+
+**Post-processing (naming), done with the original matcher's clean-accuracy acceptance.** MLP0 → keep_one(a1)
+(identity); direct a1 → output term → zero; MLP0 → output → copy (diag). Readable code:
+`s1 = select(token, token, k==q)`; `a1 = aggregate(s1, token)`; `project(a1, inp==out)`.
+
+The renamings keep clean accuracy because a1, MLP0 and the token agree on real inputs. Whether they survive
+interventions is being tested (E016-E/G on `runs/V1/24/fit`).
+
+**Infrastructure fixes.**
+- `run_convert_mlp.py` hard-codes `../../../share/saved_models`: our converted models are now symlinked into the
+  worktrees' `share/saved_models`.
+- `e012_levelB.load_program` accepts `PROGRAM_DIR`.

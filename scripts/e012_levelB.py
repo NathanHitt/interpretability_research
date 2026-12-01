@@ -46,6 +46,14 @@ def load_program(name):
     chosen = json.load(open(d / "summary.json"))["chosen"][3]
     exp = d / chosen
     model_name = d.name
+    if os.environ.get("PROGRAM_DIR"):  # an explicit run dir (e.g. runs/V1/<model>/fit from the v1 decompiler)
+        exp = Path(os.environ["PROGRAM_DIR"]); exp_id = "V1"; chosen = exp.name
+        cfg = restore_int_keys(json.load(open(exp / "output.json"))["result_patching_config_global_iteration_2"])
+        oa = torch.load(exp / "oa_vecs.pt", map_location="cpu", weights_only=False); oa.requires_grad_(False)
+        model = GPT2LMHeadModel.from_pretrained(ad.SAVED_MODELS / model_name).eval()
+        hooked = PruningModelWithHooksForQK(model, cfg, defaultdict(lambda: 0), hasattr(oa, "MLPs"), lambda *a, **k: None)
+        meta = json.load(open(ad.SAVED_MODELS / model_name / "ib_meta.json"))
+        return hooked, oa, meta, str(exp.relative_to(ROOT / "runs"))
     if os.environ.get("PROGRAM_ROOT"):  # e.g. P4b: same chosen run, re-post-processed with another primitive library
         exp = ROOT / "runs" / os.environ["PROGRAM_ROOT"] / d.name / chosen
         exp_id = os.environ["PROGRAM_ROOT"]
