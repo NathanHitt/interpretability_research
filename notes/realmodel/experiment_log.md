@@ -80,3 +80,13 @@ i.e. BOS attention; fixed.)
 - TinyStories-2Layers-33M has a weak induction circuit.
 - **attn-only-2l has the clean canonical circuit**: previous-token head L0H3 → induction / copy head L1H6 (copy score
   1.0). It is the recommended first real model for decompilation (2 layers × 8 heads, no MLPs).
+
+## Planned (recorded 2026-12-01; not now — decompiler first, per Nathan)
+- **R4: attn-only-2l induction decompilation.** Reuse the R2 wrapper (TransformerLens → HF GPT-2 format, exact
+  vocabulary reduction, 2-cell start-token LayerNorm scales), then path relevance → construction → full test battery.
+  R3 showed a clean circuit: L0H3 (previous token) → L1H6 (induction, copy 1.0); 2 layers × 8 heads, no MLPs.
+- **R5: decompile published GPT-2 circuits, seeded by the circuit.** Start from the published subgraph (induction:
+  L4H11, L5H5, L6H9, L7H10, L5H1 from R1; then IOI, Wang et al., 26 heads; greater-than) instead of all 33k connections.
+  Run path relevance around it to catch missing parts (backups, MLP routes), decompile with the R2 wrapper, and test
+  against the full GPT-2. Side result: completeness of published circuits under our standard. Caveat: published
+  circuits are validated by average metric recovery with mean ablation, which is weaker than our tests.
