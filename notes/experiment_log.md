@@ -921,3 +921,18 @@ vectors vs the program's distribution) plus argmax agreement.
 
 Case 24: argmax agreement 1.000, total variation 0.0001. The line tracks the network internally under swaps. The 0.40
 reported above was the bug. The only gap on case 24 is the value-intervention one (a1 = b).
+
+## E016-A2 — Multi-interventions at the PROGRAM level (planned 2026-12-01, before running)
+**Rationale (Nathan).** A program makes claims about its own variables. The meaningful twin test is therefore any
+combination of interventions on program variables, with the network counterpart swapping the aligned components
+together. Random sets of arbitrary heads (A) create internal states no program variable describes, and only a program
+equal to the network can predict them. A stays as a diagnostic; A2 is the requirement. Backup groups are not merged into
+single variables for now.
+**Head level.** Variables = program heads.
+- All pairs of program heads (2 donor orders).
+- 400 random subsets of program heads (k ~ U{1..|program|}), one donor order each.
+- The same heads are swapped in the network; heads outside the program are untouched in both.
+- Reported: mean, 1st percentile, share of sets ≥ 0.9 with a 99% Clopper-Pearson lower bound, by k.
+
+**Line level** (readable programs, next): variables = code lines; joint swaps of lines vs joint swaps of their aligned
+network paths.
