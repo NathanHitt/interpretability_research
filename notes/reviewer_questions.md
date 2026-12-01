@@ -350,3 +350,8 @@ verifies only outputs.
 **Cheap additions:** position-specific swaps; sampled swap pairs with per-pair agreement; intermediate-variable
 agreement (program variable vs the network part it names) under swaps; per-class worst cases.
 **Inherent limits** (state as scope): off-distribution values and sub-line granularity.
+**Refinement (2026-11-30).** New values split into two cases.
+(i) Any legal value of a line's type (even unrealisable in context) is testable exactly, because path maps are linear
+    in one-hot values: E016-E value interventions, stronger than swaps.
+(ii) Activations the program cannot express (steering, random, scaled) are out of scope by decision; stated as the
+     limit of the guarantee.

@@ -879,3 +879,11 @@ Programs: original decompiler (level B v1 programs and head sets), our single-sw
 - **D. Per-class worst cases:** agreement restricted to input classes (e.g. decision positions, lengths, membership).
 
 Order: A first (core twin claim), then B, D, C.
+**E016 addition — E. Value interventions (Nathan, 2026-11-30).** For each program line (aggregate variable or MLP-table
+output), set its variable to each legal value of its type, including values no real input produces in that context, at
+all positions and at single positions. Network counterpart: the line's aligned path gets the contribution that value
+produces along the path. Path maps are linear in one-hot values, so this is exact (cf. E013 Net.comp). Compare answers.
+Stronger than real-value swaps; tests the code's semantics (e.g. first occurrence: set a1 = c where the token is b →
+the program pushes c; does the network?).
+**Scope (decided with Nathan).** Activations the program cannot express (steering vectors, random or scaled
+activations) are out of scope and stated as such; no projection test.
