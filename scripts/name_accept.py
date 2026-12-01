@@ -121,7 +121,8 @@ def main(name):
             break
         val = get_item(P, it); set_item(P, it, None)
         new = suite(P, net, toks, nbase); g1 = max(gaps(new, base).values())
-        if g1 < g0 - 1e-4:
+        no_worse = all(new[k] >= cur[k] - 0.005 for k in cur)          # no test may get worse (fix, 2026-12-01)
+        if g1 < g0 - 1e-4 and no_worse:
             cur = new; reverted.append(str(it)); log.append(dict(step=f"revert {it}", suite=new, worst_gap=g1))
             print("revert", it, "worst gap", round(g0, 4), "->", round(g1, 4), flush=True)
         else:
