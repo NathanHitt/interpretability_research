@@ -50,3 +50,21 @@ Compare with the original library: interactions named by a predefined primitive 
 none), code lines, acc_match after primitives; then line-level intervention consistency (E013 test) of the new code.
 Expectation (PH5): reverse's 330×330 attention matrix → mirror; swap-neighbours' fixed pattern → pairswap; trend's ⓐ/ⓑ
 → offsets; counting tasks' projections partly → order primitives.
+
+## P3 — Primitive fits on GPT-2's induction circuit (planned 2026-11-30, before running)
+**Domain.** R1 words (K = 10 single-token words), sequences <|endoftext|> + s + s with s of n distinct words, **mixed
+periods n ∈ {3, 4, 5}** (all permutations for n = 3, 4; 3,000 sampled for n = 5). Mixing periods is essential: with a
+single n the induction target is always at the fixed offset q−n+1, so a plain positional offset would fit as well as the
+true mechanism (non-identifiability, cf. Result 3).
+**Heads.** Previous-token L4H11 (also L3H7, L2H2); induction L5H5, L6H9, L7H10, L5H1 (also L10H7, L10H11) — from R1.
+**Candidate primitives.** Attention: offset(1); induction = eq ∘ offset(1) ("key whose previous token equals my token",
+a composition of two existing primitives); controls: fixed offset(n−1) for each single n, to BOS, uniform. OV: copy
+(inp==out on the 10 words), suppress, none.
+**Metrics.**
+(a) attention mass on each primitive's target set (second-half queries for induction; all queries ≥ 2 for previous-token);
+(b) OV copy score: share of the 10 words whose own logit is the largest under the head's OV circuit (LayerNorms
+    approximated by unit-norm scaling; standard approximation, noted), plus diagonal minus off-diagonal mean;
+(c) behaviour: replace each head's attention pattern by the primitive's hard pattern (uniform over its target set, BOS if
+    empty), alone and all heads jointly; agreement with the unmodified model's restricted readout, and accuracy.
+**Expectations (PH3).** Previous-token ≈ offset(1); induction ≈ eq ∘ offset(1) across all periods, while each fixed
+offset fits only its own period; OVs of induction heads ≈ copy.
