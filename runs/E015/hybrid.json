@@ -1,0 +1,4 @@
+{
+ "L1.ln_1 = normalise(own residual); others constant (sequential)": 0.8287,
+ "L1.ln_1 = normalise(own residual); others start_flag (sequential)": 0.8947
+}

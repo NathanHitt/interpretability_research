@@ -719,3 +719,33 @@ Best self-contained setting: log-additive curves (s = exp(−(F(pos) + G(j))/2))
 0.56 for the linear LN, but below the 0.90 tolerance. Weakest fits: L0.ln_2 (R² 0.68), L1.ln_2 (0.49), ln_f (0.52).
 The scale has a position × count interaction that two additive curves miss. Possible last step: add a rank-1
 interaction term u(pos)·w(j), giving 3 curves and about 400 parameters.
+**E015c plan (2026-11-30, before running).** Log variance ≈ F(pos) + G(j) + u(pos)·w(j): two curves plus one rank-1
+interaction, i.e. three 1-D curves per LayerNorm, about 400 parameters. Weighted alternating least squares on
+(pos, j) cell means, starting from the additive fit. Same tests as E015b (network fit and sequential fit; all
+LayerNorms; problem LayerNorm alone). Pass: a self-contained setting ≥ 0.90.
+**E015c/d results (2026-11-30).** `runs/E015/{interaction,interaction_culprit,hybrid}.json`.
+- **Three curves** (F(pos) + G(j) + u(pos)·w(j)) improve the fits markedly: R² for L0.ln_2 0.70 → 0.91; ln_f 0.52 → 0.73.
+  Self-contained agreement does not improve: network fit 0.826, sequential 0.865. Fit R² is not the binding constraint.
+- **Culprit diagnostic** (sequential curves everywhere, one LayerNorm restored to a true normalisation of the
+  program's own residual): L1.ln_1 → **0.990**; L0.ln_2 → 0.977; L0.ln_1 → 0.917; L1.ln_2 → 0.882; ln_f → 0.861.
+  The problem LayerNorm needs its exact scale at decision-critical inputs.
+- **Key point.** "Restored" here means L1.ln_1 normalises the program's own residual: s = 1/√(var(own residual) + ε),
+  computed by the program itself. It is self-contained, with no side input. This is the "explicit normalization_factor"
+  idea (discussion with Nathan), applied only where the scale is algorithmic.
+- **Self-contained hybrids**, L1.ln_1 = normalise(own residual), others fitted in order:
+
+| other LayerNorms | agreement |
+|---|---|
+| constants | 0.829 |
+| 2-cell start-token tables | 0.895 |
+| 3-curve tables | **0.990** |
+
+**Conclusion.**
+- A self-contained program passes the 90% tolerance when the one algorithmic LayerNorm is an explicit normalisation line
+  (`s = norm(x)`, reading the variables present at that position) and the others are 3-curve scale tables.
+- The cheapest version, start-token tables elsewhere (2 numbers each), is at the edge: 0.895.
+
+Caveats.
+- Tested on the unpruned program (all paths kept). After pruning, "own residual" lacks the pruned parts, so this must be
+  re-checked on pruned programs.
+- The count variable j used by the tables must be computed by the program.

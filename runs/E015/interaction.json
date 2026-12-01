@@ -1,0 +1,28 @@
+{
+ "problem LN only (others exact)": [
+  0.9767,
+  {
+   "L1.ln_1": 0.9538
+  }
+ ],
+ "network fit: ALL LNs (self-contained)": [
+  0.826,
+  {
+   "L0.ln_1": 1.0,
+   "L0.ln_2": 0.9055,
+   "L1.ln_1": 0.9538,
+   "L1.ln_2": 0.6463,
+   "ln_f": 0.8076
+  }
+ ],
+ "sequential: ALL LNs (self-contained)": [
+  0.8653,
+  {
+   "L0.ln_1": 1.0,
+   "L0.ln_2": 0.9056,
+   "L1.ln_1": 0.9416,
+   "L1.ln_2": 0.5826,
+   "ln_f": 0.7332
+  }
+ ]
+}
