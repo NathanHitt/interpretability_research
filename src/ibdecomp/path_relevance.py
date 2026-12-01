@@ -1,0 +1,266 @@
+"""Path-level single-swap relevance for no-LayerNorm InterpBench models (pipeline step 6 at path granularity, E014).
+
+Consumers: the q, k and v inputs of every head, every MLP input, and the unembedding ("lm_head").
+A *path* is named as in the decompiler: "wte", "wpe", "mlp-l", or "attn_output-l-h-<path>" = the part of head (l,h)'s
+output whose value came along <path>. "attn_output-l-h" (no suffix) = head (l,h)'s whole output.
+Swap of (consumer, path): the consumer's input gets comp(path, donor) - comp(path, base) added; nothing else sees it;
+everything downstream of the consumer is recomputed (path patching). Without LayerNorm this decomposition is exact.
+
+Search (coarse to fine): level 1 = every (consumer, first-order source) edge; level 2 = every relevant edge whose source
+is a head is split into that head's value sources, recursively along relevant splits.
+Relevance: a swap is relevant iff it changes the answer (at any position) on more than delta of (input, donor) pairs.
+"""
+from __future__ import annotations
+
+import math
+import re
+import time
+
+import torch
+
+from .relevance import TLForward
+
+PAT = re.compile(r"attn_output-\d+-\d+|mlp-\d+|wte|wpe")
+
+
+class PathRelevance:
+    def __init__(self, sd, cfg, toks, delta=0.01, n_donors=5, chunk=2048, seed=0):
+        self.M = M = TLForward(sd, cfg)
+        self.sd, self.cfg, self.toks = sd, cfg, toks
+        self.L, self.H, self.N, self.T = M.L, M.H, toks.shape[0], toks.shape[1]
+        self.delta, self.chunk = delta, chunk
+        g = torch.Generator().manual_seed(seed)
+        self.perms = [torch.randperm(self.N, generator=g) for _ in range(n_donors)]
+        self.total = self.N * n_donors
+        self.n_checks, self.t0 = 0, time.perf_counter()
+        with torch.no_grad():
+            self._cache()
+
+    # ------------------------------------------------------------------ forward pieces
+    def _head(self, l, h, xq, xk, xv):
+        sd, p, T = self.sd, f"blocks.{l}.", xq.shape[1]
+        q = xq @ sd[p + "attn.W_Q"][h] + sd[p + "attn.b_Q"][h]
+        k = xk @ sd[p + "attn.W_K"][h] + sd[p + "attn.b_K"][h]
+        v = xv @ sd[p + "attn.W_V"][h] + sd[p + "attn.b_V"][h]
+        s = q @ k.transpose(-1, -2) / math.sqrt(self.cfg["d_head"])
+        if self.M.causal:
+            s = s.masked_fill(~torch.tril(torch.ones(T, T, dtype=torch.bool)), float("-inf"))
+        A = s.softmax(-1)
+        return A, (A @ v) @ sd[p + "attn.W_O"][h]
+
+    def _mlp(self, l, xm):
+        sd, p = self.sd, f"blocks.{l}."
+        return self.M.act(xm @ sd[p + "mlp.W_in"] + sd[p + "mlp.b_in"]) @ sd[p + "mlp.W_out"] + sd[p + "mlp.b_out"]
+
+    def _cache(self):
+        N, T = self.N, self.T
+        self.pre, self.mid, self.A, self.ho, self.mlp = [], [], [], [], []
+        x = self.M.embed(self.toks)
+        for l in range(self.L):
+            self.pre.append(x)
+            As, hs = [], []
+            for h in range(self.H):
+                A, o = self._head(l, h, x, x, x)
+                As.append(A); hs.append(o)
+            self.A.append(torch.stack(As, 1)); self.ho.append(torch.stack(hs, 2))
+            xm = x + self.ho[l].sum(2) + self.sd[f"blocks.{l}.attn.b_O"]
+            self.mid.append(xm)
+            m = self._mlp(l, xm)
+            self.mlp.append(m)
+            x = xm + m
+        self.final = x
+        self.base = self.M.logits(x)[:, 1:].argmax(-1)
+
+    # ------------------------------------------------------------------ paths
+    def comp(self, path, idx):
+        """Component carried by `path` for inputs idx (exact; whole-head leaf = head output incl. value bias)."""
+        nodes = PAT.findall(path)
+        last = nodes[-1]
+        if last == "wte":
+            v = self.sd["embed.W_E"][self.toks[idx]]
+        elif last == "wpe":
+            v = self.sd["pos_embed.W_pos"][: self.T].expand(len(idx), -1, -1)
+        elif last.startswith("mlp"):
+            v = self.mlp[int(last[4:])][idx]
+        else:
+            _, l_, h_ = last.split("-")
+            v = self.ho[int(l_)][idx][:, :, int(h_)]
+        for nd in reversed(nodes[:-1]):
+            _, l_, h_ = nd.split("-")
+            l_, h_ = int(l_), int(h_)
+            p = f"blocks.{l_}."
+            v = self.A[l_][idx][:, h_] @ (v @ self.sd[p + "attn.W_V"][h_]) @ self.sd[p + "attn.W_O"][h_]
+        return v
+
+    def first_order_sources(self, consumer):
+        kind = consumer[0]
+        if kind == "head":
+            lmax, incl_same_layer_heads = consumer[1], False
+        elif kind == "mlp":
+            lmax, incl_same_layer_heads = consumer[1], True
+        else:
+            lmax, incl_same_layer_heads = self.L, False
+        src = ["wte", "wpe"]
+        for l in range(lmax + (1 if incl_same_layer_heads else 0)):
+            src += [f"attn_output-{l}-{h}" for h in range(self.H)]
+            if l < lmax:
+                src.append(f"mlp-{l}")
+        return src
+
+    def children(self, path):
+        """Split a path ending in a whole head into that head's value sources."""
+        last = PAT.findall(path)[-1]
+        if not last.startswith("attn_output"):
+            return []
+        l = int(last.split("-")[1])
+        return [f"{path}-{s}" for s in self.first_order_sources(("head", l, None))]
+
+    # ------------------------------------------------------------------ swaps
+    def _run(self, consumer, delta_in, idx):
+        kind = consumer[0]
+        if kind == "lm_head":
+            return self.M.logits(self.final[idx] + delta_in)[:, 1:].argmax(-1)
+        if kind == "mlp":
+            l = consumer[1]
+            x = self.mid[l][idx] + self._mlp(l, self.mid[l][idx] + delta_in)
+        else:
+            _, l, h, side = consumer
+            x0 = self.pre[l][idx]
+            xs = {s: x0 + (delta_in if s == side else 0) for s in "qkv"}
+            ho = self.ho[l][idx].clone()
+            ho[:, :, h] = self._head(l, h, xs["q"], xs["k"], xs["v"])[1]
+            x = self.M.finish_layer(l, x0, ho)
+        return self.M.run_from(l + 1, x)[:, 1:].argmax(-1)
+
+    @torch.no_grad()
+    def preds(self, consumer, paths, perm, idx):
+        """Answers for inputs idx when the given path(s) into consumer take their values on donors perm[idx]."""
+        paths = [paths] if isinstance(paths, str) else paths
+        d = sum(self.comp(p, perm[idx]) - self.comp(p, idx) for p in paths)
+        return self._run(consumer, d, idx)
+
+    @torch.no_grad()
+    def check(self, consumer, paths, early_exit=True):
+        """Relevance of swapping the given path(s) (jointly) into consumer. Returns (relevant, change_frac, exact)."""
+        paths = [paths] if isinstance(paths, str) else paths
+        self.n_checks += 1
+        flips, decided = 0, False
+        for perm in self.perms:
+            for i in range(0, self.N, self.chunk):
+                idx = torch.arange(i, min(i + self.chunk, self.N))
+                flips += (self.preds(consumer, paths, perm, idx) != self.base[idx]).any(-1).sum().item()
+                if early_exit and flips > self.delta * self.total:
+                    decided = True
+                    break
+            if decided:
+                break
+        return flips > self.delta * self.total, flips / self.total, not decided
+
+    # ------------------------------------------------------------------ node relevance (whole-output swaps)
+    @torch.no_grad()
+    def check_node(self, node, early_exit=True):
+        """node = ("head", l, h) or ("mlp", l): replace its whole output by its donor value (a real output)."""
+        flips, decided = 0, False
+        for perm in self.perms:
+            for i in range(0, self.N, self.chunk):
+                idx = torch.arange(i, min(i + self.chunk, self.N))
+                if node[0] == "head":
+                    _, l, h = node
+                    ho = self.ho[l][idx].clone()
+                    ho[:, :, h] = self.ho[l][perm[idx]][:, :, h]
+                    x = self.M.finish_layer(l, self.pre[l][idx], ho)
+                else:
+                    l = node[1]
+                    x = self.mid[l][idx] + self.mlp[l][perm[idx]]
+                flips += (self.M.run_from(l + 1, x)[:, 1:].argmax(-1) != self.base[idx]).any(-1).sum().item()
+                if early_exit and flips > self.delta * self.total:
+                    decided = True
+                    break
+            if decided:
+                break
+        return flips > self.delta * self.total, flips / self.total, not decided
+
+    def node_relevance(self):
+        out = {}
+        for l in range(self.L):
+            for h in range(self.H):
+                out[f"attn_output-{l}-{h}"] = self.check_node(("head", l, h))
+            out[f"mlp-{l}"] = self.check_node(("mlp", l))
+        return out
+
+    # ------------------------------------------------------------------ search
+    def consumers(self, relevant_nodes=None):
+        """All consumers, or (anchored search) only the inputs of relevant nodes plus the unembedding."""
+        if relevant_nodes is not None:
+            cs = [("head", l, h, s) for l in range(self.L) for h in range(self.H) for s in "qkv"
+                  if f"attn_output-{l}-{h}" in relevant_nodes]
+            cs += [("mlp", l) for l in range(self.L) if f"mlp-{l}" in relevant_nodes]
+            return cs + [("lm_head",)]
+        return self._all_consumers()
+
+    def _all_consumers(self):
+        cs = [("head", l, h, s) for l in range(self.L) for h in range(self.H) for s in "qkv"]
+        cs += [("mlp", l) for l in range(self.L)]
+        return cs + [("lm_head",)]
+
+    def run(self, max_depth=4, anchored=True):
+        """anchored: test input paths only for nodes whose whole-output swap is relevant (D14); swapping an input path
+        of an inert node can push it into states no real input produces (E014, case 24: L1H2 key <- MLP0 changes 77% of
+        answers, L1H2's whole output 0.2%)."""
+        res = {}
+        self.nodes = self.node_relevance()
+        rel_nodes = {k for k, v in self.nodes.items() if v[0]} if anchored else None
+        for c in self.consumers(rel_nodes):
+            key = cname(c)
+            res[key] = {}
+            frontier = []
+            for s in self.first_order_sources(c):
+                rel, frac, exact = self.check(c, s)
+                res[key][s] = dict(relevant=rel, change=round(frac, 5), exact=exact, level=1)
+                if rel and s.startswith("attn_output"):
+                    frontier.append(s)
+            depth = 1
+            while frontier and depth < max_depth:
+                nxt = []
+                for p in frontier:
+                    for ch in self.children(p):
+                        rel, frac, exact = self.check(c, ch)
+                        res[key][ch] = dict(relevant=rel, change=round(frac, 5), exact=exact, level=depth + 1)
+                        if rel and PAT.findall(ch)[-1].startswith("attn_output"):
+                            nxt.append(ch)
+                frontier, depth = nxt, depth + 1
+        return res
+
+
+def cname(c):
+    if c[0] == "head":
+        return f"L{c[1]}H{c[2]}.{c[3]}"
+    if c[0] == "mlp":
+        return f"mlp-{c[1]}"
+    return "lm_head"
+
+
+def parse_cname(s):
+    if s == "lm_head":
+        return ("lm_head",)
+    if s.startswith("mlp"):
+        return ("mlp", int(s[4:]))
+    hd, side = s.split(".")
+    l, h = hd[1:].split("H")
+    return ("head", int(l), int(h), side)
+
+
+def relevant_leaf_paths(res):
+    """Per consumer: relevant paths that are not further split into a relevant child (the finest relevant paths),
+    marked 'distributed' if the path ends in a whole head none of whose children is relevant alone."""
+    out = {}
+    for c, paths in res.items():
+        rel = {p for p, r in paths.items() if r["relevant"]}
+        leaves = []
+        for p in sorted(rel):
+            kids = [q for q in rel if q.startswith(p + "-") and len(PAT.findall(q)) == len(PAT.findall(p)) + 1]
+            if not kids:
+                whole = PAT.findall(p)[-1].startswith("attn_output")
+                leaves.append(dict(path=p, change=paths[p]["change"], distributed=whole))
+        out[c] = leaves
+    return out

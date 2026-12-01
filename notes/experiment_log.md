@@ -587,3 +587,11 @@ uses, in the decompiler's own path naming, so the construction can map each prog
 - V5 comparison with the decompiler's chosen programs: share of its paths that are relevant (precision) and share of
   relevant paths it contains (recall).
 **Models.** 24, 103, 13, 14, 2, 7, 19n, 24pa50, 24pc50. Runtime recorded.
+**E014 case 24 (2026-11-30).** Validation exact: V1 identity 0.0; V2a all-sources = whole-input swap (mismatch 0.0 on 4
+consumers); V2b children = parent (0.0). Unanchored search flagged 7 extra paths into inert heads L1H1-L1H3 (exact:
+L1H2.k ← MLP0 77%, L1H2.v ← MLP0 43%, L1H1.v 42%, L1H1.k 15%, L1H3.v 5%) whose whole-output swaps change ≤ 0.2% →
+anchored search adopted (D14). Anchored result: relevant nodes L0H0, MLP0; paths L0H0.{q,k,v} ← wte (99.9 / 96.9 /
+99.6%), lm_head ← attn_output-0-0-wte (99.96%), **lm_head ← mlp-0 (98.5%)**, mlp-0 ← attn_output-0-0-wte (2.1%).
+Decompiler program: 4/4 paths relevant, but no MLP: the network's answer needs MLP0 and L0H0's direct path jointly
+(swapping either changes ~99%); the program, exact on real inputs, would predict no change for an MLP0 swap. Earlier
+tests (level A, v1, v2) never swapped network MLPs absent from the program, so this G3 gap was invisible.

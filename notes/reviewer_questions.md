@@ -275,3 +275,12 @@ embedding and MLP re-encodings of it), and the program's line names one path tha
 neighbours: program reads the token directly, the network's head ignores that path and reads MLP0's copy). Whether this
 counts as unfaithful depends on the alignment: per-path alignment (what the code literally says) fails; an alignment that
 maps a variable to all copies of the information could pass — to be tested.
+
+## Q30. Why not count every path whose swap changes the answer, including paths into heads that do nothing?
+**Context:** E014 — case 24: swapping MLP0's part of L1H2's key input changes 77% of answers, although swapping L1H2's
+whole output with its value on another real input changes 0.2%.
+**Short answer:** a swap of one input path of a head mixes two inputs inside that head and can produce a head output no
+real input produces (the head normally attends to a fixed place; the mixed key moves its attention). Requiring programs
+to predict this would force them to model the off-manifold behaviour of heads that never matter on real inputs. We
+therefore anchor path relevance on nodes that matter under whole-output swaps (D14) and report the other edges as a
+diagnostic. This is a choice of intervention class, stated as such; the unanchored set is available.

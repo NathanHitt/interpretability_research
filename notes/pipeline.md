@@ -100,3 +100,13 @@ remove it (it leaks a signal the network's head does not carry) or add its backu
 routes). *Why:* E012 — count of 'a': removing the flagged heads raises agreement 99.2→99.99% and worst-swap 93.6→99.98%;
 dedupe: removing the flagged head drops agreement 98.3→11.5%, while adding its backups (L1H0, L1H2) gives full
 consistency (E011). Reviewer question on spurious dependence.
+
+## Path-level relevance
+**D14. Path relevance is anchored on relevant nodes** (`src/ibdecomp/path_relevance.py`, `run(anchored=True)`):
+input paths are tested only for heads / MLPs whose whole-output swap is relevant at δ, plus the unembedding.
+Edges into inert nodes that matter only under input-path swaps are reported as a diagnostic, not required.
+*Why:* E014, case 24 — swapping MLP0's contribution into L1H2's key input changes 77% of answers, while swapping L1H2's
+whole output (a real donor output) changes 0.2%: input-path swaps can push an inert head into states no real input
+produces (the path-patching off-manifold problem; same family as the dormant pathway in E006). Requiring them would
+force programs to model off-manifold behaviour of heads that never matter on real inputs. Consistent with D0
+(structure required at the single-swap level of real values). Reviewer question Q30.
