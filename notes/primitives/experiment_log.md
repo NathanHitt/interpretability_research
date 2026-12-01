@@ -215,3 +215,26 @@ passed through the first MLP. Classes: numbers 1-20, weekdays, months. Also chec
 (L9H1). Template fits (copy / succ / pred / gt / lt / suppress, positive scale) and argmax shares; then the behaviour
 check on counting prompts for the best succ head (mean-ablation; plus a combined ablation of the top heads, since
 single heads showed no effect in P3b).
+**P3c results (2026-11-30)** — `results/P3c_succ_effective.json`. With effective embeddings (W_E + MLP0), the
+successor head appears: **L9H1** (the head reported by Gould et al. 2023).
+
+| class | successor argmax share | succ R² | copy R² | gt R² |
+|---|---|---|---|---|
+| numbers | 1.00 | 0.27 | 0.16 | 0.19 |
+| weekdays | 1.00 | 0.36 | 0.02 | 0.12 |
+| months | 0.91 | 0.30 | 0.07 | 0.17 |
+
+`succ` is its best template in every class. The next-best heads, L6H1 and L8H8, have partial successor structure.
+
+**Behaviour** (2-item counting prompts, e.g. " 3 4" → " 5"):
+- the model gets 81.8%;
+- mean-ablating L9H1 drops it to 51.5% (log-prob of the successor −0.99 → −1.54);
+- ablating the top 3 succ heads gives 48.5%.
+
+**Verdict.** P3b's negative result was a measurement artefact of raw embeddings. `succ` is a real GPT-2 primitive:
+one head implements it, and that head is causally needed.
+
+**Caveats.**
+- The control set (L2H5, L3H3, L8H8) accidentally included L8H8, a top-3 succ head, so it is not a clean control.
+  Its accuracy went up (0.909), so the drop from ablating L9H1 is still specific.
+- R² values are moderate (0.27-0.36), so L9H1 does more than successor alone; the residual must be reported.
