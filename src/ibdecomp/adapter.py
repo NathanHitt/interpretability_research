@@ -150,13 +150,46 @@ class IBDataset(IterableDataset):
             yield self.make(self.case.sample_input(self.rng))
 
 
+class GPT2IndDataset(IterableDataset):
+    """R2: GPT-2 small induction domain. <bos> + s + s, s = n distinct words (n mixed over the periods in the meta);
+    labels only where induction determines the next token (the second copy), padded elsewhere."""
+
+    BCE = False
+
+    def __init__(self, tokenizer, meta, seed=None):
+        self.tokenizer, self.meta = tokenizer, meta
+        self.rng = random.Random(seed)
+        self.K = len(meta["words"])
+
+    def make(self, s):
+        t = self.tokenizer
+        n = len(s)
+        inst = [t.bos_token_id] + list(s) * 2
+        lab = [t.pad_token_id] * (n + 2) + inst[n + 2:]
+        return inst, list(range(len(inst))), lab
+
+    def __iter__(self):
+        while True:
+            n = self.rng.choice(self.meta["periods"])
+            yield self.make(self.rng.sample(range(self.K), n))
+
+
+def gpt2_meta(task="gpt2ind"):
+    return json.load(open(SAVED_MODELS / "gpt2ind-@12l12h64d" / "gpt2_meta.json"))
+
+
 def _get_tok(task, max_test_length):
+    if task == "gpt2ind":
+        return patching_data.customTokenizer(gpt2_meta()["vocab_names"])
     if is_ib_task(task):
         return patching_data.customTokenizer(ib_meta(task)["vocab_names"])
     return _orig_get_tok(task, max_test_length)
 
 
 def _get_ds(task, tokenizer, train_length_range, max_test_length, other_config):
+    if task == "gpt2ind":
+        seed = (other_config or {}).get("seed") if isinstance(other_config, dict) else None
+        return GPT2IndDataset(tokenizer, gpt2_meta(), seed)
     if is_ib_task(task):
         seed = (other_config or {}).get("seed") if isinstance(other_config, dict) else None
         return IBDataset(tokenizer, task, seed)
