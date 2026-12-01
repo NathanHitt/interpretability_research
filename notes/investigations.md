@@ -232,3 +232,23 @@ network under the equivalent edit within a stated margin.
 
 Report per-position and whole-sequence agreement. Edits that make a head read the start token need defined sink
 semantics.
+
+## GOAL — consolidated 2026-12-01 (supersedes the addenda above; Nathan)
+Given a network and a finite domain, produce a readable, self-contained D-RASP program plus an alignment (each line →
+the network paths it stands for) such that the program can stand in for the network under everything one does to
+code:
+1. **Same answers** (≥ 90%, exact figures reported).
+2. **Program-level intervention consistency, in any combination**: interventions on program variables (real-value
+   swaps; any legal value of the line's type; the line's default / average) give the same answers as the
+   corresponding interventions on the aligned network paths. Combinations carry a stated statistical bound (E016-A2,
+   E, C).
+3. **Editable like code**: swapping, deleting or adding lines predicts the equivalently edited network (E016-F/G/H).
+4. **Structurally honest**: complete (all relevant paths, backups included), nothing spurious, path-aware alignment
+   (E012-E014).
+5. **Readable**: context-free lines (D15), named primitives, size reported, self-contained LayerNorm handling (D16).
+
+**Not required, reported as diagnostics:** arbitrary low-level intervention combinations not aligned to program
+variables (only the network itself satisfies these; E016-A on dedupe), values the program cannot express, sub-line
+granularity, out-of-domain inputs.
+**If no compact program satisfies 1-5**, the decompiler returns the smallest one that does, shows backups explicitly,
+and reports its size.
