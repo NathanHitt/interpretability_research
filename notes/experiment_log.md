@@ -749,3 +749,18 @@ Caveats.
 - Tested on the unpruned program (all paths kept). After pruning, "own residual" lacks the pruned parts, so this must be
   re-checked on pruned programs.
 - The count variable j used by the tables must be computed by the program.
+
+## E015e — LayerNorm absorbed into context-free lines: smallest declared inputs (planned 2026-11-30, before running)
+**Principle (D15).** A LayerNorm's scale is folded into the tables of the lines that read it. Those lines declare the
+variables V on which the scale depends. Behaviourally this equals giving the LayerNorm a scale table keyed on V. The
+cost is the extra table size (cells of V).
+**Ladder of declared inputs** (cells): constant (1) < start flag (2) < j mod 4 + start (5) < j (49) < absolute position
+(151) < (j mod 4, position) (≈600) < (j, position) (exact, ≈6,100).
+**Procedure.**
+- Start with every LayerNorm on the exact (j, position) table (self-contained and exact by construction).
+- Then, least important LayerNorm first, lower each one to the smallest rung that keeps exhaustive agreement ≥ 0.90.
+  The others stay at their current rung. All tables are fitted in forward order on the program's own residual.
+- Report each LayerNorm's final V, total cells, and agreement.
+
+Model bce_aaaastar, all strings 1-50 × offsets.
+**Self-containment.** Position is an input; j (count so far) and j mod 4 must be computed by the program, to check if used.
