@@ -222,3 +222,13 @@ statistical guarantees, for multi-swaps specifically.
 k==q-1 → k==q-2, a projection copy → succ) must predict the network under the equivalent edit (the aligned component's
 computation replaced by the new function), within a stated margin. This reduces largely to value interventions on the
 downstream lines (E016-E), plus the cross-position value combinations a new function produces. Tested by E016-F.
+**Goal addendum (2026-12-01, Nathan): full code-editor mode.** Swap, delete and add lines; each edit must predict the
+network under the equivalent edit within a stated margin.
+- Swap: replace a line's primitive ↔ impose the new function on the aligned component (E016-F).
+- Delete: an output line ↔ subtract its path's direct contribution (exact); an intermediate line ↔ set the aligned
+  path to its average value, the line's default (E016-G).
+- Add: compile the new line into an inert head's weights using the program variables' network representations (local
+  D-RASP → weights compilation), then compare (E016-H).
+
+Report per-position and whole-sequence agreement. Edits that make a head read the start token need defined sink
+semantics.
