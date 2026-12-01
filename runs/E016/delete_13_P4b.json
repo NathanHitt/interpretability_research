@@ -1,0 +1,41 @@
+{
+ "model": "13",
+ "program": "P4b/ib13-@2l4h24d3lr00drop/exp022",
+ "unedited": {
+  "per_position": 0.9963,
+  "sequence": 0.968
+ },
+ "delete_output_line": {
+  "mlp-1": {
+   "per_position": 0.9599,
+   "sequence": 0.6773,
+   "network_change": 0.9993
+  }
+ },
+ "delete_intermediate_line": {
+  "attn_output-0-0-wte": {
+   "per_position": 0.9391,
+   "sequence": 0.6027,
+   "network_change": 0.764,
+   "program_change": 0.7903
+  },
+  "attn_output-0-1-wte": {
+   "per_position": 0.9232,
+   "sequence": 0.544,
+   "network_change": 0.9053,
+   "program_change": 0.9147
+  },
+  "mlp-0": {
+   "per_position": 0.4314,
+   "sequence": 0.0033,
+   "network_change": 0.996,
+   "program_change": 0.0
+  },
+  "mlp-1": {
+   "per_position": 1.0,
+   "sequence": 0.9997,
+   "network_change": 1.0,
+   "program_change": 1.0
+  }
+ }
+}

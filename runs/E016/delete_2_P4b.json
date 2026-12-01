@@ -1,0 +1,63 @@
+{
+ "model": "2",
+ "program": "P4b/ib2-@4l4h60d3lr00drop/exp038",
+ "unedited": {
+  "per_position": 1.0,
+  "sequence": 1.0
+ },
+ "delete_output_line": {
+  "attn_output-3-0-mlp-0": {
+   "per_position": 1.0,
+   "sequence": 1.0,
+   "network_change": 0.0
+  },
+  "attn_output-3-0-mlp-1": {
+   "per_position": 0.0385,
+   "sequence": 0.0,
+   "network_change": 0.0513
+  },
+  "attn_output-3-0-mlp-2": {
+   "per_position": 0.954,
+   "sequence": 0.6383,
+   "network_change": 0.3617
+  }
+ },
+ "delete_intermediate_line": {
+  "mlp-0": {
+   "per_position": 0.0455,
+   "sequence": 0.0,
+   "network_change": 0.0,
+   "program_change": 1.0
+  },
+  "mlp-1": {
+   "per_position": 0.0455,
+   "sequence": 0.0,
+   "network_change": 0.0,
+   "program_change": 1.0
+  },
+  "mlp-2": {
+   "per_position": 1.0,
+   "sequence": 1.0,
+   "network_change": 0.0,
+   "program_change": 0.0
+  },
+  "attn_output-3-0-mlp-0": {
+   "per_position": 1.0,
+   "sequence": 1.0,
+   "network_change": 0.0,
+   "program_change": 0.0
+  },
+  "attn_output-3-0-mlp-1": {
+   "per_position": 0.0455,
+   "sequence": 0.0,
+   "network_change": 0.0003,
+   "program_change": 1.0
+  },
+  "attn_output-3-0-mlp-2": {
+   "per_position": 1.0,
+   "sequence": 1.0,
+   "network_change": 0.0,
+   "program_change": 0.0
+  }
+ }
+}

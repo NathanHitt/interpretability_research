@@ -1,0 +1,51 @@
+{
+ "model": "19n",
+ "program": "E002/ib19n-@2l4h36d3lr00drop/exp021",
+ "unedited": {
+  "per_position": 0.9981,
+  "sequence": 0.974
+ },
+ "delete_output_line": {
+  "attn_output-1-1-mlp-0": {
+   "per_position": 0.9987,
+   "sequence": 0.9823,
+   "network_change": 0.0
+  },
+  "mlp-0": {
+   "per_position": 0.9979,
+   "sequence": 0.971,
+   "network_change": 0.0
+  },
+  "mlp-1": {
+   "per_position": 0.9981,
+   "sequence": 0.974,
+   "network_change": 0.0
+  }
+ },
+ "delete_intermediate_line": {
+  "attn_output-0-0-wte": {
+   "per_position": 0.7195,
+   "sequence": 0.008,
+   "network_change": 0.977,
+   "program_change": 1.0
+  },
+  "mlp-0": {
+   "per_position": 1.0,
+   "sequence": 1.0,
+   "network_change": 1.0,
+   "program_change": 1.0
+  },
+  "attn_output-1-1-mlp-0": {
+   "per_position": 0.8756,
+   "sequence": 0.1193,
+   "network_change": 0.0,
+   "program_change": 0.8767
+  },
+  "mlp-1": {
+   "per_position": 0.996,
+   "sequence": 0.945,
+   "network_change": 0.0,
+   "program_change": 0.029
+  }
+ }
+}

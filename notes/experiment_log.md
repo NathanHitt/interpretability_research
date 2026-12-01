@@ -986,3 +986,21 @@ token; network answers changed by the edit.
 
 Same gap as the E016-E value intervention. A path-aware program including MLP0 should fix both. Running 13 / 2 (P4b),
 14, 19n.
+**E016-G results (2026-12-01), all deletion runs** (`runs/E016/delete_*.json`; per-position agreement).
+
+**Output-term deletions.**
+- 24: 1.00. 19n: 0.998-0.999. 14: 0.999 / 1.000 / **0.52** (mlp-1). 13: 0.96.
+- 2 (P4b): 1.00 / **0.04** (attn_output-3-0-mlp-1) / 0.95.
+
+**Intermediate deletions (average value).**
+- 13 aggregates 0.92-0.94; 13 mlp-0 **0.43** (program 0% change vs network 99.6%).
+- 2 mlp-0 / mlp-1 / attn_output-3-0-mlp-1 **0.046** (program 100% change, network 0%: wrong carrier).
+- 19n L1H1 line 0.88 (program 88%, network 0%: hidden backup); 19n L0H0 aggregate 0.72.
+- 14 0.91-0.99. 24 a1 0.33 (missing MLP0 route).
+
+**Pattern.** Every deletion failure falls on a known structural problem (wrong carrier, hidden backup, missing route),
+i.e. the targets of the v1 construction.
+
+**Deletion vs swap.** Verified on 19n: removing MLP0's direct term changes 0% of answers, swapping it changes 81%. The
+term agrees with the other routes, so removing it leaves the answer intact while a swap injects conflicting evidence.
+Deletion is the weaker test under redundancy or agreement between routes; both are kept in the battery.
