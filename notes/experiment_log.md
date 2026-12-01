@@ -1160,3 +1160,24 @@ direct a1 term changes 99.97% of answers; in the program, the MLP0 route compens
 a1 + fitted constants) is not the network's MLP0 once parts are removed. MLP0 likely needs inputs that relevance did
 not flag (e.g. the token directly), which matter only jointly or in unrealisable states (same family as a1 = b).
 ⇒ The S3 repair loop is the core of the method. Case 24 targets: the deletions and a1 = b.
+**V1 S3 repair loop, case 24 (2026-12-01)** — `scripts/repair_v1.py` (restricted-network surrogate; candidates: single
+excluded leaf paths into program consumers, and whole-head bundles). Both runs stopped with no improving candidate.
+
+**Diagnosis of a1 = b** (`scripts/v1_diag_a1b.py`): under a1 = b the network answers "a" at every position (even
+token c). The inert head **L1H2** wakes up and dominates (+21,024 to the answer-vs-b margin); L0H0, MLP0, L1H1, L1H0
+and L1H3 all push toward b.
+
+**Direct bundle checks** (restricted network):
+
+| structure | paths | a1 = b | other notes |
+|---|---|---|---|
+| v1 | 6 | 0.00 | — |
+| + L1H2 bundle | 57 | 0.00 | some tests worse, e.g. delete a1 0.11 |
+| + all L1 heads | 189 | **≥ 0.99** | deletions 0.84-0.99; a1 = BOS 0.50, a1 = PAD 0.86 |
+
+⇒ The wake-up needs all four (inert-on-real-data) L1 heads jointly. Greedy single additions cannot find it, and the
+program grows about 30× for one intervention in a state no real input produces.
+
+**Proposal (for Nathan):** make the value range a setting, analogous to k_max. Required: values the line takes at that
+position on some real input ("realisable in context", ordinary tokens). Reported: all legal values. The remaining
+real-input issue for case 24 is deletions (averages), the same mean-replacement issue as 19n.
