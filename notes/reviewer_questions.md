@@ -329,3 +329,24 @@ Concrete differences:
 Closest prior work: causal abstraction / interchange interventions (Geiger et al.). We apply it to automatically
 decompiled programs rather than hand-written hypotheses. The Huang et al. decompiler provides circuit + naming but
 verifies only outputs.
+
+## Q34. Which interventions are NOT covered, and how might the guarantee fail to be robust?
+**Asked as:** "what are interventions we don't test? in what way may it not be robust?" (Nathan, 2026-11-30).
+**Not covered.**
+1. Multi-swaps: only single swaps are required; combinations are sampled and reported. Joint effects and backups are
+   exactly where programs may fail (E006: L0H3 matters only jointly).
+2. Values no real input produces: zero / mean ablation (partly checked, E010), steering / activation addition, scaling,
+   adversarial activations. Categorical D-RASP variables often cannot represent them.
+3. Finer granularity than lines: neurons, directions, SAE features, and the unexplained remainder of a named primitive
+   (e.g. ~45% of L9H1).
+4. Position-specific patches: we swap a component's output at all positions at once.
+5. Inputs outside the finite domain: other lengths (Result 3), tokens, contexts. Donors come from the domain.
+6. Weight interventions: fine-tuning, pruning, ROME-style edits.
+7. Agreement measure:
+   - final argmax only, so right answers for wrong internal reasons are possible and probabilities are not compared;
+   - 90% tolerance with averages, so failures can cluster on important input classes (aaaastar decision positions);
+   - random rather than adversarial donors.
+
+**Cheap additions:** position-specific swaps; sampled swap pairs with per-pair agreement; intermediate-variable
+agreement (program variable vs the network part it names) under swaps; per-class worst cases.
+**Inherent limits** (state as scope): off-distribution values and sub-line granularity.
