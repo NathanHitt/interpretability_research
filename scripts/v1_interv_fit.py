@@ -55,6 +55,35 @@ def _pre_hook(m, i):
 
 hk.model.lm_head.register_forward_pre_hook(_pre_hook)
 
+# ---- intermediate line weights: MLP l reads exp(w) * (input path); other consumers (unembedding) see the raw path
+FIT_INTER = os.environ.get("FIT_INTER") == "1"
+inter_scale = {(l, src): torch.zeros(()) for l in range(M.L) for src in pcfg[l]["mlp"]}
+_saved_in = {}
+
+
+def _mlp_pre(layer):
+    def f(m, i):
+        if not FIT_INTER:
+            return None
+        for (l_, src), w in inter_scale.items():
+            if l_ == layer and src in hk.activations:
+                _saved_in[src] = hk.activations[src]
+                hk.activations[src] = hk.activations[src] * w.exp()
+        return None
+    return f
+
+
+def _mlp_post(m, i, o):
+    for src, v in _saved_in.items():
+        hk.activations[src] = v
+    _saved_in.clear()
+    return None
+
+
+for l_ in sorted({l for (l, _) in inter_scale}):
+    hk.model.transformer.h[l_].mlp.register_forward_pre_hook(_mlp_pre(l_))
+    hk.model.transformer.h[l_].mlp.register_forward_hook(_mlp_post)       # registered after mlp_hook -> runs after it
+
 
 def prog_logits(tk, patch_heads=None, patch_pre=None):
     ids, pos = P.layout(tk)
@@ -382,12 +411,41 @@ if FIT_MLP:
     mlp_params = list(mlp_mod.parameters())
     mlp_init = [p_.detach().clone() for p_ in mlp_params]
     print("MLP0 refit:", type(mlp_mod).__name__, sum(p_.numel() for p_ in mlp_params), "params", flush=True)
-for p_ in params + mlp_params:
+FIT_ATTN = os.environ.get("FIT_ATTN") == "1"
+attn_params, attn_init = [], []
+if FIT_ATTN:
+    for l_ in sorted({l for l, _ in heads}):
+        at = hk.model.transformer.h[l_].attn; sp, hd = at.split_size, at.head_dim
+        msk = torch.zeros_like(at.c_attn.weight)
+        for (ll, h_) in heads:
+            if ll == l_:
+                msk[:, h_ * hd:(h_ + 1) * hd] = 1; msk[:, sp + h_ * hd: sp + (h_ + 1) * hd] = 1   # Q and K of program heads only
+        at.c_attn.weight.requires_grad_(True)
+        at.c_attn.weight.register_hook(lambda g, m_=msk: g * m_)
+        attn_params.append(at.c_attn.weight); attn_init.append((at.c_attn.weight.detach().clone(), msk))
+if FIT_INTER:
+    params += list(inter_scale.values())
+
+
+def score_tables():
+    """program's token x token attention-score table per program head (q from wte, k from wte), before softmax scaling"""
+    out = {}
+    with torch.no_grad():
+        for (l_, h_) in heads:
+            at = hk.model.transformer.h[l_].attn; sp, hd = at.split_size, at.head_dim
+            E = hk.model.transformer.wte.weight
+            out[(l_, h_)] = (E @ at.c_attn.weight[:, h_ * hd:(h_ + 1) * hd]) @ (E @ at.c_attn.weight[:, sp + h_ * hd: sp + (h_ + 1) * hd]).T
+    return out
+
+
+scores_init = score_tables()
+for p_ in params + mlp_params + attn_params:
     p_.requires_grad_(True)
-opt = torch.optim.Adam([dict(params=params, lr=a.lr)] + ([dict(params=mlp_params, lr=1e-3)] if mlp_params else []))
+opt = torch.optim.Adam([dict(params=params, lr=a.lr)] + ([dict(params=mlp_params, lr=1e-3)] if mlp_params else [])
+                       + ([dict(params=attn_params, lr=float(os.environ.get("ATTN_LR", "3e-3")))] if attn_params else []))
 
 
-def hinge(pl, y, margin=0.5):
+def hinge(pl, y, margin=float(os.environ.get("MARGIN", "0.5"))):
     """multiclass margin loss: every wrong class must trail the network's answer by `margin` (no reward for flattening)"""
     pl = pl.reshape(-1, pl.shape[-1]); y = y.reshape(-1)
     d = pl.gather(1, y[:, None]) - pl
@@ -410,14 +468,22 @@ with torch.enable_grad():
         opt.zero_grad(); loss.backward(); opt.step()
         if step % 50 == 0:
             print("step", step, "loss", round(loss.item(), 4), "scales", {k: round(v.exp().item(), 3) for k, v in log_scale.items()}, flush=True)
-for p_ in params + mlp_params:
+for p_ in params + mlp_params + attn_params:
     p_.requires_grad_(False)
+scores_after = score_tables()
+used_ids = sorted(set(meta["tl_in_to_id"].values())) if isinstance(meta.get("tl_in_to_id"), dict) else list(meta["tl_in_to_id"])
+attn_drift = {f"L{l}H{h}": round(float((scores_after[(l, h)][used_ids][:, used_ids] - scores_init[(l, h)][used_ids][:, used_ids]).norm()
+                                      / scores_init[(l, h)][used_ids][:, used_ids].norm()), 4) for (l, h) in heads} if FIT_ATTN else None
+score_tables_out = {f"L{l}H{h}": dict(before=scores_init[(l, h)][used_ids][:, used_ids].round(decimals=2).tolist(),
+                                      after=scores_after[(l, h)][used_ids][:, used_ids].round(decimals=2).tolist()) for (l, h) in heads} if FIT_ATTN else None
 mlp_drift = round(float(sum((p_ - q_).norm() ** 2 for p_, q_ in zip(mlp_params, mlp_init)) ** 0.5 /
                         sum(q_.norm() ** 2 for q_ in mlp_init) ** 0.5), 4) if mlp_params else None
 after = evaluate()
 print("after:", json.dumps(after), flush=True)
 TAG = os.environ.get("TAG", "")
-res = dict(model=name, steps=a.steps, loss=LOSS, fit_mlp=FIT_MLP, mlp_relative_drift=mlp_drift, scales={k: round(v.exp().item(), 4) for k, v in log_scale.items()} if USE_SCALES else None, train_interventions=[" ".join(map(str, i)) for i in train_ivs],
+res = dict(model=name, steps=a.steps, loss=LOSS, fit_mlp=FIT_MLP, mlp_relative_drift=mlp_drift, fit_attn=FIT_ATTN,
+           attn_score_relative_drift=attn_drift, score_tables=score_tables_out, fit_inter=FIT_INTER,
+           inter_weights={f"{l}<-{src}": round(float(w.exp()), 4) for (l, src), w in inter_scale.items()} if FIT_INTER else None, scales={k: round(v.exp().item(), 4) for k, v in log_scale.items()} if USE_SCALES else None, train_interventions=[" ".join(map(str, i)) for i in train_ivs],
            before=before, after=after, seconds=round(time.perf_counter() - t0, 1))
 outd = ROOT / "runs" / "V1" / name
 json.dump(res, open(outd / f"interv_fit{TAG}.json", "w"), indent=1)

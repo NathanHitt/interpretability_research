@@ -1,0 +1,15 @@
+before: {"clean": 1.0, "swap 0 0": 1.0, "delete_line attn_output-0-0-wte": 0.9845, "delete_line mlp-0": 0.333, "delete_output attn_output-0-0-wte": 0.3328, "delete_output mlp-0": 0.6655, "value attn_output-0-0-wte 0": 0.2234, "value attn_output-0-0-wte 1": 0.0169, "value attn_output-0-0-wte 2": 1.0, "value attn_output-0-0-wte 3": 0.0, "value attn_output-0-0-wte 4": 1.0}
+step 0 loss 3.6604 scales {'attn_output-0-0-wte': 0.97, 'mlp-0': 0.97}
+step 50 loss 1.3446 scales {'attn_output-0-0-wte': 0.29, 'mlp-0': 0.287}
+step 100 loss 0.913 scales {'attn_output-0-0-wte': 0.149, 'mlp-0': 0.145}
+step 150 loss 0.7549 scales {'attn_output-0-0-wte': 0.095, 'mlp-0': 0.1}
+step 200 loss 0.6905 scales {'attn_output-0-0-wte': 0.069, 'mlp-0': 0.086}
+step 250 loss 0.6585 scales {'attn_output-0-0-wte': 0.053, 'mlp-0': 0.076}
+step 300 loss 0.6399 scales {'attn_output-0-0-wte': 0.042, 'mlp-0': 0.067}
+step 350 loss 0.5974 scales {'attn_output-0-0-wte': 0.034, 'mlp-0': 0.059}
+step 400 loss 0.5849 scales {'attn_output-0-0-wte': 0.031, 'mlp-0': 0.052}
+step 450 loss 0.5797 scales {'attn_output-0-0-wte': 0.032, 'mlp-0': 0.047}
+step 500 loss 0.5612 scales {'attn_output-0-0-wte': 0.032, 'mlp-0': 0.043}
+step 550 loss 0.5496 scales {'attn_output-0-0-wte': 0.032, 'mlp-0': 0.039}
+after: {"clean": 1.0, "swap 0 0": 1.0, "delete_line attn_output-0-0-wte": 0.9845, "delete_line mlp-0": 0.3671, "delete_output attn_output-0-0-wte": 0.3328, "delete_output mlp-0": 0.6655, "value attn_output-0-0-wte 0": 0.5101, "value attn_output-0-0-wte 1": 0.8613, "value attn_output-0-0-wte 2": 1.0, "value attn_output-0-0-wte 3": 0.0, "value attn_output-0-0-wte 4": 1.0}
+{"model": "24", "steps": 600, "loss": "hinge", "fit_mlp": false, "mlp_relative_drift": null, "fit_attn": true, "attn_score_relative_drift": {"L0H0": 1.3268}, "score_tables": {"L0H0": {"before": [[229.67999267578125, -6.099999904632568, -449.5, 247.25, -66.3499984741211], [11.539999961853027, 0.009999999776482582, -19.93000030517578, 19.399999618530273, -11.470000267028809], [-297.1700134277344, 5.420000076293945, 900.510009765625, 344.3599853515625, -748.0], [490.8500061035156, -17.040000915527344, -199.8699951171875, 2098.219970703125, -2116.27001953125], [-344.5400085449219, 15.329999923706055, -251.50999450683594, -2277.739990234375, 2499.7900390625]], "after": [[321.2300109863281, -13.829999923706055, -398.1300048828125, 863.0499877929688, -717.5999755859375], [10.369999885559082, -0.10000000149011612, -19.420000076293945, 15.350000381469727, -7.25], [-295.739990234375, 9.520000457763672, 851.260009765625, 242.6699981689453, -624.739990234375], [982.469970703125, -47.83000183105469, -42.400001525878906, 5138.830078125, -5296.5], [-843.0, 44.599998474121094, -387.82000732421875, -5309.0498046875, 5662.52978515625]]}}, "fit_inter": false, "inter_weights": null, "scales": {"attn_output-0-0-wte": 0.032, "mlp-0": 0.0355}, "train_interventions": ["clean", "swap 0 0", "delete_line attn_output-0-0-wte", "delete_line mlp-0", "delete_output attn_output-0-0-wte", "delete_output mlp-0"], "seconds": 293.6}

@@ -1314,3 +1314,41 @@ inputs hit a HiGHS numerical failure. File: `runs/V1/24/interv_fit_lp2.json`.
    other and finds degenerate solutions.
 3. Case 24 status: with fitted output weights, every swap and deletion test passes except "delete line MLP0" (0.83 at
    best). That one is a mean-ablation state, so it falls under the pending "realisable in context" decision.
+
+### V1-IIT step 4: attention scores and intermediate line weights (2026-12-01)
+Same setup as H0 (hinge 0.5, fitted on all realisable tests, certified on held-out inputs, 600 steps). Added:
+- **A:** L0H0's query and key weights (its token × token score table), lr 1e-3, gradients masked to that head.
+- **I:** one weight on a1 as MLP0 reads it.
+- **AI:** both.
+
+Files: `runs/V1/24/interv_fit_{A,I,AI}.{json,out}`; the score tables before and after are in the json.
+
+| run | delete line MLP0 | delete output a1 | delete output MLP0 | loss at 550 | note |
+|---|---|---|---|---|---|
+| H0 | 0.354 | 0.333 | 0.666 | 0.5497 | baseline |
+| A | 0.367 | 0.333 | 0.666 | 0.5496 | score table moved 133%; loss identical |
+| I | 0.333 | 0.333 | 0.666 | 0.5241 | a1 → MLP0 weight 0.21 |
+| AI | 0.333 | 0.333 | 0.666 | 0.5241 | identical to I; scores moved 202% |
+
+Clean and swap stay at 1.00 in all runs.
+
+**Why neither helps.**
+- **Attention is saturated.** L0H0's scores are in the thousands, so softmax is a hard select and its gradient is ~0.
+  - Adam normalises gradient size, so the weights still moved about lr per step: large drift in the score table, no
+    change in which key wins, the same loss to 4 decimals.
+  - Lesson: report *behavioural* drift (has the attention pattern or argmax changed?), not weight drift. Add an L2
+    pull toward the initial weights.
+  - Which key wins is a discrete choice, out of gradient descent's reach.
+  - Softening the attention instead would make the program attend differently from the network on clean inputs.
+- **The intermediate weight was already covered.** The step-3 free-table LP allowed *any* function of a1 for MLP0,
+  which includes "MLP0 of a scaled a1". So I could not beat that LP's 0.83 bound. I should have predicted this before
+  running.
+
+**Status for case 24.** Every trainable lever has been tried or shown unnecessary:
+- output weights and constants: exact LP;
+- MLP function: free-table LP bound;
+- intermediate weights: implied by that bound;
+- attention: saturated, discrete.
+
+The remaining failure, "delete line MLP0" (mean-ablation), is informational: it needs a new path, or the
+"realisable in context" scope decision.
