@@ -1,0 +1,44 @@
+{
+ "model": "bce_tomita7-@2l1h16d3lr01drop",
+ "exp": "exp019",
+ "program_heads": [
+  "L0H0",
+  "L1H0"
+ ],
+ "inputs": 17120,
+ "groups": 100,
+ "clean_agreement_program_frozenLN": 0.9995,
+ "clean_agreement_restricted_net": 1.0,
+ "interventions": {
+  "swap head0H0": {
+   "program_frozenLN": 0.7421,
+   "restricted_network": 0.7422,
+   "network_change": 0.814
+  },
+  "swap head1H0": {
+   "program_frozenLN": 0.5534,
+   "restricted_network": 1.0,
+   "network_change": 0.6245
+  },
+  "swap head0H0+head1H0": {
+   "program_frozenLN": 0.9995,
+   "restricted_network": 1.0,
+   "network_change": 0.9125
+  },
+  "delete head0H0": {
+   "program_frozenLN": 0.4072,
+   "restricted_network": 0.4594,
+   "network_change": 0.4186
+  },
+  "delete head1H0": {
+   "program_frozenLN": 0.2373,
+   "restricted_network": 1.0,
+   "network_change": 0.6101
+  },
+  "delete head0H0+head1H0": {
+   "program_frozenLN": 0.247,
+   "restricted_network": 1.0,
+   "network_change": 0.6869
+  }
+ }
+}

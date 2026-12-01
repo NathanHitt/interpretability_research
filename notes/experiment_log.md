@@ -1045,3 +1045,25 @@ Hypotheses:
   L0H0's output. These agree in consistent states and conflict in mixed ones.
 
 Tests: frozen-network LN on the program side (diagnostic); add the direct embedding paths into L1H0. Good early v1 case.
+**E017 diagnostics (2026-12-01)** — `runs/E017/diag_bce_tomita7.json`. Two diagnostics:
+- (i) the program with the network's real LayerNorm scales under the same intervention (frozen; diagnostic only);
+- (ii) a restricted network whose L1 attention input = L0's attention output + the clean mean of everything else
+  (the program's route into L1H0, with exact weights and LayerNorm).
+
+| intervention | network changed | (i) program, real LN | (ii) restricted network |
+|---|---|---|---|
+| swap L0H0 | 0.81 | 0.742 | **0.742** |
+| swap L1H0 | 0.62 | 0.553 | **1.000** |
+| swap both | 0.91 | 0.9995 | 1.000 |
+| delete L0H0 | 0.42 | 0.407 | 0.459 |
+| delete L1H0 | 0.61 | 0.237 | **1.000** |
+
+**Conclusion.** LayerNorm linearisation is not the cause: real scales change nothing. The cause is missing routes.
+- The L0H0 failures come from routes into L1H0: in the network, L1H0 also reads token / position directly, and the
+  restricted network reproduces the program's failure exactly.
+- The L1H0 failures come from routes into the output: the program's lm_head reads only the L1H0 path, while the
+  network's output also reads the embeddings / L0H0 / MLP routes.
+
+These routes agree with the main route on every real input, so sufficiency pruning drops them; they matter only in mixed
+states. This is the same phenomenon as backups and first occurrence's MLP0 route, now in a conventionally trained model.
+⇒ A path-aware v1 case: those routes should show nonzero swap relevance and be included.
