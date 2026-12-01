@@ -164,3 +164,34 @@ Verdict: useful, keep as a modifier; essential for conditional heads.
 **Side findings.** `suppress` is common: it is the best template for 16-22 of 144 heads per class, consistent with
 copy-suppression and negative heads. Ordinal templates (`gt` / `lt`) fit about 30 heads per class: ordinal structure
 is widespread.
+**P4 results (2026-11-30), 6/7 models** (`results/P4_compare.json`; histogram still post-processing).
+
+**No new primitive was accepted on any model.** Named / numeric interactions and code lines are unchanged:
+- 103: 2 / 1;
+- trend: 1 / 3;
+- count: 2 / 7;
+- dedupe: 1 / 6;
+- reverse: 2 / 3;
+- 24: 3 / 0.
+
+acc_match changes by at most ±0.0015. The new primitives were tried: the logs show offsets, windows, past, mirror and
+pairswap evaluated. Reasons they were rejected:
+1. **Product variables.** Reverse's select is over `token_x_pos` (the Cartesian product built by MLP0, a 330×330
+   matrix). The mirror structure lives on the position factor, and template primitives assume a single simple
+   variable. Needed: factor-wise primitives, e.g. mirror on pos ⊗ uniform on token.
+2. **Bidirectional models need forward offsets.** Trend's ⓑ (L0H1) has each row's maximum at k = q+1 ("next token").
+   The library only has backward offsets (k = q−d). ⓐ (L0H0) is k = q−1, i.e. the existing second_diag.
+3. **Hard templates fail at boundaries.** second_diag for trend's L0H0 gives acc_match 0.806 < threshold 0.958 (96% of
+   before). Only the hard ×1e4 scaling is tried (`only_default_scalars`). Edge rows (first position, BOS) behave
+   differently in the network. Needed: boundary-aware variants (offset with a fallback, like `.or_sink()`), soft scales.
+4. **Counting-task projections** map MLP-table variables (abstract values) to outputs. Numeric `gt` / `lt` / `succ`
+   assume numeric tokens on both sides. Needed: stage-2 fitted ordinal maps.
+
+**Conclusion.** Stage 1 names nothing new on InterpBench; PH5 is not supported as implemented. Concrete fixes:
+- forward offsets;
+- boundary fallbacks and soft scales;
+- factor-wise primitives on product variables;
+- fitted ordinal maps (stage 2).
+
+GPT-2 (P3/P3b) showed `gt` and `or_sink` are real needs. InterpBench shows the library must handle product variables
+and boundaries to be used at all.

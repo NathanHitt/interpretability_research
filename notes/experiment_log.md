@@ -847,3 +847,21 @@ log scale biases the fitted scale.
 regressions and phase keys all fail. The best small option is (j, pos mod 4) at 196 cells and 0.81. The faithful
 context-free self-contained program needs the full (count × position) table in one line (E015e, 0.99). LayerNorm is part
 of the algorithm in this model. A reportable negative result; the open question is what the table encodes.
+**E014 final (2026-11-30), all 9 models** (`runs/E014/summary.json`). "Decompiler relevant" counts the program's paths
+whose single swap matters. Paths reading only the position embedding cannot be tested by swaps: all inputs share
+positions, so these count as untested, not junk (e.g. all 4 non-relevant paths of trend).
+
+| model | decompiler paths relevant | relevant paths missing from the program | backups |
+|---|---|---|---|
+| 24 | 4/4 | MLP0 → output (98.5%), L0H0 → MLP0 | — |
+| 13 trend | 7/11 (4 position-only) | none | — |
+| 14 count | 4/18 | none | inert L1 heads |
+| 19n dedupe | 5/12 | none at single level | L1H0+L1H1 group (49.9% jointly) |
+| 103 swap | 1/6 | — | MLP0+MLP1 pair (99.2% jointly) |
+| 2 reverse | 5/13 | — | likely MLP1/MLP2 (excluded paths 57%, 17%); group check running |
+| 7 histogram | 6/29 | 7 paths through L1H1, L1H3 (reading MLP0) | — |
+| pa (planted) | 5/11 | the planted position route (L0H1 paths) | expected |
+| pc (planted) | 10/10 | 1 (L0H0 → MLP0) | — |
+
+Overall: the decompiler's programs contain many paths with no single-swap effect (often over half), and in 4/9 models
+miss relevant paths. Natural backup groups were found in 2 models; reverse is pending.

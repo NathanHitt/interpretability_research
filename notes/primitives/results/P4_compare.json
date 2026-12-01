@@ -1,0 +1,159 @@
+{
+ "ib103": {
+  "original": {
+   "named": 2,
+   "numeric": 1,
+   "unreplaced": 0,
+   "acc_match_after": 1.0,
+   "code_lines": 4,
+   "used": [
+    "lm_head:diag+uniform_zeros",
+    "lm_head:uniform_zeros"
+   ]
+  },
+  "extended": {
+   "named": 2,
+   "numeric": 1,
+   "unreplaced": 0,
+   "acc_match_after": 1.0,
+   "code_lines": 4,
+   "used": [
+    "lm_head:diag+uniform_zeros",
+    "lm_head:uniform_zeros"
+   ]
+  }
+ },
+ "ib13": {
+  "original": {
+   "named": 1,
+   "numeric": 3,
+   "unreplaced": 0,
+   "acc_match_after": 1.0,
+   "code_lines": 8,
+   "used": [
+    "lm_head:uniform_zeros"
+   ]
+  },
+  "extended": {
+   "named": 1,
+   "numeric": 3,
+   "unreplaced": 0,
+   "acc_match_after": 1.0,
+   "code_lines": 8,
+   "used": [
+    "lm_head:uniform_zeros"
+   ]
+  }
+ },
+ "ib14": {
+  "original": {
+   "named": 2,
+   "numeric": 7,
+   "unreplaced": 0,
+   "acc_match_after": 0.9915,
+   "code_lines": 14,
+   "used": [
+    "L0H0:uniform_zeros+to_bos",
+    "L1H3:uniform_zeros+gradually_bigger"
+   ]
+  },
+  "extended": {
+   "named": 2,
+   "numeric": 7,
+   "unreplaced": 0,
+   "acc_match_after": 0.9926,
+   "code_lines": 14,
+   "used": [
+    "L0H0:uniform_zeros+to_bos",
+    "L1H3:uniform_zeros+gradually_bigger"
+   ]
+  }
+ },
+ "ib19n": {
+  "original": {
+   "named": 1,
+   "numeric": 6,
+   "unreplaced": 0,
+   "acc_match_after": 0.9733,
+   "code_lines": 10,
+   "used": [
+    "lm_head:uniform_zeros"
+   ]
+  },
+  "extended": {
+   "named": 1,
+   "numeric": 6,
+   "unreplaced": 0,
+   "acc_match_after": 0.9734,
+   "code_lines": 10,
+   "used": [
+    "lm_head:uniform_zeros"
+   ]
+  }
+ },
+ "ib2": {
+  "original": {
+   "named": 2,
+   "numeric": 3,
+   "unreplaced": 0,
+   "acc_match_after": 0.9902,
+   "code_lines": 7,
+   "used": [
+    "lm_head:uniform_zeros",
+    "lm_head:uniform_zeros"
+   ]
+  },
+  "extended": {
+   "named": 2,
+   "numeric": 3,
+   "unreplaced": 0,
+   "acc_match_after": 0.9888,
+   "code_lines": 7,
+   "used": [
+    "lm_head:uniform_zeros",
+    "lm_head:uniform_zeros"
+   ]
+  }
+ },
+ "ib24": {
+  "original": {
+   "named": 3,
+   "numeric": 0,
+   "unreplaced": 0,
+   "acc_match_after": 1.0,
+   "code_lines": 4,
+   "used": [
+    "L0H0:diag+uniform_zeros",
+    "lm_head:diag+uniform_zeros",
+    "lm_head:uniform_zeros"
+   ]
+  },
+  "extended": {
+   "named": 3,
+   "numeric": 0,
+   "unreplaced": 0,
+   "acc_match_after": 1.0,
+   "code_lines": 4,
+   "used": [
+    "L0H0:diag+uniform_zeros",
+    "lm_head:diag+uniform_zeros",
+    "lm_head:uniform_zeros"
+   ]
+  }
+ },
+ "ib7": {
+  "original": {
+   "named": 3,
+   "numeric": 15,
+   "unreplaced": 0,
+   "acc_match_after": 0.875,
+   "code_lines": 24,
+   "used": [
+    "L0H2:uniform_zeros",
+    "L0H3:to_sep+to_bos",
+    "L0H3:to_sep"
+   ]
+  },
+  "extended": null
+ }
+}
