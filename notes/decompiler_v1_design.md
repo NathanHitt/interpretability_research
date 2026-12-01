@@ -86,7 +86,12 @@ All on the full domain where enumerable, else sampled with bounds; tolerance 0.9
 | 14 count | leak heads L0H3, L1H3 (18 paths, 4 relevant) | ≈ 4-6 paths, no leak; G1 ≥ 0.99 |
 | 19n dedupe | backups dropped; collapses under combinations | include the backup group; pass program-level combinations (A2) |
 
-Then 13, 7, 103, 2, pa, pc; then the paper's models (incl. Tomita 7, (abab)*); then R4 / R5 (real models).
+**Order (revised 2026-12-01).** InterpBench is favourable: SIIT trains non-circuit components to carry no
+information, there is no LayerNorm, and the domains are tiny. So right after the three targets above, test early on
+conventionally trained models: the paper's Tomita 7 and (abab)* (LayerNorm, no SIIT), and one real-model case, R4
+(attn-only-2l) or R5 (circuit-seeded GPT-2 induction). Only then the remaining InterpBench models (13, 7, 103, 2, pa,
+pc). Expected to transfer: the failure modes, the tests and the construction principle. Not expected to transfer as
+well: compact sizes, the share of nameable lines, and how often program-level robustness holds at small size.
 Comparison with the original decompiler on every battery item and on size.
 
 ## 6. Code layout
