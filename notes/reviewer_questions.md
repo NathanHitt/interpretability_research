@@ -294,3 +294,20 @@ each line is a fixed function of its declared inputs. A non-linearisable LayerNo
 lines that read it, which declare the variables the scale depends on. This is always possible in D-RASP because variables
 are categorical. The price is table size rather than context dependence; whether the tables stay small is empirical
 (E015e). Alternative: decompile an LN-free fine-tuned copy and measure the extra gap.
+
+## Q32. Why does it matter that the program responds to interventions like the network, if it already gives the same answers?
+**Asked as:** "why is it useful to have a model which responds the same way to interventions?" (Nathan, 2026-11-30).
+**Short answer:**
+1. **Identical outputs do not identify the mechanism.** A lookup table, or any of many algorithms, matches outputs;
+   interventions separate them. Planted pa matches 100% of outputs while omitting a used route.
+2. **Uses of explanations are interventional.** Editing, steering, debugging and safety fixes act on internal parts.
+   A program that hides a backup (Hydra effect; dedupe, swap neighbours) or names the wrong carrier (Result 6) leads to
+   edits that fail or target the wrong part.
+3. **Swaps probe internal states no single input produces.** Agreement there is evidence that the program captures the
+   mechanism, not a memorised table, which supports predictions off the training distribution (cf. P3: the composed
+   induction primitive held across periods, a fixed offset did not).
+4. **It makes the program a trustworthy stand-in** (the interpretable-twin motivation): experiments on the readable
+   program transfer to the network.
+
+**Limits.** The guarantee is relative to the intervention class (single swaps of real values, within tolerance) and to
+the chosen decomposition (Result 3).
