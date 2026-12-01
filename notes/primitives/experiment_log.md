@@ -134,3 +134,33 @@ mean-ablating the head reduce the model's successor prediction?
 Fit templates gt / lt / copy / succ (row-centred R²). Plus the probability mass on tokens > YY versus < YY.
 **Readout.** For each new primitive: does it describe a GPT-2 component better than the existing primitives (copy /
 constant)? If yes → evidence for the library; if no → drop or revise.
+**P3b results (2026-11-30)** — `results/P3b_new_primitives.json` (rerun after two fixes: n = 3 has only 720
+sequences; template fits now require a positive scale, since row-centred `lt` with a negative scale imitates `gt`).
+
+**Test 1, `.or_sink(w)`.** Agreement for n = 3/4/5, plain → with the fitted sink share:
+- Single heads gain modestly: L5H5 0.975 / 0.985 / 0.976 → 0.981 / 0.987 / 0.976; L7H10 → 0.976 / 0.992 / 0.988
+  (best w = 0.3: 0.986 / 0.990 / 0.987).
+- The conditional head gains the most: **L5H1 0.964 / 0.953 / 0.931 → 0.986 / 0.983 / 0.976 at w = 0.6**.
+- All four induction heads together: 0.938 / 0.931 / 0.912 → **0.956 / 0.961 / 0.959**.
+
+Verdict: useful, keep as a modifier; essential for conditional heads.
+
+**Test 2b, `gt` (greater-than, 97 start years).**
+- 92.5% of the probability goes to later years versus 2.5% to earlier ones.
+- Row-centred R², template → full model / MLPs 8-11 direct: `gt` 0.54 / 0.67; copy 0.01 / 0.00; succ 0.03 / 0.01;
+  lt 0 / 0.
+- Verdict: **strong support** — the existing library cannot describe this computation; `gt` explains two thirds of
+  what the late MLPs write.
+
+**Test 2a, `succ`.**
+- Across all 144 heads, successor is the best template for at most 2-3 heads per class. Copy is best for 60-70 heads;
+  gt or lt for about 30 each; suppress for 16-22.
+- The top succ-ranked heads (L11H10, L11H3, L7H5, L5H10) are really copiers (copy argmax 0.65-1.0, succ R² ≤ 0.06).
+- Knocking out any single one leaves counting prompts unchanged (accuracy 1.0, successor log-prob −0.21 → −0.20 / −0.22).
+- Verdict: **not supported here**, with a caveat. Gould et al. (2023) find successor heads using "effective embeddings"
+  (token embeddings passed through MLP0). Raw embeddings (used here) may hide the successor structure, so this may be a
+  measurement artefact. Re-test with effective embeddings before dropping `succ`.
+
+**Side findings.** `suppress` is common: it is the best template for 16-22 of 144 heads per class, consistent with
+copy-suppression and negative heads. Ordinal templates (`gt` / `lt`) fit about 30 heads per class: ordinal structure
+is widespread.
