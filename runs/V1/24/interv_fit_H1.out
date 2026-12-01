@@ -1,0 +1,16 @@
+before: {"clean": 1.0, "swap 0 0": 1.0, "delete_line attn_output-0-0-wte": 0.9845, "delete_line mlp-0": 0.333, "delete_output attn_output-0-0-wte": 0.3328, "delete_output mlp-0": 0.6655, "value attn_output-0-0-wte 0": 0.2234, "value attn_output-0-0-wte 1": 0.0169, "value attn_output-0-0-wte 2": 1.0, "value attn_output-0-0-wte 3": 0.0, "value attn_output-0-0-wte 4": 1.0}
+MLP0 refit: GPT2MLP 11704 params
+step 0 loss 3.6604 scales {'attn_output-0-0-wte': 0.97, 'mlp-0': 0.97}
+step 50 loss 0.5885 scales {'attn_output-0-0-wte': 0.428, 'mlp-0': 0.44}
+step 100 loss 0.579 scales {'attn_output-0-0-wte': 0.264, 'mlp-0': 0.214}
+step 150 loss 0.3777 scales {'attn_output-0-0-wte': 0.169, 'mlp-0': 0.152}
+step 200 loss 0.3423 scales {'attn_output-0-0-wte': 0.136, 'mlp-0': 0.111}
+step 250 loss 0.3285 scales {'attn_output-0-0-wte': 0.109, 'mlp-0': 0.089}
+step 300 loss 0.3053 scales {'attn_output-0-0-wte': 0.091, 'mlp-0': 0.071}
+step 350 loss 0.2768 scales {'attn_output-0-0-wte': 0.079, 'mlp-0': 0.058}
+step 400 loss 0.2802 scales {'attn_output-0-0-wte': 0.078, 'mlp-0': 0.049}
+step 450 loss 0.2774 scales {'attn_output-0-0-wte': 0.079, 'mlp-0': 0.04}
+step 500 loss 0.2633 scales {'attn_output-0-0-wte': 0.078, 'mlp-0': 0.035}
+step 550 loss 0.2773 scales {'attn_output-0-0-wte': 0.078, 'mlp-0': 0.03}
+after: {"clean": 1.0, "swap 0 0": 1.0, "delete_line attn_output-0-0-wte": 0.9845, "delete_line mlp-0": 0.4828, "delete_output attn_output-0-0-wte": 1.0, "delete_output mlp-0": 0.3333, "value attn_output-0-0-wte 0": 0.5101, "value attn_output-0-0-wte 1": 0.8613, "value attn_output-0-0-wte 2": 1.0, "value attn_output-0-0-wte 3": 0.0, "value attn_output-0-0-wte 4": 1.0}
+{"model": "24", "steps": 600, "loss": "hinge", "fit_mlp": true, "mlp_relative_drift": 0.399, "scales": {"attn_output-0-0-wte": 0.0782, "mlp-0": 0.0252}, "train_interventions": ["clean", "swap 0 0", "delete_line attn_output-0-0-wte", "delete_line mlp-0", "delete_output attn_output-0-0-wte", "delete_output mlp-0"], "seconds": 262.3}

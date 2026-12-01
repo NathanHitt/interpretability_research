@@ -355,3 +355,19 @@ agreement (program variable vs the network part it names) under swaps; per-class
     in one-hot values: E016-E value interventions, stronger than swaps.
 (ii) Activations the program cannot express (steering, random, scaled) are out of scope by decision; stated as the
      limit of the guarantee.
+
+## Q35. When fitting the program's parameters under interventions, do we need a held-out test set? The goal is not to generalise, but to fit this specific model.
+(Asked 2026-12-01, during V1-IIT.)
+Mostly no.
+- The program is fitted to one network against a fixed list of tests: single swaps, deletions, combinations up to
+  k_max. If the certificate claims exactly that list, fitting on it and checking it is like a compiler meeting its
+  spec, not learning a function that must generalise.
+
+Two places where held-out data still matters:
+1. **Statistical bounds.** Clopper-Pearson bounds are valid only on samples independent of the fit. Fit on some
+   inputs and donors, certify on fresh ones. Cheap.
+2. **Interventions that cannot be listed in advance.** "Editable like code" includes functions a user writes later.
+   A family kept out of the fit (e.g. function swaps or k = 2 combinations) is the only evidence the program captures
+   the mechanism rather than the test list. It is a sanity check, not part of the certificate.
+
+Overfitting risk grows with free parameters: negligible for per-line scales; real for a refitted MLP table.

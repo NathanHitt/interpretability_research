@@ -1276,3 +1276,41 @@ summed hinge slack (margin 0.1) with HiGHS, 300 inputs. File: `runs/V1/24/interv
 **For the decompiler.** Fit the output combination (per-term weights plus output constant) with this exact LP over the
 realisable intervention suite, not with SGD. It is cheap and exact for this layer. The weights print as one number
 per line.
+
+### V1-IIT step 3: refitting MLP0 (2026-12-01)
+Following Q35: fit on every swap and deletion test; certify on 3000 inputs never used for fitting (`FIT_IDX` /
+`EVAL_IDX`). Value settings are reported only.
+
+**Gradient descent.** Adam, multiclass hinge loss (margin 0.5), 600 steps, each test weighted equally.
+
+| run | trainable | delete output a1 | delete output MLP0 | delete line MLP0 | note |
+|---|---|---|---|---|---|
+| H0 | scales, constants, q bias | 0.33 | 0.67 | 0.35 | |
+| H1 | + MLP0's weights (11.7k) | 1.00 | 0.33 | 0.48 | weights moved 40% |
+
+Clean and swap stay at 1.00 in both. Gradient descent does not reach what the exact solve found for H0's parameter
+family; with MLP0 trainable, one test is traded for another. Files: `runs/V1/24/interv_fit_H{0,1}.{json,out}`.
+
+**Exact check (LP=1 LP2=1).** a1 takes only **12 distinct values**, and MLP0 reads only a1. So MLP0 can be any table
+from a1 values to output-logit vectors, plus one free entry per position for the off-grid input "mean a1". All tests are
+then linear in (scale, constant, table) → LP. 150 inputs, in-sample, all six realisable tests fitted together; 300
+inputs hit a HiGHS numerical failure. File: `runs/V1/24/interv_fit_lp2.json`.
+- Best free table: clean 1.00, swap 1.00, delete line a1 0.98, delete output a1 1.00, delete output MLP0 1.00,
+  **delete line MLP0 0.83**.
+- **No MLP0 function reaches the tolerance on deleting the MLP0 line.**
+- Ceiling: under that deletion the program's answer can depend on the input only through (a1 value, position). The
+  network's answer is not determined by them: the majority answer within each (a1, position) group agrees only
+  **0.895** of the time. Adding the current token raises this to 0.91; the previous token to 0.905.
+- So when MLP0 is mean-ablated, the network reads information that no line of this program carries (some of it
+  token-level). That is a missing path, not a wrong function.
+- Note: mean-ablating MLP0 is itself a state no real input produces: an average output.
+
+**Conclusions for the decompiler.**
+1. Refitting a line's function cannot repair a test whose answer depends on information outside the program's lines.
+   The LP / ceiling check tells the two cases apart cheaply:
+   - ceiling < tolerance → structure is missing (S3 repair, or report);
+   - ceiling ≥ tolerance but fit < tolerance → refit functions (S5).
+2. When everything downstream of the refitted line is linear, use exact LPs, not SGD. SGD trades tests against each
+   other and finds degenerate solutions.
+3. Case 24 status: with fitted output weights, every swap and deletion test passes except "delete line MLP0" (0.83 at
+   best). That one is a mean-ablation state, so it falls under the pending "realisable in context" decision.

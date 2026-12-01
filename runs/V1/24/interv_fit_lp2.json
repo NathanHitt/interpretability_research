@@ -1,0 +1,15 @@
+{
+ "cells": 12,
+ "s_a": 0.0157,
+ "agreement": {
+  "clean": 1.0,
+  "swap 0 0": 1.0,
+  "delete_line attn_output-0-0-wte": 0.9844,
+  "delete_line mlp-0": 0.8289,
+  "delete_output attn_output-0-0-wte": 1.0,
+  "delete_output mlp-0": 1.0
+ },
+ "ceiling_delete_line_mlp0_given_a1_pos": 0.8948,
+ "ceiling_given_a1_pos_token": 0.9119,
+ "ceiling_given_a1_pos_prev_token": 0.9052
+}

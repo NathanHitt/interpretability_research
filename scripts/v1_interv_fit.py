@@ -182,9 +182,14 @@ def run_iv(tk, iv, perm):
         return prog_logits(tk, patch_heads=[(l, h, {v: pvec.detach()})]), net_logits(tk, iv=("value", v), value_vec=nvec)[0]
 
 
+EVAL_IDX = torch.randperm(N, generator=torch.Generator().manual_seed(42))[:3000]
+_mask = torch.ones(N, dtype=torch.bool); _mask[EVAL_IDX] = False
+FIT_IDX = torch.arange(N)[_mask]                     # fitting never sees the certification inputs
+
+
 @torch.no_grad()
 def evaluate(n_eval=3000):
-    idx = torch.randperm(N, generator=torch.Generator().manual_seed(42))[:n_eval]
+    idx = EVAL_IDX[:n_eval]
     tk = toks[idx]; perm = torch.randperm(len(idx), generator=torch.Generator().manual_seed(43))
     out = {}
     for iv in interventions(train=False):
@@ -263,6 +268,99 @@ if os.environ.get("LP"):
         lg = x[0] * La + x[1] * Lm + L0 + x[2:5][None]
         return round(float((lg.argmax(-1) == y).mean()), 4)
 
+    if os.environ.get("LP2"):
+        # MLP0 as a FREE TABLE: MLP0 reads only a1, so its output (in logit space) is T[cell(a1)], one 3-vector per distinct
+        # a1 value, plus one per position for the off-grid input "mean a1" (delete line a1). Everything is linear in
+        # (s_a, dc, T) -> exact LP: does ANY MLP0 function + scale + constant satisfy all realisable tests?
+        with torch.no_grad():
+            a1 = prog_record(tk)[ta]; a1d = a1[perm]
+        B, T_ = a1.shape[:2]
+        key = lambda v: tuple((v * 1e3).round().int().tolist())
+        cells = {}
+        cid = lambda v: cells.setdefault(key(v), len(cells))
+        n_ans = tk.shape[1] - 1                            # program answer positions = layout positions 1..n_ans
+        c_clean = torch.tensor([[cid(a1[i, p]) for p in range(1, n_ans + 1)] for i in range(B)])
+        c_donor = torch.tensor([[cid(a1d[i, p]) for p in range(1, n_ans + 1)] for i in range(B)])
+        nU = len(cells)
+        print("distinct a1 values (cells):", nU, flush=True)
+        n_pos = n_ans
+        mean_cell = lambda p: nU + p                       # "MLP0(mean a1)" at answer position p
+        nT = nU + n_pos
+        freq = torch.zeros(n_pos, nU)
+        for p in range(n_pos):
+            freq[p] = torch.bincount(c_clean[:, p], minlength=nU).float() / B
+
+        def mlp_coeffs(t):
+            """per (input, answer position): dict {table cell: weight} of MLP0's contribution under test t"""
+            out = []
+            for i in range(B):
+                for p in range(n_pos):
+                    if t in ("clean", "delete_output " + ta):
+                        out.append({int(c_clean[i, p]): 1.0})
+                    elif t.startswith("swap"):
+                        out.append({int(c_donor[i, p]): 1.0})
+                    elif t == "delete_line " + ta:
+                        out.append({mean_cell(p): 1.0})
+                    elif t == "delete_line " + tm:
+                        out.append({u: float(w) for u, w in enumerate(freq[p]) if w > 0})
+                    elif t == "delete_output " + tm:
+                        out.append({})
+            return out
+
+        realis = [t for t in data if not t.startswith("value")]
+        # La/L0 per test reshape to (B*n_pos, 3) in (input, position) order, matching mlp_coeffs
+        def solve2(tests, margin=0.1):
+            rows, cols, vals, b = [], [], [], []
+            r = 0; base = 4 + 3 * nT                       # vars: s_a, dc(3), T(nT x 3), slacks
+            for t in tests:
+                La, _, L0, y = data[t]; co = mlp_coeffs(t)
+                for i in range(len(y)):
+                    for j in range(3):
+                        if j == y[i]:
+                            continue
+                        ent = [(0, -(La[i, y[i]] - La[i, j])), (1 + y[i], -1.0), (1 + j, 1.0), (base + r, -1.0)]
+                        for u, w in co[i].items():
+                            ent += [(4 + 3 * u + y[i], -w), (4 + 3 * u + j, w)]
+                        for cc, v in ent:
+                            rows.append(r); cols.append(cc); vals.append(v)
+                        b.append((L0[i, y[i]] - L0[i, j]) - margin); r += 1
+            A = coo_matrix((vals, (rows, cols)), shape=(r, base + r))
+            cost = np.r_[np.zeros(base), np.ones(r)]
+            bounds = [(0, None)] + [(None, None)] * (3 + 3 * nT) + [(0, None)] * r
+            sol = linprog(cost, A_ub=A, b_ub=np.array(b), bounds=bounds, method="highs")
+            if sol.x is None:
+                print("LP2 status", sol.status, sol.message, "rows", r, flush=True)
+            return sol.x[:base]
+
+        def agree2(x, t):
+            La, _, L0, y = data[t]; co = mlp_coeffs(t); Tb = x[4:].reshape(nT, 3)
+            M = np.stack([sum((w * Tb[u] for u, w in c_.items()), np.zeros(3)) for c_ in co])
+            lg = x[0] * La + M + L0 + x[1:4][None]
+            return round(float((lg.argmax(-1) == y).mean()), 4)
+
+        x = solve2(realis)
+        out2 = dict(cells=nU, s_a=round(float(x[0]), 4), agreement={t: agree2(x, t) for t in realis})
+        print("MLP0 free table, fit on all realisable tests:", json.dumps(out2), flush=True)
+        # ceiling: under "delete line MLP0" the program's answer can depend on the input only through (a1 cell, position).
+        # Best possible agreement = majority network answer within each (a1 cell, position) group.
+        y = data["delete_line " + tm][3].reshape(B, n_pos)
+        grp = defaultdict(list)
+        for i in range(B):
+            for p in range(n_pos):
+                grp[(int(c_clean[i, p]), p)].append(int(y[i, p]))
+        best = sum(max(np.bincount(v)) for v in grp.values()) / (B * n_pos)
+        out2["ceiling_delete_line_mlp0_given_a1_pos"] = round(float(best), 4)
+        # what else would determine it? add the current token / the token one step back
+        for extra in ("token", "prev token"):
+            g2 = defaultdict(list)
+            for i in range(B):
+                for p in range(n_pos):
+                    e = int(tk[i, p]) if extra == "token" else (int(tk[i, p - 1]) if p > 0 else -1)
+                    g2[(int(c_clean[i, p]), p, e)].append(int(y[i, p]))
+            out2[f"ceiling_given_a1_pos_{extra.replace(' ', '_')}"] = round(float(sum(max(np.bincount(v)) for v in g2.values()) / (B * n_pos)), 4)
+        print("ceilings:", json.dumps({k: v for k, v in out2.items() if k.startswith("ceiling")}), flush=True)
+        json.dump(out2, open(ROOT / "runs" / "V1" / name / "interv_fit_lp2.json", "w"), indent=1)
+        sys.exit(0)
     allt = list(data)
     traint = [" ".join(map(str, i)) for i in interventions(train=True)]
     out = {}
@@ -276,29 +374,50 @@ if os.environ.get("LP"):
 before = evaluate()
 print("before:", json.dumps(before), flush=True)
 params = [oa.output_vertex_oa, oa.q_bias_term] + ([log_scale[k] for k in outputs] if USE_SCALES else [])
-for p_ in params:
+FIT_MLP = os.environ.get("FIT_MLP") == "1"
+LOSS = os.environ.get("LOSS", "ce")
+mlp_params = []
+if FIT_MLP:
+    mlp_mod = oa.MLPs if hasattr(oa, "MLPs") else hk.model.transformer.h[0].mlp
+    mlp_params = list(mlp_mod.parameters())
+    mlp_init = [p_.detach().clone() for p_ in mlp_params]
+    print("MLP0 refit:", type(mlp_mod).__name__, sum(p_.numel() for p_ in mlp_params), "params", flush=True)
+for p_ in params + mlp_params:
     p_.requires_grad_(True)
-opt = torch.optim.Adam(params, lr=a.lr)
+opt = torch.optim.Adam([dict(params=params, lr=a.lr)] + ([dict(params=mlp_params, lr=1e-3)] if mlp_params else []))
+
+
+def hinge(pl, y, margin=0.5):
+    """multiclass margin loss: every wrong class must trail the network's answer by `margin` (no reward for flattening)"""
+    pl = pl.reshape(-1, pl.shape[-1]); y = y.reshape(-1)
+    d = pl.gather(1, y[:, None]) - pl
+    d = d.scatter(1, y[:, None], float("inf"))
+    return F.relu(margin - d).sum(1).mean()
 g = torch.Generator().manual_seed(0)
 train_ivs = interventions(train=True)
 with torch.enable_grad():
     for step in range(a.steps):
-        idx = torch.randint(0, N, (a.batch,), generator=g); tk = toks[idx]
+        idx = FIT_IDX[torch.randint(0, len(FIT_IDX), (a.batch,), generator=g)]; tk = toks[idx]
         perm = torch.randperm(a.batch, generator=g)
         loss = 0.0
         for iv in train_ivs:
             pl, nl = run_iv(tk, iv, perm)
             # cross-entropy against the network's answers, each test weighted equally
-            loss = loss + F.cross_entropy(pl.reshape(-1, pl.shape[-1]), nl.argmax(-1).reshape(-1)) / len(train_ivs)
+            if LOSS == "hinge":
+                loss = loss + hinge(pl, nl.argmax(-1)) / len(train_ivs)
+            else:  # cross-entropy against the network's answers, each test weighted equally
+                loss = loss + F.cross_entropy(pl.reshape(-1, pl.shape[-1]), nl.argmax(-1).reshape(-1)) / len(train_ivs)
         opt.zero_grad(); loss.backward(); opt.step()
         if step % 50 == 0:
             print("step", step, "loss", round(loss.item(), 4), "scales", {k: round(v.exp().item(), 3) for k, v in log_scale.items()}, flush=True)
-for p_ in params:
+for p_ in params + mlp_params:
     p_.requires_grad_(False)
+mlp_drift = round(float(sum((p_ - q_).norm() ** 2 for p_, q_ in zip(mlp_params, mlp_init)) ** 0.5 /
+                        sum(q_.norm() ** 2 for q_ in mlp_init) ** 0.5), 4) if mlp_params else None
 after = evaluate()
 print("after:", json.dumps(after), flush=True)
 TAG = os.environ.get("TAG", "")
-res = dict(model=name, steps=a.steps, scales={k: round(v.exp().item(), 4) for k, v in log_scale.items()} if USE_SCALES else None, train_interventions=[" ".join(map(str, i)) for i in train_ivs],
+res = dict(model=name, steps=a.steps, loss=LOSS, fit_mlp=FIT_MLP, mlp_relative_drift=mlp_drift, scales={k: round(v.exp().item(), 4) for k, v in log_scale.items()} if USE_SCALES else None, train_interventions=[" ".join(map(str, i)) for i in train_ivs],
            before=before, after=after, seconds=round(time.perf_counter() - t0, 1))
 outd = ROOT / "runs" / "V1" / name
 json.dump(res, open(outd / f"interv_fit{TAG}.json", "w"), indent=1)
