@@ -949,3 +949,33 @@ Edits:
 - 13: L0H1 k==q+1 → k==q+2 / k==q-1 / k==q; L0H0 numeric ⓐ → k==q-1 (also tests naming ⓐ).
 
 Output-line edits (e.g. copy → succ) are to follow.
+**E016-F results (2026-12-01)** — `runs/E016/function_swap.json`; 3,000 inputs per model. Columns: whole-sequence
+agreement; per-position agreement; per-position excluding answer positions where the edited head points at the start
+token; network answers changed by the edit.
+
+| model: edit | sequence | per position | per position, excl. BOS target | network changed |
+|---|---|---|---|---|
+| trend: next → next-but-one | 0.909 | 0.989 | 0.997 | 0.96 |
+| trend: next → previous | 0.972 | 0.997 | 1.000 | 0.99 |
+| trend: next → self | 0.994 | 0.999 | 0.999 | 0.99 |
+| trend: numeric ⓐ → previous (hard / soft ×10) | 0.85 / 0.87 | 0.983 / 0.986 | 0.995 / 0.998 | 0.24 |
+| reverse: mirror 10 → 9 | 0.000 | 0.832 | 0.936 | 1.00 |
+| reverse: mirror 10 → 11 | 0.163 | 0.864 | 0.939 | 1.00 |
+| reverse: mirror → previous position | 0.000 | 0.820 | 0.923 | 1.00 |
+| reverse: mirror → self | 0.834 | 0.980 | 0.980 | 1.00 |
+| first occurrence: k==q → k!=q | 0.245 | 0.769 | n/a* | 1.00 |
+
+\* The BOS-target detector uses argmax and fails for uniform patterns.
+
+**Conclusion.**
+- Trend is editable like code: edits that change 96-99% of answers are predicted at 99.5-100% per position.
+- Reverse is editable at most positions (92-98%). Failures concentrate where the edit makes the head read the start
+  token: there is no token there, and program and network then output different arbitrary tokens (the sink / BOS
+  semantics are undefined in the program). The whole-sequence metric (0%) mostly reflects that one position.
+- First occurrence is less editable (77% per position), consistent with the value-intervention gap (E016-E: the network
+  does not just copy the head's value).
+- Naming trend's ⓐ "previous" is faithful per position (99.5%) but loses 13-15% of whole sequences.
+
+**Implications.**
+- Define what reading the start token means: an explicit sink / default value, cf. `.or_sink()`.
+- Report per-position agreement alongside whole-sequence agreement.
