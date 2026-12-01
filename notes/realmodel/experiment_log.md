@@ -59,3 +59,24 @@ Options:
 - MPS (C1b found it slower for small models; GPT-2 is far larger, so retest);
 - restrict the edge set to the R1 circuit's relevant heads and paths first (path-relevance anchoring, E014);
 - fewer, larger batches.
+
+## R3 — Which small real models have induction / copy heads? (2026-11-30)
+`scripts/induction_scan.py`. <bos> + r + r with r = 25 tokens; 64 sequences; heads scored by attention to the token
+after the earlier occurrence (induction), to q−1 (previous token), and by OV copy argmax. Results in
+`results/induction_scan.json` and `results/induction_scan_simple.json`. (A first version scored the wrong diagonal,
+i.e. BOS attention; fixed.)
+
+| model | test | loss 1st → 2nd copy | best induction | best prev-token | best copy |
+|---|---|---|---|---|---|
+| attn-only-2l | random tokens | 14.0 → 2.2 | L1H6 0.67 | L0H3 0.52 | L1H6 1.00 |
+| attn-only-2l | simple words | 8.8 → 1.9 | L1H6 0.46 | L0H3 0.50 | L1H6 0.99 |
+| TinyStories-2Layers-33M | simple words | 11.1 → 6.5 | L1H2 0.34 | L0H13 0.67 | L1H15 0.32 |
+| TinyStories-1M | random tokens | 16.5 → 15.6 | ≈ 0.03 (none) | L2H8 0.22 | ≈ 0.03 (none) |
+| TinyStories-1M | simple words | 12.2 → 11.4 | ≈ 0.03 (none) | L2H8 0.26 | ≈ 0.04 (none) |
+
+**Conclusion.**
+- TinyStories-1M shows no induction or copy heads and almost no in-context repetition benefit, even on in-distribution
+  words. The literature does not claim any: the TinyStories paper's head analysis used a 1-layer model.
+- TinyStories-2Layers-33M has a weak induction circuit.
+- **attn-only-2l has the clean canonical circuit**: previous-token head L0H3 → induction / copy head L1H6 (copy score
+  1.0). It is the recommended first real model for decompilation (2 layers × 8 heads, no MLPs).
