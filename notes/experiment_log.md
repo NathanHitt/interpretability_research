@@ -1352,3 +1352,34 @@ Clean and swap stay at 1.00 in all runs.
 
 The remaining failure, "delete line MLP0" (mean-ablation), is informational: it needs a new path, or the
 "realisable in context" scope decision.
+
+## V1b — Decompiler v1 with intervention-aware output fit and ceiling diagnosis (planned 2026-12-01, before running)
+**Pipeline** (`scripts/decompile_v1b.py`):
+1. S1 relevance → S2 structure → stage-3 fit (`decompile_v1.py`).
+2. S3' (`v1_interv_fit.py`, LPG mode): an exact LP fits per-output-term weights and a logit-space constant on 200
+   FIT inputs, over every test except value settings:
+   - clean;
+   - single swaps of each program head;
+   - average-value deletion of each line;
+   - deletion of each output term.
+3. Certify on 1000 held-out inputs.
+4. For each failing test, the ceiling: the best any readout of the program's output-term values (plus position) could
+   do. Below tolerance → missing information; otherwise → refittable.
+
+**Engineering change:** MLP-line deletion now patches the MLP's value for every consumer, not only the unembedding.
+
+**Models:**
+| model | known answer |
+|---|---|
+| 24 | missing information on "delete line MLP0" (0.82 held out, ceiling 0.88) |
+| 14 | leak |
+| 19n | hidden backup L1H0/L1H2 |
+| 103, 2 | wrong carrier (lines tied to MLP copies) |
+
+Not yet: Tomita 7 (binary-output harness).
+
+**Predictions:**
+- 14 and 103: output-term deletions improve, as in 24.
+- 19n: deleting a backup member stays a missing-information failure (the backup is outside the structure), unless
+  relevance already includes both members.
+- 2 and 103: carrier errors show up under swaps; the ceiling should call them missing information.

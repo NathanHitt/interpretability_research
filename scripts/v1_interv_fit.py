@@ -73,23 +73,31 @@ def _mlp_pre(layer):
     return f
 
 
-def _mlp_post(m, i, o):
-    for src, v in _saved_in.items():
-        hk.activations[src] = v
-    _saved_in.clear()
-    return None
+mlp_patch = {}          # {"mlp-l": value}: replaces the MLP line for ALL its consumers (line deletion)
 
 
-for l_ in sorted({l for (l, _) in inter_scale}):
+def _mlp_post(layer):
+    def f(m, i, o):
+        for src, v in _saved_in.items():
+            hk.activations[src] = v
+        _saved_in.clear()
+        k = f"mlp-{layer}"
+        if k in mlp_patch and k in hk.activations:
+            hk.activations[k] = mlp_patch[k].expand_as(hk.activations[k])
+        return None
+    return f
+
+
+for l_ in sorted({l for l in range(M.L) if pcfg[l]["mlp"]}):
     hk.model.transformer.h[l_].mlp.register_forward_pre_hook(_mlp_pre(l_))
-    hk.model.transformer.h[l_].mlp.register_forward_hook(_mlp_post)       # registered after mlp_hook -> runs after it
+    hk.model.transformer.h[l_].mlp.register_forward_hook(_mlp_post(l_))   # registered after mlp_hook -> runs after it
 
 
-def prog_logits(tk, patch_heads=None, patch_pre=None):
+def prog_logits(tk, patch_heads=None, patch_pre=None, patch_mlp=None):
     ids, pos = P.layout(tk)
-    P.patch = patch_heads; pre["patch"] = patch_pre or {}
+    P.patch = patch_heads; pre["patch"] = patch_pre or {}; mlp_patch.clear(); mlp_patch.update(patch_mlp or {})
     lg = hk(masks=torch.ones((1, 1)), oa_vecs=oa, input_ids=ids, position_ids=pos).logits
-    P.patch = None; pre["patch"] = {}
+    P.patch = None; pre["patch"] = {}; mlp_patch.clear()
     n = tk.shape[1] - 1
     return lg[:, 1:n + 1][:, :, out_ids]
 
@@ -183,7 +191,7 @@ def run_iv(tk, iv, perm):
             l, h = int(v.split("-")[1]), int(v.split("-")[2])
             pl = prog_logits(tk, patch_heads=[(l, h, {v: pm})])
         else:
-            pl = prog_logits(tk, patch_pre={v: pm})
+            pl = prog_logits(tk, patch_mlp={v: pm})
         return pl, net_logits(tk, iv=("delete_line", v), mean_line=net_mean[v])[0]
     if kind == "delete_output":
         p = iv[1]
@@ -239,6 +247,125 @@ if os.environ.get("DIAG"):
             print(" ".join(map(str, iv)), "KL", round(kl, 3), "prog answers", torch.bincount(pa, minlength=pl.shape[-1]).tolist(),
                   "net answers", torch.bincount(na, minlength=nl.shape[-1]).tolist(), flush=True)
     sys.exit(0)
+if os.environ.get("LPG"):
+    # ===== General intervention-aware output fit + ceiling check (decompiler v1, step S3'; design: experiment_log V1-IIT)
+    # Program logits under any test t are exactly linear in per-output-term weights s_k and a logit-space constant dc:
+    #     logits_t = sum_k s_k * L_k,t + L0_t + dc        (L_k,t = term k's contribution; L0_t = everything constant)
+    # 1. fit (s, dc) by an exact LP (HiGHS; min hinge slack, each test weighted equally) on FIT inputs, over all tests
+    #    except value settings;
+    # 2. certify on held-out EVAL inputs;
+    # 3. per failing test, the CEILING: best agreement of ANY readout of the program's output-term values (+ position),
+    #    i.e. majority network answer within groups of equal (rounded) term values. ceiling < TOL -> missing information
+    #    (structure / repair); ceiling >= TOL -> refittable (line functions).
+    import numpy as np
+    from scipy.optimize import linprog
+    from scipy.sparse import coo_matrix
+    USE_SCALES = False
+    TOL = 0.9
+    terms = [k for k in outputs]
+    C = len(out_ids)
+    z = torch.zeros(1, 1, hk.model.config.n_embd)
+    orig_prog = prog_logits
+    DEC = {}
+
+    def prog_logits(tk, patch_heads=None, patch_pre=None, patch_mlp=None):  # noqa: F811  (decomposing wrapper)
+        base = dict(patch_pre or {})
+        L = orig_prog(tk, patch_heads, base, patch_mlp)
+        L0 = orig_prog(tk, patch_heads, {**base, **{k: z for k in terms}}, patch_mlp)
+        parts = [L - orig_prog(tk, patch_heads, {**base, k: z}, patch_mlp) for k in terms]
+        DEC["parts"], DEC["L0"] = parts, L0
+        DEC["lin_err"] = (sum(parts) + L0 - L).abs().max().item()
+        return L
+
+    def collect(idx_set, n):
+        idx = idx_set[torch.randperm(len(idx_set), generator=torch.Generator().manual_seed(7))[:n]]
+        tk = toks[idx]; perm = torch.randperm(len(idx), generator=torch.Generator().manual_seed(8))
+        data, lin = {}, 0.0
+        with torch.no_grad():
+            for iv in interventions(train=False):
+                _, nl = run_iv(tk, iv, perm)
+                nb, npos = nl.shape[:2]
+                Ls = np.stack([p_.reshape(-1, C).numpy() for p_ in DEC["parts"]], 0)            # K x R x C
+                pos = np.tile(np.arange(npos), nb)
+                data[" ".join(map(str, iv))] = (Ls, DEC["L0"].reshape(-1, C).numpy(), nl.argmax(-1).reshape(-1).numpy(), pos)
+                lin = max(lin, DEC["lin_err"])
+        return data, lin
+
+    n_fit = int(os.environ.get("LP_N", "200")); n_ev = int(os.environ.get("EVAL_N", "1000"))
+    fit_data, lin1 = collect(FIT_IDX, n_fit)
+    ev_data, lin2 = collect(EVAL_IDX, n_ev)
+    print("linearity error (max):", round(max(lin1, lin2), 6), flush=True)
+    K = len(terms)
+
+    def solve(tests, margin=float(os.environ.get("MARGIN", "0.1"))):
+        rows, cols, vals, b, wts = [], [], [], [], []
+        r = 0
+        for t in tests:
+            Ls, L0, y, _ = fit_data[t]
+            n_rows_t = len(y) * (C - 1)
+            for i in range(len(y)):
+                for j in range(C):
+                    if j == y[i]:
+                        continue
+                    for k in range(K):
+                        rows.append(r); cols.append(k); vals.append(-(Ls[k, i, y[i]] - Ls[k, i, j]))
+                    rows += [r, r, r]; cols += [K + y[i], K + j, K + C + r]; vals += [-1.0, 1.0, -1.0]
+                    b.append((L0[i, y[i]] - L0[i, j]) - margin); wts.append(1.0 / n_rows_t); r += 1
+        nv = K + C + r
+        A = coo_matrix((vals, (rows, cols)), shape=(r, nv))
+        cost = np.r_[np.zeros(K + C), np.array(wts)]
+        bounds = [(0, None)] * K + [(None, None)] * C + [(0, None)] * r
+        sol = linprog(cost, A_ub=A, b_ub=np.array(b), bounds=bounds, method="highs")
+        if sol.x is None:
+            print("LP failed:", sol.status, sol.message, flush=True); return np.r_[np.ones(K), np.zeros(C)]
+        return sol.x[:K + C]
+
+    def agree(x, data, t):
+        Ls, L0, y, _ = data[t]
+        lg = np.tensordot(x[:K], Ls, 1) + L0 + x[K:][None]
+        return round(float((lg.argmax(-1) == y).mean()), 4)
+
+    def ceiling(data, t, q=float(os.environ.get("CEIL_Q", "0.25"))):
+        """majority network answer within groups of equal (position, rounded term contributions); returns (ceiling,
+        mean group size). Rounding: q x the std of each term's contribution in this test."""
+        Ls, _, y, pos = data[t]
+        keys = [pos]
+        for k in range(K):
+            sd_ = Ls[k].std() + 1e-9
+            keys.append(np.round(Ls[k] / (q * sd_)).astype(np.int64))
+        flat = np.concatenate([kk.reshape(len(y), -1) for kk in keys], 1)
+        _, inv = np.unique(flat, axis=0, return_inverse=True)
+        best = 0
+        for g in np.unique(inv):
+            best += np.bincount(y[inv == g]).max()
+        return round(float(best / len(y)), 4), round(float(len(y) / (inv.max() + 1)), 1)
+
+    tests_all = list(fit_data)
+    fit_tests = [t for t in tests_all if not t.startswith("value")]
+    ident = np.r_[np.ones(K), np.zeros(C)]
+    x = solve(fit_tests)
+    report = {}
+    for t in tests_all:
+        before, after = agree(ident, ev_data, t), agree(x, ev_data, t)
+        row = dict(before=before, after=after, fitted=(t in fit_tests))
+        kind = t.split()[0]
+        row["state"] = {"clean": "realisable", "swap": "realisable", "delete_line": "mean-ablation (unrealisable)",
+                        "delete_output": "edit (term removed)", "value": "value setting"}[kind]
+        if after < TOL:
+            c_, gsz = ceiling(ev_data, t)
+            row.update(ceiling=c_, ceiling_group_size=gsz,
+                       diagnosis=("ceiling uninformative (groups too small)" if gsz < 5 else
+                                  ("missing information -> structure (repair) or scope" if c_ < TOL else "refittable -> line functions")))
+        report[t] = row
+    res = dict(model=name, terms=terms, weights={k: round(float(v), 4) for k, v in zip(terms, x[:K])},
+               dc=[round(float(v), 4) for v in x[K:]], n_fit=n_fit, n_eval=n_ev, tol=TOL,
+               passing_after=sum(r_["after"] >= TOL for r_ in report.values()), n_tests=len(report), tests=report)
+    json.dump(res, open(ROOT / "runs" / "V1" / name / "iit_fit.json", "w"), indent=1)
+    print("weights", res["weights"], "dc", res["dc"], flush=True)
+    for t, r_ in report.items():
+        print(f"  {t:45s} {r_['before']:.3f} -> {r_['after']:.3f}" + ("" if r_["fitted"] else "  (not fitted)") +
+              (f"  ceiling {r_['ceiling']} (grp {r_['ceiling_group_size']}): {r_['diagnosis']}" if "diagnosis" in r_ else ""), flush=True)
+    sys.exit(0)
 if os.environ.get("LP"):
     # Exact feasibility: with stand-ins / q bias fixed, program logits under test t are
     #   s_a * La_t + s_m * Lm_t + L0_t + dc      (linear in the scales and in a logit-space constant shift dc)
@@ -252,11 +379,11 @@ if os.environ.get("LP"):
     orig_prog = prog_logits
     DEC = {}
 
-    def prog_logits(tk, patch_heads=None, patch_pre=None):  # noqa: F811  (decomposing wrapper)
+    def prog_logits(tk, patch_heads=None, patch_pre=None, patch_mlp=None):  # noqa: F811  (decomposing wrapper)
         base = dict(patch_pre or {}); z = torch.zeros(1, 1, hk.model.config.n_embd)
-        L = orig_prog(tk, patch_heads, base)
-        Lna = orig_prog(tk, patch_heads, {**base, ta: z}); Lnm = orig_prog(tk, patch_heads, {**base, tm: z})
-        L0 = orig_prog(tk, patch_heads, {**base, ta: z, tm: z})
+        L = orig_prog(tk, patch_heads, base, patch_mlp)
+        Lna = orig_prog(tk, patch_heads, {**base, ta: z}, patch_mlp); Lnm = orig_prog(tk, patch_heads, {**base, tm: z}, patch_mlp)
+        L0 = orig_prog(tk, patch_heads, {**base, ta: z, tm: z}, patch_mlp)
         DEC["La"], DEC["Lm"], DEC["L0"] = L - Lna, L - Lnm, L0
         DEC["lin_err"] = (L - (L - Lna) - (L - Lnm) - L0 + L0).abs().max().item() if False else ((L - Lna) + (L - Lnm) + L0 - L).abs().max().item()
         return L
