@@ -206,3 +206,14 @@ still passes G2 → closure / repair loop with program-side tests → certificat
 network. A frozen LayerNorm scale (E009) is allowed only as a reported fallback, counted as a failure of
 self-containment. Normalisation must be written as program lines, e.g. `s = norm_scale(v)` with v a variable the program
 itself computes (E015).
+
+**Goal addendum (2026-11-30, Nathan): twin-level robustness to multiple interventions.** In addition to single swaps
+(G2 as stated), report and require robustness to simultaneous swaps:
+(a) exact agreement over all pairs (and triples where feasible) of components;
+(b) random intervention sets of any size, with a statistical guarantee: with probability ≥ 1 − ε a random intervention
+    agrees, at 99% confidence (Clopper-Pearson), for a stated sampling distribution over sets and donors;
+(c) an agreement-vs-number-of-swaps curve.
+
+Exhaustive agreement under all combinations is reachable only by programs close to the whole network (E006, E011, H8),
+so (b) is the twin claim and (c) shows the size / robustness trade-off. This revisits the earlier deferral of
+statistical guarantees, for multi-swaps specifically.

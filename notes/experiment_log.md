@@ -865,3 +865,17 @@ positions, so these count as untested, not junk (e.g. all 4 non-relevant paths o
 
 Overall: the decompiler's programs contain many paths with no single-swap effect (often over half), and in 4/9 models
 miss relevant paths. Natural backup groups were found in 2 models; reverse is pending.
+
+## E016 — Robustness beyond single swaps (planned 2026-11-30, before running)
+Programs: original decompiler (level B v1 programs and head sets), our single-swap head sets (E010), closure head sets
+(E011). Models: InterpBench set (24, 13, 14, 7, 19n, 103, 2, pa, pc).
+- **A. Multi-swap.**
+  - Exact: all pairs of heads (+ MLPs), and triples where cheap.
+  - Random: intervention sets of size k drawn uniformly (k ~ Uniform{1..all}), donors random; N = 2,000 sets per model.
+    Report the agreement rate with a 99% Clopper-Pearson lower bound, and agreement as a function of k.
+- **B. Position-specific swaps:** swap a component at one position only (each position in turn, sampled donors).
+- **C. Right answer for the right reason:** under each single swap, compare each program variable with the network
+  component it is aligned to (same categorical value, or the same argmax of its read-out), not only final answers.
+- **D. Per-class worst cases:** agreement restricted to input classes (e.g. decision positions, lengths, membership).
+
+Order: A first (core twin claim), then B, D, C.
