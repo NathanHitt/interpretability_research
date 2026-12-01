@@ -566,3 +566,24 @@ network reproduces the whole-head swap exactly (mismatch 0.0).
 **Conclusion.** Head-level claims of the readable programs mostly hold where v1 held; variable-level claims as written
 (each variable = one path) fail whenever the network keeps the same information on several paths (raw embedding +
 MLP re-encodings), which is the normal situation in deeper models. H10.
+
+## E014 — Path-level relevance checker: build and validation (planned 2026-11-30, before running)
+**Goal.** Pipeline step 6 at path granularity (restated goal, item 3): find which network paths the model actually
+uses, in the decompiler's own path naming, so the construction can map each program line to the right path(s).
+**Method** (`src/ibdecomp/path_relevance.py`, no-LayerNorm InterpBench models, exact decomposition):
+- Consumers: each head's q, k and v inputs, each MLP's input, the unembedding (lm_head).
+- Level 1 — edges: (consumer, first-order source), sources = token emb, position emb, each earlier head's whole output,
+  each earlier MLP (constants excluded). Swap = replace that source's contribution in the consumer's input by its value
+  on a donor input; everything downstream recomputed (path patching).
+- Level 2 — paths: every relevant edge whose source is a head g is split into g's value sources (path-specific swap of
+  the component of g's output that came from source s, as seen by the consumer), recursively along relevant splits.
+  Path names follow the decompiler ("attn_output-2-0-mlp-0").
+- Relevance: change fraction over (input, donor) pairs > δ = 1%; 5 donor orders; early exit once decided.
+**Validation.**
+- V1 identity: donor = base changes nothing. V2 completeness: swapping all sources of all three inputs of a head =
+  head swap; swapping all children of a path = swapping the path. V3 head-level consistency vs `relevance.py`.
+- V4 known facts: 103 (L2H0 value ← MLP0 relevant, ← token emb not, E013); 19n (L1H1 edges irrelevant alone, E012);
+  24 (L0H0 value ← token emb); planted pa (both route heads relevant into the output, E006).
+- V5 comparison with the decompiler's chosen programs: share of its paths that are relevant (precision) and share of
+  relevant paths it contains (recall).
+**Models.** 24, 103, 13, 14, 2, 7, 19n, 24pa50, 24pc50. Runtime recorded.
