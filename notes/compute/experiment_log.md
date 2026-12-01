@@ -43,3 +43,13 @@ C1b found MPS 8.9× slower than CPU for pruning a small InterpBench model (hook 
 is about 1,000× larger, so the balance may flip. Same smoke job as R2 step 4 (stage 1, 32,936 edges, batch 32, 30
 steps), `device: mps` vs `cpu`. Measure seconds per step; check that early losses agree.
 CPU reference: about 100 s / step (R2 step 4, shared machine).
+**C3 result (2026-11-30, rough).** Stage-1 pruning of the reduced GPT-2 (32,936 edges, batch 32): MPS ≈ 140 s per
+training step (10 steps in ≈ 23 min) vs CPU ≈ 100 s per step (R2 smoke, 30 steps in ≈ 50 min).
+
+Not a clean comparison: the R2 CPU smoke job was still in its (slow) evaluation phase and competed with the MPS run, and
+there are no per-step timestamps in the logs. Both runs were stopped after training. The planned clean CPU run was not
+started.
+
+**Conclusion.** MPS gives no speed-up for this workload. The cost is the edge count, not arithmetic. ⇒ Restrict the
+search first (path-relevance anchoring) and start with a shallow real model (attn-only-2l, R3). D8 stands: CPU for
+pruning.
