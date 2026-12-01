@@ -1016,3 +1016,11 @@ no MLPs; all LayerNorms linear (paper setting). Language 0*1*0*1*; lengths 1-50;
    - deletion of each head (set to its group average).
 3. **Not this pass:** value interventions. With real LayerNorm and position embeddings in the value input, the network
    counterpart of "token c" is not exact.
+**E017 v2 (planned 2026-12-01)** (`scripts/e017_bce_battery2.py`, chained after v1).
+- Exhaustive over all 15 subsets of the 4 components (2 heads, 2 MLPs), both swap and delete (group mean); inputs are
+  sampled, so each result gets a 99% Clopper-Pearson lower bound.
+- Per-position single-head swaps.
+- Single-head swap agreement by string length.
+
+Next pass: value interventions / internal agreement (network LayerNorm scale read at the position), function swaps
+(after post-processing to primitives), approximate path relevance.
