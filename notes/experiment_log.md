@@ -636,3 +636,33 @@ carry most of s; whether the remainder matters for answers is the open question.
 **E015 criterion refined (2026-11-30):** a table counts as self-contained only if its key is computed by the program
 (absolute position: an input, fine; count / count mod 4: only if the decompiled program has a variable carrying it).
 If a count-keyed table works, follow-up: check the decompiled aaaastar program for such a variable.
+**E015 results (2026-11-30)** — `runs/E015/ln_table_aaaastar.json`; 1,500 inputs (all language strings 1-50 × offsets).
+
+Culprit L1.ln_1, exhaustive agreement when its scale comes from a table (other LayerNorms exact):
+
+| table key | cells | agreement |
+|---|---|---|
+| constant (= linear LN) | 1 | 0.572 |
+| **start-token flag** | **2** | **0.965** |
+| j mod 4 (BOS separate) | 5 | 0.965 |
+| j (count so far) | 49 | 0.964 |
+| absolute position | 151 | 0.561 |
+| (j, offset) | 6,147 | 1.000 |
+
+The learned table: BOS 3.77, other positions 8.29-8.51.
+
+L0.ln_2: constant 0.877, start flag 0.927, j 0.929, absolute position 0.939; none reaches 0.99.
+All four failing LayerNorms replaced by small tables together: 0.53-0.56, no better than all-linear (0.56); the errors
+compound.
+
+**Conclusion (partial).**
+- One readable fact accounts for most of the damage: the start token is normalised by a different scale (3.77 vs
+  about 8.4). A 2-cell `norm_scale(is_start)` lifts the culprit LayerNorm alone from 57% to 96.5%.
+- No small table reaches 99%, and jointly the small tables fail.
+- The rest of the scale depends on (count, absolute position) jointly: R² ≈ 0.2 for count alone, 0.73 for absolute
+  position alone, 1.0 only for the full 6,147-cell table.
+- So a readable, self-contained LayerNorm is not yet achieved for this model.
+
+**Next candidate (structured form).** If the position and content parts of the residual are nearly orthogonal,
+Var(h) ≈ f(absolute position) + g(count), plus a BOS term. That is two 1-D curves instead of a 2-D table. Fit it by least
+squares and test agreement (E015b).

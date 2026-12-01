@@ -1,0 +1,23 @@
+L0.ln_1 {"constant": {"r2": 0.0, "cells": 1, "agreement_alone": 0.984}, "start_flag": {"r2": 0.106, "cells": 2}, "j (count so far)": {"r2": 0.1062, "cells": 49, "agreement_alone": 0.988}, "j mod 4": {"r2": 0.106, "cells": 5, "agreement_alone": 0.984}, "abs position": {"r2": 0.8084, "cells": 151}, "offset": {"r2": 0.0132, "cells": 147}, "(j mod 4, start)": {"r2": 0.106, "cells": 5}, "(j, offset)": {"r2": 1.0, "cells": 6147}, "length n [non-causal, diagnostic]": {"r2": 0.1063, "cells": 324}}
+L1.ln_1 {"constant": {"r2": 0.0, "cells": 1, "agreement_alone": 0.572}, "start_flag": {"r2": 0.1831, "cells": 2, "agreement_alone": 0.9647}, "j (count so far)": {"r2": 0.2001, "cells": 49, "agreement_alone": 0.964}, "j mod 4": {"r2": 0.1847, "cells": 5, "agreement_alone": 0.9647}, "abs position": {"r2": 0.7279, "cells": 151, "agreement_alone": 0.5607}, "offset": {"r2": 0.0127, "cells": 147, "agreement_alone": 0.572}, "(j mod 4, start)": {"r2": 0.1847, "cells": 5, "agreement_alone": 0.9647}, "(j, offset)": {"r2": 1.0, "cells": 6147, "agreement_alone": 1.0}, "length n [non-causal, diagnostic]": {"r2": 0.2002, "cells": 324, "agreement_alone": 0.964}}
+L0.ln_2 {"constant": {"r2": 0.0, "cells": 1, "agreement_alone": 0.8767}, "start_flag": {"r2": 0.1139, "cells": 2, "agreement_alone": 0.9273}, "j (count so far)": {"r2": 0.2458, "cells": 49, "agreement_alone": 0.9293}, "j mod 4": {"r2": 0.1247, "cells": 5, "agreement_alone": 0.9093}, "abs position": {"r2": 0.4481, "cells": 151, "agreement_alone": 0.9387}, "offset": {"r2": 0.0607, "cells": 147, "agreement_alone": 0.89}, "(j mod 4, start)": {"r2": 0.1247, "cells": 5, "agreement_alone": 0.9093}, "(j, offset)": {"r2": 1.0, "cells": 6147, "agreement_alone": 1.0}, "length n [non-causal, diagnostic]": {"r2": 0.2459, "cells": 324, "agreement_alone": 0.926}}
+L1.ln_2 {"constant": {"r2": 0.0, "cells": 1, "agreement_alone": 1.0}, "start_flag": {"r2": 0.1926, "cells": 2}, "j (count so far)": {"r2": 0.3258, "cells": 49, "agreement_alone": 0.9953}, "j mod 4": {"r2": 0.2771, "cells": 5, "agreement_alone": 0.9953}, "abs position": {"r2": 0.1321, "cells": 151}, "offset": {"r2": 0.1348, "cells": 147}, "(j mod 4, start)": {"r2": 0.2771, "cells": 5}, "(j, offset)": {"r2": 1.0, "cells": 6147}, "length n [non-causal, diagnostic]": {"r2": 0.3261, "cells": 324}}
+ln_f {"constant": {"r2": 0.0, "cells": 1, "agreement_alone": 0.9967}, "start_flag": {"r2": 0.0448, "cells": 2}, "j (count so far)": {"r2": 0.1456, "cells": 49, "agreement_alone": 1.0}, "j mod 4": {"r2": 0.1029, "cells": 5, "agreement_alone": 1.0}, "abs position": {"r2": 0.506, "cells": 151}, "offset": {"r2": 0.0528, "cells": 147}, "(j mod 4, start)": {"r2": 0.1029, "cells": 5}, "(j, offset)": {"r2": 1.0, "cells": 6147}, "length n [non-causal, diagnostic]": {"r2": 0.1457, "cells": 324}}
+j mod 4 0.5307
+j (count so far) 0.5633
+(j mod 4, start) 0.5307
+{
+ "model": "bce_aaaastar-@2l1h64d4lr01drop",
+ "inputs": 1500,
+ "all_failing_LNs_as_j mod 4": 0.5307,
+ "all_failing_LNs_as_j (count so far)": 0.5633,
+ "all_failing_LNs_as_(j mod 4, start)": 0.5307,
+ "all_LNs_constant (decompiler's linear LN)": 0.56,
+ "L1.ln_1_table_j_mod_4": {
+  "j%4=0": 8.5095,
+  "j%4=1": 8.2933,
+  "j%4=2": 8.411,
+  "j%4=3": 8.4927,
+  "BOS": 3.7731
+ }
+}
