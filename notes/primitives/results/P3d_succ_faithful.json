@@ -1,0 +1,40 @@
+{
+ "fitted_strength": {
+  "hard succ": 1.406,
+  "graded succ": 1.559,
+  "copy": 0.644,
+  "own OV table": 0.063,
+  "none (direct effect removed)": 0.0
+ },
+ "hard succ": {
+  "g1": 0.9841,
+  "g2": 0.9302,
+  "g2_changed": 0.1746,
+  "g2_on_changed": 0.7545
+ },
+ "graded succ": {
+  "g1": 0.9841,
+  "g2": 0.9413,
+  "g2_changed": 0.1778,
+  "g2_on_changed": 0.8125
+ },
+ "copy": {
+  "g1": 0.9524,
+  "g2": 0.8984,
+  "g2_changed": 0.1635,
+  "g2_on_changed": 0.4272
+ },
+ "own OV table": {
+  "g1": 0.9841,
+  "g2": 0.9746,
+  "g2_changed": 0.1825,
+  "g2_on_changed": 0.887
+ },
+ "none (direct effect removed)": {
+  "g1": 0.9524,
+  "g2": 0.9111,
+  "g2_changed": 0.1714,
+  "g2_on_changed": 0.5278
+ },
+ "prompts": 63
+}

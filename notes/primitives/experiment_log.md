@@ -254,3 +254,43 @@ Numbers additionally copy the input (offset 0: 15.3).
 **Implication for the library.** Real heads implement graded versions of crisp operations. Primitives need a
 sharpness / decay parameter (`succ(τ)`, i.e. near-after with decay), and the unexplained remainder (~45% here) must be
 reported.
+
+## P3d — Is naming L9H1 `succ` faithful? (behaviour and interventions; planned 2026-11-30, before running)
+**Named line.** `project(inp = token attended by L9H1, op = T)`: L9H1's direct contribution to the class-token logits is
+replaced by Σ_k A[q,k] · c · T[tok_k]. A is the head's real attention and T a named table over the class.
+T variants:
+- hard succ;
+- graded succ (decay τ from P3c per class);
+- copy (wrong-name control);
+- the head's own effective-embedding OV table (approximation baseline, no naming).
+
+One fitted strength c per variant (least squares against the real direct logits); rows centred.
+Indirect effects of L9H1 through layers 10-11 are kept real. This isolates the naming of its output line.
+**Prompts.** 2- and 3-item counting prompts within numbers (1-20), weekdays and months. Readout = argmax over the
+class tokens.
+**G1.** Agreement of the named version with real GPT-2, no intervention.
+**G2.** Swap L9H1 with its value on a donor prompt (10 random donor orders). In GPT-2: L9H1's output := its donor value.
+In the named version: the same swap, then the direct contribution := named table applied to the donor's attention and
+tokens. Agreement of answers, and how often the swap changes GPT-2's answer.
+**P3d results (2026-11-30)** — `results/P3d_succ_faithful.json`; 63 counting prompts, 10 donor orders each.
+L9H1's direct contribution to the class logits is replaced by the named line; everything else is real GPT-2.
+
+| name for L9H1's output | G1: same answers, no swap | G2: same answers under swaps | G2 on swaps that change GPT-2's answer (≈17%) |
+|---|---|---|---|
+| graded succ | 0.984 | 0.941 | **0.813** |
+| hard succ | 0.984 | 0.930 | 0.755 |
+| copy (wrong name) | 0.952 | 0.898 | 0.427 |
+| none (direct effect removed) | 0.952 | 0.911 | 0.528 |
+| own OV table (no naming) | 0.984 | 0.975 | 0.887 |
+
+**Verdict.**
+- The `succ` name is faithful at the project tolerance: G1 98%, G2 93-94%.
+- On the informative swaps it predicts GPT-2's changes 81% of the time (graded) vs 53% with no direct effect: the name
+  carries real causal content.
+- The wrong name (copy) is worse than nothing: 43%.
+- The gap to the head's own table (89%) is the cost of naming.
+- Graded beats hard, consistent with the R² ordering. R² was a useful screen, but G1/G2 are the decision.
+
+**Caveats.**
+- Only the direct (output) line is named; L9H1's effect through layers 10-11 is kept real.
+- Donor orders are drawn per variant, so the changed-swap rates differ slightly between rows.
