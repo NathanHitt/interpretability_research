@@ -936,3 +936,16 @@ single variables for now.
 
 **Line level** (readable programs, next): variables = code lines; joint swaps of lines vs joint swaps of their aligned
 network paths.
+
+## E016-F — Function-swap (code-edit) interventions (planned 2026-12-01, before running)
+Readable programs (level B v2): 24, reverse (2, P4b code), trend (13, P4b code). For an attention line: replace its
+primitive in the program; in the network, impose the edited program's attention pattern for that head (dummy position
+dropped, rows renormalised), everything else real. Compare answers (same at every position). Also report the network
+change vs unedited (how disruptive the edit is) and the unedited agreement.
+
+Edits:
+- 24: L0H0 k==q → k!=q.
+- 2: L3H0 mirror_10 → mirror_9 / mirror_11 / posfactor offset_1 / posfactor diag.
+- 13: L0H1 k==q+1 → k==q+2 / k==q-1 / k==q; L0H0 numeric ⓐ → k==q-1 (also tests naming ⓐ).
+
+Output-line edits (e.g. copy → succ) are to follow.

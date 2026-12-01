@@ -217,3 +217,8 @@ itself computes (E015).
 Exhaustive agreement under all combinations is reachable only by programs close to the whole network (E006, E011, H8),
 so (b) is the twin claim and (c) shows the size / robustness trade-off. This revisits the earlier deferral of
 statistical guarantees, for multi-swaps specifically.
+
+**Goal addendum (2026-12-01, Nathan): editable like real code.** Replacing a program line's function (e.g. a select op
+k==q-1 → k==q-2, a projection copy → succ) must predict the network under the equivalent edit (the aligned component's
+computation replaced by the new function), within a stated margin. This reduces largely to value interventions on the
+downstream lines (E016-E), plus the cross-position value combinations a new function produces. Tested by E016-F.
