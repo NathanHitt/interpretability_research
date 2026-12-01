@@ -606,3 +606,30 @@ swapped, MLP1 (reading the token embedding) re-derives the base token, and vice 
 lm_head ← attn_output-2-0-mlp-0 82% (excluded under single-node anchoring; kept under the revised D14). Explains E013's
 "wrong carrier": the token reaches the fetch head as two redundant MLP copies, not via the raw embedding (0%). Second
 natural backup circuit (after 19n), here between MLPs. The decompiler's program: 1 of its 6 paths relevant.
+
+## E015 — A readable LayerNorm primitive? Scale as a small lookup table (planned 2026-11-30, before running)
+**Question.** Can a LayerNorm that must not be linearised be written as a readable line,
+`s = norm_scale(v)` followed by `x_n = layernorm(x, scale=s)`, where v is one or two program variables? Tier 1 =
+constant (the decompiler's linear LN); tier 2 = small table; tier 3 = frozen network scale (E009, exact, not
+self-contained).
+**Model.** bce_aaaastar (paper model). In E008, linearising L1.ln_1 alone dropped exhaustive agreement to 0.585 and
+L0.ln_2 to 0.899. With all four failing LayerNorms frozen, agreement was 0.999 (E009).
+**Data.** As E008: all language strings of length 1-50 × all position offsets.
+Record the true scale s = 1/√(var + ε) of every LayerNorm at every (input, position).
+**Candidate tables.** Each table maps a key to the mean of s over the data with that key. Keys:
+- constant (= tier 1);
+- start-token flag (position 0 or not);
+- position within the string j, which equals the count of a's so far;
+- j mod 4;
+- absolute position id o + j;
+- offset o;
+- pairs (j mod 4, start flag) and (j, o);
+- string length n: diagnostic only, since a causal model cannot know it at position j.
+
+Report for each: R² of s and table size.
+**Behaviour.** Replace the culprit LayerNorm's scale by the table value (all other LayerNorms exact) and measure exhaustive
+agreement with the network, as in E008. Then replace all four failing LayerNorms by their best small table together
+(L1.ln_2 linear, as in E009).
+**Readable** = a table over one variable, or over two variables with few cells, that keeps agreement ≥ 0.99.
+**Expectation.** E008 found that position-within-string explains 0.72 of L1.ln_1's variance. So j or j mod 4 should
+carry most of s; whether the remainder matters for answers is the open question.
