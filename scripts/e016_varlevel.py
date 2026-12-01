@@ -32,15 +32,20 @@ def main(name):
                 pr = rb.run(M, toks, keep, mean_out, clean, {a: p, b: p})
                 pag.append((pr == net).all(-1).float().mean().item())
         rag, ks = [], []
-        for _ in range(N_RANDOM):
-            kk = int(torch.randint(1, len(prog) + 1, (1,), generator=g)); ks.append(kk)
+        per_k = max(1, N_RANDOM // len(prog))  # stratified: equal number of sets per size k (Nathan, 2026-12-01)
+        for kk in [k_ for k_ in range(1, len(prog) + 1) for _ in range(per_k)]:
+            ks.append(kk)
             sel = [prog[i_] for i_ in torch.randperm(len(prog), generator=g)[:kk].tolist()]
             p = torch.randperm(N, generator=g)
             net = rb.run(M, toks, full, mean_out, clean, {hd: p for hd in sel})
             pr = rb.run(M, toks, keep, mean_out, clean, {hd: p for hd in sel})
             rag.append((pr == net).all(-1).float().mean().item())
         v = torch.tensor(rag); kt = torch.tensor(ks); passed = int((v >= 0.9).sum())
-        by_k = {int(x): round(v[kt == x].mean().item(), 4) for x in kt.unique()}
+        by_k = {}
+        for x in kt.unique():
+            vx = v[kt == x]; px = int((vx >= 0.9).sum())
+            by_k[int(x)] = dict(n=len(vx), mean=round(vx.mean().item(), 4), worst=round(vx.min().item(), 4),
+                                share_ge_0_9=round(px / len(vx), 4), share_ge_0_9_lower99=round(rb.cp_lower(px, len(vx)), 4))
         res["A2"][k] = dict(n_program_heads=len(prog),
                             all_pairs=dict(n=len(pag), mean=round(sum(pag) / len(pag), 4) if pag else None, worst=round(min(pag), 4) if pag else None),
                             random_subsets=dict(n=len(v), mean=round(v.mean().item(), 4), p01=round(v.quantile(0.01).item(), 4),

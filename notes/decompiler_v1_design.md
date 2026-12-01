@@ -71,7 +71,9 @@ All on the full domain where enumerable, else sampled with bounds; tolerance 0.9
 3. **Program-level interventions up to `k_max`** (hyperparameter, default 2; E016-A2).
    - Required: singles ≥ tolerance; for k ≤ k_max, mean agreement over k-sets ≥ tolerance; worst set and share passing
      reported.
-   - Reported for all k: the agreement-vs-k curve with 99% Clopper-Pearson bounds (random subsets).
+   - Reported for all k: the agreement-vs-k curve, **stratified by size** (equal number of random sets per k). For
+     each k: n, mean, worst, share ≥ tolerance and its own 99% Clopper-Pearson bound (Nathan). Overall pooled numbers
+     are reported in addition.
    - Larger k_max → larger programs on redundant models (19n needs all 8 heads for any size).
 4. **Line-level**: single-variable swaps (E013), value interventions over each line's legal values (E016-E),
    internal agreement (E016-C).
