@@ -1080,3 +1080,22 @@ states. This is the same phenomenon as backups and first occurrence's MLP0 route
 
 Consistent with the diagnosis: exact on consistent states; failures exactly where pruned agreeing routes and the MLP
 backup pair conflict. Fix = path-aware construction. Tomita 7 is a v1 known-answer case.
+**E016-A2 result for 19n (2026-12-01) — prediction falsified.** Program-level combinations (random subsets of the
+program's OWN heads; heads outside untouched in both).
+
+| program | heads | k = 1 | 2 | 3 | 4 | 5 | 6 | 7 | sets ≥ 0.9 (99% lower bound) |
+|---|---|---|---|---|---|---|---|---|---|
+| original | 2 | 0.23 | 0.06 | | | | | | 0.00 |
+| single-swap | 1 | 0.02 | | | | | | | 0.00 |
+| closure | 7 | 1.00 | 0.94 | 0.74 | 0.53 | 0.50 | 0.59 | 0.79 | **0.22** |
+
+The expectation was that the closure program would pass program-level combinations. It does not. The one excluded head
+(L1H3, constant on real inputs, replaced by its mean) responds to mixed states created by 3-5 simultaneous swaps of
+program heads, even though it is never intervened on. So program-level robustness to combinations of any size requires
+all 8 heads (the whole network) for 19n.
+
+Lesson for v1: replacing dropped parts with their mean is the brittle element. Dropped parts need response-aware
+stand-ins ("inert unless …", guarded constants) or must be included.
+
+Open goal choice (for Nathan): require exact program-level robustness up to pairs (closure: 0.94) and report larger
+combinations with bounds, versus requiring any size.
