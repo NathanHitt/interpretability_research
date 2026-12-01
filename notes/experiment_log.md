@@ -1234,3 +1234,45 @@ constants. Candidates:
   "realisable in context" definition).
 
 (b) is the cheapest next prototype.
+
+### V1-IIT step 2: per-output-term scales (2026-12-01)
+**Added:** one positive scale per output term (a1 direct, MLP0), trained with the stand-ins. The loss is now
+cross-entropy on the network's answers, each test weighted equally.
+
+**SGD runs:** Adam, lr 0.03, 300 steps.
+- A: trained on the train tests. B: trained on the train tests plus the output-term deletions.
+- **Neither changed a single deletion answer.** Both scales shrank to about 0.1, which made the program less confident
+  everywhere: cross-entropy fell, the answers did not move. A degenerate solution. The only gain was value a1 = 1
+  (0.02 → 0.12 in A, 0.86 in B).
+- Files: `runs/V1/24/interv_fit_scales{A,B}.{json,out}`.
+
+**Exact check (LP=1):** with the stand-ins fixed, program logits under every test are exactly linear in the two scales
+plus a logit-space constant shift dc (checked: error ≤ 2e-5). So "does any setting work" is a linear program: minimise
+summed hinge slack (margin 0.1) with HiGHS, 300 inputs. File: `runs/V1/24/interv_fit_lp.json`.
+
+| fit on → | identity | train tests | all but value settings | all tests |
+|---|---|---|---|---|
+| (s_a1, s_MLP0) | (1, 1) | (0.026, 0.158) | (0.019, 0.018) | (0.012, 0) |
+| clean / swap L0H0 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 0.68 / 0.68 |
+| delete line a1 | 0.87 | 0.99 | 0.99 | 0.99 |
+| delete line MLP0 | 0.33 | **0.84** | **0.81** | 0.81 |
+| delete output a1 | 0.34 | 0.34 (held out) | **1.00** | 1.00 |
+| delete output MLP0 | 0.68 | **1.00 (held out)** | **1.00** | 1.00 |
+| value a1 = 0 / 1 / 3 | 0.22 / 0.02 / 0.00 | 0.50 / 0.86 / 0.00 | 0.50 / 0.86 / 0.00 | 0.50 / 0.86 / 1.00 |
+
+**Reading.**
+- **A setting that fixes the output-term deletions exists.** The SGD failure was the optimiser and the loss, not the
+  parameter family.
+- In that setting, both terms shrink about 50× relative to the constant. The program's terms were far more decisive
+  than the network's, and at the right size the program reproduces the network's deletion behaviour.
+- Generalisation is partial:
+  - the train-only fit gets the held-out "delete output MLP0" right (1.00);
+  - it does not get "delete output a1" (0.34). That deletion has to be in the fitting set.
+- Delete line MLP0 tops out at about 0.81–0.84, below the tolerance. Scales and a constant cannot reach it: it needs
+  MLP0's function itself, or the paths the program dropped.
+- Value settings a1 = 0 / 3 (states no real input produces) stay unreachable without sacrificing clean accuracy:
+  fitting on all tests drops clean to 0.68. This supports the "realisable in context" definition.
+
+**For the decompiler.** Fit the output combination (per-term weights plus output constant) with this exact LP over the
+realisable intervention suite, not with SGD. It is cheap and exact for this layer. The weights print as one number
+per line.

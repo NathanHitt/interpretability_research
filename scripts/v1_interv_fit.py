@@ -34,10 +34,22 @@ outputs = list(pcfg["lm_head"])
 
 # ---- extra patching for MLP lines and output terms: edit hk.activations right before the lm_head hook reads them
 pre = dict(patch={})
+USE_SCALES = os.environ.get("SCALES", "1") == "1"
+log_scale = {k: torch.zeros(()) for k in outputs}          # per-output-term scale = exp(log_scale), starts at 1
+raw = {}
+
+
 def _pre_hook(m, i):
+    for k in list(hk.activations):
+        if k.startswith("mlp-"):
+            raw[k] = hk.activations[k]
     for k, v in pre["patch"].items():
         if k in hk.activations:
             hk.activations[k] = v.expand_as(hk.activations[k])
+    if USE_SCALES:
+        for k in outputs:
+            if k in hk.activations:
+                hk.activations[k] = hk.activations[k] * log_scale[k].exp()
     return None
 
 
@@ -59,7 +71,7 @@ def prog_record(tk):
         ids, pos = P.layout(tk)
         hk(masks=torch.ones((1, 1)), oa_vecs=oa, input_ids=ids, position_ids=pos)
         rec = dict(P.record); P.record = None
-        rec.update({k: v.detach().clone() for k, v in hk.activations.items() if k.startswith("mlp-")})
+        rec.update({k: v.detach().clone() for k, v in raw.items()})          # unscaled, unpatched MLP outputs
     return rec
 
 
@@ -110,10 +122,14 @@ with torch.no_grad():
     net_mean = {v: (comp_net(v, full["A"], full["mlp"], toks) if v.startswith("attn") else full["mlp"][int(v[4:])]).mean(0, keepdim=True) for v in lines}
 
 
+TRAIN_OUTPUTS = os.environ.get("TRAIN_OUTPUTS") == "1"     # variant B: output-term deletions also trained on
+
+
 def interventions(train=True):
     ivs = [("clean",)] + [("swap", l, h) for (l, h) in heads] + [("delete_line", v) for v in lines]
-    if not train:
+    if not train or TRAIN_OUTPUTS:
         ivs += [("delete_output", p) for p in outputs]
+    if not train:
         for v in lines:
             if v.startswith("attn") and v.count("attn_output") == 1 and v.endswith("-wte"):
                 ivs += [("value", v, cc) for cc in range(len(c.token_map))]
@@ -189,9 +205,77 @@ if os.environ.get("DIAG"):
             print(" ".join(map(str, iv)), "KL", round(kl, 3), "prog answers", torch.bincount(pa, minlength=pl.shape[-1]).tolist(),
                   "net answers", torch.bincount(na, minlength=nl.shape[-1]).tolist(), flush=True)
     sys.exit(0)
+if os.environ.get("LP"):
+    # Exact feasibility: with stand-ins / q bias fixed, program logits under test t are
+    #   s_a * La_t + s_m * Lm_t + L0_t + dc      (linear in the scales and in a logit-space constant shift dc)
+    # Solve min sum(hinge slack) s.t. target logit beats each other logit by MARGIN, over chosen tests (scipy HiGHS).
+    import numpy as np
+    from scipy.optimize import linprog
+    from scipy.sparse import coo_matrix
+    USE_SCALES = False
+    assert len(outputs) == 2
+    ta, tm = outputs  # attn term, mlp term (sorted order: attn_output... < mlp-0)
+    orig_prog = prog_logits
+    DEC = {}
+
+    def prog_logits(tk, patch_heads=None, patch_pre=None):  # noqa: F811  (decomposing wrapper)
+        base = dict(patch_pre or {}); z = torch.zeros(1, 1, hk.model.config.n_embd)
+        L = orig_prog(tk, patch_heads, base)
+        Lna = orig_prog(tk, patch_heads, {**base, ta: z}); Lnm = orig_prog(tk, patch_heads, {**base, tm: z})
+        L0 = orig_prog(tk, patch_heads, {**base, ta: z, tm: z})
+        DEC["La"], DEC["Lm"], DEC["L0"] = L - Lna, L - Lnm, L0
+        DEC["lin_err"] = (L - (L - Lna) - (L - Lnm) - L0 + L0).abs().max().item() if False else ((L - Lna) + (L - Lnm) + L0 - L).abs().max().item()
+        return L
+
+    n_in = int(os.environ.get("LP_N", "300"))
+    idx = torch.randperm(N, generator=torch.Generator().manual_seed(42))[:n_in]
+    tk = toks[idx]; perm = torch.randperm(n_in, generator=torch.Generator().manual_seed(43))
+    data = {}
+    with torch.no_grad():
+        for iv in interventions(train=False):
+            pl, nl = run_iv(tk, iv, perm)
+            data[" ".join(map(str, iv))] = (DEC["La"].reshape(-1, 3).numpy(), DEC["Lm"].reshape(-1, 3).numpy(),
+                                            DEC["L0"].reshape(-1, 3).numpy(), nl.argmax(-1).reshape(-1).numpy())
+            print(" ".join(map(str, iv)), "linearity err", round(DEC["lin_err"], 5), flush=True)
+
+    def solve(tests, margin=0.1):
+        rows, cols, vals, b = [], [], [], []
+        r = 0
+        for t in tests:
+            La, Lm, L0, y = data[t]
+            for i in range(len(y)):
+                for j in range(3):
+                    if j == y[i]:
+                        continue
+                    # -(s_a*dLa + s_m*dLm + dc_y - dc_j) - slack <= dL0 - margin
+                    for cidx, v in ((0, -(La[i, y[i]] - La[i, j])), (1, -(Lm[i, y[i]] - Lm[i, j])), (2 + y[i], -1.0), (2 + j, 1.0), (5 + r, -1.0)):
+                        rows.append(r); cols.append(cidx); vals.append(v)
+                    b.append((L0[i, y[i]] - L0[i, j]) - margin); r += 1
+        nv = 5 + r
+        A = coo_matrix((vals, (rows, cols)), shape=(r, nv))
+        cost = np.r_[0, 0, 0, 0, 0, np.ones(r)]
+        bounds = [(0, None), (0, None), (None, None), (None, None), (None, None)] + [(0, None)] * r
+        sol = linprog(cost, A_ub=A, b_ub=np.array(b), bounds=bounds, method="highs")
+        return sol.x[:5]
+
+    def agree(x, t):
+        La, Lm, L0, y = data[t]
+        lg = x[0] * La + x[1] * Lm + L0 + x[2:5][None]
+        return round(float((lg.argmax(-1) == y).mean()), 4)
+
+    allt = list(data)
+    traint = [" ".join(map(str, i)) for i in interventions(train=True)]
+    out = {}
+    for nm, tests in (("identity (s=1, dc=0)", None), ("fit on train tests", traint), ("fit on ALL tests", allt),
+                      ("fit on all but values", [t for t in allt if not t.startswith("value")])):
+        x = np.array([1.0, 1.0, 0, 0, 0]) if tests is None else solve(tests)
+        out[nm] = dict(params=[round(float(v), 4) for v in x], agreement={t: agree(x, t) for t in allt})
+        print(nm, json.dumps(out[nm]), flush=True)
+    json.dump(out, open(ROOT / "runs" / "V1" / name / "interv_fit_lp.json", "w"), indent=1)
+    sys.exit(0)
 before = evaluate()
 print("before:", json.dumps(before), flush=True)
-params = [oa.output_vertex_oa, oa.q_bias_term]
+params = [oa.output_vertex_oa, oa.q_bias_term] + ([log_scale[k] for k in outputs] if USE_SCALES else [])
 for p_ in params:
     p_.requires_grad_(True)
 opt = torch.optim.Adam(params, lr=a.lr)
@@ -204,17 +288,19 @@ with torch.enable_grad():
         loss = 0.0
         for iv in train_ivs:
             pl, nl = run_iv(tk, iv, perm)
-            loss = loss + F.kl_div(F.log_softmax(pl, -1), F.log_softmax(nl, -1), log_target=True, reduction="batchmean")
+            # cross-entropy against the network's answers, each test weighted equally
+            loss = loss + F.cross_entropy(pl.reshape(-1, pl.shape[-1]), nl.argmax(-1).reshape(-1)) / len(train_ivs)
         opt.zero_grad(); loss.backward(); opt.step()
         if step % 50 == 0:
-            print("step", step, "loss", round(loss.item(), 4), flush=True)
+            print("step", step, "loss", round(loss.item(), 4), "scales", {k: round(v.exp().item(), 3) for k, v in log_scale.items()}, flush=True)
 for p_ in params:
     p_.requires_grad_(False)
 after = evaluate()
 print("after:", json.dumps(after), flush=True)
-res = dict(model=name, steps=a.steps, train_interventions=[" ".join(map(str, i)) for i in train_ivs],
+TAG = os.environ.get("TAG", "")
+res = dict(model=name, steps=a.steps, scales={k: round(v.exp().item(), 4) for k, v in log_scale.items()} if USE_SCALES else None, train_interventions=[" ".join(map(str, i)) for i in train_ivs],
            before=before, after=after, seconds=round(time.perf_counter() - t0, 1))
 outd = ROOT / "runs" / "V1" / name
-json.dump(res, open(outd / "interv_fit.json", "w"), indent=1)
-torch.save(oa, outd / "oa_vecs_interv_fit.pt")
+json.dump(res, open(outd / f"interv_fit{TAG}.json", "w"), indent=1)
+torch.save(oa, outd / f"oa_vecs_interv_fit{TAG}.pt")
 print(json.dumps({k: v for k, v in res.items() if k not in ("before", "after")}), flush=True)
