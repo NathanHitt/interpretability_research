@@ -1181,3 +1181,18 @@ program grows about 30× for one intervention in a state no real input produces.
 **Proposal (for Nathan):** make the value range a setting, analogous to k_max. Required: values the line takes at that
 position on some real input ("realisable in context", ordinary tokens). Reported: all legal values. The remaining
 real-input issue for case 24 is deletions (averages), the same mean-replacement issue as 19n.
+
+## V1-IIT — Intervention-aware fitting of program parameters, case 24 (planned 2026-12-01, before running)
+Idea: instead of fitting the program's free parameters (stand-in constants for dropped inputs, query biases) on clean
+inputs only, fit them so that the program under an intervention matches the network under the same intervention
+(the reverse of interchange intervention training: the network is fixed, the program's parameters are trained).
+Program: the v1 case-24 fitted program (`runs/V1/24/fit`, 6 paths). Free parameters: `oa_vecs.output_vertex_oa`
+(lm_head and MLP0 stand-ins) and `q_bias_term`.
+Loss: KL(program ‖ network) on the answer positions, summed over:
+- clean inputs;
+- swaps of L0H0;
+- deletions (average value) of the a1 line and the MLP0 line.
+
+Held out (never trained on): deletion of each output term; value interventions a1 = c for every c.
+Report the test suite before and after (per-position agreement with the network).
+Expectation: deletions improve; a1 = b does not (it needs the dormant heads' behaviour, not a constant).
