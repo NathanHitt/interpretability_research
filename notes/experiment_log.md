@@ -911,3 +911,13 @@ it with other information, consistent with the MLP0 route the program lacks (E01
 **E016-C: not yet reliable.** The argmax decoder (nearest legal value to the network's path vector) gives 0.40, but the
 network's head output is a mixture (partly start-token / sink attention). To fix: compare the program's distribution
 with the network vector's least-squares decomposition over legal value vectors.
+**E016-C fixed (2026-12-01).** Two bugs:
+- when the swapped head is the line's own head, the network side read the base input's path instead of the donor's;
+- for downstream lines, the program side reused its unswapped value.
+
+Fixed: donor path on the network side; the program's value captured under the swap (`S.capture` hook in
+`e013_levelB_v2._gp`). The comparison is now a distribution comparison (non-negative least-squares mix of legal value
+vectors vs the program's distribution) plus argmax agreement.
+
+Case 24: argmax agreement 1.000, total variation 0.0001. The line tracks the network internally under swaps. The 0.40
+reported above was the bug. The only gap on case 24 is the value-intervention one (a1 = b).

@@ -91,40 +91,38 @@ def main(name):
         res["E"][var] = dict(n=len(rows), mean=round(ag.mean().item(), 4), worst=round(ag.min().item(), 4),
                              worst_setting=rows[int(ag.argmin())], mean_network_change=round(chg.mean().item(), 4),
                              all_positions_mean=round(sum(r["agreement"] for r in rows if r["position"] is None) / len(values), 4))
-        # ---- C: internal agreement under program-head swaps
+        # ---- C: internal agreement under program-head swaps (distribution comparison)
         protos = torch.stack([net_vec(cc) for cc in values])          # [n_values, d]
-        g = torch.Generator().manual_seed(3); agree = []
+        conv_idx = torch.tensor([conv(cc) for cc in values])
+        g = torch.Generator().manual_seed(3); agree, tvs = [], []
         heads = sorted({(int(x.split("-")[1]), int(x.split("-")[2])) for x in P.variables() if x.startswith("attn_output")})
         for (sl, sh) in heads:
             for _ in range(2):
                 perm = torch.randperm(toks.shape[0], generator=g)
                 _, dc = net.forward(toks[perm])
                 _, swc = net.forward(toks, ("head", sl, sh), dc)
-                comp = net.comp(var, swc)                              # network's aligned path under the swap
-                ncat_idx = F.cosine_similarity(comp.unsqueeze(-2), protos.view(1, 1, *protos.shape), dim=-1).argmax(-1)
-                S.match = (lambda s, pre=f"attn_output-{sl}-{sh}-": s.startswith(pre)); S.sym, S.num = {}, {}
-                S.mode = "record"; P.answers(toks[perm]); S.mode = "patch"
-                S.match_var = var
-                rec = {}
-                orig = v2.show_heatmap.get_product_for_one_side_multi_source if False else None
-                # capture the program variable's value under the swap via a record pass on the swapped program
-                donor_sym, donor_num = dict(S.sym), dict(S.num)
-                S.mode = None
-                S.match = (lambda s, vv=var, pre=f"attn_output-{sl}-{sh}-": s.startswith(pre) or s == vv)
-                S.sym, S.num = {}, {}
-                S.mode = "record"; P.answers(toks)          # base record (to read the variable when not swapped)
-                base_val = S.sym.get(var)
-                S.mode = None
-                if (sl, sh) == (l, h):
-                    val = donor_sym.get(var)
-                else:
-                    val = base_val
+                # network's aligned path under the swap: the donor's own path if the swapped head IS this line's head,
+                # otherwise the path recomputed in the swapped network
+                comp = net.comp(var, dc) if (sl, sh) == (l, h) else net.comp(var, swc)
+                coef = torch.linalg.lstsq(protos.T.unsqueeze(0).expand(comp.shape[0], -1, -1), comp.transpose(1, 2)).solution
+                coef = coef.transpose(1, 2).clamp_min(0)                    # [B, T, n_values]
+                ndist = coef / coef.sum(-1, keepdim=True).clamp_min(1e-9)
+                # program value of the line under the same swap
+                # program value of the line under the same swap: run the swapped program and capture the line
+                S.capture, S.captured = var, None
+                P.run(toks, (lambda s_, pre=f"attn_output-{sl}-{sh}-": s_.startswith(pre)), toks[perm])
+                val = S.captured; S.capture = None
+                if (sl, sh) == (l, h):  # the line itself was swapped: its value is the donor's (captured on the donor pass)
+                    S.capture, S.captured = var, None; P.run(toks[perm]); val = S.captured; S.capture = None
                 if val is None:
                     continue
-                pcat = val[:, :T].argmax(-1)
-                pcat_tl = pcat if src == "wpe" else torch.tensor([[ {v_: k_ for k_, v_ in enumerate(tl2conv)}.get(int(x), -1) for x in row] for row in pcat])
-                agree.append((pcat_tl == ncat_idx).float().mean().item())
-        res["C"][var] = dict(n=len(agree), mean=round(sum(agree) / max(len(agree), 1), 4), worst=round(min(agree), 4) if agree else None)
+                pd = val[:, :T][..., conv_idx]
+                pd = pd / pd.sum(-1, keepdim=True).clamp_min(1e-9)
+                agree.append((pd.argmax(-1) == ndist.argmax(-1)).float().mean().item())
+                tvs.append((0.5 * (pd - ndist).abs().sum(-1)).mean().item())
+        res["C"][var] = dict(n=len(agree), argmax_agreement_mean=round(sum(agree) / max(len(agree), 1), 4),
+                             argmax_agreement_worst=round(min(agree), 4) if agree else None,
+                             total_variation_mean=round(sum(tvs) / max(len(tvs), 1), 4))
         print(var, "E", res["E"][var]["mean"], res["E"][var]["worst"], "C", res["C"][var], flush=True)
     res["seconds"] = round(time.perf_counter() - t0, 1)
     out = ROOT / "runs" / "E016"; out.mkdir(parents=True, exist_ok=True)

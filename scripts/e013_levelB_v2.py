@@ -53,6 +53,13 @@ _orig_gp = show_heatmap.get_product_for_one_side_multi_source
 
 
 def _gp(hm, oa, cm, path, ids, pos):
+    r = _gp_inner(hm, oa, cm, path, ids, pos)
+    if getattr(S, "capture", None) is not None and path == S.capture:
+        S.captured = r[0]
+    return r
+
+
+def _gp_inner(hm, oa, cm, path, ids, pos):
     if S.mode is None:
         return _orig_gp(hm, oa, cm, path, ids, pos)
     if path.startswith("mlp"):
