@@ -30,3 +30,23 @@ Verdict on the candidate list:
 
 Advice: fit templates by least squares and report the residual, since most GPT-2 heads are polysemantic.
 Next: P2 (implement candidates as D-RASP primitive matrices with description lengths); P3 (fit on the R1 heads).
+
+## P2 — Stage-1 library implemented (2026-11-30)
+New decompiler branch **`new-primitives`** (git worktree `external/decompiling_transformers_prims`, branched from
+`selective-ln`; tag `prims-stage1`, commit 31824a2). Select with `IB_DECOMPILER=prims` (adapter). Originals untouched:
+`main` = upstream (tag `huang2026-original`), `selective-ln` = our LayerNorm change.
+Stage 1 = **template** primitives (fixed by a few parameters + tokenizer, no fit to the target matrix; plug into the
+existing greedy search unchanged), in `crasp/scripts/patching/primitives_lm.py`:
+attention offset(d=2..8), window(w=2..6), past (k<q), mirror(c) (k==c−q), pairswap(p), neq, num_lt / num_gt / num_succ;
+outputs suppress (−copy), succ / pred, gt / lt / ge / le (numeric tokens). Library size: attention 10 → 48, outputs 3 → 10.
+Bug found upstream: `third_diag` builds offset 3 but prints "k==q-2"; label fixed on the branch.
+Stage 2 (planned): **fitted** primitives whose parameters come from the target matrix — cls(A,B), eq[π] class match,
+cls_out(π→T), copy(±, S) on a set — need parameter storage in the saved primitive config.
+
+## P4 — Coverage on our decompilations with the stage-1 library (planned 2026-11-30, before running)
+For the chosen programs of 24, 13, 14, 2, 7, 19n, 103 (E002): copy each run to `runs/P4/<model>/` (keeping
+converted_mlp.pt; dropping attention_primitives / drasp_code*), re-run primitive matching with `IB_DECOMPILER=prims`.
+Compare with the original library: interactions named by a predefined primitive vs left numeric (rounded matrix or
+none), code lines, acc_match after primitives; then line-level intervention consistency (E013 test) of the new code.
+Expectation (PH5): reverse's 330×330 attention matrix → mirror; swap-neighbours' fixed pattern → pairswap; trend's ⓐ/ⓑ
+→ offsets; counting tasks' projections partly → order primitives.

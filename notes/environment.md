@@ -12,3 +12,8 @@
 - Python: `.venv` (uv), Python 3.12, torch 2.6.0, transformers 4.49.0, transformer-lens 2.15.4, datasets 2.21.0,
   numpy 1.26.4, tracr (FlyingPumba fork), jax 0.7.1, reportlab. Use `.venv/bin/python` (`python` is aliased to the
   system interpreter in this shell).
+
+## Decompiler variants (2026-11-30)
+`IB_DECOMPILER=original` (default, upstream, `external/decompiling_transformers`, branch main) · `ours`
+(`external/decompiling_transformers_ours`, branch selective-ln: selective LayerNorm, MPS option, target schedule) ·
+`prims` (`external/decompiling_transformers_prims`, branch new-primitives = selective-ln + extended primitive library).

@@ -23,12 +23,14 @@ from torch.utils.data import IterableDataset
 ROOT = Path(__file__).resolve().parents[2]
 DECOMP = ROOT / "external" / "decompiling_transformers"  # original upstream, tagged huang2026-original (reference)
 DECOMP_OURS = ROOT / "external" / "decompiling_transformers_ours"  # git worktree, branch selective-ln (modified)
-# Which decompiler code to run: IB_DECOMPILER=original (default) or ours. Saved models always live in the original.
+DECOMP_PRIMS = ROOT / "external" / "decompiling_transformers_prims"  # git worktree, branch new-primitives (from selective-ln)
+# Which decompiler code to run: IB_DECOMPILER=original (default), ours (selective LN) or prims (ours + extended
+# primitive library, sub-project P). Saved models always live in the original.
 import os as _os  # noqa: E402
 
 DECOMPILER = _os.environ.get("IB_DECOMPILER", "original")
-assert DECOMPILER in ("original", "ours"), DECOMPILER
-PATCHING = (DECOMP_OURS if DECOMPILER == "ours" else DECOMP) / "crasp" / "scripts" / "patching"
+assert DECOMPILER in ("original", "ours", "prims"), DECOMPILER
+PATCHING = {"original": DECOMP, "ours": DECOMP_OURS, "prims": DECOMP_PRIMS}[DECOMPILER] / "crasp" / "scripts" / "patching"
 SAVED_MODELS = DECOMP / "share" / "saved_models"
 
 if str(PATCHING) not in sys.path:
