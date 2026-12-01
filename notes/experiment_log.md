@@ -1004,3 +1004,15 @@ i.e. the targets of the v1 construction.
 **Deletion vs swap.** Verified on 19n: removing MLP0's direct term changes 0% of answers, swapping it changes 81%. The
 term agrees with the other routes, so removing it leaves the answer intact while a swap injects conflicting evidence.
 Deletion is the weaker test under redundancy or agreement between routes; both are kept in the battery.
+
+## E017 — First intervention tests on a conventionally trained model: the paper's Tomita 7 (planned 2026-12-01)
+Program (E007 `exp019`, 2 edges): L0H0 (qk token × token, v token) → L1H0 (qk and v = L0H0's output) → output;
+no MLPs; all LayerNorms linear (paper setting). Language 0*1*0*1*; lengths 1-50; offsets 0..(150 − len).
+1. **G1 exhaustive** (`enumerate_check.py`): every string × offset (~3e7 inputs).
+2. **Interventions** on a sample. Strings of each length grouped at a common random offset; donors are drawn from the
+   same (length, offset) group. BCE match rule (sign of every logit at every non-EOS/PAD position). Tests:
+   - single swaps of L0H0, L1H0, MLP0, MLP1 (MLPs are outside the program: the program predicts no change);
+   - both heads swapped together (all program-level combinations);
+   - deletion of each head (set to its group average).
+3. **Not this pass:** value interventions. With real LayerNorm and position embeddings in the value input, the network
+   counterpart of "token c" is not exact.
