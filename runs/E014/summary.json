@@ -1,0 +1,93 @@
+{
+ "13": {
+  "relevant_nodes": [
+   "attn_output-0-0",
+   "attn_output-0-1",
+   "mlp-0",
+   "mlp-1"
+  ],
+  "paths": [
+   "L0H0.v <- wte (0.814)",
+   "L0H1.v <- wte (0.941)",
+   "mlp-0 <- attn_output-0-0-wte (0.814)",
+   "mlp-0 <- attn_output-0-1-wte (0.941)",
+   "mlp-0 <- wte (0.997)",
+   "mlp-1 <- mlp-0 (0.998)",
+   "lm_head <- mlp-1 (0.998)"
+  ],
+  "excluded_through_inert_heads": [],
+  "decompiler_paths": 11,
+  "decompiler_relevant": 7,
+  "ours": 7,
+  "ours_in_program": 7,
+  "missing_from_program": [],
+  "seconds": 268.4
+ },
+ "14": {
+  "relevant_nodes": [
+   "attn_output-0-0",
+   "mlp-0"
+  ],
+  "paths": [
+   "L0H0.k <- wte (0.203)",
+   "L0H0.v <- wte (0.818)",
+   "mlp-0 <- attn_output-0-0-wte (0.804)",
+   "lm_head <- mlp-0 (0.804)"
+  ],
+  "excluded_through_inert_heads": [
+   "lm_head <- attn_output-1-2-mlp-0 (0.080)"
+  ],
+  "decompiler_paths": 18,
+  "decompiler_relevant": 4,
+  "ours": 4,
+  "ours_in_program": 4,
+  "missing_from_program": [],
+  "seconds": 97.3
+ },
+ "19n": {
+  "relevant_nodes": [
+   "attn_output-0-0",
+   "mlp-0"
+  ],
+  "paths": [
+   "L0H0.v <- wte (0.991)",
+   "mlp-0 <- attn_output-0-0-wte (0.991)",
+   "mlp-0 <- wte (0.794)",
+   "lm_head <- mlp-0 (0.797)"
+  ],
+  "excluded_through_inert_heads": [
+   "lm_head <- attn_output-1-0-mlp-0 (0.808)",
+   "lm_head <- attn_output-1-1-mlp-0 (0.097)"
+  ],
+  "decompiler_paths": 12,
+  "decompiler_relevant": 5,
+  "ours": 4,
+  "ours_in_program": 4,
+  "missing_from_program": [],
+  "seconds": 503.7
+ },
+ "24": {
+  "relevant_nodes": [
+   "attn_output-0-0",
+   "mlp-0"
+  ],
+  "paths": [
+   "L0H0.q <- wte (0.999)",
+   "L0H0.k <- wte (0.969)",
+   "L0H0.v <- wte (0.996)",
+   "mlp-0 <- attn_output-0-0-wte (0.021)",
+   "lm_head <- attn_output-0-0-wte (1.000)",
+   "lm_head <- mlp-0 (0.985)"
+  ],
+  "excluded_through_inert_heads": [],
+  "decompiler_paths": 4,
+  "decompiler_relevant": 4,
+  "ours": 6,
+  "ours_in_program": 4,
+  "missing_from_program": [
+   "lm_head <- mlp-0",
+   "mlp-0 <- attn_output-0-0-wte"
+  ],
+  "seconds": 207.1
+ }
+}

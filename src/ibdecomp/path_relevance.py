@@ -180,6 +180,52 @@ class PathRelevance:
                 break
         return flips > self.delta * self.total, flips / self.total, not decided
 
+    @torch.no_grad()
+    def check_nodes(self, nodes, early_exit=True):
+        """Joint whole-output swap of several nodes (names "attn_output-l-h" / "mlp-l"); each takes its donor value."""
+        heads = {}
+        mlps = set()
+        for n in nodes:
+            if n.startswith("attn_output"):
+                _, l, h = n.split("-"); heads.setdefault(int(l), []).append(int(h))
+            else:
+                mlps.add(int(n[4:]))
+        l0 = min(list(heads) + list(mlps))
+        flips, decided = 0, False
+        for perm in self.perms:
+            for i in range(0, self.N, self.chunk):
+                idx = torch.arange(i, min(i + self.chunk, self.N))
+                x = self.pre[l0][idx]
+                for l in range(l0, self.L):
+                    ho = self.M.heads(l, x)
+                    for h in heads.get(l, []):
+                        ho[:, :, h] = self.ho[l][perm[idx]][:, :, h]
+                    xm = x + ho.sum(2) + self.sd[f"blocks.{l}.attn.b_O"]
+                    m = self.mlp[l][perm[idx]] if l in mlps else self._mlp(l, xm)
+                    x = xm + m
+                flips += (self.M.logits(x)[:, 1:].argmax(-1) != self.base[idx]).any(-1).sum().item()
+                if early_exit and flips > self.delta * self.total:
+                    decided = True
+                    break
+            if decided:
+                break
+        return flips > self.delta * self.total, flips / self.total, not decided
+
+    def backup_groups(self, candidates, max_size=3):
+        """Among individually irrelevant nodes, find minimal groups whose JOINT swap is relevant (redundant carriers),
+        as opposed to inert nodes (joint swap irrelevant). Returns (joint_all, groups)."""
+        joint = self.check_nodes(candidates) if candidates else (False, 0.0, True)
+        groups = []
+        if joint[0]:
+            import itertools
+            for k in range(2, max_size + 1):
+                for g in itertools.combinations(candidates, k):
+                    if any(set(prev) <= set(g) for prev in groups):
+                        continue
+                    if self.check_nodes(list(g))[0]:
+                        groups.append(g)
+        return joint, groups
+
     def node_relevance(self):
         out = {}
         for l in range(self.L):
@@ -217,8 +263,8 @@ class PathRelevance:
             for s in self.first_order_sources(c):
                 rel, frac, exact = self.check(c, s)
                 res[key][s] = dict(relevant=rel, change=round(frac, 5), exact=exact, level=1)
-                if rel and s.startswith("attn_output"):
-                    frontier.append(s)
+                if rel and s.startswith("attn_output") and (rel_nodes is None or s in rel_nodes):
+                    frontier.append(s)  # split only through relevant heads (D14: every node on a path must matter)
             depth = 1
             while frontier and depth < max_depth:
                 nxt = []
@@ -226,7 +272,8 @@ class PathRelevance:
                     for ch in self.children(p):
                         rel, frac, exact = self.check(c, ch)
                         res[key][ch] = dict(relevant=rel, change=round(frac, 5), exact=exact, level=depth + 1)
-                        if rel and PAT.findall(ch)[-1].startswith("attn_output"):
+                        last = PAT.findall(ch)[-1]
+                        if rel and last.startswith("attn_output") and (rel_nodes is None or last in rel_nodes):
                             nxt.append(ch)
                 frontier, depth = nxt, depth + 1
         return res
@@ -248,6 +295,11 @@ def parse_cname(s):
     hd, side = s.split(".")
     l, h = hd[1:].split("H")
     return ("head", int(l), int(h), side)
+
+
+def path_nodes_relevant(path, relevant_nodes):
+    """True if every head on the path (all but a wte/wpe/mlp leaf) is a relevant node (D14)."""
+    return all(n in relevant_nodes for n in PAT.findall(path) if n.startswith("attn_output") or n.startswith("mlp"))
 
 
 def relevant_leaf_paths(res):

@@ -595,3 +595,8 @@ anchored search adopted (D14). Anchored result: relevant nodes L0H0, MLP0; paths
 Decompiler program: 4/4 paths relevant, but no MLP: the network's answer needs MLP0 and L0H0's direct path jointly
 (swapping either changes ~99%); the program, exact on real inputs, would predict no change for an MLP0 swap. Earlier
 tests (level A, v1, v2) never swapped network MLPs absent from the program, so this G3 gap was invisible.
+**E014b inert vs redundant (2026-11-30).** D14's single-node anchoring dropped 19n's backup heads (paths
+lm_head ← attn_output-1-0-mlp-0 81%, ← attn_output-1-1-mlp-0 9.7% excluded). Joint whole-output swap of the
+individually irrelevant candidate nodes separates the cases: 24 {L1H1, L1H2, L1H3} jointly 0.0% → inert; 19n
+{L1H0, L1H1} jointly 49.9% → backup group (cf. E012f, L1H1 ⟂ {L1H0, L1H2}). D14 revised (pipeline.md).
+`scripts/e014_groups.py`, `runs/E014/groups_*.json`.

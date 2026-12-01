@@ -1,0 +1,23 @@
+{
+ "model": "19n",
+ "relevant_nodes": [
+  "attn_output-0-0",
+  "mlp-0"
+ ],
+ "candidates": [
+  "attn_output-1-0",
+  "attn_output-1-1"
+ ],
+ "joint_swap": {
+  "relevant": true,
+  "change_lower_bound": 0.0105
+ },
+ "backup_groups": [
+  [
+   "attn_output-1-0",
+   "attn_output-1-1"
+  ]
+ ],
+ "verdict": "redundant carriers",
+ "joint_swap_exact": 0.4986
+}

@@ -1,0 +1,298 @@
+{
+ "model": "14",
+ "task": "Returns the count of 'a' in the input sequence.",
+ "inputs": 19683,
+ "delta": 0.01,
+ "donors": 5,
+ "validation": {
+  "V1_identity_max_change": 0.0,
+  "V2a_all_sources_vs_whole_input_mismatch": {
+   "lm_head": 0.0,
+   "L1H0.v": 0.0,
+   "L1H0.k": 0.0,
+   "mlp-1": 0.0
+  },
+  "V2b_children_vs_parent_mismatch": {
+   "lm_head <- attn_output-1-2": 0.0,
+   "lm_head <- attn_output-1-3": 0.0,
+   "L1H0.v <- attn_output-0-2": 0.0,
+   "L1H0.v <- attn_output-0-3": 0.0
+  }
+ },
+ "search_seconds": 17.5,
+ "checks": 33,
+ "node_relevance": {
+  "attn_output-0-0": {
+   "relevant": true,
+   "change": 0.01754,
+   "exact": false
+  },
+  "attn_output-0-1": {
+   "relevant": false,
+   "change": 0.0,
+   "exact": true
+  },
+  "attn_output-0-2": {
+   "relevant": false,
+   "change": 0.0,
+   "exact": true
+  },
+  "attn_output-0-3": {
+   "relevant": false,
+   "change": 0.0,
+   "exact": true
+  },
+  "mlp-0": {
+   "relevant": true,
+   "change": 0.01754,
+   "exact": false
+  },
+  "attn_output-1-0": {
+   "relevant": false,
+   "change": 0.0,
+   "exact": true
+  },
+  "attn_output-1-1": {
+   "relevant": false,
+   "change": 0.0,
+   "exact": true
+  },
+  "attn_output-1-2": {
+   "relevant": false,
+   "change": 0.00022,
+   "exact": true
+  },
+  "attn_output-1-3": {
+   "relevant": false,
+   "change": 9e-05,
+   "exact": true
+  },
+  "mlp-1": {
+   "relevant": false,
+   "change": 0.00464,
+   "exact": true
+  }
+ },
+ "diagnostic_inert_node_input_edges_relevant": {
+  "L1H3.k <- mlp-0": 0.01027
+ },
+ "relevant": {
+  "L0H0.q": {},
+  "L0H0.k": {
+   "wte": {
+    "relevant": true,
+    "change": 0.01302,
+    "exact": false,
+    "level": 1
+   }
+  },
+  "L0H0.v": {
+   "wte": {
+    "relevant": true,
+    "change": 0.0178,
+    "exact": false,
+    "level": 1
+   }
+  },
+  "mlp-0": {
+   "attn_output-0-0": {
+    "relevant": true,
+    "change": 0.01754,
+    "exact": false,
+    "level": 1
+   },
+   "attn_output-0-0-wte": {
+    "relevant": true,
+    "change": 0.01754,
+    "exact": false,
+    "level": 2
+   }
+  },
+  "lm_head": {
+   "mlp-0": {
+    "relevant": true,
+    "change": 0.01753,
+    "exact": false,
+    "level": 1
+   },
+   "attn_output-1-2": {
+    "relevant": true,
+    "change": 0.01075,
+    "exact": false,
+    "level": 1
+   },
+   "attn_output-1-2-mlp-0": {
+    "relevant": true,
+    "change": 0.01075,
+    "exact": false,
+    "level": 2
+   }
+  }
+ },
+ "leaves": {
+  "L0H0.k": [
+   {
+    "path": "wte",
+    "change": 0.2027,
+    "distributed": false
+   }
+  ],
+  "L0H0.v": [
+   {
+    "path": "wte",
+    "change": 0.818,
+    "distributed": false
+   }
+  ],
+  "mlp-0": [
+   {
+    "path": "attn_output-0-0-wte",
+    "change": 0.8036,
+    "distributed": false
+   }
+  ],
+  "lm_head": [
+   {
+    "path": "attn_output-1-2-mlp-0",
+    "change": 0.0804,
+    "distributed": false
+   },
+   {
+    "path": "mlp-0",
+    "change": 0.8036,
+    "distributed": false
+   }
+  ]
+ },
+ "V3_head_vs_edges": {
+  "L0H0": {
+   "head_relevant": true,
+   "relevant_outgoing_edges": [
+    "mlp-0"
+   ],
+   "has_relevant_input_edge": true
+  },
+  "L0H1": {
+   "head_relevant": false,
+   "relevant_outgoing_edges": [],
+   "has_relevant_input_edge": false
+  },
+  "L0H2": {
+   "head_relevant": false,
+   "relevant_outgoing_edges": [],
+   "has_relevant_input_edge": false
+  },
+  "L0H3": {
+   "head_relevant": false,
+   "relevant_outgoing_edges": [],
+   "has_relevant_input_edge": false
+  },
+  "L1H0": {
+   "head_relevant": false,
+   "relevant_outgoing_edges": [],
+   "has_relevant_input_edge": false
+  },
+  "L1H1": {
+   "head_relevant": false,
+   "relevant_outgoing_edges": [],
+   "has_relevant_input_edge": false
+  },
+  "L1H2": {
+   "head_relevant": false,
+   "relevant_outgoing_edges": [
+    "lm_head"
+   ],
+   "has_relevant_input_edge": false
+  },
+  "L1H3": {
+   "head_relevant": false,
+   "relevant_outgoing_edges": [],
+   "has_relevant_input_edge": false
+  }
+ },
+ "V5": {
+  "decompiler_program": "E002/ib14-@2l4h12d3lr00drop/exp027",
+  "decompiler_paths": 18,
+  "decompiler_paths_relevant": 4,
+  "per_path": {
+   "L0H0.k <- wte": {
+    "relevant": true,
+    "change": 0.01302
+   },
+   "L0H0.q <- wpe": {
+    "relevant": false,
+    "change": 0.0
+   },
+   "L0H0.q <- wte": {
+    "relevant": false,
+    "change": 0.0
+   },
+   "L0H0.v <- wpe": {
+    "relevant": false,
+    "change": 0.0
+   },
+   "L0H0.v <- wte": {
+    "relevant": true,
+    "change": 0.0178
+   },
+   "L0H3.k <- wte": {
+    "relevant": false,
+    "change": 0.00091
+   },
+   "L0H3.q <- wpe": {
+    "relevant": false,
+    "change": 0.0
+   },
+   "L0H3.v <- wte": {
+    "relevant": false,
+    "change": 0.00038
+   },
+   "L1H3.k <- attn_output-0-3-wte": {
+    "relevant": false,
+    "change": 0.0
+   },
+   "L1H3.q <- attn_output-0-3-wte": {
+    "relevant": false,
+    "change": 0.0
+   },
+   "L1H3.v <- mlp-0": {
+    "relevant": false,
+    "change": 0.00423
+   },
+   "lm_head <- attn_output-1-3-mlp-0": {
+    "relevant": false,
+    "change": 9e-05
+   },
+   "lm_head <- mlp-0": {
+    "relevant": true,
+    "change": 0.01753
+   },
+   "lm_head <- mlp-1": {
+    "relevant": false,
+    "change": 0.00464
+   },
+   "mlp-0 <- attn_output-0-0-wpe": {
+    "relevant": false,
+    "change": 0.0
+   },
+   "mlp-0 <- attn_output-0-0-wte": {
+    "relevant": true,
+    "change": 0.01754
+   },
+   "mlp-1 <- attn_output-1-3-mlp-0": {
+    "relevant": false,
+    "change": 0.00262
+   },
+   "mlp-1 <- mlp-0": {
+    "relevant": false,
+    "change": 0.00088
+   }
+  },
+  "our_finest_relevant_paths": 5,
+  "our_paths_in_decompiler_program": 4,
+  "our_paths_missing_from_program": [
+   "lm_head <- attn_output-1-2-mlp-0"
+  ]
+ },
+ "seconds": 97.3
+}

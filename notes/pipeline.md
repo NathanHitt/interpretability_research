@@ -110,3 +110,8 @@ whole output (a real donor output) changes 0.2%: input-path swaps can push an in
 produces (the path-patching off-manifold problem; same family as the dormant pathway in E006). Requiring them would
 force programs to model off-manifold behaviour of heads that never matter on real inputs. Consistent with D0
 (structure required at the single-swap level of real values). Reviewer question Q30.
+*Revised (E014b, 2026-11-30):* "whole-output swap irrelevant" mixes two cases. **Inert** nodes (case 24: L1H1-L1H3,
+joint swap of all three 0.0%) stay excluded. **Redundant** nodes (19n: L1H0, L1H1 each 0%, jointly 49.9%) are backups
+and must be kept, shown as alternatives. Rule: individually irrelevant nodes with relevant path evidence are swapped
+jointly; if the joint swap is relevant, minimal backup groups are found (`PathRelevance.backup_groups`) and their members
+anchor path search like relevant nodes.

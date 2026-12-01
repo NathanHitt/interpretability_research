@@ -1,0 +1,18 @@
+{
+ "model": "24",
+ "relevant_nodes": [
+  "attn_output-0-0",
+  "mlp-0"
+ ],
+ "candidates": [
+  "attn_output-1-1",
+  "attn_output-1-2",
+  "attn_output-1-3"
+ ],
+ "joint_swap": {
+  "relevant": false,
+  "change_lower_bound": 0.0
+ },
+ "backup_groups": [],
+ "verdict": "inert"
+}
