@@ -1196,3 +1196,41 @@ Loss: KL(program ‖ network) on the answer positions, summed over:
 Held out (never trained on): deletion of each output term; value interventions a1 = c for every c.
 Report the test suite before and after (per-position agreement with the network).
 Expectation: deletions improve; a1 = b does not (it needs the dormant heads' behaviour, not a constant).
+
+### V1-IIT results (2026-12-01) — `scripts/v1_interv_fit.py 24`, `runs/V1/24/interv_fit.{json,out}`
+Adam, lr 0.01, 300 steps, batch 256; 92 s. Summed KL fell from 79.8 to 75.3. **The agreement suite did not change on any test**
+(before = after, per-position agreement, 3000 inputs):
+
+| test | agreement | program answers (class counts) | network answers |
+|---|---|---|---|
+| clean / swap L0H0 | 1.00 / 1.00 | — | — |
+| delete line a1 (train) | 0.98 | all 0 | almost all 0 |
+| delete line MLP0 (train) | **0.33** | 1 or 2, never 0 | 0 or 2, never 1 |
+| delete output a1 (held out) | **0.33** | unchanged (= clean) | all 0 |
+| delete output MLP0 (held out) | **0.67** | unchanged (= clean) | 0 or 2 |
+| value a1 = 0 / 1 / 3 (held out) | 0.22 / 0.02 / 0.00 | all 1 | mostly 0 |
+| value a1 = 2 / 4 | 1.00 / 1.00 | | |
+
+Per-test KL (DIAG=1): clean 0.08; delete MLP0 68.6; delete output a1 68.2; delete output MLP0 40.5; value a1=3 261.
+
+**Reading.**
+- The free parameters are constants: stand-ins and query biases. A constant shifts every input the same way, so it
+  cannot fix a disagreement whose sign depends on the input.
+- **The failures are in the shape of the program's two output terms (the direct a1 term and MLP0).** In the program,
+  each term alone gives the full clean answer: deleting either one leaves every answer unchanged. In the network, the
+  answer needs both, plus input-dependent contributions from paths the program replaced with constants. Removing the
+  direct term sends the network to class 0. The program is *more redundant* than the network: its terms have larger
+  margins than the network's.
+- Under the value a1 = c (unrealisable) states, the program's MLP0 extrapolates to class 1, while the network's goes
+  to class 0.
+- Prediction held for a1 = b. Prediction failed for deletions: they did not improve either.
+
+**Consequence for the decompiler.** Intervention-aware fitting must act on the line functions themselves, not only on
+constants. Candidates:
+- (a) refit the MLP0 line's function (its table or converted MLP) under the intervention loss;
+- (b) let a fitted per-term scale multiply each output term, so the program's margins match the network's:
+  one readable number per line;
+- (c) accept that these deletions probe states the program's structure does not model, and report them (the
+  "realisable in context" definition).
+
+(b) is the cheapest next prototype.

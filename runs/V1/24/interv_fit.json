@@ -1,0 +1,37 @@
+{
+ "model": "24",
+ "steps": 300,
+ "train_interventions": [
+  "clean",
+  "swap 0 0",
+  "delete_line attn_output-0-0-wte",
+  "delete_line mlp-0"
+ ],
+ "before": {
+  "clean": 1.0,
+  "swap 0 0": 1.0,
+  "delete_line attn_output-0-0-wte": 0.9845,
+  "delete_line mlp-0": 0.333,
+  "delete_output attn_output-0-0-wte": 0.3328,
+  "delete_output mlp-0": 0.6655,
+  "value attn_output-0-0-wte 0": 0.2234,
+  "value attn_output-0-0-wte 1": 0.0169,
+  "value attn_output-0-0-wte 2": 1.0,
+  "value attn_output-0-0-wte 3": 0.0,
+  "value attn_output-0-0-wte 4": 1.0
+ },
+ "after": {
+  "clean": 1.0,
+  "swap 0 0": 1.0,
+  "delete_line attn_output-0-0-wte": 0.9845,
+  "delete_line mlp-0": 0.333,
+  "delete_output attn_output-0-0-wte": 0.3328,
+  "delete_output mlp-0": 0.6655,
+  "value attn_output-0-0-wte 0": 0.2234,
+  "value attn_output-0-0-wte 1": 0.0169,
+  "value attn_output-0-0-wte 2": 1.0,
+  "value attn_output-0-0-wte 3": 0.0,
+  "value attn_output-0-0-wte 4": 1.0
+ },
+ "seconds": 91.6
+}
