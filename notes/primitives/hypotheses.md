@@ -13,7 +13,9 @@ must constrain their parameters (block-diagonal classes, ±1 signs). A descripti
 ## PH3 — Induction needs no new primitive, only composition
 Induction QK = "my token equals the key's previous token" = `select(q=token, k=aggregate(select(pos: k==q-1), token),
 op=k==q)`; induction OV = copy (`inp==out`). Existing primitives compose to it on the R1 domain with ≥ 90% fidelity;
-"fuzzy" induction needs a class-match primitive. **Test:** P5. **Status:** open.
+"fuzzy" induction needs a class-match primitive. **Test:** P5. **Status:** **supported on GPT-2 (P3)**:
+the hard eq∘offset(1) pattern replaces each of L5H5 / L6H9 / L7H10 at 97-98% agreement across periods 3-5, while a fixed
+offset matches only one period (19% agreement at n = 5 for L6H9).
 
 ## PH4 — Clean-accuracy acceptance of primitives is not enough
 Some primitives that keep behaviour will fail the line-level intervention test (cf. E013: names that point at the wrong

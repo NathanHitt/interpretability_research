@@ -1,0 +1,528 @@
+{
+ "words": [
+  " cat",
+  " dog",
+  " house",
+  " tree",
+  " car",
+  " book",
+  " water",
+  " river",
+  " stone",
+  " bird"
+ ],
+ "heads": {
+  "L4H11": {
+   "attention_mass": {
+    "offset1": {
+     "n3": 0.977,
+     "n4": 0.974,
+     "n5": 0.973
+    },
+    "induction": {
+     "n3": 0.006,
+     "n4": 0.0,
+     "n5": 0.0
+    },
+    "fixed_offset_n-1": {
+     "n3": 0.006,
+     "n4": 0.0,
+     "n5": 0.0
+    },
+    "bos": {
+     "n3": 0.0,
+     "n4": 0.0,
+     "n5": 0.0
+    },
+    "uniform": {
+     "n3": 1.0,
+     "n4": 1.0,
+     "n5": 1.0
+    }
+   },
+   "ov": {
+    "copy_score": 0.8,
+    "suppress_score": 0.0,
+    "diag_minus_off": 8.82
+   }
+  },
+  "L3H7": {
+   "attention_mass": {
+    "offset1": {
+     "n3": 0.585,
+     "n4": 0.576,
+     "n5": 0.565
+    },
+    "induction": {
+     "n3": 0.076,
+     "n4": 0.022,
+     "n5": 0.008
+    },
+    "fixed_offset_n-1": {
+     "n3": 0.145,
+     "n4": 0.039,
+     "n5": 0.014
+    },
+    "bos": {
+     "n3": 0.075,
+     "n4": 0.059,
+     "n5": 0.049
+    },
+    "uniform": {
+     "n3": 1.0,
+     "n4": 1.0,
+     "n5": 1.0
+    }
+   },
+   "ov": {
+    "copy_score": 0.4,
+    "suppress_score": 0.0,
+    "diag_minus_off": 3.64
+   }
+  },
+  "L2H2": {
+   "attention_mass": {
+    "offset1": {
+     "n3": 0.586,
+     "n4": 0.567,
+     "n5": 0.559
+    },
+    "induction": {
+     "n3": 0.094,
+     "n4": 0.024,
+     "n5": 0.007
+    },
+    "fixed_offset_n-1": {
+     "n3": 0.17,
+     "n4": 0.044,
+     "n5": 0.014
+    },
+    "bos": {
+     "n3": 0.074,
+     "n4": 0.054,
+     "n5": 0.043
+    },
+    "uniform": {
+     "n3": 1.0,
+     "n4": 1.0,
+     "n5": 1.0
+    }
+   },
+   "ov": {
+    "copy_score": 0.3,
+    "suppress_score": 0.1,
+    "diag_minus_off": 1.96
+   }
+  },
+  "L5H5": {
+   "attention_mass": {
+    "offset1": {
+     "n3": 0.015,
+     "n4": 0.004,
+     "n5": 0.003
+    },
+    "induction": {
+     "n3": 0.791,
+     "n4": 0.809,
+     "n5": 0.818
+    },
+    "fixed_offset_n-1": {
+     "n3": 0.791,
+     "n4": 0.809,
+     "n5": 0.818
+    },
+    "bos": {
+     "n3": 0.177,
+     "n4": 0.157,
+     "n5": 0.147
+    },
+    "uniform": {
+     "n3": 1.0,
+     "n4": 1.0,
+     "n5": 1.0
+    },
+    "offset3_(fits_n4_only)": {
+     "n3": 0.003,
+     "n4": 0.809,
+     "n5": 0.01
+    }
+   },
+   "ov": {
+    "copy_score": 0.7,
+    "suppress_score": 0.0,
+    "diag_minus_off": 7.2
+   }
+  },
+  "L6H9": {
+   "attention_mass": {
+    "offset1": {
+     "n3": 0.01,
+     "n4": 0.003,
+     "n5": 0.002
+    },
+    "induction": {
+     "n3": 0.777,
+     "n4": 0.806,
+     "n5": 0.823
+    },
+    "fixed_offset_n-1": {
+     "n3": 0.777,
+     "n4": 0.806,
+     "n5": 0.823
+    },
+    "bos": {
+     "n3": 0.195,
+     "n4": 0.156,
+     "n5": 0.133
+    },
+    "uniform": {
+     "n3": 1.0,
+     "n4": 1.0,
+     "n5": 1.0
+    },
+    "offset3_(fits_n4_only)": {
+     "n3": 0.006,
+     "n4": 0.806,
+     "n5": 0.006
+    }
+   },
+   "ov": {
+    "copy_score": 0.8,
+    "suppress_score": 0.0,
+    "diag_minus_off": 7.59
+   }
+  },
+  "L7H10": {
+   "attention_mass": {
+    "offset1": {
+     "n3": 0.014,
+     "n4": 0.004,
+     "n5": 0.002
+    },
+    "induction": {
+     "n3": 0.706,
+     "n4": 0.743,
+     "n5": 0.759
+    },
+    "fixed_offset_n-1": {
+     "n3": 0.706,
+     "n4": 0.743,
+     "n5": 0.759
+    },
+    "bos": {
+     "n3": 0.242,
+     "n4": 0.179,
+     "n5": 0.144
+    },
+    "uniform": {
+     "n3": 1.0,
+     "n4": 1.0,
+     "n5": 1.0
+    },
+    "offset3_(fits_n4_only)": {
+     "n3": 0.015,
+     "n4": 0.743,
+     "n5": 0.012
+    }
+   },
+   "ov": {
+    "copy_score": 0.4,
+    "suppress_score": 0.0,
+    "diag_minus_off": 6.25
+   }
+  },
+  "L5H1": {
+   "attention_mass": {
+    "offset1": {
+     "n3": 0.011,
+     "n4": 0.005,
+     "n5": 0.004
+    },
+    "induction": {
+     "n3": 0.215,
+     "n4": 0.368,
+     "n5": 0.462
+    },
+    "fixed_offset_n-1": {
+     "n3": 0.215,
+     "n4": 0.368,
+     "n5": 0.462
+    },
+    "bos": {
+     "n3": 0.751,
+     "n4": 0.591,
+     "n5": 0.495
+    },
+    "uniform": {
+     "n3": 1.0,
+     "n4": 1.0,
+     "n5": 1.0
+    },
+    "offset3_(fits_n4_only)": {
+     "n3": 0.0,
+     "n4": 0.368,
+     "n5": 0.008
+    }
+   },
+   "ov": {
+    "copy_score": 0.2,
+    "suppress_score": 0.0,
+    "diag_minus_off": 4.1
+   }
+  },
+  "L10H7": {
+   "attention_mass": {
+    "offset1": {
+     "n3": 0.05,
+     "n4": 0.024,
+     "n5": 0.017
+    },
+    "induction": {
+     "n3": 0.524,
+     "n4": 0.528,
+     "n5": 0.512
+    },
+    "fixed_offset_n-1": {
+     "n3": 0.524,
+     "n4": 0.528,
+     "n5": 0.512
+    },
+    "bos": {
+     "n3": 0.34,
+     "n4": 0.321,
+     "n5": 0.332
+    },
+    "uniform": {
+     "n3": 1.0,
+     "n4": 1.0,
+     "n5": 1.0
+    },
+    "offset3_(fits_n4_only)": {
+     "n3": 0.043,
+     "n4": 0.528,
+     "n5": 0.037
+    }
+   },
+   "ov": {
+    "copy_score": 0.1,
+    "suppress_score": 0.4,
+    "diag_minus_off": -4.01
+   }
+  },
+  "L10H11": {
+   "attention_mass": {
+    "offset1": {
+     "n3": 0.183,
+     "n4": 0.093,
+     "n5": 0.062
+    },
+    "induction": {
+     "n3": 0.446,
+     "n4": 0.391,
+     "n5": 0.355
+    },
+    "fixed_offset_n-1": {
+     "n3": 0.446,
+     "n4": 0.391,
+     "n5": 0.355
+    },
+    "bos": {
+     "n3": 0.187,
+     "n4": 0.122,
+     "n5": 0.095
+    },
+    "uniform": {
+     "n3": 1.0,
+     "n4": 1.0,
+     "n5": 1.0
+    },
+    "offset3_(fits_n4_only)": {
+     "n3": 0.095,
+     "n4": 0.391,
+     "n5": 0.167
+    }
+   },
+   "ov": {
+    "copy_score": 1.0,
+    "suppress_score": 0.0,
+    "diag_minus_off": 22.7
+   }
+  }
+ },
+ "behaviour": {
+  "model_accuracy": {
+   "n3": 0.9632,
+   "n4": 0.9698,
+   "n5": 0.9752
+  },
+  "prev-token L4H11 := offset1": {
+   "n3": {
+    "agreement": 0.9958,
+    "accuracy": 0.9646
+   },
+   "n4": {
+    "agreement": 0.9977,
+    "accuracy": 0.9703
+   },
+   "n5": {
+    "agreement": 0.9977,
+    "accuracy": 0.9753
+   }
+  },
+  "L5H5 := induction (eq o offset1)": {
+   "n3": {
+    "agreement": 0.975,
+    "accuracy": 0.9722
+   },
+   "n4": {
+    "agreement": 0.9813,
+    "accuracy": 0.9733
+   },
+   "n5": {
+    "agreement": 0.9717,
+    "accuracy": 0.9803
+   }
+  },
+  "L5H5 := offset3 (fixed)": {
+   "n3": {
+    "agreement": 0.9431,
+    "accuracy": 0.95
+   },
+   "n4": {
+    "agreement": 0.9263,
+    "accuracy": 0.9708
+   },
+   "n5": {
+    "agreement": 0.685,
+    "accuracy": 0.9097
+   }
+  },
+  "L6H9 := induction (eq o offset1)": {
+   "n3": {
+    "agreement": 0.9792,
+    "accuracy": 0.9736
+   },
+   "n4": {
+    "agreement": 0.9843,
+    "accuracy": 0.9741
+   },
+   "n5": {
+    "agreement": 0.976,
+    "accuracy": 0.9783
+   }
+  },
+  "L6H9 := offset3 (fixed)": {
+   "n3": {
+    "agreement": 0.7417,
+    "accuracy": 0.8486
+   },
+   "n4": {
+    "agreement": 0.956,
+    "accuracy": 0.9806
+   },
+   "n5": {
+    "agreement": 0.1927,
+    "accuracy": 0.6821
+   }
+  },
+  "L7H10 := induction (eq o offset1)": {
+   "n3": {
+    "agreement": 0.9736,
+    "accuracy": 0.9757
+   },
+   "n4": {
+    "agreement": 0.9793,
+    "accuracy": 0.9762
+   },
+   "n5": {
+    "agreement": 0.9697,
+    "accuracy": 0.982
+   }
+  },
+  "L7H10 := offset3 (fixed)": {
+   "n3": {
+    "agreement": 0.8792,
+    "accuracy": 0.9097
+   },
+   "n4": {
+    "agreement": 0.971,
+    "accuracy": 0.9776
+   },
+   "n5": {
+    "agreement": 0.5833,
+    "accuracy": 0.8611
+   }
+  },
+  "L5H1 := induction (eq o offset1)": {
+   "n3": {
+    "agreement": 0.9639,
+    "accuracy": 0.9757
+   },
+   "n4": {
+    "agreement": 0.952,
+    "accuracy": 0.9836
+   },
+   "n5": {
+    "agreement": 0.9307,
+    "accuracy": 0.9901
+   }
+  },
+  "L5H1 := offset3 (fixed)": {
+   "n3": {
+    "agreement": 0.8792,
+    "accuracy": 0.9153
+   },
+   "n4": {
+    "agreement": 0.9323,
+    "accuracy": 0.9918
+   },
+   "n5": {
+    "agreement": 0.726,
+    "accuracy": 0.9198
+   }
+  },
+  "all 5 main heads := primitives": {
+   "n3": {
+    "agreement": 0.9375,
+    "accuracy": 0.9937
+   },
+   "n4": {
+    "agreement": 0.9283,
+    "accuracy": 0.9937
+   },
+   "n5": {
+    "agreement": 0.913,
+    "accuracy": 0.9965
+   }
+  },
+  "4 induction heads := offset3 (fixed)": {
+   "n3": {
+    "agreement": 0.0097,
+    "accuracy": 0.1306
+   },
+   "n4": {
+    "agreement": 0.8933,
+    "accuracy": 0.9922
+   },
+   "n5": {
+    "agreement": 0.0,
+    "accuracy": 0.0502
+   }
+  },
+  "4 induction heads := uniform (control)": {
+   "n3": {
+    "agreement": 0.3139,
+    "accuracy": 0.5625
+   },
+   "n4": {
+    "agreement": 0.177,
+    "accuracy": 0.5519
+   },
+   "n5": {
+    "agreement": 0.0907,
+    "accuracy": 0.5458
+   }
+  }
+ },
+ "seconds": 1026.6
+}

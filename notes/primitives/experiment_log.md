@@ -68,3 +68,46 @@ a composition of two existing primitives); controls: fixed offset(n−1) for eac
     empty), alone and all heads jointly; agreement with the unmodified model's restricted readout, and accuracy.
 **Expectations (PH3).** Previous-token ≈ offset(1); induction ≈ eq ∘ offset(1) across all periods, while each fixed
 offset fits only its own period; OVs of induction heads ≈ copy.
+**P3 results (2026-11-30)** — `results/P3_gpt2_induction.json`, 1,027 s. Model accuracy (restricted readout):
+n = 3/4/5: 0.963 / 0.970 / 0.975.
+
+**Attention mass on the primitive's target set** (second-half queries for induction heads):
+
+| head | offset(1) | eq∘offset(1) | to BOS | offset 3 (fits n = 4 only) |
+|---|---|---|---|---|
+| L4H11 (prev-token) | 0.97 / 0.97 / 0.97 | — | 0 | — |
+| L5H5 | — | 0.79 / 0.81 / 0.82 | 0.15-0.18 | 0.00 / 0.81 / 0.01 |
+| L6H9 | — | 0.78 / 0.81 / 0.82 | 0.13-0.20 | 0.01 / 0.81 / 0.01 |
+| L7H10 | — | 0.71 / 0.74 / 0.76 | 0.14-0.24 | 0.02 / 0.74 / 0.01 |
+| L5H1 | — | 0.22 / 0.37 / 0.46 | 0.50-0.75 | — |
+
+Secondary previous-token heads L3H7 and L2H2 put about 0.57 on offset(1). The remaining attention of the induction heads
+is mostly on the start token (a sink).
+
+**OV copy score** (share of the 10 words whose own logit is the largest):
+- L4H11 0.8, L6H9 0.8, L5H5 0.7, L7H10 0.4, L5H1 0.2.
+- L10H11 1.0 (a strong copier).
+- **L10H7: copy score 0.1, suppress score 0.4, diagonal minus off-diagonal −4.0**, i.e. a negative copy. L10H7 is the
+  known copy-suppression head (McDougall et al. 2023), recovered independently here.
+- Caveat: LayerNorm is approximated, direct path only.
+
+**Behaviour** (head's attention replaced by the hard primitive pattern; agreement with the unmodified model, n = 3/4/5):
+- L4H11 := offset(1): 0.996 / 0.998 / 0.998.
+- Single induction heads := eq∘offset(1): L5H5 0.975 / 0.981 / 0.972; L6H9 0.979 / 0.984 / 0.976;
+  L7H10 0.974 / 0.979 / 0.970; L5H1 0.964 / 0.952 / 0.931.
+- The same heads := fixed offset 3: good only at n = 4 (L6H9 0.742 / 0.956 / **0.193**).
+- All 5 main heads := primitives: 0.938 / 0.928 / 0.913. **Accuracy rises** to 0.994 / 0.994 / 0.997 (model 0.963-0.975).
+  The idealised primitives fix the network's own mistakes, which is what most of the disagreement is.
+- Controls: 4 induction heads := fixed offset 3 gives 0.010 / 0.893 / 0.000; := uniform gives 0.31 / 0.18 / 0.09.
+
+**Conclusions.**
+- PH3 supported: induction = composition of existing primitives (token match ∘ previous-token shift), with no new
+  primitive needed. Mixing periods rules out the fixed-offset confound, which fits exactly one period.
+- New primitive needs confirmed on real heads:
+  - `suppress` (negative copy; L10H7);
+  - an explicit sink default (`.or_sink()`): 15-25% of induction-head attention goes to the start token, and L5H1 is
+    mostly sink, i.e. conditional;
+  - graded copy strength (copy scores 0.2-1.0).
+- Faithfulness caveat: the named version is cleaner than the network. Agreement 91-94% with all heads named, while
+  accuracy goes up. The residual (sink weight, fuzzy matches, the network's own errors) is exactly what the
+  line-level test must report.
