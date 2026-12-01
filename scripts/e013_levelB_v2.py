@@ -15,6 +15,7 @@ usage: python scripts/e013_levelB_v2.py <model> [...]
 import importlib.util
 import json
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -283,7 +284,8 @@ def main(name):
         res[f"{key}_worst_at"] = min(res[key], key=lambda k: res[key][k]["agreement"])
     out = ROOT / "runs" / "E013"
     out.mkdir(parents=True, exist_ok=True)
-    json.dump(res, open(out / f"levelB2_{name}.json", "w"), indent=1)
+    tag = os.environ.get("OUT_TAG", "")
+    json.dump(res, open(out / f"levelB2_{name}{tag}.json", "w"), indent=1)
     print(json.dumps({k: v for k, v in res.items() if k not in ("heads", "variables")}), flush=True)
     print(json.dumps(res["variables"]), flush=True)
 

@@ -310,3 +310,9 @@ L9H1's direct contribution to the class logits is replaced by the named line; ev
 Conclusion: the P4 gaps were the real blockers. Product-variable factors and forward offsets turn reverse into fully
 named, exact code. Remaining: greedy order (one pass), boundary rows, stage-2 fitted families.
 **Pending:** line-level intervention test (E013) on the new reverse / trend code.
+
+## P4c — Line-level intervention test of the renamed code (planned 2026-11-30, before running)
+E013 (level B v2: head swaps + single-variable swaps on the readable program) applied to the P4b programs of reverse
+(2) and trend (13). Run with `IB_DECOMPILER=prims` (new primitive names) and `PROGRAM_ROOT=P4b`; output
+`runs/E013/levelB2_<model>_P4b.json`. Compare with the original-library code (E013). Acceptance: new names keep G1/G2
+within tolerance and do not make variable-level agreement worse.

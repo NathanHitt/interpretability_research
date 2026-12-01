@@ -46,6 +46,9 @@ def load_program(name):
     chosen = json.load(open(d / "summary.json"))["chosen"][3]
     exp = d / chosen
     model_name = d.name
+    if os.environ.get("PROGRAM_ROOT"):  # e.g. P4b: same chosen run, re-post-processed with another primitive library
+        exp = ROOT / "runs" / os.environ["PROGRAM_ROOT"] / d.name / chosen
+        exp_id = os.environ["PROGRAM_ROOT"]
     cfg = restore_int_keys(json.load(open(exp / "output.json"))["result_patching_config_global_iteration_2"])
     oa = torch.load(exp / "oa_vecs.pt", map_location="cpu", weights_only=False)
     oa.requires_grad_(False)
