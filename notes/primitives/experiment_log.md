@@ -195,3 +195,23 @@ pairswap evaluated. Reasons they were rejected:
 
 GPT-2 (P3/P3b) showed `gt` and `or_sink` are real needs. InterpBench shows the library must handle product variables
 and boundaries to be used at all.
+
+## P2b — Stage-1b library fixes (planned 2026-11-30, before running)
+Fixes for the four P4 gaps, on branch `new-primitives`:
+1. **Forward offsets** k == q+d (d = 1..8) and a symmetric window |k−q| ≤ w, for bidirectional models.
+2. **Soft scales**: run the greedy search with `only_default_scalars = False` (scales 1e4, 100, 10, 1, 0.1, 0.01), so a
+   positional pattern need not be hard at the boundaries (env `PRIMS_SOFT=1` in `scripts/postprocess.py`).
+3. **Factor-wise primitives on product variables** (`token_x_pos` from MLP `combine`, index = token·P + pos):
+   - attention `posfactor[π]` = ones(V) ⊗ π and `tokeq_posfactor[π]` = I(V) ⊗ π, with π ∈ {mirror(c), pairswap(p),
+     offsets ±d, diag};
+   - output `copy_token_factor`: P[(t, p), out] = 1[t = out].
+4. Stage 2 (fitted ordinal maps for abstract MLP values): deferred.
+
+Then P4b: re-run primitive matching on trend (13), reverse (2), swap neighbours (103) and the rest, and compare with P4.
+
+## P3c — `succ` with effective embeddings (planned 2026-11-30, before running)
+As P3b test 2a, but the token side uses Gould et al.'s effective embeddings: E_eff = W_E + MLP0(LN(W_E)), i.e. tokens
+passed through the first MLP. Classes: numbers 1-20, weekdays, months. Also check the head reported in the literature
+(L9H1). Template fits (copy / succ / pred / gt / lt / suppress, positive scale) and argmax shares; then the behaviour
+check on counting prompts for the best succ head (mean-ablation; plus a combined ablation of the top heads, since
+single heads showed no effect in P3b).
