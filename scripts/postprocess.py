@@ -36,6 +36,8 @@ if "--skip_prims" not in flags and not (exp / "attention_primitives" / "configs"
         attention_primitives_hook.plot_and_save_primitives_matrices = lambda *a, **k: None
         logits_primitives_hook.plot_and_save_primitives_matrices = lambda *a, **k: None
     fp.PATH_TO_SAVED_MODELS = str(ad.SAVED_MODELS)
+    if os.environ.get("PRIMS_SOFT") == "1":  # P2b: soft scales in the greedy search (branch new-primitives)
+        fp.HYPERPARAMETERS_PRIMITIVES = [{"only_default_scalars": [False]}, {}]
     fp.run(fp.Args(exp_path=str(exp), device="cpu"))
 
 # ---- step 3: code
