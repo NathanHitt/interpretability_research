@@ -1121,3 +1121,20 @@ interventions is being tested (E016-E/G on `runs/V1/24/fit`).
 - `run_convert_mlp.py` hard-codes `../../../share/saved_models`: our converted models are now symlinked into the
   worktrees' `share/saved_models`.
 - `e012_levelB.load_program` accepts `PROGRAM_DIR`.
+**V1 case 24, line-level tests on the named v1 program (2026-12-01).** `PROGRAM_DIR=runs/V1/24/fit`; E016-E / C / G.
+- Value interventions: mean 0.77, worst 0.00 (a1 = b), unchanged from the original program.
+- Internal agreement: 1.000.
+- Deletions:
+  - output a1 term **0.34** (was 1.00 in the original);
+  - output MLP0 term 0.67;
+  - line a1 0.33;
+  - line MLP0 0.20.
+
+**Interpretation.**
+1. Naming with clean-accuracy acceptance degraded faithfulness: it zeroed the direct a1 → output term and made MLP0 an
+   identity pass-through. Deleting the "zero" term changes nothing in the program but 99.97% of the network's answers.
+   ⇒ S4 acceptance by line-level tests is necessary (design §3). It is the next build item.
+2. Including MLP0 did not fix a1 = b. Value interventions create unrealisable states (a1 ≠ token) in which a route that
+   is irrelevant on realisable states takes over (cf. 19n dormant L1H3 under combinations). Relevance on realisable
+   states cannot see it.
+   ⇒ The S3 repair loop (counterexample-guided route search) is needed. Test case: 24's a1 = b.

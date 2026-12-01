@@ -1,0 +1,35 @@
+{
+ "model": "24",
+ "program": "V1/24/fit",
+ "inputs": 2000,
+ "lines": [
+  "attn_output-0-0-wte"
+ ],
+ "E": {
+  "attn_output-0-0-wte": {
+   "n": 20,
+   "mean": 0.7671,
+   "worst": 0.0,
+   "worst_setting": {
+    "value": 3,
+    "position": null,
+    "agreement": 0.0,
+    "network_change": 0.9994999766349792
+   },
+   "mean_network_change": 0.702,
+   "all_positions_mean": 0.4642
+  }
+ },
+ "C": {
+  "attn_output-0-0-wte": {
+   "n": 2,
+   "argmax_agreement_mean": 1.0,
+   "argmax_agreement_worst": 1.0,
+   "total_variation_mean": 0.0001
+  }
+ },
+ "skipped": [
+  "mlp-0"
+ ],
+ "seconds": 31.7
+}
