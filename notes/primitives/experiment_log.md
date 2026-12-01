@@ -238,3 +238,19 @@ one head implements it, and that head is causally needed.
 - The control set (L2H5, L3H3, L8H8) accidentally included L8H8, a top-3 succ head, so it is not a clean control.
   Its accuracy went up (0.909), so the drop from ablating L9H1 is still specific.
 - R² values are moderate (0.27-0.36), so L9H1 does more than successor alone; the residual must be reported.
+**P3c follow-up: what L9H1 does beyond "exactly next"** (`results/P3c_L9H1_residual.json`).
+
+Mean output push by offset (output − input), numbers: −2: −1.2, −1: 2.7, 0: 15.3, **+1: 20.8**, +2: 14.8, +3: 8.8,
++4: 5.2. Weekdays and months show the same shape, peaking at +1.
+
+| template | R² (numbers / weekdays / months) |
+|---|---|
+| hard succ | 0.27 / 0.36 / 0.30 |
+| succ + gt | 0.37 / 0.37 / 0.35 |
+| graded "later items decaying with distance" (τ = 3 / 1 / 2) | **0.56 / 0.51 / 0.52** |
+
+Numbers additionally copy the input (offset 0: 15.3).
+
+**Implication for the library.** Real heads implement graded versions of crisp operations. Primitives need a
+sharpness / decay parameter (`succ(τ)`, i.e. near-after with decay), and the unexplained remainder (~45% here) must be
+reported.
