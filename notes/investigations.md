@@ -252,3 +252,10 @@ variables (only the network itself satisfies these; E016-A on dedupe), values th
 granularity, out-of-domain inputs.
 **If no compact program satisfies 1-5**, the decompiler returns the smallest one that does, shows backups explicitly,
 and reports its size.
+**Goal amendment (2026-12-01, Nathan): combination size is a hyperparameter.** Item 2 of the consolidated goal becomes
+"program-level intervention consistency up to `k_max` simultaneous interventions".
+- Required: every single intervention ≥ tolerance; for 2 ≤ k ≤ k_max, mean agreement over k-sets ≥ tolerance, with the
+  worst set and the share of passing sets reported.
+- Reported, not required: the agreement-vs-k curve for all k, with random-subset Clopper-Pearson bounds.
+- Default k_max = 2. k_max = ∞ forces near-whole-network programs on redundant models (19n, E016-A2).
+- The decompiler returns the smallest program meeting the chosen k_max.

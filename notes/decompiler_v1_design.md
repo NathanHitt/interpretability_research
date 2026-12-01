@@ -68,8 +68,11 @@ Emit the code, the alignment and the certificate.
 All on the full domain where enumerable, else sampled with bounds; tolerance 0.90 unless stated; worst cases reported.
 1. **G1** answers: sequence- and position-level agreement.
 2. **Single-swap structure**: every relevant path is covered; no line irrelevant (E014 on the program).
-3. **Program-level interventions, any combination** (E016-A2): all pairs + random subsets of program variables;
-   99% Clopper-Pearson lower bound on the share of sets ≥ 0.9.
+3. **Program-level interventions up to `k_max`** (hyperparameter, default 2; E016-A2).
+   - Required: singles ≥ tolerance; for k ≤ k_max, mean agreement over k-sets ≥ tolerance; worst set and share passing
+     reported.
+   - Reported for all k: the agreement-vs-k curve with 99% Clopper-Pearson bounds (random subsets).
+   - Larger k_max → larger programs on redundant models (19n needs all 8 heads for any size).
 4. **Line-level**: single-variable swaps (E013), value interventions over each line's legal values (E016-E),
    internal agreement (E016-C).
 5. **Edits**: function swaps (E016-F) and deletions (E016-G); additions (E016-H) when built.
