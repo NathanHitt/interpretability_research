@@ -1,0 +1,90 @@
+{
+ "additive: problem LN only (others exact)": [
+  0.974,
+  {
+   "L1.ln_1": 0.8677
+  }
+ ],
+ "additive, network fit: ALL curves (self-contained)": [
+  0.6807,
+  {
+   "L0.ln_1": 0.9535,
+   "L0.ln_2": 0.583,
+   "L1.ln_1": 0.8677,
+   "L1.ln_2": 0.6608,
+   "ln_f": 0.6568
+  }
+ ],
+ "additive, network fit: curves on 4 failing, L1.ln_2 constant (self-contained)": [
+  0.6733,
+  {
+   "L0.ln_1": 0.9535,
+   "L0.ln_2": 0.583,
+   "L1.ln_1": 0.8677,
+   "ln_f": 0.6568
+  }
+ ],
+ "additive, sequential: ALL curves (self-contained)": [
+  0.8233,
+  {
+   "L0.ln_1": 0.9535,
+   "L0.ln_2": 0.561,
+   "L1.ln_1": 0.7356,
+   "L1.ln_2": 0.5082,
+   "ln_f": 0.3933
+  }
+ ],
+ "additive, sequential: curves on 4 failing, L1.ln_2 constant (self-contained)": [
+  0.8167,
+  {
+   "L0.ln_1": 0.9535,
+   "L0.ln_2": 0.561,
+   "L1.ln_1": 0.7356,
+   "ln_f": 0.4853
+  }
+ ],
+ "log-additive: problem LN only (others exact)": [
+  0.9767,
+  {
+   "L1.ln_1": 0.9347
+  }
+ ],
+ "log-additive, network fit: ALL curves (self-contained)": [
+  0.844,
+  {
+   "L0.ln_1": 0.9746,
+   "L0.ln_2": 0.6957,
+   "L1.ln_1": 0.9347,
+   "L1.ln_2": 0.5339,
+   "ln_f": 0.7097
+  }
+ ],
+ "log-additive, network fit: curves on 4 failing, L1.ln_2 constant (self-contained)": [
+  0.7573,
+  {
+   "L0.ln_1": 0.9746,
+   "L0.ln_2": 0.6957,
+   "L1.ln_1": 0.9347,
+   "ln_f": 0.7097
+  }
+ ],
+ "log-additive, sequential: ALL curves (self-contained)": [
+  0.8713,
+  {
+   "L0.ln_1": 0.9746,
+   "L0.ln_2": 0.683,
+   "L1.ln_1": 0.882,
+   "L1.ln_2": 0.492,
+   "ln_f": 0.5238
+  }
+ ],
+ "log-additive, sequential: curves on 4 failing, L1.ln_2 constant (self-contained)": [
+  0.8173,
+  {
+   "L0.ln_1": 0.9746,
+   "L0.ln_2": 0.683,
+   "L1.ln_1": 0.882,
+   "ln_f": 0.6025
+  }
+ ]
+}

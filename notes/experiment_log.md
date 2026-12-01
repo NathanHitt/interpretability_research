@@ -705,3 +705,17 @@ Fit by least squares on one-hot designs.
 - structured for the four failing LayerNorms, constant for L1.ln_2.
 
 **Pass:** a self-contained setting ≥ 0.90, the project tolerance.
+**E015b results (2026-11-30)** — `runs/E015/curves.json`. Exhaustive agreement, with the R² of the scale fit for each
+LayerNorm:
+
+| setting | additive v | log-additive v |
+|---|---|---|
+| problem LN only (others exact) | 0.974 | 0.977 |
+| ALL curves, network fit (self-contained) | 0.681 | 0.844 |
+| ALL curves, sequential fit (self-contained) | 0.823 | **0.871** |
+| 4 failing curves + L1.ln_2 constant, sequential | 0.817 | 0.817 |
+
+Best self-contained setting: log-additive curves (s = exp(−(F(pos) + G(j))/2)), fitted in forward order. 0.871, up from
+0.56 for the linear LN, but below the 0.90 tolerance. Weakest fits: L0.ln_2 (R² 0.68), L1.ln_2 (0.49), ln_f (0.52).
+The scale has a position × count interaction that two additive curves miss. Possible last step: add a rank-1
+interaction term u(pos)·w(j), giving 3 curves and about 400 parameters.
