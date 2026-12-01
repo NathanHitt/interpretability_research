@@ -284,3 +284,13 @@ real input produces (the head normally attends to a fixed place; the mixed key m
 to predict this would force them to model the off-manifold behaviour of heads that never matter on real inputs. We
 therefore anchor path relevance on nodes that matter under whole-output swaps (D14) and report the other edges as a
 diagnostic. This is a choice of intervention class, stated as such; the unanchored set is available.
+
+## Q31. Does handling LayerNorm faithfully destroy line-by-line readability?
+**Asked as:** "it's pretty important that the code remains readable line by line without being position dependent.
+that's what makes it code" (Nathan, 2026-11-30).
+**Short answer:** Explicit normalisation lines (`s = norm(a, b, c)`) are faithful and self-contained, but they make every
+downstream line's contribution depend on context, so lines stop being readable in isolation. Requirement adopted (D15):
+each line is a fixed function of its declared inputs. A non-linearisable LayerNorm is absorbed into the tables of the
+lines that read it, which declare the variables the scale depends on. This is always possible in D-RASP because variables
+are categorical. The price is table size rather than context dependence; whether the tables stay small is empirical
+(E015e). Alternative: decompile an LN-free fine-tuned copy and measure the extra gap.

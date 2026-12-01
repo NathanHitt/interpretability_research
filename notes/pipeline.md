@@ -117,3 +117,12 @@ joint swap of all three 0.0%) stay excluded. **Redundant** nodes (19n: L1H0, L1H
 and must be kept, shown as alternatives. Rule: individually irrelevant nodes with relevant path evidence are swapped
 jointly; if the joint swap is relevant, minimal backup groups are found (`PathRelevance.backup_groups`) and their members
 anchor path search like relevant nodes.
+
+## Readability
+**D15. Context-free lines (Nathan, 2026-11-30).** Every program line must be a fixed function of the inputs it declares;
+nothing (in particular position or a normalisation scale) may change a line's meaning unless it is a declared input of
+that line. Consequences: no `norm(...)` lines with implicit effects and no hidden position-dependent scales. A LayerNorm
+that cannot be linearised is absorbed into the tables of the lines that read it, declaring the variables its scale depends
+on (in D-RASP every variable is categorical, so the scale is a fixed function of the variables present at a position).
+The cost shows up as table size, which is reported. *Why:* E015-E015d (`norm` reached 0.99 self-contained but makes
+every downstream contribution depend on undeclared context). Reviewer question Q31.
