@@ -201,3 +201,8 @@ Claims are relative to X, swap interventions and the RASP path basis (Result 3).
 Construction plan (by construction, not post hoc): exact rewrite → path-level swap relevance (extend relevance.py from
 heads to paths) → build P from relevant paths with τ, grouping redundant copies → primitives accepted only if the line
 still passes G2 → closure / repair loop with program-side tests → certificate (all figures).
+
+**Goal addendum (2026-11-30, Nathan): self-contained programs.** A finished program must not need side inputs from the
+network. A frozen LayerNorm scale (E009) is allowed only as a reported fallback, counted as a failure of
+self-containment. Normalisation must be written as program lines, e.g. `s = norm_scale(v)` with v a variable the program
+itself computes (E015).

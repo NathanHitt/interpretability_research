@@ -72,6 +72,8 @@ never changes a verdict. *Why:* S1 (good for ordering), S2 (early exit gains mos
 one-at-a-time check shows it changes no answers; otherwise keep its true per-input scale ("frozen").
 *Why:* E008 (linearisation harmless for (aa)*, one culprit LayerNorm in (aaaa)*), E009 (aaaastar 0.678 → 0.999 with
 nothing pruned). Caveat: frozen scales come from the full network (program exact but not self-contained there).
+*Goal addendum (2026-11-30):* programs must be self-contained; frozen scales are a reported fallback only. Target:
+replace each frozen LayerNorm by a readable `norm_scale(v)` table keyed on a program-computed variable (E015).
 
 **D7. Earlier deviations from the original search, kept:** local thread-pool driver instead of HTCondor; KL early-stop
 floor 1.0; frontier filter `acc > baseline or acc >= 0.9`; split_mlps False for InterpBench; dense-parent cap

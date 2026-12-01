@@ -633,3 +633,6 @@ agreement with the network, as in E008. Then replace all four failing LayerNorms
 **Readable** = a table over one variable, or over two variables with few cells, that keeps agreement ≥ 0.99.
 **Expectation.** E008 found that position-within-string explains 0.72 of L1.ln_1's variance. So j or j mod 4 should
 carry most of s; whether the remainder matters for answers is the open question.
+**E015 criterion refined (2026-11-30):** a table counts as self-contained only if its key is computed by the program
+(absolute position: an input, fine; count / count mod 4: only if the decompiled program has a variable carrying it).
+If a count-keyed table works, follow-up: check the decompiled aaaastar program for such a variable.
