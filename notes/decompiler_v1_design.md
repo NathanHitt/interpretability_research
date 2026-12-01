@@ -85,6 +85,7 @@ All on the full domain where enumerable, else sampled with bounds; tolerance 0.9
 | 24 first occurrence | missing MLP0 route; value a1 = b fails; delete a1 fails | include the MLP0 paths; pass E016-E/G |
 | 14 count | leak heads L0H3, L1H3 (18 paths, 4 relevant) | ≈ 4-6 paths, no leak; G1 ≥ 0.99 |
 | 19n dedupe | backups dropped; collapses under combinations | include the backup group; pass program-level combinations (A2) |
+| Tomita 7 (paper, no SIIT) | pruned agreeing routes: direct embedding routes into L1H0, routes into the output, MLP0 / MLP1 backup pair (E017) | include those routes; single swaps / deletions ≥ 0.9 (now 0.56-0.74 / 0.04-0.47) |
 
 **Order (revised 2026-12-01).** InterpBench is favourable: SIIT trains non-circuit components to carry no
 information, there is no LayerNorm, and the domains are tiny. So right after the three targets above, test early on

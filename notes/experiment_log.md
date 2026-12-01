@@ -1067,3 +1067,16 @@ Tests: frozen-network LN on the program side (diagnostic); add the direct embedd
 These routes agree with the main route on every real input, so sufficiency pruning drops them; they matter only in mixed
 states. This is the same phenomenon as backups and first occurrence's MLP0 route, now in a conventionally trained model.
 ⇒ A path-aware v1 case: those routes should show nonzero swap relevance and be included.
+**E017 v2 results (2026-12-01)** — `runs/E017/battery2_bce_tomita7.json`; all 30 subsets of {L0H0, L1H0, MLP0, MLP1} ×
+{swap, delete}; 99% Clopper-Pearson lower bounds.
+- **Consistent combinations pass:** both heads swapped (± MLPs) 1.000 (lower bound 1.000).
+- **Deletions involving L1H0** 0.04-0.12 (missing output routes).
+- **New natural backup pair:** MLP0 / MLP1 each 0% network change alone, jointly 7.1%. The program has neither MLP:
+  0.929.
+- **Swapping MLPs along with L0H0 restores agreement:** L0H0 alone 0.742 → + MLP0 0.916 → + both MLPs 0.975. The MLPs
+  carry the direct route that conflicts in L0H0-only swaps.
+- **Per-position single-head swaps:** L0H0 0.937, L1H0 0.931 (vs 0.74 / 0.56 whole-sequence).
+- **By string length** (single-head swaps): 1-2 → 1.00; 3-4 → 0.92-0.97; 5 → 0.76; 10 → 0.71; 20 → 0.64; 50 → 0.59.
+
+Consistent with the diagnosis: exact on consistent states; failures exactly where pruned agreeing routes and the MLP
+backup pair conflict. Fix = path-aware construction. Tomita 7 is a v1 known-answer case.
