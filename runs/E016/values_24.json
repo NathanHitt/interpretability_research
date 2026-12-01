@@ -1,0 +1,32 @@
+{
+ "model": "24",
+ "program": "E002/ib24-@2l4h40d3lr00drop/exp009",
+ "inputs": 2000,
+ "lines": [
+  "attn_output-0-0-wte"
+ ],
+ "E": {
+  "attn_output-0-0-wte": {
+   "n": 20,
+   "mean": 0.7671,
+   "worst": 0.0,
+   "worst_setting": {
+    "value": 3,
+    "position": null,
+    "agreement": 0.0,
+    "network_change": 0.9994999766349792
+   },
+   "mean_network_change": 0.702,
+   "all_positions_mean": 0.4642
+  }
+ },
+ "C": {
+  "attn_output-0-0-wte": {
+   "n": 2,
+   "mean": 0.4012,
+   "worst": 0.3977
+  }
+ },
+ "skipped": [],
+ "seconds": 12.4
+}

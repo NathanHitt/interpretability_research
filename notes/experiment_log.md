@@ -897,3 +897,17 @@ E011 (original / single-swap / closure); heads outside a program are replaced by
 
 Parts C (internal agreement) and E (value interventions) follow on the readable programs (level B v2).
 Output: `runs/E016/robust_<model>.json`.
+**E016-E first result (2026-12-01), case 24** (`scripts/e016_values.py`; diagnostic `runs/E016/values_24.json`).
+The value-intervention machinery is validated: setting `a1` (L0H0's token aggregate) to a at every position → network
+and program both output a everywhere; to c → both output c everywhere.
+**Setting a1 = b at every position: the network outputs a everywhere, the program b (agreement 0.0).** Over all
+values × {all positions, 3 single positions}: mean 0.77, worst 0.0.
+
+On real inputs a1 always equals the current token (the head finds earlier copies of it), so no real-value swap can
+create "a1 = b where the token is not b". The network does not simply copy a1 in that unrealisable context. It combines
+it with other information, consistent with the MLP0 route the program lacks (E014: lm_head ← mlp-0, 98.5%).
+⇒ Value interventions expose a semantic gap that single swaps, multi-swaps and line-level swaps all missed.
+
+**E016-C: not yet reliable.** The argmax decoder (nearest legal value to the network's path vector) gives 0.40, but the
+network's head output is a mixture (partly start-token / sink attention). To fix: compare the program's distribution
+with the network vector's least-squares decomposition over legal value vectors.
