@@ -34,3 +34,21 @@ domain plus a sample of n = 5. Then build `ln_modes`: linear where ≥ 0.99, fro
 uses frozen as a diagnostic; self-contained forms come later.
 
 **4. Smoke test.** One stage-1 pruning job with few steps, to confirm the pipeline runs end to end; report time per step.
+**R2 results so far (2026-11-30).**
+- **Step 1, exact reduced GPT-2** (`scripts/r2_build_gpt2ind.py`): 14-token vocabulary, 16 positions. Max |logit
+  difference| vs the full GPT-2 on the domain: **0.0**.
+- **Step 2, task `gpt2ind`** in the adapter (mixed periods 3/4/5). Reduced model's token accuracy on labelled positions:
+  0.957, with argmax over all 14 tokens incl. specials.
+- **Step 3, LayerNorm check** (`R2_ln_check.json`, `R2_ln_startflag.json`; 6,720 inputs: all n = 3 and n = 4 + 3,000
+  n = 5; sequence agreement).
+  - **All 25 LayerNorms constant** (the original decompiler's linear LN): **0.000** sequences (0.10 of tokens).
+  - **One constant at a time:** none reaches 0.99; worst L0.ln_1 0.058 and L3.ln_2 0.074; best L0.ln_2 / L11.ln_2 /
+    ln_f ≈ 0.985.
+  - The scale spread (max/min) reaches 1,973× (L3.ln_1). With the start position excluded it is 1.4-5.9×. The start
+    token's variance is up to 1,560× the others' (layers 2-10): GPT-2's massive first-token residual / attention sink.
+  - **2-cell start-flag scale** (start token vs all others; context-free, D15): one at a time 0.978-0.994.
+    **All 25 together: 0.936.**
+
+  ⇒ For GPT-2 on this domain, a self-contained, context-free LayerNorm handling passes the 0.90 tolerance with
+  2 numbers per LayerNorm (50 in total). The original constant assumption fails completely.
+- **Step 4, smoke test:** stage-1 pruning job running (32,936 edges); timing pending.

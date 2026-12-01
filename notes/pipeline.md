@@ -140,4 +140,5 @@ Report each LayerNorm's form and cost. Evidence:
 - (aaaa)* is the exception: 3 of its 5 LayerNorms are constants, but L1.ln_1 needs the full (count × position) table and
   no small form was found (E015f/g). It is reported as "LayerNorm is part of the algorithm".
 
-GPT-2: per-LayerNorm check pending.
+GPT-2 (R2): all 25 LayerNorms constant gives 0% agreement. 2-cell start-token scales on all 25 give 93.6%,
+self-contained and context-free, so rung 2 with 2 cells is the default for GPT-2.
