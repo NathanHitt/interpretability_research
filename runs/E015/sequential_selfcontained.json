@@ -1,0 +1,90 @@
+{
+ "all constant (sequential fit)": {
+  "agreement": 0.5487,
+  "tables": {
+   "L0.ln_1": {
+    "all": 11.441
+   },
+   "L0.ln_2": {
+    "all": 10.807
+   },
+   "L1.ln_1": {
+    "all": 8.48
+   },
+   "L1.ln_2": {
+    "all": 5.163
+   },
+   "ln_f": {
+    "all": 4.273
+   }
+  }
+ },
+ "L1.ln_1 start-table, others constant (sequential)": {
+  "agreement": 0.528,
+  "tables": {
+   "L0.ln_1": {
+    "all": 11.441
+   },
+   "L0.ln_2": {
+    "all": 10.807
+   },
+   "L1.ln_1": {
+    "BOS": 3.026,
+    "other": 8.703
+   },
+   "L1.ln_2": {
+    "all": 7.19
+   },
+   "ln_f": {
+    "all": 4.913
+   }
+  }
+ },
+ "L1.ln_1 + L0.ln_2 start-tables, others constant (sequential)": {
+  "agreement": 0.4673,
+  "tables": {
+   "L0.ln_1": {
+    "all": 11.441
+   },
+   "L0.ln_2": {
+    "BOS": 7.289,
+    "other": 10.951
+   },
+   "L1.ln_1": {
+    "BOS": 3.976,
+    "other": 8.645
+   },
+   "L1.ln_2": {
+    "all": 7.255
+   },
+   "ln_f": {
+    "all": 5.044
+   }
+  }
+ },
+ "all start-tables (sequential)": {
+  "agreement": 0.5413,
+  "tables": {
+   "L0.ln_1": {
+    "BOS": 9.328,
+    "other": 11.527
+   },
+   "L0.ln_2": {
+    "BOS": 8.164,
+    "other": 10.943
+   },
+   "L1.ln_1": {
+    "BOS": 3.92,
+    "other": 8.643
+   },
+   "L1.ln_2": {
+    "BOS": 4.184,
+    "other": 7.367
+   },
+   "ln_f": {
+    "BOS": 3.312,
+    "other": 5.057
+   }
+  }
+ }
+}

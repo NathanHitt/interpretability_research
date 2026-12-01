@@ -1,0 +1,7 @@
+{
+ "problem LN (L1.ln_1) start-table, others exact [not self-contained]": 0.9647,
+ "all LNs constant (decompiler's linear LN)": 0.56,
+ "L1.ln_1 start-table, all others constant": 0.5493,
+ "L1.ln_1 + L0.ln_2 start-tables, others constant": 0.518,
+ "all LNs start-table": 0.5353
+}

@@ -666,3 +666,24 @@ compound.
 **Next candidate (structured form).** If the position and content parts of the residual are nearly orthogonal,
 Var(h) ≈ f(absolute position) + g(count), plus a BOS term. That is two 1-D curves instead of a 2-D table. Fit it by least
 squares and test agreement (E015b).
+**E015 follow-up: fully self-contained settings (2026-11-30).** Tolerance clarified with Nathan: the project bar is 90%
+(D0), not 99%. The problem LayerNorm with the 2-cell start-token table (others exact) passes at 96.5%. But with **no
+LayerNorm using the network's scale**, every setting tried fails (exhaustive agreement):
+- all constant (= the decompiler's linear LayerNorm): 0.560;
+- L1.ln_1 start-table, others constant: 0.549;
+- L1.ln_1 + L0.ln_2 start-tables, others constant: 0.518;
+- start-tables on all: 0.535.
+
+`scripts/e015_joint.py`, `runs/E015/joint_selfcontained.json`.
+
+Hypothesis "tables fitted to the network's scales mismatch once upstream LayerNorms are approximated" → **refit in
+forward order on the program's own residual**: 0.549 / 0.528 / 0.467 / 0.541 — no better.
+`scripts/e015_sequential.py`, `runs/E015/sequential_selfcontained.json`.
+
+**Conclusion.** In aaaastar the LayerNorm scale is algorithmic, not nuisance. It carries position-within-string ×
+absolute-position information that the computation uses (cf. E008: it tracks an internally computed quantity). A small
+table fixes one LayerNorm only while the others stay exact. A self-contained readable LayerNorm is therefore **not
+achieved** for this model. Options:
+(a) an explicit 2-variable scale table, exact but 6,147 cells, i.e. unreadable;
+(b) a compact structured form (E015b, additive variance in position and count; previously skipped);
+(c) report aaaastar as a case where LayerNorm is part of the algorithm and the program must express it.
