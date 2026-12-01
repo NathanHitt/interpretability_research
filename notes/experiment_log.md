@@ -1138,3 +1138,25 @@ interventions is being tested (E016-E/G on `runs/V1/24/fit`).
    is irrelevant on realisable states takes over (cf. 19n dormant L1H3 under combinations). Relevance on realisable
    states cannot see it.
    ⇒ The S3 repair loop (counterexample-guided route search) is needed. Test case: 24's a1 = b.
+**V1 S4 naming acceptance, case 24 (2026-12-01)** — `scripts/name_accept.py`; `runs/V1/24/fit/name_accept.json`.
+Suite: per-position agreement with the network.
+
+| test | unnamed | named | accepted |
+|---|---|---|---|
+| clean / swap L0H0 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| delete output a1 term | 0.34 | 0.34 | 0.34 |
+| delete output MLP0 term | 0.67 | 0.67 | 0.67 |
+| delete line a1 | 0.98 | 0.33 | **0.98** |
+| delete line MLP0 | 0.33 | 0.20 | 0.005 |
+
+Reverted: MLP0 conversion (keep_one) and the lm_head MLP0 primitive.
+
+- Acceptance fixed the naming regression on "delete a1".
+- Flaw: a revert is kept whenever the worst gap shrinks, even if another test worsens (MLP0 line 0.20 → 0.005). Fix:
+  no test may get worse.
+
+**Structural finding.** The unnamed v1 program fails the output-term and MLP0 deletions. In the network, removing the
+direct a1 term changes 99.97% of answers; in the program, the MLP0 route compensates. The program's MLP0 (inputs:
+a1 + fitted constants) is not the network's MLP0 once parts are removed. MLP0 likely needs inputs that relevance did
+not flag (e.g. the token directly), which matter only jointly or in unrealisable states (same family as a1 = b).
+⇒ The S3 repair loop is the core of the method. Case 24 targets: the deletions and a1 = b.
