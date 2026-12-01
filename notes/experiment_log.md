@@ -1024,3 +1024,24 @@ no MLPs; all LayerNorms linear (paper setting). Language 0*1*0*1*; lengths 1-50;
 
 Next pass: value interventions / internal agreement (network LayerNorm scale read at the position), function swaps
 (after post-processing to primitives), approximate path relevance.
+**E017 v1 results (2026-12-01)** — `runs/E017/battery_bce_tomita7.json`; 17,120 inputs, 100 (length, offset) groups.
+Clean agreement 1.000 (sampled).
+
+| intervention | network changed | agreement |
+|---|---|---|
+| swap L0H0 | 0.82 | **0.74** |
+| swap L1H0 | 0.63 | **0.56** |
+| swap both heads | 0.91 | **1.00** |
+| swap MLP0 / MLP1 | 0.0002 / 0 | 1.00 |
+| delete L0H0 / L1H0 / both | 0.42 / 0.61 / 0.69 | **0.47 / 0.09 / 0.09** |
+
+**Conclusion.** The first conventionally trained model is much less clean than InterpBench (single swaps ~0.99
+there). The program is exact on consistent states (clean; both heads swapped together ≈ the donor's computation) but
+mispredicts mixed or averaged states.
+
+Hypotheses:
+- (i) constant (linear) LayerNorm scales, which cannot follow the real scale in mixed states (cf. aaaastar);
+- (ii) missing direct routes into L1H0: the network's L1H0 reads token / position embeddings directly, the program only
+  L0H0's output. These agree in consistent states and conflict in mixed ones.
+
+Tests: frozen-network LN on the program side (diagnostic); add the direct embedding paths into L1H0. Good early v1 case.
