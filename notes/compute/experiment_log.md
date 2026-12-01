@@ -37,3 +37,9 @@ at 7, total wall-clock; best run when the machine is otherwise quiet (current ba
 ## Adoption (2026-11-30)
 Pruning stays on CPU (D8), MPS for large plain workloads (D9), device recorded (D10), job cap optional (D11).
 Rationale: `../pipeline.md`.
+
+## C3 — Apple GPU (MPS) vs CPU for pruning GPT-2 (planned 2026-11-30, before running)
+C1b found MPS 8.9× slower than CPU for pruning a small InterpBench model (hook / synchronisation overhead). GPT-2 small
+is about 1,000× larger, so the balance may flip. Same smoke job as R2 step 4 (stage 1, 32,936 edges, batch 32, 30
+steps), `device: mps` vs `cpu`. Measure seconds per step; check that early losses agree.
+CPU reference: about 100 s / step (R2 step 4, shared machine).
