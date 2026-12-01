@@ -1,0 +1,6 @@
+ 2 coefs/LN  OLS 0.4040  behaviour 0.5413  start flag
+ 5 coefs/LN  OLS 0.4220  behaviour 0.6527  j mod 4
+ 8 coefs/LN  OLS 0.4287  behaviour 0.6407  pos poly
+10 coefs/LN  OLS 0.4280  behaviour 0.6580  j poly
+13 coefs/LN  OLS 0.4247  behaviour 0.6587  pos x j mod 4
+14 coefs/LN  OLS 0.4280  behaviour 0.6573  pos x j

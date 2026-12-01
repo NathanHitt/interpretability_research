@@ -1,0 +1,215 @@
+{
+ "features": [
+  "start flag",
+  "j mod 4",
+  "pos poly",
+  "j poly",
+  "pos x j mod 4",
+  "pos x j"
+ ],
+ "ladder": [
+  {
+   "groups": [
+    "start flag"
+   ],
+   "coefficients_per_LN": 2,
+   "agreement_ols": 0.404,
+   "agreement_behaviour_fit": 0.5413,
+   "coefficients_behaviour": {
+    "L0.ln_2": [
+     -4.379,
+     0.065
+    ],
+    "L1.ln_1": [
+     -4.141,
+     0.546
+    ]
+   }
+  },
+  {
+   "groups": [
+    "start flag",
+    "j mod 4"
+   ],
+   "coefficients_per_LN": 5,
+   "agreement_ols": 0.422,
+   "agreement_behaviour_fit": 0.6527,
+   "coefficients_behaviour": {
+    "L0.ln_2": [
+     -4.932,
+     1.068,
+     0.529,
+     1.167,
+     0.637
+    ],
+    "L1.ln_1": [
+     -4.69,
+     0.571,
+     0.508,
+     -0.803,
+     -0.614
+    ]
+   }
+  },
+  {
+   "groups": [
+    "start flag",
+    "j mod 4",
+    "pos poly"
+   ],
+   "coefficients_per_LN": 8,
+   "agreement_ols": 0.4287,
+   "agreement_behaviour_fit": 0.6407,
+   "coefficients_behaviour": {
+    "L0.ln_2": [
+     -4.968,
+     1.143,
+     0.501,
+     1.157,
+     0.646,
+     -0.197,
+     0.367,
+     -0.141
+    ],
+    "L1.ln_1": [
+     -4.737,
+     0.532,
+     0.483,
+     -0.687,
+     -0.646,
+     1.237,
+     -3.64,
+     2.222
+    ]
+   }
+  },
+  {
+   "groups": [
+    "start flag",
+    "j mod 4",
+    "pos poly",
+    "j poly"
+   ],
+   "coefficients_per_LN": 10,
+   "agreement_ols": 0.428,
+   "agreement_behaviour_fit": 0.658,
+   "coefficients_behaviour": {
+    "L0.ln_2": [
+     -4.658,
+     0.756,
+     0.402,
+     0.862,
+     0.524,
+     0.369,
+     -0.667,
+     0.428,
+     -1.653,
+     1.275
+    ],
+    "L1.ln_1": [
+     -4.645,
+     0.439,
+     0.42,
+     -0.86,
+     -0.612,
+     1.58,
+     -4.137,
+     2.715,
+     -0.644,
+     0.295
+    ]
+   }
+  },
+  {
+   "groups": [
+    "start flag",
+    "j mod 4",
+    "pos poly",
+    "j poly",
+    "pos x j mod 4"
+   ],
+   "coefficients_per_LN": 13,
+   "agreement_ols": 0.4247,
+   "agreement_behaviour_fit": 0.6587,
+   "coefficients_behaviour": {
+    "L0.ln_2": [
+     -4.658,
+     0.785,
+     0.39,
+     0.651,
+     0.492,
+     0.365,
+     -0.695,
+     0.372,
+     -1.587,
+     1.291,
+     0.055,
+     0.41,
+     0.042
+    ],
+    "L1.ln_1": [
+     -4.698,
+     0.452,
+     0.391,
+     -1.085,
+     -0.47,
+     1.566,
+     -4.145,
+     2.714,
+     -0.564,
+     0.291,
+     0.221,
+     0.478,
+     -0.214
+    ]
+   }
+  },
+  {
+   "groups": [
+    "start flag",
+    "j mod 4",
+    "pos poly",
+    "j poly",
+    "pos x j mod 4",
+    "pos x j"
+   ],
+   "coefficients_per_LN": 14,
+   "agreement_ols": 0.428,
+   "agreement_behaviour_fit": 0.6573,
+   "coefficients_behaviour": {
+    "L0.ln_2": [
+     -4.67,
+     0.785,
+     0.386,
+     0.652,
+     0.474,
+     0.484,
+     -0.98,
+     0.566,
+     -1.625,
+     1.336,
+     0.053,
+     0.414,
+     0.077,
+     0.043
+    ],
+    "L1.ln_1": [
+     -4.698,
+     0.454,
+     0.39,
+     -1.069,
+     -0.459,
+     1.564,
+     -4.163,
+     2.696,
+     -0.643,
+     0.183,
+     0.219,
+     0.446,
+     -0.249,
+     0.283
+    ]
+   }
+  }
+ ]
+}

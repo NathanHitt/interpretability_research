@@ -1,0 +1,18 @@
+{
+ "(j mod 4, pos mod 4)": {
+  "agreement": 0.628,
+  "cells_per_LN": 20
+ },
+ "(j mod 4, offset mod 4)": {
+  "agreement": 0.628,
+  "cells_per_LN": 20
+ },
+ "(j mod 4, pos mod 8)": {
+  "agreement": 0.632,
+  "cells_per_LN": 40
+ },
+ "(j, pos mod 4)": {
+  "agreement": 0.8127,
+  "cells_per_LN": 196
+ }
+}

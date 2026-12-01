@@ -811,3 +811,39 @@ network's logits through the rest of the model; initialised from (a).
 
 **Report.** Exhaustive agreement vs number of coefficients; the coefficients of the smallest passing model.
 **Pass.** ≥ 0.90; then line-level swap check of j and position on that model.
+**E015f/g results (2026-11-30)** — `runs/E015/{regression,regression_diag,phase_keys}.json`.
+
+**Linear regression, feature ladder** (both LayerNorms; agreement, OLS / behaviour-fitted):
+
+| coefficients | OLS | behaviour-fitted |
+|---|---|---|
+| 2 | 0.404 | 0.541 |
+| 5 | 0.422 | 0.653 |
+| 8 | 0.429 | 0.641 |
+| 10 | 0.428 | 0.658 |
+| 13 | 0.425 | 0.659 |
+| 14 | 0.428 | 0.657 |
+
+The plateau is about 66% for behaviour fits. OLS on log variance sits below the constants, because averaging on the
+log scale biases the fitted scale.
+
+**Where the regression fails.**
+- The first wrong token is almost always at a decision position (j = 4, 8, 12, …).
+- Agreement falls with length: 0.88 at n = 4, 0.52 at n = 48.
+- The network's margins are not small there: median |logit| 5.7 at decision positions vs 6.2 elsewhere, flat in depth.
+- So the scale itself carries decision-relevant information in a pattern that is not a smooth function of
+  (count, position).
+
+**Phase keys** (L0.ln_2 and L1.ln_1, others constant, sequential):
+
+| key | cells | agreement |
+|---|---|---|
+| (j mod 4, pos mod 4) | 20 | 0.628 |
+| (j mod 4, offset mod 4) | 20 | 0.628 |
+| (j mod 4, pos mod 8) | 40 | 0.632 |
+| (j, pos mod 4) | 196 | 0.813 |
+
+**Conclusion for aaaastar.** No small readable form found: constants, 2-5-cell tables, 1-D curves, 3-curve fits, 14-term
+regressions and phase keys all fail. The best small option is (j, pos mod 4) at 196 cells and 0.81. The faithful
+context-free self-contained program needs the full (count × position) table in one line (E015e, 0.99). LayerNorm is part
+of the algorithm in this model. A reportable negative result; the open question is what the table encodes.
