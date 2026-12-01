@@ -687,3 +687,21 @@ achieved** for this model. Options:
 (a) an explicit 2-variable scale table, exact but 6,147 cells, i.e. unreadable;
 (b) a compact structured form (E015b, additive variance in position and count; previously skipped);
 (c) report aaaastar as a case where LayerNorm is part of the algorithm and the program must express it.
+
+## E015b — LayerNorm scale as two 1-D curves (planned 2026-11-30, before running)
+**Form.** For each LayerNorm, the input variance at a non-BOS position is modelled as
+v ≈ f(absolute position) + g(j), where j is the position within the string (= count so far); BOS gets its own constant.
+Equivalently, s = 1/√(f(pos) + g(j) + ε).
+Variant: log v ≈ F(pos) + G(j), i.e. a multiplicative scale.
+About 200 parameters per LayerNorm (151 + 49 + 1), readable as two plotted curves.
+Self-contained: the absolute position is an input; j is a quantity the program must compute (checked if this works).
+Fit by least squares on one-hot designs.
+**Fits.**
+(i) to the network's variances;
+(ii) sequential: in forward order, on the program's own residual with earlier LayerNorms already approximated.
+**Tests (exhaustive, as E015).**
+- the problem LayerNorm alone;
+- all LayerNorms structured (self-contained), for both fits and both variants;
+- structured for the four failing LayerNorms, constant for L1.ln_2.
+
+**Pass:** a self-contained setting ≥ 0.90, the project tolerance.
