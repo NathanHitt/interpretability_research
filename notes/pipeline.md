@@ -126,3 +126,18 @@ that cannot be linearised is absorbed into the tables of the lines that read it,
 on (in D-RASP every variable is categorical, so the scale is a fixed function of the variables present at a position).
 The cost shows up as table size, which is reported. *Why:* E015-E015d (`norm` reached 0.99 self-contained but makes
 every downstream contribution depend on undeclared context). Reviewer question Q31.
+
+**D16. LayerNorm policy (2026-11-30, after E015-E015g).** Per LayerNorm, use the cheapest context-free form that passes
+the tolerance on an exhaustive (or, for large domains, sampled) check, fitted in forward order through the program:
+1. a constant (the original decompiler's linear LayerNorm);
+2. a small table over declared inputs;
+3. the exact table over the variables present.
+
+Report each LayerNorm's form and cost. Evidence:
+- constants suffice for 5 of the 6 exhaustively checked paper models ((aa)*, Tomita 1/2, Tomita 7 [pending exhaustive],
+  (abab)* on training lengths);
+- InterpBench models have no LayerNorm;
+- (aaaa)* is the exception: 3 of its 5 LayerNorms are constants, but L1.ln_1 needs the full (count × position) table and
+  no small form was found (E015f/g). It is reported as "LayerNorm is part of the algorithm".
+
+GPT-2: per-LayerNorm check pending.
