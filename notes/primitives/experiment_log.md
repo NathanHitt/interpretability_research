@@ -111,3 +111,26 @@ is mostly on the start token (a sink).
 - Faithfulness caveat: the named version is cleaner than the network. Agreement 91-94% with all heads named, while
   accuracy goes up. The residual (sink weight, fuzzy matches, the network's own errors) is exactly what the
   line-level test must report.
+
+## P3b — Do the NEW primitives help on GPT-2? (planned 2026-11-30, before running)
+**Test 1: sink default on induction heads (`.or_sink(w)`).** Replace the attention of L5H5 / L6H9 / L7H10 / L5H1 by
+(1−w)·[eq∘offset(1)] + w·[BOS], w ∈ {0, 0.1, 0.2, 0.3, fitted = the head's measured BOS share}. Domain and metric as P3
+(mixed periods 3/4/5, 1,000 sequences per period). Passes if agreement rises clearly above plain eq∘offset(1) (P3:
+97-98% per head, 91-94% jointly).
+**Test 2a: successor (`succ`).** Ordered token classes:
+- numbers " 1" … " 20";
+- weekdays " Monday" … " Sunday";
+- months " January" … " December".
+
+For every head: the OV circuit restricted to each class (token → token logits, LayerNorm approximated as in P3).
+Template fit by R² of row-centred matrices against copy, succ, pred, gt, lt, suppress. Also the argmax share for succ
+and copy. Behavioural check on the top succ heads: prompts "x₁ x₂ x₃" counting up within a class (e.g. " 3 4 5"); does
+mean-ablating the head reduce the model's successor prediction?
+**Test 2b: greater-than (`gt`).** Prompts "The war lasted from the year 17YY to the year 17" (Hanna et al. 2023), YY =
+02 … 98 where "YY" is one token. Matrix [YY → next-token logits over the YY tokens], from:
+- the full model;
+- the direct contribution of MLPs 8-11.
+
+Fit templates gt / lt / copy / succ (row-centred R²). Plus the probability mass on tokens > YY versus < YY.
+**Readout.** For each new primitive: does it describe a GPT-2 component better than the existing primitives (copy /
+constant)? If yes → evidence for the library; if no → drop or revise.
