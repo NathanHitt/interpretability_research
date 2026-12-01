@@ -294,3 +294,19 @@ L9H1's direct contribution to the class logits is replaced by the named line; ev
 **Caveats.**
 - Only the direct (output) line is named; L9H1's effect through layers 10-11 is kept real.
 - Donor orders are drawn per variant, so the changed-swap rates differ slightly between rows.
+**P4b results (2026-11-30)** — stage 1b library, soft scales (`results/P4b_compare.json`, code in `runs/P4b/`).
+- **Reverse (2): fully named.** Named 2 → 5, numeric 3 → 0, code lines 7 → 5, acc_match 0.990 → **1.000**.
+  `s1 = select(q=token_x_pos, k=token_x_pos, op=(pos: k==10-q))`; `logits = project(a1, op=(out==tok(inp)))`.
+  This is the textbook reverse algorithm: attend to the mirror position and copy its token. It uses
+  `posfactor_mirror_10` (a factor-wise primitive on the product variable) and `copy_token_factor`.
+- **Trend (13):** the next-token head (L0H1) is now named `select(q=pos, k=pos, op=(k==q+1), strength=10)`, a forward
+  offset with a soft scale. acc_match 0.994. The previous-token head (ⓐ) is still numeric: the greedy search tries L0H0
+  first, before L0H1 is named.
+- **Swap neighbours (103):** unchanged. `pairswap` is close but differs at the last position and BOS (hard pattern);
+  not accepted.
+- **Fix made:** code generation asserted the hard scale. It now prints soft primitives with their strength (branch
+  commit).
+
+Conclusion: the P4 gaps were the real blockers. Product-variable factors and forward offsets turn reverse into fully
+named, exact code. Remaining: greedy order (one pass), boundary rows, stage-2 fitted families.
+**Pending:** line-level intervention test (E013) on the new reverse / trend code.

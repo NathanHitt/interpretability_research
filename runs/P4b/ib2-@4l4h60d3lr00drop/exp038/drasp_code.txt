@@ -1,0 +1,5 @@
+1. token_x_pos = Cartesian_product(token, pos) 	  # layer 0 mlp
+2. s1 = select(q=token_x_pos, k=token_x_pos, op=(pos: k==10-q))	# layer 3 head 0
+3. a1 = aggregate(s=s1, v=token_x_pos) 	  # layer 3 head 0
+4. logits1 = project(inp=a1, op=(out==tok(inp)))
+5. prediction = softmax(logits1)

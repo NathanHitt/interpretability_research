@@ -1,0 +1,76 @@
+{
+ "ib103": {
+  "original": {
+   "named": 2,
+   "numeric": 1,
+   "unreplaced": 0,
+   "acc_match_after": 1.0,
+   "code_lines": 4,
+   "used": [
+    "lm_head:diag+uniform_zeros",
+    "lm_head:uniform_zeros"
+   ]
+  },
+  "extended": {
+   "named": 2,
+   "numeric": 1,
+   "unreplaced": 0,
+   "acc_match_after": 1.0,
+   "code_lines": 4,
+   "used": [
+    "lm_head:diag+uniform_zeros",
+    "lm_head:uniform_zeros"
+   ]
+  }
+ },
+ "ib13": {
+  "original": {
+   "named": 1,
+   "numeric": 3,
+   "unreplaced": 0,
+   "acc_match_after": 1.0,
+   "code_lines": 8,
+   "used": [
+    "lm_head:uniform_zeros"
+   ]
+  },
+  "extended": {
+   "named": 2,
+   "numeric": 2,
+   "unreplaced": 0,
+   "acc_match_after": 0.9937,
+   "code_lines": 0,
+   "used": [
+    "L0H1:fwd_offset_1",
+    "lm_head:uniform_zeros"
+   ]
+  }
+ },
+ "ib2": {
+  "original": {
+   "named": 2,
+   "numeric": 3,
+   "unreplaced": 0,
+   "acc_match_after": 0.9902,
+   "code_lines": 7,
+   "used": [
+    "lm_head:uniform_zeros",
+    "lm_head:uniform_zeros"
+   ]
+  },
+  "extended": {
+   "named": 5,
+   "numeric": 0,
+   "unreplaced": 0,
+   "acc_match_after": 1.0,
+   "code_lines": 5,
+   "used": [
+    "L3H0:posfactor_mirror_10",
+    "lm_head:uniform_zeros",
+    "lm_head:copy_token_factor",
+    "lm_head:uniform_zeros",
+    "lm_head:uniform_zeros"
+   ]
+  }
+ }
+}

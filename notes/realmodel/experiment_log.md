@@ -52,3 +52,10 @@ uses frozen as a diagnostic; self-contained forms come later.
   ⇒ For GPT-2 on this domain, a self-contained, context-free LayerNorm handling passes the 0.90 tolerance with
   2 numbers per LayerNorm (50 in total). The original constant assumption fails completely.
 - **Step 4, smoke test:** stage-1 pruning job running (32,936 edges); timing pending.
+**R2 step 4, smoke test.** Stage-1 pruning on the reduced GPT-2 (32,936 edges, batch 32, 3 threads, CPU, sharing the
+machine with other jobs): **30 training steps in about 50 min (~100 s / step)**. A real stage-1 run (~1,000+ steps per
+coefficient) is therefore days on CPU.
+Options:
+- MPS (C1b found it slower for small models; GPT-2 is far larger, so retest);
+- restrict the edge set to the R1 circuit's relevant heads and paths first (path-relevance anchoring, E014);
+- fewer, larger batches.
