@@ -311,3 +311,21 @@ are categorical. The price is table size rather than context dependence; whether
 
 **Limits.** The guarantee is relative to the intervention class (single swaps of real values, within tolerance) and to
 the chosen decomposition (Result 3).
+
+## Q33. How is this different from circuit analysis?
+**Asked as:** "how does this differ from circuit analysis" (Nathan, 2026-11-30).
+**Short answer.** Circuit analysis (IOI, ACDC, path patching) identifies which components matter. It validates mainly by
+average behaviour recovered with the complement ablated. Component meanings are human interpretations, tested
+separately. Our output is an executable, self-contained program whose lines state what each part computes, and each
+line is checked by interchange interventions (G2), with completeness and backups shown as alternatives (G3), nothing
+spurious (G4), and worst cases reported. Path relevance (E014) is the circuit-discovery step inside the pipeline.
+
+Concrete differences:
+- A circuit can be right about membership but wrong about function (Result 6: the fetch head is in the circuit, but
+  "reads the token" is false).
+- Averages hide failing intervention classes (Result 5).
+- Ablation choice flips conclusions (E004 mean vs zero), which real-value swaps avoid.
+
+Closest prior work: causal abstraction / interchange interventions (Geiger et al.). We apply it to automatically
+decompiled programs rather than hand-written hypotheses. The Huang et al. decompiler provides circuit + naming but
+verifies only outputs.
