@@ -316,3 +316,19 @@ E013 (level B v2: head swaps + single-variable swaps on the readable program) ap
 (2) and trend (13). Run with `IB_DECOMPILER=prims` (new primitive names) and `PROGRAM_ROOT=P4b`; output
 `runs/E013/levelB2_<model>_P4b.json`. Compare with the original-library code (E013). Acceptance: new names keep G1/G2
 within tolerance and do not make variable-level agreement worse.
+**P4c results (2026-12-01)** — `runs/E013/levelB2_{2,13}_P4b.json` vs the original-library code (E013).
+
+**Reverse (2).**
+- Clean: 0.990 → **0.9998**. Head swaps, mean / worst: 0.990 / 0.989 → **0.9997 / 0.9986**.
+- Variables: mlp-2 0.012 → 0.998; attn_output-3-0-mlp-2 0.015 → 0.933; attn_output-3-0-mlp-0 0.989 → 0.998.
+- Still failing: mlp-0, mlp-1, attn_output-3-0-mlp-1 (≈ 0.0001). These are lines tied to MLP copies the network does
+  not depend on alone (E013 wrong carrier; E014 backup MLPs).
+
+**Trend (13).**
+- Clean: 0.972 → 0.967. Head swaps, mean / worst: 0.972 / 0.969 → 0.965 / 0.955. The soft k==q+1 name costs about
+  1 point.
+- mlp-0 is still at 0.002 (wrong carrier).
+
+**Conclusion.** The new names pass the line-level tests at head level and, for reverse, improve faithfulness as well
+as readability. Remaining variable-level failures are alignment (path) problems, for the path-aware construction, not
+naming problems.
