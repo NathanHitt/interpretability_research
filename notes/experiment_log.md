@@ -887,3 +887,13 @@ Stronger than real-value swaps; tests the code's semantics (e.g. first occurrenc
 the program pushes c; does the network?).
 **Scope (decided with Nathan).** Activations the program cannot express (steering vectors, random or scaled
 activations) are out of scope and stated as such; no projection test.
+**E016 implementation (2026-12-01).** `scripts/e016_robustness.py`, parts A, B and D on the head-level programs of
+E011 (original / single-swap / closure); heads outside a program are replaced by their mean output.
+- A(i): all head pairs × 2 donor orders.
+- A(ii): 400 random head sets (k ~ U{1..all}), one donor order each. Reported: mean, 1st percentile, share of sets
+  ≥ 0.9 with a 99% Clopper-Pearson lower bound, agreement by k.
+- B: one program head swapped at one position.
+- D: single-swap agreement per output position (worst reported).
+
+Parts C (internal agreement) and E (value interventions) follow on the readable programs (level B v2).
+Output: `runs/E016/robust_<model>.json`.
