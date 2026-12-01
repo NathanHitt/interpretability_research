@@ -1,0 +1,38 @@
+start 1.0
+1.0000  L1.ln_2 -> constant
+1.0000  ln_f -> constant
+0.9880  L0.ln_1 -> constant
+0.8287  L0.ln_2 -> constant
+0.8833  L0.ln_2 -> start_flag
+0.8767  L0.ln_2 -> j mod 4
+0.8840  L0.ln_2 -> j (count so far)
+0.8553  L0.ln_2 -> abs position
+0.9900  L0.ln_2 -> (j mod 4, position)
+0.5287  L1.ln_1 -> constant
+0.7347  L1.ln_1 -> start_flag
+0.7453  L1.ln_1 -> j mod 4
+0.7580  L1.ln_1 -> j (count so far)
+0.5647  L1.ln_1 -> abs position
+0.8273  L1.ln_1 -> (j mod 4, position)
+0.9900  L1.ln_1 -> (j, position)
+{
+ "tolerance": 0.9,
+ "cells": {
+  "constant": 1,
+  "start_flag": 2,
+  "j mod 4": 5,
+  "j (count so far)": 49,
+  "abs position": 151,
+  "(j mod 4, position)": 735,
+  "(j, position)": 6147
+ },
+ "final_choice": {
+  "L0.ln_1": "constant",
+  "L0.ln_2": "(j mod 4, position)",
+  "L1.ln_1": "(j, position)",
+  "L1.ln_2": "constant",
+  "ln_f": "constant"
+ },
+ "final_agreement": 0.99,
+ "total_cells": 6885
+}

@@ -764,3 +764,26 @@ cost is the extra table size (cells of V).
 
 Model bce_aaaastar, all strings 1-50 × offsets.
 **Self-containment.** Position is an input; j (count so far) and j mod 4 must be computed by the program, to check if used.
+**E015e results (2026-11-30)** — `runs/E015/absorb_greedy.json`. Greedy descent; tolerance 0.90; tables fitted in
+order on the program's own residual (self-contained). All LayerNorms on (j, position) tables: 1.000.
+
+| LayerNorm | smallest declared inputs | cells | agreement after the step |
+|---|---|---|---|
+| L1.ln_2 | constant | 1 | 1.000 |
+| ln_f | constant | 1 | 1.000 |
+| L0.ln_1 | constant | 1 | 0.988 |
+| L0.ln_2 | (j mod 4, position) | 735 | 0.990 |
+| L1.ln_1 | (j, position), exact | 6,147 | 0.990 |
+
+Rejected rungs:
+- L0.ln_2: constant 0.83, start flag 0.88, j mod 4 0.88, j 0.88, position 0.86.
+- L1.ln_1: constant 0.53, start flag 0.73, j mod 4 0.75, j 0.76, position 0.56, (j mod 4, position) 0.83.
+
+**Conclusion.**
+- Context-free, self-contained and faithful is achieved at 99%: three LayerNorms are plain constants.
+- The readability cost is concentrated in two lines that must declare (count, position) as inputs; 6,885 cells in total.
+- The problem LayerNorm's scale needs the full count × absolute-position table. Its decision-critical information is
+  not captured by count mod 4 or by position alone.
+- Since position = offset + j, it depends on the offset. The task itself is offset-invariant, so this is the network
+  using its position embeddings in a way that interacts with the count.
+- Open: is the offset-dependence compressible (e.g. smooth in offset) without losing the decision-critical points?
