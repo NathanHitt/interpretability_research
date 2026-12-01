@@ -1,0 +1,135 @@
+{
+ "model": "2",
+ "task": "Reverse the input sequence.",
+ "inputs": 20000,
+ "donors": 2,
+ "program": "E002/ib2-@4l4h60d3lr00drop/exp038",
+ "reported_acc_match": {
+  "before": 0.9888333333333333,
+  "after": 0.99025
+ },
+ "clean_agreement": 0.9904,
+ "program_heads": [
+  "L3H0"
+ ],
+ "heads": {
+  "L0H0": {
+   "agreement": 0.9891,
+   "network_change": 0.0013,
+   "in_program": false
+  },
+  "L0H1": {
+   "agreement": 0.9901,
+   "network_change": 0.0004,
+   "in_program": false
+  },
+  "L0H2": {
+   "agreement": 0.9897,
+   "network_change": 0.0009,
+   "in_program": false
+  },
+  "L0H3": {
+   "agreement": 0.9904,
+   "network_change": 0.0002,
+   "in_program": false
+  },
+  "L1H0": {
+   "agreement": 0.9905,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L1H1": {
+   "agreement": 0.9904,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L1H2": {
+   "agreement": 0.9904,
+   "network_change": 0.0002,
+   "in_program": false
+  },
+  "L1H3": {
+   "agreement": 0.9905,
+   "network_change": 0.0002,
+   "in_program": false
+  },
+  "L2H0": {
+   "agreement": 0.9905,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L2H1": {
+   "agreement": 0.9904,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L2H2": {
+   "agreement": 0.9905,
+   "network_change": 0.0002,
+   "in_program": false
+  },
+  "L2H3": {
+   "agreement": 0.9903,
+   "network_change": 0.0002,
+   "in_program": false
+  },
+  "L3H0": {
+   "agreement": 0.9892,
+   "network_change": 0.9999,
+   "in_program": true
+  },
+  "L3H1": {
+   "agreement": 0.9904,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L3H2": {
+   "agreement": 0.9904,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L3H3": {
+   "agreement": 0.9904,
+   "network_change": 0.0,
+   "in_program": false
+  }
+ },
+ "variables": {
+  "mlp-0": {
+   "agreement": 0.0001,
+   "network_change": 0.0045,
+   "in_program": true
+  },
+  "mlp-1": {
+   "agreement": 0.0001,
+   "network_change": 0.0009,
+   "in_program": true
+  },
+  "mlp-2": {
+   "agreement": 0.0116,
+   "network_change": 0.0017,
+   "in_program": true
+  },
+  "attn_output-3-0-mlp-0": {
+   "agreement": 0.9886,
+   "network_change": 0.0019,
+   "in_program": true
+  },
+  "attn_output-3-0-mlp-1": {
+   "agreement": 0.0001,
+   "network_change": 0.1916,
+   "in_program": true
+  },
+  "attn_output-3-0-mlp-2": {
+   "agreement": 0.0145,
+   "network_change": 0.0666,
+   "in_program": true
+  }
+ },
+ "heads_mean": 0.9902,
+ "heads_worst": 0.9891,
+ "heads_worst_at": "L0H0",
+ "variables_mean": 0.1692,
+ "variables_worst": 0.0001,
+ "variables_worst_at": "mlp-0"
+}

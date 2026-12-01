@@ -265,3 +265,13 @@ removing the head makes the program *more* accurate, 99.2→99.99%); (2) the net
 dedupe), the program keeps only one copy, so in the program that copy is load-bearing while in the network swapping it does
 nothing. Only interventions expose either; and the repair differs (remove vs add backups), so it has to be decided by
 testing the program itself. Result 5 in the summary PDF.
+
+## Q29. Is the readable program (after naming primitives) faithful, or only the numeric pruned graph?
+**Asked as:** "what does level b v2 answer?" (Nathan, 2026-11-30).
+**Short answer:** E013. At the level of whole heads the readable programs behave like the pruned ones (naming changes
+little). At the level of individual lines they often do not: 17 of 38 program variables respond to swaps like the
+network part they name. The main reason is that the network keeps the same information on several paths (the raw token
+embedding and MLP re-encodings of it), and the program's line names one path that the network may not use (swap-
+neighbours: program reads the token directly, the network's head ignores that path and reads MLP0's copy). Whether this
+counts as unfaithful depends on the alignment: per-path alignment (what the code literally says) fails; an alignment that
+maps a variable to all copies of the information could pass — to be tested.

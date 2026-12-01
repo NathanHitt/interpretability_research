@@ -535,3 +535,34 @@ paths (`show_heatmap.get_product_for_one_side_multi_source`): one-hot token/posi
 **Models.** 24, 13, 14, 2, 7, 19n, 103, 24pa50, 24pc50 (where primitives exist).
 **Expectations.** v2 ≈ v1 where primitives are exact (24, 103); possible divergence where primitives are approximate
 (counting tasks); case 14's leak may shrink or grow depending on the named select primitive.
+**E013 results (2026-11-30).** `runs/E013/levelB2_<model>.json`; sanity checks `runs/E013/checks_{103_L2H0,2_L3H0}.json`.
+Program clean agreement reproduces the decompiler's reported post-primitive acc_match on every model (loader correct).
+Sanity: donor = base changes nothing (program and network, every variable); swapping all value sources of a head in the
+network reproduces the whole-head swap exactly (mismatch 0.0).
+
+| model | clean v1 / v2 | head-swap mean v1 / v2 | head-swap worst v1 / v2 | variables OK (≥ clean − 5 pts) | failing variables |
+|---|---|---|---|---|---|
+| 24 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 | 1/1 | - |
+| 103 | 1.000 / 1.000 | 0.997 / 0.997 | 0.972 / 0.972 | 2/3 | attn_output-2-0-wte |
+| 2 | 0.990 / 0.990 | 0.990 / 0.990 | 0.989 / 0.989 | 1/6 | mlp-0, mlp-1, mlp-2, attn_output-3-0-mlp-1, attn_output-3-0-mlp-2 |
+| 13 | 0.959 / 0.972 | 0.958 / 0.972 | 0.953 / 0.969 | 3/4 | mlp-0 |
+| 14 | 0.992 / 0.992 | 0.972 / 0.967 | 0.935 / 0.899 | 2/6 | attn_output-0-0-wte, attn_output-0-3-wte, mlp-0, mlp-1 |
+| 19n | 0.983 / 0.972 | 0.864 / 0.855 | 0.016 / 0.019 | 2/4 | attn_output-1-1-mlp-0, mlp-1 |
+| 7 | 0.902 / 0.875 | 0.836 / 0.852 | 0.622 / 0.769 | 4/7 | attn_output-0-0-wte, attn_output-0-0-wpe, mlp-0 |
+| 24pa50 | 1.000 / 1.000 | 0.757 / 0.757 | 0.021 / 0.021 | 2/4 | attn_output-0-0-wte, mlp-0 |
+| 24pc50 | 1.000 / 1.000 | 0.773 / 0.757 | 0.085 / 0.019 | 0/3 | all |
+
+- Head level: naming the parts changes little; v2 inherits v1's failures (19n L1H1, planted) and shifts some numbers
+  (14 worst 0.935→0.899 at L0H3; 7 worst 0.622→0.769).
+- Variable level: 17/38 variables respond like their network counterpart; 8/9 programs have at least one failing
+  variable (only 24 is fully consistent).
+- Main mechanism (103, 2): **the program names the wrong carrier of the information.** 103: the program writes the fetch
+  head as `aggregate(v=token)` (path attn_output-2-0-wte). In the network, swapping L2H0's direct token-embedding part
+  changes 0% of answers; swapping its MLP0-sourced part alone changes 48%; all sources together 99.95% (= head swap). The
+  network reads a re-encoded copy of the token (and jointly several copies); the program's variable is tied to the raw
+  embedding path. Reverse (2): the fetch head L3H0's network inputs that matter are MLP1 (19.6%) and MLP2 (6.0%), not
+  MLP0 (0.05%); the program routes everything through its MLP0 table (program change ~100% when mlp-0 swapped, network
+  0.45%). Same information, different path: indistinguishable by behaviour, distinguishable by interventions on paths.
+**Conclusion.** Head-level claims of the readable programs mostly hold where v1 held; variable-level claims as written
+(each variable = one path) fail whenever the network keeps the same information on several paths (raw embedding +
+MLP re-encodings), which is the normal situation in deeper models. H10.

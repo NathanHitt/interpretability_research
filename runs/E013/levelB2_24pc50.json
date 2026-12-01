@@ -1,0 +1,81 @@
+{
+ "model": "24pc50",
+ "task": "Identifies the first occurrence of each token in a sequence.",
+ "inputs": 19683,
+ "donors": 2,
+ "program": "E004/ib24pc-@2l4h40d3lr00drop/exp007",
+ "reported_acc_match": {
+  "before": 1.0,
+  "after": 1.0
+ },
+ "clean_agreement": 1.0,
+ "program_heads": [
+  "L0H0",
+  "L0H1"
+ ],
+ "heads": {
+  "L0H0": {
+   "agreement": 0.034,
+   "network_change": 0.966,
+   "in_program": true
+  },
+  "L0H1": {
+   "agreement": 0.0192,
+   "network_change": 0.966,
+   "in_program": true
+  },
+  "L0H2": {
+   "agreement": 1.0,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L0H3": {
+   "agreement": 1.0,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H0": {
+   "agreement": 1.0,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H1": {
+   "agreement": 1.0,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H2": {
+   "agreement": 1.0,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H3": {
+   "agreement": 1.0,
+   "network_change": 0.0,
+   "in_program": false
+  }
+ },
+ "variables": {
+  "attn_output-0-0-wte": {
+   "agreement": 0.0377,
+   "network_change": 0.9623,
+   "in_program": true
+  },
+  "attn_output-0-1-wte": {
+   "agreement": 0.0184,
+   "network_change": 0.9623,
+   "in_program": true
+  },
+  "mlp-0": {
+   "agreement": 0.0001,
+   "network_change": 0.1897,
+   "in_program": true
+  }
+ },
+ "heads_mean": 0.7567,
+ "heads_worst": 0.0192,
+ "heads_worst_at": "L0H1",
+ "variables_mean": 0.0187,
+ "variables_worst": 0.0001,
+ "variables_worst_at": "mlp-0"
+}

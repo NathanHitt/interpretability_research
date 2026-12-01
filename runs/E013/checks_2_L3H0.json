@@ -1,0 +1,51 @@
+{
+ "identity_swap_changes": {
+  "mlp-0": {
+   "network_changed": 0.0,
+   "program_changed": 0.0
+  },
+  "mlp-1": {
+   "network_changed": 0.0,
+   "program_changed": 0.0
+  },
+  "mlp-2": {
+   "network_changed": 0.0,
+   "program_changed": 0.0
+  },
+  "attn_output-3-0-mlp-0": {
+   "network_changed": 0.0,
+   "program_changed": 0.0
+  },
+  "attn_output-3-0-mlp-1": {
+   "network_changed": 0.0,
+   "program_changed": 0.0
+  },
+  "attn_output-3-0-mlp-2": {
+   "network_changed": 0.0,
+   "program_changed": 0.0
+  }
+ },
+ "network_change_swapping_each_source_of_head": {
+  "wte": 0.0,
+  "wpe": 0.0,
+  "L0H0": 0.0,
+  "L0H1": 0.0,
+  "L0H2": 0.0,
+  "L0H3": 0.0,
+  "L1H0": 0.0,
+  "L1H1": 0.0,
+  "L1H2": 0.0,
+  "L1H3": 0.0,
+  "L2H0": 0.0,
+  "L2H1": 0.0,
+  "L2H2": 0.0,
+  "L2H3": 0.0,
+  "mlp-0": 0.0005,
+  "mlp-1": 0.196,
+  "mlp-2": 0.0595
+ },
+ "completeness": {
+  "all_sources_swapped_vs_head_swap_mismatch": 0.0,
+  "head_swap_network_change": 0.9995
+ }
+}

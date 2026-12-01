@@ -1,0 +1,100 @@
+{
+ "model": "103",
+ "task": "Swap consecutive numbers in a list",
+ "inputs": 20000,
+ "donors": 2,
+ "program": "E002/ib103-@3l4h28d3lr00drop/exp032",
+ "reported_acc_match": {
+  "before": 0.9998333333333334,
+  "after": 1.0
+ },
+ "clean_agreement": 0.9999,
+ "program_heads": [
+  "L2H0"
+ ],
+ "heads": {
+  "L0H0": {
+   "agreement": 0.9717,
+   "network_change": 0.0284,
+   "in_program": false
+  },
+  "L0H1": {
+   "agreement": 0.9987,
+   "network_change": 0.0013,
+   "in_program": false
+  },
+  "L0H2": {
+   "agreement": 0.9995,
+   "network_change": 0.0006,
+   "in_program": false
+  },
+  "L0H3": {
+   "agreement": 0.9983,
+   "network_change": 0.0017,
+   "in_program": false
+  },
+  "L1H0": {
+   "agreement": 0.9999,
+   "network_change": 0.0002,
+   "in_program": false
+  },
+  "L1H1": {
+   "agreement": 0.9999,
+   "network_change": 0.0002,
+   "in_program": false
+  },
+  "L1H2": {
+   "agreement": 1.0,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L1H3": {
+   "agreement": 1.0,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L2H0": {
+   "agreement": 0.9999,
+   "network_change": 0.9999,
+   "in_program": true
+  },
+  "L2H1": {
+   "agreement": 0.9999,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L2H2": {
+   "agreement": 0.9999,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L2H3": {
+   "agreement": 0.9999,
+   "network_change": 0.0,
+   "in_program": false
+  }
+ },
+ "variables": {
+  "mlp-0": {
+   "agreement": 0.9976,
+   "network_change": 0.0025,
+   "in_program": true
+  },
+  "mlp-1": {
+   "agreement": 0.9977,
+   "network_change": 0.0024,
+   "in_program": true
+  },
+  "attn_output-2-0-wte": {
+   "agreement": 0.0001,
+   "network_change": 0.0,
+   "in_program": true
+  }
+ },
+ "heads_mean": 0.9973,
+ "heads_worst": 0.9717,
+ "heads_worst_at": "L0H0",
+ "variables_mean": 0.6651,
+ "variables_worst": 0.0001,
+ "variables_worst_at": "attn_output-2-0-wte"
+}

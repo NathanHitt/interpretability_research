@@ -1,0 +1,86 @@
+{
+ "model": "13",
+ "task": "Analyzes the trend (increasing, decreasing, constant) of numeric tokens.",
+ "inputs": 19683,
+ "donors": 2,
+ "program": "E002/ib13-@2l4h24d3lr00drop/exp022",
+ "reported_acc_match": {
+  "before": 0.998,
+  "after": 1.0
+ },
+ "clean_agreement": 0.9723,
+ "program_heads": [
+  "L0H0",
+  "L0H1"
+ ],
+ "heads": {
+  "L0H0": {
+   "agreement": 0.9694,
+   "network_change": 0.8156,
+   "in_program": true
+  },
+  "L0H1": {
+   "agreement": 0.9685,
+   "network_change": 0.9419,
+   "in_program": true
+  },
+  "L0H2": {
+   "agreement": 0.9723,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L0H3": {
+   "agreement": 0.9723,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L1H0": {
+   "agreement": 0.9723,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H1": {
+   "agreement": 0.9723,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H2": {
+   "agreement": 0.9723,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H3": {
+   "agreement": 0.9723,
+   "network_change": 0.0,
+   "in_program": false
+  }
+ },
+ "variables": {
+  "attn_output-0-0-wte": {
+   "agreement": 0.9694,
+   "network_change": 0.8157,
+   "in_program": true
+  },
+  "attn_output-0-1-wte": {
+   "agreement": 0.9685,
+   "network_change": 0.9419,
+   "in_program": true
+  },
+  "mlp-0": {
+   "agreement": 0.002,
+   "network_change": 0.998,
+   "in_program": true
+  },
+  "mlp-1": {
+   "agreement": 0.9723,
+   "network_change": 0.998,
+   "in_program": true
+  }
+ },
+ "heads_mean": 0.9715,
+ "heads_worst": 0.9685,
+ "heads_worst_at": "L0H1",
+ "variables_mean": 0.728,
+ "variables_worst": 0.002,
+ "variables_worst_at": "mlp-0"
+}

@@ -83,3 +83,14 @@ carrier (attention leak), or (b) keeping one of several redundant routes (hidden
 **Evidence:** E012 — 3/7 natural programs (14, 7, 19n): network change ≤0.4%, program disagreement 6-98%. 14 = leak
 (removing the heads fixes everything), 19n = backup L1H1 ⟂ {L1H0, L1H2} (removing breaks the program; adding backups fixes).
 **Status:** supported. Implication: repair must be chosen by program-side interventions, not by relevance alone.
+
+## H10 — Path-labelled program variables misidentify the carrier of redundantly encoded information (added 2026-11-30, E013)
+**Claim.** A D-RASP variable names one path (e.g. aggregate of the token embedding). When the network carries the same
+information on several paths (raw embedding and MLP re-encodings), the program's chosen path need not be the one the
+network uses, so swapping that variable mispredicts the network even when whole-head swaps agree.
+**Evidence:** E013 — 103: program reads `token` directly; network's fetch head ignores that path (0% change) and relies
+on MLP0's copy (48%) and joint copies (99.95%). Reverse: program uses MLP0, network uses MLP1/MLP2. 17/38 variables
+consistent; 8/9 programs have a failing variable.
+**Implication.** Variable-level faithfulness needs either a path-aware construction (choose the path the network uses,
+found by path-level swap relevance) or an alignment that maps a variable to all paths carrying the same information.
+**Status:** supported (2 mechanisms checked in detail).

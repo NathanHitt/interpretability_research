@@ -1,0 +1,86 @@
+{
+ "model": "19n",
+ "task": "Removes consecutive duplicate tokens from a sequence.",
+ "inputs": 20000,
+ "donors": 2,
+ "program": "E002/ib19n-@2l4h36d3lr00drop/exp021",
+ "reported_acc_match": {
+  "before": 0.9985833333333334,
+  "after": 0.9732916666666667
+ },
+ "clean_agreement": 0.9723,
+ "program_heads": [
+  "L0H0",
+  "L1H1"
+ ],
+ "heads": {
+  "L0H0": {
+   "agreement": 0.9888,
+   "network_change": 0.9915,
+   "in_program": true
+  },
+  "L0H1": {
+   "agreement": 0.9723,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L0H2": {
+   "agreement": 0.9722,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L0H3": {
+   "agreement": 0.9723,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H0": {
+   "agreement": 0.9723,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H1": {
+   "agreement": 0.019,
+   "network_change": 0.0,
+   "in_program": true
+  },
+  "L1H2": {
+   "agreement": 0.9723,
+   "network_change": 0.0,
+   "in_program": false
+  },
+  "L1H3": {
+   "agreement": 0.9723,
+   "network_change": 0.0,
+   "in_program": false
+  }
+ },
+ "variables": {
+  "attn_output-0-0-wte": {
+   "agreement": 0.986,
+   "network_change": 0.9915,
+   "in_program": true
+  },
+  "mlp-0": {
+   "agreement": 0.9723,
+   "network_change": 0.9999,
+   "in_program": true
+  },
+  "attn_output-1-1-mlp-0": {
+   "agreement": 0.019,
+   "network_change": 0.0,
+   "in_program": true
+  },
+  "mlp-1": {
+   "agreement": 0.3442,
+   "network_change": 0.0,
+   "in_program": true
+  }
+ },
+ "heads_mean": 0.8552,
+ "heads_worst": 0.019,
+ "heads_worst_at": "L1H1",
+ "variables_mean": 0.5804,
+ "variables_worst": 0.019,
+ "variables_worst_at": "attn_output-1-1-mlp-0"
+}

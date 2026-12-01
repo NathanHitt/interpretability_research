@@ -1,0 +1,102 @@
+{
+ "model": "7",
+ "task": "Returns the number of times each token occurs in the input.",
+ "inputs": 19683,
+ "donors": 2,
+ "program": "E002/ib7-@2l4h20d3lr00drop/exp051",
+ "reported_acc_match": {
+  "before": 0.9005416666666667,
+  "after": 0.8750416666666667
+ },
+ "clean_agreement": 0.8753,
+ "program_heads": [
+  "L0H0",
+  "L0H2",
+  "L0H3"
+ ],
+ "heads": {
+  "L0H0": {
+   "agreement": 0.7692,
+   "network_change": 0.9915,
+   "in_program": true
+  },
+  "L0H1": {
+   "agreement": 0.8752,
+   "network_change": 0.0001,
+   "in_program": false
+  },
+  "L0H2": {
+   "agreement": 0.8715,
+   "network_change": 0.0016,
+   "in_program": true
+  },
+  "L0H3": {
+   "agreement": 0.861,
+   "network_change": 0.0043,
+   "in_program": true
+  },
+  "L1H0": {
+   "agreement": 0.8754,
+   "network_change": 0.0004,
+   "in_program": false
+  },
+  "L1H1": {
+   "agreement": 0.83,
+   "network_change": 0.0635,
+   "in_program": false
+  },
+  "L1H2": {
+   "agreement": 0.8695,
+   "network_change": 0.0061,
+   "in_program": false
+  },
+  "L1H3": {
+   "agreement": 0.8626,
+   "network_change": 0.015,
+   "in_program": false
+  }
+ },
+ "variables": {
+  "attn_output-0-0-wte": {
+   "agreement": 0.175,
+   "network_change": 0.9993,
+   "in_program": true
+  },
+  "attn_output-0-0-wpe": {
+   "agreement": 0.1897,
+   "network_change": 0.9948,
+   "in_program": true
+  },
+  "attn_output-0-2-wte": {
+   "agreement": 0.8714,
+   "network_change": 0.0017,
+   "in_program": true
+  },
+  "attn_output-0-2-wpe": {
+   "agreement": 0.8753,
+   "network_change": 0.0001,
+   "in_program": true
+  },
+  "attn_output-0-3-wte": {
+   "agreement": 0.859,
+   "network_change": 0.0069,
+   "in_program": true
+  },
+  "mlp-0": {
+   "agreement": 0.8221,
+   "network_change": 0.9915,
+   "in_program": true
+  },
+  "mlp-1": {
+   "agreement": 0.8502,
+   "network_change": 0.0018,
+   "in_program": true
+  }
+ },
+ "heads_mean": 0.8518,
+ "heads_worst": 0.7692,
+ "heads_worst_at": "L0H0",
+ "variables_mean": 0.6632,
+ "variables_worst": 0.175,
+ "variables_worst_at": "attn_output-0-0-wte"
+}
