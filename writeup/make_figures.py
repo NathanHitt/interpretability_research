@@ -227,3 +227,35 @@ for sp in ["top", "right", "left"]: a.spines[sp].set_visible(False)
 a.set_title("Dedupe network: answers changed\nby swapping L1H1", fontsize=7.8, color=INK, pad=6)
 fig.savefig(OUT / "fig7_backup19n.png"); plt.close(fig)
 print("fig6/7 ok", rows)
+
+# ---------------- Fig 8: wrong carrier — swap neighbours fetch head + variable-level consistency (E013)
+ck = _json.load(open(ROOT / "runs" / "E013" / "checks_103_L2H0.json"))
+per = ck["network_change_swapping_each_source_of_head"]
+earlier = max(v for k, v in per.items() if k.startswith("L"))
+bars = [("token embedding\n(what the code reads)", 100 * per["wte"], ORANGE), ("position embedding", 100 * per["wpe"], BLUE),
+        ("8 earlier heads\n(each, max)", 100 * earlier, BLUE), ("MLP 0 output", 100 * per["mlp-0"], BLUE),
+        ("MLP 1 output", 100 * per["mlp-1"], BLUE), ("all sources together", 100 * ck["completeness"]["head_swap_network_change"], SEC)]
+fig = plt.figure(figsize=(6.5, 2.45)); gs = fig.add_gridspec(1, 2, width_ratios=[1.15, 1], wspace=0.75)
+a = fig.add_subplot(gs[0]); y = np.arange(len(bars))[::-1]
+a.barh(y, [b[1] for b in bars], height=0.5, color=[b[2] for b in bars])
+for yi, b in zip(y, bars): a.text(b[1] + 2, yi, f"{b[1]:.1f}%" if b[1] < 99.9 else f"{b[1]:.2f}%", va="center", fontsize=7)
+a.set_yticks(y); a.set_yticklabels([b[0] for b in bars], fontsize=6.8, color=INK); a.set_xlim(0, 118); a.set_xticks([0, 50, 100])
+a.xaxis.grid(True, color=GRID, lw=0.6); a.set_axisbelow(True); a.tick_params(length=0)
+for sp in ["top", "right", "left"]: a.spines[sp].set_visible(False)
+a.set_title("Swap neighbours, fetch head L2H0:\nnetwork answers changed by swapping one input source", fontsize=7.6, color=INK, pad=6)
+rows = []
+for m, task in [("24", "first occurrence"), ("103", "swap neighbours"), ("13", "trend"), ("7", "histogram"), ("19n", "dedupe"), ("14", "count of 'a'"), ("2", "reverse")]:
+    r = _json.load(open(ROOT / "runs" / "E013" / f"levelB2_{m}.json"))
+    vs = r["variables"]; ok = sum(v["agreement"] >= r["clean_agreement"] - 0.05 for v in vs.values())
+    rows.append((task, ok, len(vs)))
+a = fig.add_subplot(gs[1]); y = np.arange(len(rows))[::-1]
+a.barh(y, [100 * r[1] / r[2] for r in rows], height=0.5, color=BLUE)
+a.barh(y, [100 - 100 * r[1] / r[2] for r in rows], left=[100 * r[1] / r[2] for r in rows], height=0.5, color=GRID)
+for yi, r in zip(y, rows): a.text(102, yi, f"{r[1]} of {r[2]}", va="center", fontsize=7)
+a.set_yticks(y); a.set_yticklabels([r[0] for r in rows], fontsize=7, color=INK); a.set_xlim(0, 125); a.set_xticks([0, 50, 100])
+a.tick_params(length=0)
+for sp in ["top", "right", "left"]: a.spines[sp].set_visible(False)
+a.set_title("Program lines whose swap matches\nthe network part they name", fontsize=7.6, color=INK, pad=6)
+a.set_xlabel("% of program variables", fontsize=7)
+fig.savefig(OUT / "fig8_carrier.png"); plt.close(fig)
+print("fig8 ok", rows)

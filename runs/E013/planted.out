@@ -1,0 +1,552 @@
+/Users/nathanhittesdorf/Desktop/interpretability_research/.venv/lib/python3.12/site-packages/tyro/_parsers.py:365: UserWarning: The field `exp-path` is annotated with type `<class 'str'>`, but the default value `None` has type `<class 'NoneType'>`. We'll try to handle this gracefully, but it may cause unexpected behavior.
+  warnings.warn(message)
+/Users/nathanhittesdorf/Desktop/interpretability_research/.venv/lib/python3.12/site-packages/tyro/_parsers.py:365: UserWarning: The field `series-path` is annotated with type `<class 'str'>`, but the default value `None` has type `<class 'NoneType'>`. We'll try to handle this gracefully, but it may cause unexpected behavior.
+  warnings.warn(message)
+/Users/nathanhittesdorf/Desktop/interpretability_research/.venv/lib/python3.12/site-packages/torch/nn/functional.py:3384: UserWarning: reduction: 'mean' divides the total loss by both the batch size and the support size.'batchmean' divides only by the batch size, and aligns with the KL div math definition.'mean' will be changed to behave the same as 'batchmean' in the next major release.
+  warnings.warn(
+all path
+[PosixPath('/Users/nathanhittesdorf/Desktop/interpretability_research/runs/E004/ib24pa-@2l4h40d3lr00drop/exp006')]
+current path /Users/nathanhittesdorf/Desktop/interpretability_research/runs/E004/ib24pa-@2l4h40d3lr00drop/exp006
+{0: {'k': {0: [], 1: [], 2: [], 3: []}, 'v': {0: ['wte'], 1: [], 2: [], 3: ['wte', 'wpe']}, 'mlp': ['attn_output-0-3-wte', 'attn_output-0-3-wpe'], 'qk': {0: [['wte', 'wte']], 1: [], 2: [], 3: [['wte', 'wpe']]}}, 1: {'k': {0: [], 1: [], 2: [], 3: []}, 'v': {0: [], 1: [], 2: [], 3: []}, 'mlp': [], 'qk': {0: [], 1: [], 2: [], 3: []}}, 'lm_head': ['attn_output-0-0-wte', 'mlp-0']}
+
+converting mlp-0
+Y dim 1
+C calculation completed 0.01s
+primitive erase 	FVU: 1.0000, Acc (match): 0.000, Acc (task): 0.000
+Y dim 7
+C calculation completed 0.03s
+primitive ('keep_one', 0) 	FVU: 0.0503, Acc (match): 0.000, Acc (task): 0.000
+Y dim 11
+C calculation completed 0.02s
+primitive ('keep_one', 1) 	FVU: 0.1226, Acc (match): 0.000, Acc (task): 0.000
+Y dim 77
+C calculation completed 0.28s
+primitive combine 	FVU: 0.0335, Acc (match): 0.000, Acc (task): 0.000
+best primitive: ('keep_one', 0)
+ERROR: unable to convert MLP
+converted mlp saved at /Users/nathanhittesdorf/Desktop/interpretability_research/runs/E004/ib24pa-@2l4h40d3lr00drop/exp006/converted_mlp.pt
+no MLP is replaced, no need to test
+all path
+[PosixPath('/Users/nathanhittesdorf/Desktop/interpretability_research/runs/E004/ib24pa-@2l4h40d3lr00drop/exp006')]
+current path /Users/nathanhittesdorf/Desktop/interpretability_research/runs/E004/ib24pa-@2l4h40d3lr00drop/exp006
+running a model with config:  {0: {'v': {0: ['wte'], 1: [], 2: [], 3: ['wte', 'wpe']}, 'k': {0: [], 1: [], 2: [], 3: []}, 'qk': {0: [('wte', 'wte')], 1: [], 2: [], 3: [('wte', 'wpe')]}, 'mlp': ['attn_output-0-3-wte', 'attn_output-0-3-wpe']}, 1: {'v': {0: [], 1: [], 2: [], 3: []}, 'k': {0: [], 1: [], 2: [], 3: []}, 'qk': {0: [], 1: [], 2: [], 3: []}, 'mlp': []}, 'lm_head': ['attn_output-0-0-wte', 'mlp-0']}
+ACC: 1.0, kl: 0.02289958224631846; before trying on full dataset
+ACC: 1.0, kl: 0.023137029632925986; before trying on small dataset
+Start searching for primitives with greedy_search_then_round replacement
+acc_match before replacement with greedy_search_then_round: 1.0 ; kl 0.02316485866904259
+Running for hyperparams: {'threshold_on_acc': 0.95, 'only_default_scalars': True}
+Start searching for attention: greedy_attention_primitives
+wte: True
+wte: True
+primitive=uniform_zeros
+special_primitive=uniform_zeros
+kl: 0.13614754229784012; acc match 0.0033333333333333335
+Reject primitive; scaling=10000.0; 0.0033333333333333335 < 0.96
+primitive=uniform_zeros
+special_primitive=to_bos
+kl: 0.1337483823299408; acc match 0.004166666666666667
+Reject primitive; scaling=10000.0; 0.004166666666666667 < 0.96
+primitive=uniform_zeros
+special_primitive=to_sep
+kl: 0.13410928547382356; acc match 0.0075
+Reject primitive; scaling=10000.0; 0.0075 < 0.96
+primitive=uniform_zeros
+special_primitive=diag
+kl: 0.1326006755232811; acc match 0.0033333333333333335
+Reject primitive; scaling=10000.0; 0.0033333333333333335 < 0.96
+primitive=uniform_zeros
+special_primitive=second_diag
+kl: 0.13338206261396407; acc match 0.0025
+Reject primitive; scaling=10000.0; 0.0025 < 0.96
+primitive=uniform_zeros
+special_primitive=third_diag
+kl: 0.13557806611061096; acc match 0.004166666666666667
+Reject primitive; scaling=10000.0; 0.004166666666666667 < 0.96
+primitive=uniform_zeros
+special_primitive=every_second
+kl: 0.133232219517231; acc match 0.0025
+Reject primitive; scaling=10000.0; 0.0025 < 0.96
+primitive=uniform_zeros
+special_primitive=every_third
+kl: 0.13517088443040848; acc match 0.0016666666666666668
+Reject primitive; scaling=10000.0; 0.0016666666666666668 < 0.96
+primitive=uniform_zeros
+special_primitive=gradually_smaller
+kl: 0.13553789258003235; acc match 0.0025
+Reject primitive; scaling=10000.0; 0.0025 < 0.96
+primitive=uniform_zeros
+special_primitive=gradually_bigger
+kl: 0.1338646426796913; acc match 0.0025
+Reject primitive; scaling=10000.0; 0.0025 < 0.96
+primitive=to_bos
+special_primitive=uniform_zeros
+kl: 0.1759965732693672; acc match 0.023333333333333334
+Reject primitive; scaling=10000.0; 0.023333333333333334 < 0.96
+primitive=to_bos
+special_primitive=to_bos
+kl: 0.17676373571157455; acc match 0.023333333333333334
+Reject primitive; scaling=10000.0; 0.023333333333333334 < 0.96
+primitive=to_bos
+special_primitive=to_sep
+kl: 0.17682393342256547; acc match 0.0325
+Reject primitive; scaling=10000.0; 0.0325 < 0.96
+primitive=to_bos
+special_primitive=diag
+kl: 0.17563387006521225; acc match 0.019166666666666665
+Reject primitive; scaling=10000.0; 0.019166666666666665 < 0.96
+primitive=to_bos
+special_primitive=second_diag
+kl: 0.17627815753221512; acc match 0.0225
+Reject primitive; scaling=10000.0; 0.0225 < 0.96
+primitive=to_bos
+special_primitive=third_diag
+kl: 0.17510399520397185; acc match 0.023333333333333334
+Reject primitive; scaling=10000.0; 0.023333333333333334 < 0.96
+primitive=to_bos
+special_primitive=every_second
+kl: 0.17693905681371688; acc match 0.018333333333333333
+Reject primitive; scaling=10000.0; 0.018333333333333333 < 0.96
+primitive=to_bos
+special_primitive=every_third
+kl: 0.17713546007871628; acc match 0.02
+Reject primitive; scaling=10000.0; 0.02 < 0.96
+primitive=to_bos
+special_primitive=gradually_smaller
+kl: 0.1761104255914688; acc match 0.02666666666666667
+Reject primitive; scaling=10000.0; 0.02666666666666667 < 0.96
+primitive=to_bos
+special_primitive=gradually_bigger
+kl: 0.17540388107299804; acc match 0.024166666666666666
+Reject primitive; scaling=10000.0; 0.024166666666666666 < 0.96
+primitive=to_sep
+special_primitive=uniform_zeros
+kl: 0.13372798636555672; acc match 0.0008333333333333334
+Reject primitive; scaling=10000.0; 0.0008333333333333334 < 0.96
+primitive=to_sep
+special_primitive=to_bos
+kl: 0.13399842381477356; acc match 0.0016666666666666668
+Reject primitive; scaling=10000.0; 0.0016666666666666668 < 0.96
+primitive=to_sep
+special_primitive=to_sep
+kl: 0.13122107535600663; acc match 0.004166666666666667
+Reject primitive; scaling=10000.0; 0.004166666666666667 < 0.96
+primitive=to_sep
+special_primitive=diag
+kl: 0.1323452778160572; acc match 0.0025
+Reject primitive; scaling=10000.0; 0.0025 < 0.96
+primitive=to_sep
+special_primitive=second_diag
+kl: 0.13576472103595733; acc match 0.0033333333333333335
+Reject primitive; scaling=10000.0; 0.0033333333333333335 < 0.96
+primitive=to_sep
+special_primitive=third_diag
+kl: 0.13457757830619813; acc match 0.0025
+Reject primitive; scaling=10000.0; 0.0025 < 0.96
+primitive=to_sep
+special_primitive=every_second
+kl: 0.13493217080831527; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_sep
+special_primitive=every_third
+kl: 0.13491094559431077; acc match 0.005
+Reject primitive; scaling=10000.0; 0.005 < 0.96
+primitive=to_sep
+special_primitive=gradually_smaller
+kl: 0.1336424633860588; acc match 0.005833333333333334
+Reject primitive; scaling=10000.0; 0.005833333333333334 < 0.96
+primitive=to_sep
+special_primitive=gradually_bigger
+kl: 0.13330312818288803; acc match 0.004166666666666667
+Reject primitive; scaling=10000.0; 0.004166666666666667 < 0.96
+primitive=diag
+special_primitive=uniform_zeros
+kl: 0.022644409723579884; acc match 1.0
+Accept primitive; scaling=10000.0
+wpe: False
+wte: True
+primitive=uniform_zeros
+special_primitive=uniform_zeros
+kl: 0.038188840821385385; acc match 1.0
+Accept primitive; scaling=10000.0
+Start searching for logits: greedy_logits_primitives
+interaction.activation_name_to_keep=attn_output-0-0-wte
+primitive=uniform_zeros
+special_primitive=uniform_zeros
+acc_match: 0.0, kl: 0.16943571269512175; harden coefs
+Reject, scaling=10000.0; 0.0 < 0.96
+primitive=uniform_zeros
+special_primitive=to_eos
+acc_match: 0.0, kl: 0.16920065730810166; harden coefs
+Reject, scaling=10000.0; 0.0 < 0.96
+primitive=uniform_zeros
+special_primitive=diag
+acc_match: 0.0, kl: 0.16925927847623826; harden coefs
+Reject, scaling=10000.0; 0.0 < 0.96
+primitive=to_eos
+special_primitive=uniform_zeros
+acc_match: 0.0, kl: 1426.0933471679687; harden coefs
+Reject, scaling=10000.0; 0.0 < 0.96
+primitive=to_eos
+special_primitive=to_eos
+acc_match: 0.0, kl: 1426.0924194335937; harden coefs
+Reject, scaling=10000.0; 0.0 < 0.96
+primitive=to_eos
+special_primitive=diag
+acc_match: 0.0, kl: 1426.0927368164062; harden coefs
+Reject, scaling=10000.0; 0.0 < 0.96
+primitive=diag
+special_primitive=uniform_zeros
+acc_match: 1.0, kl: 0.3892070084810257; harden coefs
+Accept, scaling=10000.0
+primitive=diag
+special_primitive=to_eos
+interaction.activation_name_to_keep=mlp-0
+primitive=uniform_zeros
+acc_match: 1.0, kl: 0.3952870905399323; harden coefs
+Accept, scaling=10000.0
+primitive=to_eos
+interaction.activation_name_to_keep=vocab_bias
+primitive=uniform_zeros
+acc_match: 1.0, kl: 0.3436696380376816; harden coefs
+Accept, scaling=10000.0
+primitive=to_eos
+acc_match after replacement with greedy_search_then_round.0: 1.0 ; kl 0.4129550576210022
+Accept run for hyperparams; ; 1.0 >= 0.95
+Running for hyperparams: {'training_lambda': 0.1, 'lr': 0.0001, 'threshold_on_acc': 0.9, 'train_scalar': False, 'two_stages': True, 'average_over_pixels': True, 'num_steps': 2000, 'round_loss_coef': 1.0, 'scalar_loss_coef': 1.0, 'to_zero_loss_coef': 1.0, 'to_zero_loss_penalty': 'l1', 'round_loss_penalty': 'l1'}
+acc_match after replacement with greedy_search_then_round.1: 1.0 ; kl 0.4110510408878326
+Accept run for hyperparams; ; 1.0 >= 0.9
+Running for hyperparams: {'training_lambda': 0.01, 'lr': 0.0001, 'threshold_on_acc': 0.9, 'train_scalar': False, 'two_stages': True, 'average_over_pixels': True, 'num_steps': 2000, 'round_loss_coef': 1.0, 'scalar_loss_coef': 1.0, 'to_zero_loss_coef': 1.0, 'to_zero_loss_penalty': 'l1', 'round_loss_penalty': 'l1'}
+acc_match after replacement with greedy_search_then_round.1: 1.0 ; kl 0.3697913229465485
+Accept run for hyperparams; ; 1.0 >= 0.9
+Running for hyperparams: {'training_lambda': 0.0001, 'lr': 0.0001, 'threshold_on_acc': 0.9, 'train_scalar': False, 'two_stages': True, 'average_over_pixels': True, 'num_steps': 2000, 'round_loss_coef': 1.0, 'scalar_loss_coef': 1.0, 'to_zero_loss_coef': 1.0, 'to_zero_loss_penalty': 'l1', 'round_loss_penalty': 'l1'}
+acc_match after replacement with greedy_search_then_round.1: 1.0 ; kl 0.357236185669899
+Accept run for hyperparams; ; 1.0 >= 0.9
+sorted_accepted_primitives: [(-1.0, 1.0, 1.0), (-1.0, 1.0, 1.0), (-1.0, 1.0, 1.0)]
+FINAL ACC 1.0; FINAL KL 0.36527966260910033
+FINAL ACC ON FULL DATASET 1.0; KL 0.39112931907176973
+1. s1 = select(q=token, k=token, op=(k==q),
+		special_op=(uniform selection))	# layer 0 head 0
+2. a1 = aggregate(s=s1, v=token) 	  # layer 0 head 0
+3. logits1 = project(inp=a1, op=(inp==out),
+		special_op=(uniform selection))
+4. prediction = softmax(logits1)
+
+/Users/nathanhittesdorf/Desktop/interpretability_research/.venv/lib/python3.12/site-packages/tyro/_parsers.py:365: UserWarning: The field `exp-path` is annotated with type `<class 'str'>`, but the default value `None` has type `<class 'NoneType'>`. We'll try to handle this gracefully, but it may cause unexpected behavior.
+  warnings.warn(message)
+/Users/nathanhittesdorf/Desktop/interpretability_research/.venv/lib/python3.12/site-packages/tyro/_parsers.py:365: UserWarning: The field `series-path` is annotated with type `<class 'str'>`, but the default value `None` has type `<class 'NoneType'>`. We'll try to handle this gracefully, but it may cause unexpected behavior.
+  warnings.warn(message)
+/Users/nathanhittesdorf/Desktop/interpretability_research/.venv/lib/python3.12/site-packages/torch/nn/functional.py:3384: UserWarning: reduction: 'mean' divides the total loss by both the batch size and the support size.'batchmean' divides only by the batch size, and aligns with the KL div math definition.'mean' will be changed to behave the same as 'batchmean' in the next major release.
+  warnings.warn(
+all path
+[PosixPath('/Users/nathanhittesdorf/Desktop/interpretability_research/runs/E004/ib24pc-@2l4h40d3lr00drop/exp007')]
+current path /Users/nathanhittesdorf/Desktop/interpretability_research/runs/E004/ib24pc-@2l4h40d3lr00drop/exp007
+{0: {'k': {0: [], 1: [], 2: [], 3: []}, 'v': {0: ['wte'], 1: ['wte'], 2: [], 3: []}, 'mlp': ['attn_output-0-1-wte'], 'qk': {0: [['wte', 'wte']], 1: [['wte', 'wte']], 2: [], 3: []}}, 1: {'k': {0: [], 1: [], 2: [], 3: []}, 'v': {0: [], 1: [], 2: [], 3: []}, 'mlp': [], 'qk': {0: [], 1: [], 2: [], 3: []}}, 'lm_head': ['attn_output-0-0-wte', 'attn_output-0-1-wte', 'mlp-0']}
+
+converting mlp-0
+Y dim 1
+C calculation completed 0.01s
+primitive erase 	FVU: 1.0000, Acc (match): 0.000, Acc (task): 0.000
+Y dim 7
+C calculation completed 0.02s
+primitive ('keep_one', 0) 	FVU: 0.0000, Acc (match): 0.000, Acc (task): 0.000
+best primitive: None
+ERROR: unable to convert MLP
+converted mlp saved at /Users/nathanhittesdorf/Desktop/interpretability_research/runs/E004/ib24pc-@2l4h40d3lr00drop/exp007/converted_mlp.pt
+no MLP is replaced, no need to test
+all path
+[PosixPath('/Users/nathanhittesdorf/Desktop/interpretability_research/runs/E004/ib24pc-@2l4h40d3lr00drop/exp007')]
+current path /Users/nathanhittesdorf/Desktop/interpretability_research/runs/E004/ib24pc-@2l4h40d3lr00drop/exp007
+running a model with config:  {0: {'v': {0: ['wte'], 1: ['wte'], 2: [], 3: []}, 'k': {0: [], 1: [], 2: [], 3: []}, 'qk': {0: [('wte', 'wte')], 1: [('wte', 'wte')], 2: [], 3: []}, 'mlp': ['attn_output-0-1-wte']}, 1: {'v': {0: [], 1: [], 2: [], 3: []}, 'k': {0: [], 1: [], 2: [], 3: []}, 'qk': {0: [], 1: [], 2: [], 3: []}, 'mlp': []}, 'lm_head': ['attn_output-0-0-wte', 'attn_output-0-1-wte', 'mlp-0']}
+ACC: 1.0, kl: 0.0068648549169301985; before trying on full dataset
+ACC: 1.0, kl: 0.0068542839027941225; before trying on small dataset
+Start searching for primitives with greedy_search_then_round replacement
+acc_match before replacement with greedy_search_then_round: 1.0 ; kl 0.006689353659749031
+Running for hyperparams: {'threshold_on_acc': 0.95, 'only_default_scalars': True}
+Start searching for attention: greedy_attention_primitives
+wte: True
+wte: True
+primitive=uniform_zeros
+special_primitive=uniform_zeros
+kl: 0.024234495125710964; acc match 0.5208333333333334
+Reject primitive; scaling=10000.0; 0.5208333333333334 < 0.96
+primitive=uniform_zeros
+special_primitive=to_bos
+kl: 0.02488469108939171; acc match 0.5191666666666667
+Reject primitive; scaling=10000.0; 0.5191666666666667 < 0.96
+primitive=uniform_zeros
+special_primitive=to_sep
+kl: 0.02392860222607851; acc match 0.5183333333333333
+Reject primitive; scaling=10000.0; 0.5183333333333333 < 0.96
+primitive=uniform_zeros
+special_primitive=diag
+kl: 0.02594019528478384; acc match 0.4925
+Reject primitive; scaling=10000.0; 0.4925 < 0.96
+primitive=uniform_zeros
+special_primitive=second_diag
+kl: 0.02317750658839941; acc match 0.5475
+Reject primitive; scaling=10000.0; 0.5475 < 0.96
+primitive=uniform_zeros
+special_primitive=third_diag
+kl: 0.02465004548430443; acc match 0.4925
+Reject primitive; scaling=10000.0; 0.4925 < 0.96
+primitive=uniform_zeros
+special_primitive=every_second
+kl: 0.024217993021011353; acc match 0.5233333333333333
+Reject primitive; scaling=10000.0; 0.5233333333333333 < 0.96
+primitive=uniform_zeros
+special_primitive=every_third
+kl: 0.025006719306111334; acc match 0.5208333333333334
+Reject primitive; scaling=10000.0; 0.5208333333333334 < 0.96
+primitive=uniform_zeros
+special_primitive=gradually_smaller
+kl: 0.023920936137437822; acc match 0.5158333333333334
+Reject primitive; scaling=10000.0; 0.5158333333333334 < 0.96
+primitive=uniform_zeros
+special_primitive=gradually_bigger
+kl: 0.023538444191217422; acc match 0.5083333333333333
+Reject primitive; scaling=10000.0; 0.5083333333333333 < 0.96
+primitive=to_bos
+special_primitive=uniform_zeros
+kl: 0.018382240273058414; acc match 1.0
+Accept primitive; scaling=10000.0
+wte: True
+wte: True
+primitive=uniform_zeros
+special_primitive=uniform_zeros
+kl: 0.26456059515476227; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=uniform_zeros
+special_primitive=to_bos
+kl: 0.2668199151754379; acc match 0.0016666666666666668
+Reject primitive; scaling=10000.0; 0.0016666666666666668 < 0.96
+primitive=uniform_zeros
+special_primitive=to_sep
+kl: 0.2601668432354927; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=uniform_zeros
+special_primitive=diag
+kl: 0.26168349087238313; acc match 0.0008333333333333334
+Reject primitive; scaling=10000.0; 0.0008333333333333334 < 0.96
+primitive=uniform_zeros
+special_primitive=second_diag
+kl: 0.274429640173912; acc match 0.0008333333333333334
+Reject primitive; scaling=10000.0; 0.0008333333333333334 < 0.96
+primitive=uniform_zeros
+special_primitive=third_diag
+kl: 0.26755653917789457; acc match 0.0008333333333333334
+Reject primitive; scaling=10000.0; 0.0008333333333333334 < 0.96
+primitive=uniform_zeros
+special_primitive=every_second
+kl: 0.26195318400859835; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=uniform_zeros
+special_primitive=every_third
+kl: 0.26418155133724214; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=uniform_zeros
+special_primitive=gradually_smaller
+kl: 0.27154735326766966; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=uniform_zeros
+special_primitive=gradually_bigger
+kl: 0.2607933610677719; acc match 0.0008333333333333334
+Reject primitive; scaling=10000.0; 0.0008333333333333334 < 0.96
+primitive=to_bos
+special_primitive=uniform_zeros
+kl: 0.49675070941448213; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_bos
+special_primitive=to_bos
+kl: 0.49368296563625336; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_bos
+special_primitive=to_sep
+kl: 0.5037122279405594; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_bos
+special_primitive=diag
+kl: 0.49810145795345306; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_bos
+special_primitive=second_diag
+kl: 0.5011162698268891; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_bos
+special_primitive=third_diag
+kl: 0.5005257576704025; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_bos
+special_primitive=every_second
+kl: 0.4998585283756256; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_bos
+special_primitive=every_third
+kl: 0.5012348860502243; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_bos
+special_primitive=gradually_smaller
+kl: 0.4949317365884781; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_bos
+special_primitive=gradually_bigger
+kl: 0.49865380227565764; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_sep
+special_primitive=uniform_zeros
+kl: 0.2587169915437698; acc match 0.0008333333333333334
+Reject primitive; scaling=10000.0; 0.0008333333333333334 < 0.96
+primitive=to_sep
+special_primitive=to_bos
+kl: 0.26780813932418823; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_sep
+special_primitive=to_sep
+kl: 0.2628515034914017; acc match 0.0008333333333333334
+Reject primitive; scaling=10000.0; 0.0008333333333333334 < 0.96
+primitive=to_sep
+special_primitive=diag
+kl: 0.2660671204328537; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_sep
+special_primitive=second_diag
+kl: 0.2624364882707596; acc match 0.0008333333333333334
+Reject primitive; scaling=10000.0; 0.0008333333333333334 < 0.96
+primitive=to_sep
+special_primitive=third_diag
+kl: 0.2675513461232185; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_sep
+special_primitive=every_second
+kl: 0.26540214121341704; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_sep
+special_primitive=every_third
+kl: 0.26659158170223235; acc match 0.0
+Reject primitive; scaling=10000.0; 0.0 < 0.96
+primitive=to_sep
+special_primitive=gradually_smaller
+kl: 0.2731700763106346; acc match 0.0016666666666666668
+Reject primitive; scaling=10000.0; 0.0016666666666666668 < 0.96
+primitive=to_sep
+special_primitive=gradually_bigger
+kl: 0.25825594216585157; acc match 0.0008333333333333334
+Reject primitive; scaling=10000.0; 0.0008333333333333334 < 0.96
+primitive=diag
+special_primitive=uniform_zeros
+kl: 0.018546958826482295; acc match 1.0
+Accept primitive; scaling=10000.0
+Start searching for logits: greedy_logits_primitives
+interaction.activation_name_to_keep=attn_output-0-0-wte
+primitive=uniform_zeros
+special_primitive=uniform_zeros
+acc_match: 1.0, kl: 0.009366499446332454; harden coefs
+Accept, scaling=10000.0
+primitive=uniform_zeros
+special_primitive=to_eos
+interaction.activation_name_to_keep=attn_output-0-1-wte
+primitive=uniform_zeros
+special_primitive=uniform_zeros
+acc_match: 1.0, kl: 0.0252739692106843; harden coefs
+Accept, scaling=10000.0
+primitive=uniform_zeros
+special_primitive=to_eos
+interaction.activation_name_to_keep=mlp-0
+primitive=uniform_zeros
+acc_match: 0.0, kl: 0.15659309178590775; harden coefs
+Reject, scaling=10000.0; 0.0 < 0.96
+primitive=to_eos
+acc_match: 0.0, kl: 4.3431519031524655; harden coefs
+Reject, scaling=10000.0; 0.0 < 0.96
+primitive=diag
+acc_match: 0.0, kl: 24435885.6; harden coefs
+Reject, scaling=10000.0; 0.0 < 0.96
+interaction.activation_name_to_keep=vocab_bias
+primitive=uniform_zeros
+acc_match: 0.023333333333333334, kl: 0.8549758136272431; harden coefs
+Reject, scaling=10000.0; 0.023333333333333334 < 0.96
+primitive=to_eos
+acc_match: 0.0, kl: 1427.570458984375; harden coefs
+Reject, scaling=10000.0; 0.0 < 0.96
+acc_match after replacement with greedy_search_then_round.0: 1.0 ; kl 0.025408543832600116
+Accept run for hyperparams; ; 1.0 >= 0.95
+Running for hyperparams: {'training_lambda': 0.1, 'lr': 0.0001, 'threshold_on_acc': 0.9, 'train_scalar': False, 'two_stages': True, 'average_over_pixels': True, 'num_steps': 2000, 'round_loss_coef': 1.0, 'scalar_loss_coef': 1.0, 'to_zero_loss_coef': 1.0, 'to_zero_loss_penalty': 'l1', 'round_loss_penalty': 'l1'}
+acc_match before replacement before fixing primitives as replacement matrices: 1.0, kl 0.02541994284838438;
+acc_match before replacement: 1.0, kl 0.02535351235419512;
+step: 10 {'task_loss': 1.3398961343220435, 'loss': 0.19228688408620656, 'acc': 0.61, 'match_acc': 0.61, 'penalty': 272.274462890625, 'full_loss': 27.419733238220214}
+Stop learning: match accuracy below threshold 0.91 for 1 consecutive intervals. Current match_acc: 0.61
+Reverting to valid checkpoint from step 0
+acc_match after stage 1, not rounded: 1.0, kl 0.025678089633584023;
+step: 10 {'task_loss': 1.2740942431264557, 'loss': 0.18297091725980863, 'acc': 0.6116666666666666, 'match_acc': 0.6116666666666666, 'penalty': 0.004373598517850042, 'full_loss': 0.1834082723595202}
+Stop learning: match accuracy below threshold 0.91 for 1 consecutive intervals. Current match_acc: 0.6116666666666666
+Reverting to valid checkpoint from step 0
+acc_match after stage 2, not rounded: 1.0, kl 0.025162900052964687;
+mlp-0: acc_match after replacement, rounded: 0.0, kl 0.15657508075237275;
+Reject rounding: 0.0 < 0.91
+vocab_bias: acc_match after replacement, rounded: 1.0, kl 0.025400962866842746;
+Accept rounding
+non-zero params count mlp-0: 280 out of 280
+num not rounded mlp-0: 120 out of 280, l1=0.045125946402549744
+non-zero params count vocab_bias: 4 out of 7
+num not rounded vocab_bias: 0 out of 7, l1=0.0
+acc_match after replacement with greedy_search_then_round.1: 1.0 ; kl 0.025259195640683175
+Accept run for hyperparams; ; 1.0 >= 0.9
+Running for hyperparams: {'training_lambda': 0.01, 'lr': 0.0001, 'threshold_on_acc': 0.9, 'train_scalar': False, 'two_stages': True, 'average_over_pixels': True, 'num_steps': 2000, 'round_loss_coef': 1.0, 'scalar_loss_coef': 1.0, 'to_zero_loss_coef': 1.0, 'to_zero_loss_penalty': 'l1', 'round_loss_penalty': 'l1'}
+acc_match before replacement before fixing primitives as replacement matrices: 1.0, kl 0.025483027286827564;
+acc_match before replacement: 1.0, kl 0.02538010273128748;
+step: 10 {'task_loss': 1.3684506641933694, 'loss': 0.1965879588853568, 'acc': 0.6166666666666667, 'match_acc': 0.6166666666666667, 'penalty': 272.274462890625, 'full_loss': 2.919332575798035}
+Stop learning: match accuracy below threshold 0.91 for 1 consecutive intervals. Current match_acc: 0.6166666666666667
+Reverting to valid checkpoint from step 0
+acc_match after stage 1, not rounded: 1.0, kl 0.025230673141777515;
+step: 10 {'task_loss': 1.3036225871299394, 'loss': 0.18729796702973545, 'acc': 0.5083333333333333, 'match_acc': 0.5083333333333333, 'penalty': 0.004374004015699029, 'full_loss': 0.18734170731622726}
+Stop learning: match accuracy below threshold 0.91 for 1 consecutive intervals. Current match_acc: 0.5083333333333333
+Reverting to valid checkpoint from step 0
+acc_match after stage 2, not rounded: 1.0, kl 0.025618661381304263;
+mlp-0: acc_match after replacement, rounded: 0.0, kl 0.15657610893249513;
+Reject rounding: 0.0 < 0.91
+vocab_bias: acc_match after replacement, rounded: 1.0, kl 0.025201595015823842;
+Accept rounding
+non-zero params count mlp-0: 280 out of 280
+num not rounded mlp-0: 120 out of 280, l1=0.045125946402549744
+non-zero params count vocab_bias: 4 out of 7
+num not rounded vocab_bias: 0 out of 7, l1=0.0
+acc_match after replacement with greedy_search_then_round.1: 1.0 ; kl 0.02503236327320337
+Accept run for hyperparams; ; 1.0 >= 0.9
+Running for hyperparams: {'training_lambda': 0.0001, 'lr': 0.0001, 'threshold_on_acc': 0.9, 'train_scalar': False, 'two_stages': True, 'average_over_pixels': True, 'num_steps': 2000, 'round_loss_coef': 1.0, 'scalar_loss_coef': 1.0, 'to_zero_loss_coef': 1.0, 'to_zero_loss_penalty': 'l1', 'round_loss_penalty': 'l1'}
+acc_match before replacement before fixing primitives as replacement matrices: 1.0, kl 0.02555299624800682;
+acc_match before replacement: 1.0, kl 0.025308952294290067;
+step: 10 {'task_loss': 1.3213020812661853, 'loss': 0.18968780674040317, 'acc': 0.615, 'match_acc': 0.615, 'penalty': 272.27455749511716, 'full_loss': 0.21691526751965284}
+Stop learning: match accuracy below threshold 0.91 for 1 consecutive intervals. Current match_acc: 0.615
+Reverting to valid checkpoint from step 0
+acc_match after stage 1, not rounded: 1.0, kl 0.025020416267216204;
+step: 10 {'task_loss': 0.9239877107203938, 'loss': 0.13288495885499288, 'acc': 0.9016666666666667, 'match_acc': 0.9016666666666667, 'penalty': 0.004377953847870231, 'full_loss': 0.13288540052599274}
+Stop learning: match accuracy below threshold 0.91 for 1 consecutive intervals. Current match_acc: 0.9016666666666667
+Reverting to valid checkpoint from step 0
+acc_match after stage 2, not rounded: 1.0, kl 0.025333329662680627;
+mlp-0: acc_match after replacement, rounded: 0.0, kl 0.156583933532238;
+Reject rounding: 0.0 < 0.91
+vocab_bias: acc_match after replacement, rounded: 1.0, kl 0.02537527438253164;
+Accept rounding
+non-zero params count mlp-0: 280 out of 280
+num not rounded mlp-0: 120 out of 280, l1=0.045125946402549744
+non-zero params count vocab_bias: 4 out of 7
+num not rounded vocab_bias: 0 out of 7, l1=0.0
+acc_match after replacement with greedy_search_then_round.1: 1.0 ; kl 0.025551528297364713
+Accept run for hyperparams; ; 1.0 >= 0.9
+sorted_accepted_primitives: [(0.21428571428571427, 1.0, 0.8333333333333334), (0.21428571428571427, 1.0, 0.8333333333333334), (0.21428571428571427, 1.0, 0.8333333333333334)]
+FINAL ACC 1.0; FINAL KL 0.025426278077065944
+FINAL ACC ON FULL DATASET 1.0; KL 0.02545276894234121
+1. s1 = select(q=token, k=token, op=(k==BOS),
+		special_op=(uniform selection))	# layer 0 head 0
+2. s2 = select(q=token, k=token, op=(k==q),
+		special_op=(uniform selection))	# layer 0 head 1
+3. a1 = aggregate(s=s2, v=token) 	  # layer 0 head 1
+4. m1 = mlp(a1) 	  # layer 0 mlp
+5. logits1 = project(inp=m1, op=(inp==out))
+6. logits2 = project(op=\circled{c})
+7. prediction = softmax(logits1+
+			logits2)
+
+{"model": "24pa50", "task": "Identifies the first occurrence of each token in a sequence.", "inputs": 19683, "donors": 2, "program": "E004/ib24pa-@2l4h40d3lr00drop/exp006", "reported_acc_match": {"before": 1.0, "after": 1.0}, "clean_agreement": 1.0, "program_heads": ["L0H0", "L0H3"], "heads_mean": 0.757, "heads_worst": 0.0214, "heads_worst_at": "L0H0", "variables_mean": 0.7063, "variables_worst": 0.019, "variables_worst_at": "attn_output-0-0-wte"}
+{"attn_output-0-0-wte": {"agreement": 0.019, "network_change": 0.9654, "in_program": true}, "attn_output-0-3-wte": {"agreement": 1.0, "network_change": 0.0, "in_program": true}, "attn_output-0-3-wpe": {"agreement": 1.0, "network_change": 0.0, "in_program": true}, "mlp-0": {"agreement": 0.8063, "network_change": 0.1937, "in_program": true}}
+{"model": "24pc50", "task": "Identifies the first occurrence of each token in a sequence.", "inputs": 19683, "donors": 2, "program": "E004/ib24pc-@2l4h40d3lr00drop/exp007", "reported_acc_match": {"before": 1.0, "after": 1.0}, "clean_agreement": 1.0, "program_heads": ["L0H0", "L0H1"], "heads_mean": 0.7567, "heads_worst": 0.0192, "heads_worst_at": "L0H1", "variables_mean": 0.0187, "variables_worst": 0.0001, "variables_worst_at": "mlp-0"}
+{"attn_output-0-0-wte": {"agreement": 0.0377, "network_change": 0.9623, "in_program": true}, "attn_output-0-1-wte": {"agreement": 0.0184, "network_change": 0.9623, "in_program": true}, "mlp-0": {"agreement": 0.0001, "network_change": 0.1897, "in_program": true}}

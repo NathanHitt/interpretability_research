@@ -33,6 +33,9 @@ E-series in `experiment_log.md`; speedups S-series in `speedups/experiment_log.m
 variables; nothing outside the program matters; nothing useless), with structure required at the single-swap level,
 >= 90% agreement tolerance with actual worst-case/mean numbers reported, joint interventions sampled and reported.
 Statistical guarantees for non-enumerable domains are deferred until the method exists.
+*Refined 2026-11-30 (E012/E013):* consistency is required per program line under an explicit, path-aware alignment τ
+(each variable ↔ the path set the network actually uses, found by path-level swaps); see `investigations.md`,
+"GOAL — restated 2026-11-30".
 *Why:* E004/E006 (sufficiency-based programs mispredict interventions under redundancy); exactness under all
 intervention combinations is exponential and pulls in dormant pathways (E006: L0H3). Details: `investigations.md`
 ("Formal target", "Operational target", "Relevance tolerance"); reviewer questions Q20, Q21.

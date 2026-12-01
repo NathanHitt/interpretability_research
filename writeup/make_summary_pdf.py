@@ -256,7 +256,37 @@ S += [Paragraph("Result 5: programs can depend on heads the network ignores", h)
  "the construction loop and not only in the final evaluation. (The \"histogram\" program, the third case, is in between: "
  "removing its two flagged heads lowers its agreement from 90% to 76%.)", body)]
 
-S += [KeepTogether([Paragraph("All decompiled models so far", h), table([
+S += [Paragraph("Result 6: the readable code often names the wrong carrier of the information", h), Paragraph(
+ "Result 5 tested the decompiler's numeric program. The object a person reads is the D-RASP code produced after the "
+ "numeric parts are replaced by named operations (select rules, lookup tables, output rules). We ran the same test on that "
+ "code, in two forms. Swapping whole heads gives almost the same picture as before: naming the parts changes agreement by "
+ "a few points either way, and the failures of Result 5 remain. The new test swaps a <i>single line</i> of the code, for "
+ "example the variable produced by <font face=\"Courier\">a1 = aggregate(s1, v=token)</font>, and swaps in the network "
+ "exactly the part of the head's output that the line names: here, the part coming from the token embedding. (Without "
+ "LayerNorm this part can be separated exactly; swapping all parts of a head together reproduces the whole-head swap.)",
+ body), Paragraph(
+ "Only 17 of the 38 lines in the nine programs respond to their swap the way the network part they name does, and every "
+ "program except \"first occurrence\" has at least one line that fails (Figure 8, right). The clearest case is the fetch "
+ "head of \"swap neighbours\". The code says it reads the token: <font face=\"Courier\">aggregate(v=token)</font>. In the "
+ "network, swapping the part of that head's input that comes directly from the token embedding changes no answer at all. "
+ "What the head relies on is a copy of the token that the first MLP re-encodes: swapping that part alone changes 48% of "
+ "answers, and all parts together change 99.95% (Figure 8, left). \"Reverse\" shows the same pattern: the code routes the "
+ "token through the first MLP's table, while the network's fetch head barely reacts to that MLP (0.05%) and uses the copies "
+ "made by the second and third MLPs.", body),
+ figure("fig8_carrier.png", "<b>Figure 8.</b> Left: in the \"swap neighbours\" network, the share of answers changed when "
+ "one source of the fetch head's input is swapped (2,000 inputs; the earlier heads are shown by the largest single effect). "
+ "The code names the token embedding (orange). Right: for each natural model, the share of program variables whose swap "
+ "agrees with swapping the network part they name, to within 5 points of the program's agreement without intervention."),
+ Paragraph("<b>What this means.</b> A network keeps the same information in several places at once: the raw embedding and "
+ "copies re-encoded by later layers. Every copy carries the same information, so behaviour cannot tell them apart, and the "
+ "decompiler's pruning keeps whichever copy is cheapest. Interventions on single paths can tell them apart, and the network "
+ "often uses a different copy. A reader who takes a line of the code literally, \"this head reads the token\", is then "
+ "wrong about what changing it does. This is the identifiability limit of Result 3 appearing inside the computation rather "
+ "than at the input. It points to the construction we want: choose each variable's path by testing which path the network "
+ "actually uses (path-level swaps), or, where several copies are used together, let the variable stand for all of them.",
+ body)]
+
+S += [Paragraph("All decompiled models so far", h), table([
  ["Task (case)", "Ground-truth heads", "Heads kept", "Match", "Lines", "Readable?"],
  ["First occurrence (24)", "L0H0", "L0H0", "100%", "4", "Yes: all named primitives"],
  ["Swap neighbours (103)", "L0H0, L2H0", "L2H0", "100%", "4", "Yes: one fixed position pattern (Result 3)"],
@@ -271,9 +301,9 @@ S += [KeepTogether([Paragraph("All decompiled models so far", h), table([
 ], [1.55, 1.0, 1.0, 0.5, 0.45, 2.0]), Spacer(1, 4), Paragraph(
  "<b>Pattern.</b> Tasks that move or copy tokens give short programs built from the correct heads. Counting tasks find the "
  "correct head but add extra heads and numeric matrices that the primitive library cannot name. Heads kept are compared with "
- "InterpBench's listed circuit, which Result 3 shows is itself not always testable.", body)])]
+ "InterpBench's listed circuit, which Result 3 shows is itself not always testable.", body)]
 
-S += [KeepTogether([Paragraph("Where things stand", h), table([
+S += [Paragraph("Where things stand", h), table([
  ["Claim", "Evidence", "Status"],
  ["The documented (ground-truth) program is not always what the model implements",
   "\"First occurrence\": interventions show token, not position, matching. \"Trend\": model computes a different function.",
@@ -286,13 +316,16 @@ S += [KeepTogether([Paragraph("Where things stand", h), table([
   "Single-route control: the same head is kept when it is the only route. Natural models: 3 of 7 programs mispredict "
   "swaps of heads the network ignores; one is a natural hidden backup (Result 5).",
   "Shown on planted and natural models"],
+ ["The readable code names the right internal parts",
+  "Whole-head swaps: mostly yes where the numeric program passes. Single lines: 17 of 38 behave like the network part "
+  "they name; the network often uses a different copy of the same information (Result 6).", "Often not, at line level"],
  ["Some equivalent mechanisms are not identifiable from the training data",
   "Fixed-length inputs make the key heads of \"swap\" and \"reverse\" untestable.", "Observed (2 models)"],
  ["The benchmark lists circuit components its own training never tested",
   "The length-counting head of \"swap\" is listed as ground truth; training used length-9 inputs only.", "Verified in InterpBench's code"],
 ], [2.1, 3.0, 1.4]), Spacer(1, 6), Paragraph(
  "<b>Sweep status.</b> Of 11 benchmark models, 8 have a decompiled program, one MLP-only control produced no program "
- "at the 90% bar, and two counting tasks (63, 44) are still running from their unpruned starting points.", body)])]
+ "at the 90% bar, and two counting tasks (63, 44) are still running from their unpruned starting points.", body)]
 
 eqnote = ParagraphStyle("eqnote", parent=body, fontSize=9.5, leading=12.5, leftIndent=18, spaceAfter=7, textColor=GREY)
 S += [Paragraph("What the method should guarantee", h), Paragraph(
@@ -333,6 +366,29 @@ S += [Paragraph("What the method should guarantee", h), Paragraph(
  ["Swap neighbours (natural)", "yes", "yes, on length-9 inputs", "yes"],
  ], [1.7, 1.15, 1.95, 1.7]), Spacer(1, 6)])]
 
+S += [Paragraph("The goal, restated after Results 5 and 6", h), Paragraph(
+ "Given a network and a finite set of inputs, produce a D-RASP program together with an explicit map from each line of the "
+ "code to the paths of the network it stands for, such that:", body),
+ bullets([
+ "<b>Same answers</b> as the network on at least 90% of inputs (the decompiler's current bar), with the exact figure reported.",
+ "<b>Same response to interventions, line by line.</b> Swapping any line of the code and swapping the network paths it is "
+ "mapped to give the same answer, within the same tolerance, with worst and average cases reported; swapping a whole head "
+ "is the special case of swapping all lines through it. (Results 5 and 6: matching answers does not imply this.)",
+ "<b>The map is chosen by the network, not by convenience.</b> Each line is mapped to the path(s) the network actually uses, "
+ "found by path-level swaps; when the network uses several copies of the same information together, the line stands for "
+ "all of them. (Result 6.)",
+ "<b>Complete:</b> every path whose swap alone changes more than 1% of answers is covered, and genuine backups are shown "
+ "as alternatives (\"A or B\"), not dropped. (Results 2 and 5.)",
+ "<b>Nothing spurious:</b> every line's swap changes some answer in the network; repairs are decided by testing the "
+ "program itself, since a flagged part may need removing (a leak) or its backups adding (a hidden backup). (Result 5.)",
+ "<b>An honest size report:</b> where faithfulness needs much of the network, report the trade-off between program size "
+ "and agreement under interventions instead of a single compact program.",
+ ]), Spacer(1, 3), Paragraph(
+ "All claims hold relative to the input set, the swap interventions and the RASP path basis (Result 3). The method we plan "
+ "is built to meet these conditions by construction: test paths first, build the code from the paths that matter, accept "
+ "a named operation only if its line still passes the intervention test, and output the measured figures as a certificate.",
+ body)]
+
 S += [KeepTogether([Paragraph("How close are we to an interpretable twin?", h), table([
  ["Capability", "Evidence so far", "Status"],
  ["Same behaviour as the network",
@@ -360,7 +416,8 @@ S += [Paragraph("What we plan to build", h), Paragraph(
  bullets([
  "test every connection by swapping in its value from another input, exhaustively for single swaps;",
  "report redundant mechanisms explicitly (\"A or B\") instead of keeping one arbitrarily;",
- "accept a readable primitive only within a stated tolerance, and report its error;",
+ "choose each variable's path by path-level swaps, so the code names the copy of the information the network uses;",
+ "accept a readable primitive only if its line still passes the intervention test, and report its error;",
  "output a certificate of what was proven, including which intervention predictions hold.",
  ]), Spacer(1, 4), Paragraph(
  "<b>Evaluation on the original paper's models.</b> Once built, the certified decompiler will be run on all 48 models "

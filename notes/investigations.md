@@ -182,3 +182,22 @@ the original decompiler's GPT-2 program needs a full pruning search (CPU days; M
 **I5 level B v2 (planned 2026-11-30, E013).** Same intervention test on the readable D-RASP program (primitives), at head
 level (comparable with v1) and at the level of individual program variables (aggregate lines and MLP tables) with the
 matching path component swapped in the network.
+
+## GOAL — restated 2026-11-30 (after E012/E013; supersedes the wording above, same objective level D0)
+Given a network N and finite domain X, output a D-RASP program P **and an explicit alignment τ** mapping each program
+variable to the set of network paths it stands for, such that:
+1. **G1 behaviour:** P(x) = N(x) on ≥ 90% of X (exact figure reported).
+2. **G2 line-level intervention consistency:** for every variable v and donor x′, swapping v in P and swapping τ(v) in N
+   give the same answer on ≥ 90% of (x, x′) (worst and mean reported). Head swaps = swapping all variables through the head.
+   (E012/E013: same answers do not imply this.)
+3. **Path-aware alignment:** τ(v) is the path set the network actually uses, chosen by path-level swap relevance; if the
+   network uses several copies of the information jointly, τ(v) contains all of them. (E013, H10.)
+4. **G3 completeness:** every path whose single swap changes > δ = 1% of answers is covered; genuine backups appear as
+   alternatives ("A or B"). (E004, E012 dedupe backup.)
+5. **G4 nothing spurious:** every variable's swap changes some network answer; repairs chosen by program-side
+   interventions (remove a leak vs add a hidden backup's partners). (E012.)
+6. **Size honesty:** report the size-vs-intervention-consistency curve when faithfulness needs much of the network (H8).
+Claims are relative to X, swap interventions and the RASP path basis (Result 3).
+Construction plan (by construction, not post hoc): exact rewrite → path-level swap relevance (extend relevance.py from
+heads to paths) → build P from relevant paths with τ, grouping redundant copies → primitives accepted only if the line
+still passes G2 → closure / repair loop with program-side tests → certificate (all figures).
