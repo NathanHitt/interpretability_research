@@ -600,3 +600,9 @@ lm_head ← attn_output-1-0-mlp-0 81%, ← attn_output-1-1-mlp-0 9.7% excluded).
 individually irrelevant candidate nodes separates the cases: 24 {L1H1, L1H2, L1H3} jointly 0.0% → inert; 19n
 {L1H0, L1H1} jointly 49.9% → backup group (cf. E012f, L1H1 ⟂ {L1H0, L1H2}). D14 revised (pipeline.md).
 `scripts/e014_groups.py`, `runs/E014/groups_*.json`.
+**E014 model 103 (2026-11-30).** Relevant nodes alone: L0H0, L2H0. MLP0 and MLP1 each change 0.23% when swapped
+whole, but **jointly 99.2%** → backup pair found automatically by `e014_groups.py`. Mechanism: self-repair — with MLP0
+swapped, MLP1 (reading the token embedding) re-derives the base token, and vice versa. Path evidence: L2H0.v ← mlp-0 49%,
+lm_head ← attn_output-2-0-mlp-0 82% (excluded under single-node anchoring; kept under the revised D14). Explains E013's
+"wrong carrier": the token reaches the fetch head as two redundant MLP copies, not via the raw embedding (0%). Second
+natural backup circuit (after 19n), here between MLPs. The decompiler's program: 1 of its 6 paths relevant.

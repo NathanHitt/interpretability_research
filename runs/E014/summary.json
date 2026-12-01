@@ -1,4 +1,26 @@
 {
+ "103": {
+  "relevant_nodes": [
+   "attn_output-0-0",
+   "attn_output-2-0"
+  ],
+  "paths": [
+   "L0H0.q <- wte (0.026)"
+  ],
+  "excluded_through_inert_heads": [
+   "L2H0.v <- mlp-0 (0.490)",
+   "lm_head <- attn_output-2-0-mlp-0 (0.819)",
+   "lm_head <- attn_output-2-0-mlp-1 (0.021)"
+  ],
+  "decompiler_paths": 6,
+  "decompiler_relevant": 1,
+  "ours": 1,
+  "ours_in_program": 0,
+  "missing_from_program": [
+   "L0H0.q <- wte"
+  ],
+  "seconds": 989.6
+ },
  "13": {
   "relevant_nodes": [
    "attn_output-0-0",
