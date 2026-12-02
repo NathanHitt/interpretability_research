@@ -150,7 +150,57 @@ def config_size(cfg):
 
 
 # ----------------------------------------------------------------------------- injection into stage 3
-def make_stage3_input(model, cfg, out_dir: Path, ln_var_log=None):
+@torch.no_grad()
+def standin_init(model, cfg, ids, pos):
+    """Analytic stand-ins in the converted (HF) model's own residual space (V1b fix, 2026-12-01).
+    The decompiler's stages 1-2 normally TRAIN the stand-ins before stage 3; our injection skips them, so starting from
+    zero leaves e.g. query biases far off (model 14: L1H2's attention wrong, stage 3 stuck). Here, from one forward pass
+    of the full converted model (linearised LayerNorm = zero-mean projection, as in the decompiler's hooks):
+      MLP l stand-in   = mean over inputs and positions of (MLP l's input  - its config paths)
+      output stand-in  = mean of (final residual - lm_head config paths)
+      query bias (l,h) = zm(mean of (layer-l input - head's q config paths)) @ W_Q[h]
+    Returns ({("lm_head",) or (l, "mlp"): vec}, {(l, h): q-bias vec})."""
+    tr = model.transformer
+    L, H = len(tr.h), tr.h[0].attn.num_heads
+    D = model.config.n_embd; dh = tr.h[0].attn.head_dim; sp = tr.h[0].attn.split_size
+    cap = {"pre": {}, "mid": {}, "mlp": {}}
+    hooks = []
+    for l, blk in enumerate(tr.h):
+        hooks.append(blk.register_forward_pre_hook(lambda m, i, l=l: cap["pre"].__setitem__(l, i[0])))
+        hooks.append(blk.ln_2.register_forward_pre_hook(lambda m, i, l=l: cap["mid"].__setitem__(l, i[0])))
+        hooks.append(blk.mlp.register_forward_hook(lambda m, i, o, l=l: cap["mlp"].__setitem__(l, o)))
+    hooks.append(tr.ln_f.register_forward_pre_hook(lambda m, i: cap.__setitem__("final", i[0])))
+    out = model(input_ids=ids, position_ids=pos, output_attentions=True)
+    for h_ in hooks:
+        h_.remove()
+    A = out.attentions
+    zm = lambda x: x - x.mean(-1, keepdim=True)
+
+    def comp(path):
+        nodes = PAT.findall(path); last = nodes[-1]
+        v = tr.wte(ids) if last == "wte" else (tr.wpe(pos) if last == "wpe" else cap["mlp"][int(last[4:])])
+        for nd in reversed(nodes[:-1]):
+            _, l_, h_ = nd.split("-"); l_, h_ = int(l_), int(h_)
+            at = tr.h[l_].attn
+            Wv = at.c_attn.weight[:, 2 * sp + h_ * dh: 2 * sp + (h_ + 1) * dh]
+            Wo = at.c_proj.weight[h_ * dh:(h_ + 1) * dh]
+            v = A[l_][:, h_] @ (zm(v) @ Wv) @ Wo
+        return v
+
+    mean = lambda x: x.mean((0, 1))
+    oa_init = {("lm_head",): mean(cap["final"] - sum((comp(p) for p in cfg["lm_head"]), torch.zeros(1)))}
+    q_init = {}
+    for l in range(L):
+        if cfg[l]["mlp"]:
+            oa_init[(l, "mlp")] = mean(cap["mid"][l] - sum((comp(p) for p in cfg[l]["mlp"]), torch.zeros(1)))
+        for h in range(H):
+            if cfg[l]["k"][h] or cfg[l]["q"][h]:
+                rest = mean(cap["pre"][l] - sum((comp(p) for p in cfg[l]["q"][h]), torch.zeros(1)))
+                q_init[(l, h)] = zm(rest.view(1, -1)).view(-1) @ tr.h[l].attn.c_attn.weight[:, h * dh:(h + 1) * dh]
+    return oa_init, q_init
+
+
+def make_stage3_input(model, cfg, out_dir: Path, ln_var_log=None, init_data=None):
     """Write a fake stage-2 run (output.json + oa_vecs.pt) for `cfg`. ln_var_log: None (no-LN models: log var 0) or a
     function vertex -> log variance."""
     from pruning_model import MaskSamplerFullPaths, OptimalAblationVectors
@@ -160,6 +210,13 @@ def make_stage3_input(model, cfg, out_dir: Path, ln_var_log=None):
     if ln_var_log is not None:
         init = torch.tensor([ln_var_log(v) for v in ms.all_output_vertex], dtype=torch.float)
     oa = OptimalAblationVectors(ms.input_vertex, ms.output_vertex, ms.all_output_vertex, ms.mlp_output_vertex, model.config, init)
+    if init_data is not None:                       # analytic stand-ins (see standin_init)
+        oa_init, q_init = standin_init(model, cfg, *init_data)
+        with torch.no_grad():
+            for vtx, vec in oa_init.items():
+                if vtx in oa.to_out_oa_idx:
+                    oa.output_vertex_oa[oa.to_out_oa_idx[vtx]] = vec
+        torch.save({f"{l} {h}": v for (l, h), v in q_init.items()}, out_dir / "q_bias_init.pt")
     torch.save(oa, out_dir / "oa_vecs.pt")
     js = {str(k): ({kk: ({str(h): p for h, p in vv.items()} if isinstance(vv, dict) else vv) for kk, vv in v.items()}
                    if isinstance(v, dict) else v) for k, v in cfg.items()}

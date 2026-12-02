@@ -44,12 +44,17 @@ base = yaml.safe_load(open(d / json.load(open(d / "summary.json"))["chosen"][3] 
 os.chdir(ad.PATCHING)
 from transformers import GPT2LMHeadModel  # noqa: E402
 model = GPT2LMHeadModel.from_pretrained(ad.SAVED_MODELS / base["model_name"]).eval()
-inj = construct.make_stage3_input(model, pcfg, out / "stage2_injected")
+_meta = json.load(open(ad.SAVED_MODELS / base["model_name"] / "ib_meta.json"))
+_tk = toks[torch.randperm(toks.shape[0], generator=torch.Generator().manual_seed(3))[:2000]]
+_ids = torch.cat([torch.tensor(_meta["tl_in_to_id"])[_tk], torch.full((_tk.shape[0], 1), _meta["specials"]["eos"])], 1)
+_pos = torch.cat([torch.arange(_tk.shape[1]), torch.tensor([_meta["n_ctx"]])]).repeat(_tk.shape[0], 1)
+inj = construct.make_stage3_input(model, pcfg, out / "stage2_injected", init_data=(_ids, _pos))   # analytic stand-ins
 y = construct.stage3_yaml(base, inj, out, "fit", steps=a.steps)
 (out / "fit").mkdir(exist_ok=True)
 yaml.safe_dump(y, open(out / "fit" / "config.yaml", "w"))
 env = dict(os.environ, IB_DECOMPILER=os.environ.get("IB_DECOMPILER", "prims"), IB_THREADS=os.environ.get("IB_THREADS", "4"),
-           IB_PRETRAIN_STEPS=os.environ.get("IB_PRETRAIN_STEPS", "200"), IB_TEST_STEPS=os.environ.get("IB_TEST_STEPS", "25"))
+           IB_PRETRAIN_STEPS=os.environ.get("IB_PRETRAIN_STEPS", "200"), IB_TEST_STEPS=os.environ.get("IB_TEST_STEPS", "25"),
+           IB_QBIAS_INIT=str(out / "stage2_injected" / "q_bias_init.pt"))
 r = subprocess.run([str(ROOT / ".venv" / "bin" / "python"), str(ROOT / "scripts" / "run_patching.py"), str(out / "fit" / "config.yaml")],
                    cwd=str(ROOT), env=env, capture_output=True, text=True)
 open(out / "fit" / "stdout_v1.txt", "w").write(r.stdout[-20000:] + "\n" + r.stderr[-20000:])
@@ -59,6 +64,10 @@ fo = json.load(open(out / "fit" / "output.json"))
 final_cfg = fo["result_patching_config_global_iteration_2"]
 print("fit:", {k: fo[k] for k in ("acc_match", "kl_div") if k in fo}, flush=True)
 
+if os.environ.get("V1_QUICK") != "1":           # redundant with S3' (v1_interv_fit LPG); opt-in only
+    json.dump(dict(model=name, fit={k: fo[k] for k in ("acc_match", "kl_div") if k in fo}, size_paths=info["size"],
+                   precheck=info["precheck_agreement"], seconds=round(time.perf_counter() - t0, 1)), open(out / "quick_check.json", "w"), indent=1)
+    sys.exit(0)
 # ---- quick checks: G1 and single-head swaps (program = fitted stage-3 path program), as E012
 spec2 = importlib.util.spec_from_file_location("lb", ROOT / "scripts" / "e012_levelB.py")
 lb = importlib.util.module_from_spec(spec2); sys.argv = sys.argv[:1]; spec2.loader.exec_module(lb)

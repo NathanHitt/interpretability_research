@@ -1429,3 +1429,17 @@ The swap-only case-24 run is kept as `runs/V1/24_v1b_swaponly`.
 
 **Prediction:** 14 passes the pre-check and picks up L1H3 and MLP1, or their position-carrying parts. Structures grow
 by their position paths.
+
+**V1b third fix: analytic stand-ins (2026-12-01).**
+- **Cause:** model 14 still failed (acc_match 0.027, KL 15.9) although the pre-check gave 0.9997.
+  - The program's L1H2 attention differed from the network's by up to 0.97.
+  - Our injection started every stand-in at **zero**, including the query biases. The decompiler's stages 1–2
+    normally train them before stage 3, and stage 3 alone cannot recover.
+- **Fix:** `construct.standin_init` runs the full converted model once, in its own residual space with LayerNorm
+  linearised as a zero-mean projection, and sets:
+  - each MLP / output stand-in = mean over inputs and positions of (consumer input − its config paths);
+  - each query bias = (mean of layer input − the head's q paths) @ W_Q[h].
+  The query biases are loaded into stage 3 by a small hook (`IB_QBIAS_INIT`, decompiler branch).
+  The redundant quick check is now opt-in (`V1_QUICK=1`).
+- **Result on 14:** stage-3 KL starts at 0.001; final acc_match **1.000**, KL 0.00015. Whole S1 → stage 3 takes
+  **55 s** wall, versus 20+ minutes and a failure before.
