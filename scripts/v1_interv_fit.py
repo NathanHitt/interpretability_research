@@ -268,11 +268,22 @@ if os.environ.get("LPG"):
     orig_prog = prog_logits
     DEC = {}
 
-    def prog_logits(tk, patch_heads=None, patch_pre=None, patch_mlp=None):  # noqa: F811  (decomposing wrapper)
-        base = dict(patch_pre or {})
+    LNV = oa.LN_var[oa.to_LN_idx[("lm_head",)]].exp() if ("lm_head",) in getattr(oa, "to_LN_idx", {}) else None
+
+    def term_logits(a):
+        """logit contribution of one output-term activation: the unembedding is linear after the linearised LN"""
+        x = hk.linear_layer_norm(hk.ln_f, a, LNV) if LNV is not None else a
+        n = tk_len[0] - 1
+        return F.linear(x, hk.model.lm_head.weight)[:, 1:n + 1][:, :, out_ids]   # NOT lm_head(): its hook ignores the input
+
+    tk_len = [0]
+
+    def prog_logits(tk, patch_heads=None, patch_pre=None, patch_mlp=None):  # noqa: F811  (decomposing wrapper, 2 passes)
+        base = dict(patch_pre or {}); tk_len[0] = tk.shape[1]
         L = orig_prog(tk, patch_heads, base, patch_mlp)
+        acts = {k: hk.activations[k].clone() for k in terms}        # as the unembedding read them (patches applied)
         L0 = orig_prog(tk, patch_heads, {**base, **{k: z for k in terms}}, patch_mlp)
-        parts = [L - orig_prog(tk, patch_heads, {**base, k: z}, patch_mlp) for k in terms]
+        parts = [term_logits(acts[k]) for k in terms]
         DEC["parts"], DEC["L0"] = parts, L0
         DEC["lin_err"] = (sum(parts) + L0 - L).abs().max().item()
         return L
