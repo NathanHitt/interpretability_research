@@ -1525,3 +1525,18 @@ Fix 2 (`construct.repair_precheck`, on by default, `V1_REPAIR=0` disables): gree
 (1) oracle per consumer (exact full input) -> top 3 consumers; (2) oracle per (consumer, first-order source): stand-in
 = mean(rest - src) + exact src; (3) add the best source's leaf paths, close, rebuild; until agreement >= gate + 0.01,
 no gain, or 12 rounds. Log in structure.json["repair"]. Rerun 19n and 2 with the S1 cache.
+
+### 19n after pre-check repair (2026-12-01)
+Repair: 3 rounds, 41 -> 64 paths, pre-check 0.7711 -> 0.92 (sample) / 0.9161 (3000).
+- r0: L1H2.k += mlp-0 (1 path): 0.771 -> 0.879.
+- r1: lm_head += L1H0 (10 paths): 0.879 -> 0.881. The oracle predicted 0.958; the gap is because the oracle gives the
+  head its exact output, while the added head runs on its own stand-ins.
+- r2: L0H1.k += wte (1 path): 0.881 -> 0.920.
+
+S3': 67/69 tests pass, 43/44 fitted. Fails:
+- delete_output mlp-0: 0.58 (fitted).
+- value L0H3-wte 0: 0.90 (just under tolerance).
+
+Total 1059 s with S1 cached.
+TODO: score candidates by actually adding them (or by a discounted oracle), and prune additions with low gain after the
+gate is reached (r1 cost 21 of the 23 added paths for +0.2 pt).
