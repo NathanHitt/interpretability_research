@@ -371,3 +371,35 @@ Two places where held-out data still matters:
    the mechanism rather than the test list. It is a sanity check, not part of the certificate.
 
 Overfitting risk grows with free parameters: negligible for per-line scales; real for a refitted MLP table.
+
+## Q36. Is the decompiler-based approach at its end? From first principles: given the network, how should we align a RASP program that models how it actually computes, and stays programmable?
+(Asked 2026-12-01, after V1b: programs 2-12x the original decompiler's size, model 2 ~100x.)
+
+**Why the decompiler approach grows.** Its variables are residual-stream PATHS (embedding -> heads -> consumer).
+- Tests are defined in that basis: delete, swap or set each path.
+- Faithfulness therefore requires every path the network uses, including backup routes (redundant copies) and
+  long chains.
+- Size scales with the number of paths, not with the algorithm. Training cannot remove a path that a test needs.
+  The remaining levers (stand-ins, scales, tables) were tried on case 24.
+
+**First principles = causal abstraction** (Geiger et al.). A program P plus an alignment tau from program variables to
+network sites (subspaces or partitions of the residual at a layer and position) such that, for program-level
+interventions I, N(tau(I)) ~ P(I). Tests are defined on the PROGRAM's variables. tau decides what each one means in
+the network. Backup heads that carry the same variable fall inside one aligned site: one line, not ten paths.
+
+**Variable-first construction** (proposal):
+1. **States.** At each layer boundary and position, group residuals by downstream behaviour: two residuals are equal
+   if they give the same outputs when patched into any context (Myhill-Nerode style). Tiny RASP models should have
+   few classes (MLP0 in case 24 read 12 distinct values).
+2. **Variables.** Factor the states into a few named variables (token, position, aggregates), each aligned with a
+   small subspace (distributed alignment search) or a partition.
+3. **Lines.** Each new variable = select/aggregate of earlier variables, with the predicate a table over
+   (query var, key var) and possibly several heads jointly; or a map (MLP) as a table.
+4. **Honesty checks** (against alignment illusions, Makelov et al. 2023):
+   - the complement of the aligned sites must be inert (constant replacement changes nothing); this is our pre-check;
+   - interchange on held-out base/donor pairs;
+   - low-dimensional or discrete alignments only.
+5. **Certification** unchanged: program-level swaps, deletions, value settings and edits, per-size CP bounds.
+
+**Cheaper middle way inside the current framework.** Group paths that carry the same information into one line;
+test the group jointly. This removes the backup blow-up but keeps the path basis.

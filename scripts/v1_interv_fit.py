@@ -31,6 +31,12 @@ heads = sorted({(l, h) for l in range(M.L) for h in range(M.H) for t in ("v", "q
 lines = sorted({f"attn_output-{l}-{h}-{s}" for (l, h) in heads for s in pcfg[l]["v"].get(h, [])} |
                {f"mlp-{l}" for l in range(M.L) if pcfg[l]["mlp"]})
 outputs = list(pcfg["lm_head"])
+# q / k input paths per program head (2026-12-01): deleting one (its constant mean over inputs AND positions, so position
+# paths are testable too) for that head's query or key only. Paths that feed attention were otherwise never intervened on.
+QK_TESTS = os.environ.get("QK_TESTS", "1") == "1"
+qk_paths = sorted({("q", l, h, q_) for (l, h) in heads for q_, _ in pcfg[l]["qk"].get(h, [])} |
+                  {("k", l, h, k_) for (l, h) in heads for _, k_ in pcfg[l]["qk"].get(h, [])} |
+                  {("k", l, h, k_) for (l, h) in heads for k_ in pcfg[l]["k"].get(h, [])}) if QK_TESTS else []
 
 # ---- extra patching for MLP lines and output terms: edit hk.activations right before the lm_head hook reads them
 pre = dict(patch={})
@@ -93,6 +99,39 @@ for l_ in sorted({l for l in range(M.L) if pcfg[l]["mlp"]}):
     hk.model.transformer.h[l_].mlp.register_forward_hook(_mlp_post(l_))   # registered after mlp_hook -> runs after it
 
 
+QK = dict(patch=None)            # (side, l, h, path, value): that head's q (or k) reads `value` instead of the path
+_af_inner = hk.attention_forward
+
+
+def _af_qk(module, layer=None):
+    pt = QK["patch"]
+    if pt is None or pt[1] != layer:
+        return _af_inner(module, layer=layer)
+    side, l, h, p, val = pt
+    alias = f"__{side}{h}_{p}"
+    acts, cf, mp, qb = hk.activations, hk.config[l], hk.mapping_to_param_idx, hk.oa_vecs.to_q_bias
+    acts[alias] = val.expand_as(acts[p])
+    old_qk, old_k = list(cf["qk"][h]), list(cf["k"][h])
+    if side == "q":
+        cf["qk"][h] = [(alias, k_) if q_ == p else (q_, k_) for q_, k_ in old_qk]
+    else:
+        cf["qk"][h] = [(q_, alias) if k_ == p else (q_, k_) for q_, k_ in old_qk]
+        cf["k"][h] = [alias if k_ == p else k_ for k_ in old_k]
+    for q_, k_ in old_qk:
+        na = (alias, k_) if side == "q" and q_ == p else ((q_, alias) if side == "k" and k_ == p else None)
+        if na:
+            mp[(l, h, na)] = mp[(l, h, (q_, k_))]
+    if side == "k" and p in old_k:
+        mp[(l, h, alias)] = mp[(l, h, p)]; qb[(l, h, alias)] = qb[(l, h, p)]
+    try:
+        return _af_inner(module, layer=layer)
+    finally:
+        cf["qk"][h], cf["k"][h] = old_qk, old_k; acts.pop(alias, None)
+
+
+hk.attention_forward = _af_qk
+
+
 def prog_logits(tk, patch_heads=None, patch_pre=None, patch_mlp=None):
     ids, pos = P.layout(tk)
     P.patch = patch_heads; pre["patch"] = patch_pre or {}; mlp_patch.clear(); mlp_patch.update(patch_mlp or {})
@@ -130,7 +169,14 @@ def net_logits(tk, iv=None, donor=None, mean_line=None, value_vec=None):
         ho_list, A_l = [], []
         for h in range(M.H):
             p = f"blocks.{l}."
-            q = x @ sd[p + "attn.W_Q"][h] + sd[p + "attn.b_Q"][h]; k = x @ sd[p + "attn.W_K"][h] + sd[p + "attn.b_K"][h]
+            xq = xk = x
+            if iv and iv[0] in ("delete_q", "delete_k") and iv[1] == l and iv[2] == h:
+                d_ = mean_line - comp_net(iv[3], A, mlp, tk)
+                if iv[0] == "delete_q":
+                    xq = x + d_
+                else:
+                    xk = x + d_
+            q = xq @ sd[p + "attn.W_Q"][h] + sd[p + "attn.b_Q"][h]; k = xk @ sd[p + "attn.W_K"][h] + sd[p + "attn.b_K"][h]
             v = x @ sd[p + "attn.W_V"][h] + sd[p + "attn.b_V"][h]
             s = q @ k.transpose(-1, -2) / cfgm["d_head"] ** 0.5
             if M.causal:
@@ -159,11 +205,28 @@ with torch.no_grad():
     net_mean = {v: (comp_net(v, full["A"], full["mlp"], toks) if v.startswith("attn") else full["mlp"][int(v[4:])]).mean(0, keepdim=True) for v in lines}
 
 
+    net_qk_mean = {p_: comp_net(p_, full["A"], full["mlp"], toks).mean((0, 1), keepdim=True) for p_ in {x_[3] for x_ in qk_paths}}
+_prog_qk_mean = {}
+
+
+@torch.no_grad()
+def prog_qk_mean(p):
+    """program's constant for a q / k input path: its clean mean over inputs and positions (program activations)"""
+    if not _prog_qk_mean:
+        tk = toks[torch.randperm(N, generator=torch.Generator().manual_seed(5))[:1000]]
+        ids, pos = P.layout(tk); n = tk.shape[1]
+        hk(masks=torch.ones((1, 1)), oa_vecs=oa, input_ids=ids, position_ids=pos)
+        for p_ in {x_[3] for x_ in qk_paths}:
+            _prog_qk_mean[p_] = hk.activations[p_][:, :n].mean((0, 1), keepdim=True).clone()   # real positions only
+    return _prog_qk_mean[p]
+
+
 TRAIN_OUTPUTS = os.environ.get("TRAIN_OUTPUTS") == "1"     # variant B: output-term deletions also trained on
 
 
 def interventions(train=True):
     ivs = [("clean",)] + [("swap", l, h) for (l, h) in heads] + [("delete_line", v) for v in lines]
+    ivs += [("delete_" + sd_, l, h, p) for sd_, l, h, p in qk_paths]
     if not train or TRAIN_OUTPUTS:
         ivs += [("delete_output", p) for p in outputs]
     if not train:
@@ -183,6 +246,13 @@ def run_iv(tk, iv, perm):
         drec = prog_record(tk[perm]); _, dnet = net_logits(tk[perm])
         dv = {k: v_ for k, v_ in drec.items() if k.startswith(f"attn_output-{l}-{h}-")}
         return prog_logits(tk, patch_heads=[(l, h, dv)]), net_logits(tk, iv=("swap", l, h), donor=dnet)[0]
+    if kind in ("delete_q", "delete_k"):
+        QK["patch"] = (kind[-1], iv[1], iv[2], iv[3], prog_qk_mean(iv[3]))
+        try:
+            pl = prog_logits(tk)
+        finally:
+            QK["patch"] = None
+        return pl, net_logits(tk, iv=iv, mean_line=net_qk_mean[iv[3]])[0]
     if kind == "delete_line":
         v = iv[1]
         rec = prog_record(tk)
@@ -361,6 +431,7 @@ if os.environ.get("LPG"):
         row = dict(before=before, after=after, fitted=(t in fit_tests))
         kind = t.split()[0]
         row["state"] = {"clean": "realisable", "swap": "realisable", "delete_line": "mean-ablation (unrealisable)",
+                        "delete_q": "constant replacement (q input)", "delete_k": "constant replacement (k input)",
                         "delete_output": "edit (term removed)", "value": "value setting"}[kind]
         if after < TOL:
             c_, gsz = ceiling(ev_data, t)
