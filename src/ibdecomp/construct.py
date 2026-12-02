@@ -106,6 +106,66 @@ def consumer_leaf_paths(R: PathRelevance, res, consumer_name):
     return sorted(set(out))
 
 
+def _full_input(R, con, idx):
+    if con[0] == "lm_head":
+        return R.final[idx]
+    if con[0] == "mlp":
+        return R.mid[con[1]][idx]
+    return R.pre[con[1]][idx]
+
+
+def _consumers(R, cfg):
+    cs = [(("lm_head",), cfg["lm_head"])]
+    for l in range(R.L):
+        if cfg[l]["mlp"]:
+            cs.append((("mlp", l), cfg[l]["mlp"]))
+        for h in range(R.H):
+            for side in "qkv":
+                if cfg[l][side][h]:
+                    cs.append((("head", l, h, side), cfg[l][side][h]))
+    return cs
+
+
+@torch.no_grad()
+def rest_effect(R, con, paths, extra=()):
+    """fraction of (sampled) inputs whose answer changes when EVERYTHING the consumer reads outside `paths` (+extra)
+    is replaced by its mean over inputs and positions - exactly what the program's stand-in does."""
+    keep = list(paths) + list(extra)
+    idx_all = R.const_idx
+    def rest(idx):
+        full = _full_input(R, con, idx)
+        return full - sum((R.comp(p, idx) for p in keep), torch.zeros_like(full))
+    g = rest(idx_all).mean((0, 1), keepdim=True)
+    return R._const_frac(lambda idx: R._run(con, g - rest(idx), idx))
+
+
+def complete(R, cfg, max_add=6, log=None):
+    """Consumer completeness (V1b fix, 2026-12-01; 19n): per program consumer, if the joint constant-replacement of
+    everything outside its config paths is relevant (> delta), greedily add the first-order source that most reduces
+    that effect, until irrelevant or max_add. Catches inputs that are redundant WITHIN a consumer (each irrelevant alone,
+    the set relevant), which per-path checks cannot see. Whole-head sources are expanded into leaf paths."""
+    changed = False
+    for con, paths in _consumers(R, cfg):
+        eff = rest_effect(R, con, paths)
+        added = []
+        while eff > R.delta and len(added) < max_add:
+            cands = [s_ for s_ in R.first_order_sources(con) if s_ not in paths and s_ not in added]
+            if not cands:
+                break
+            scored = sorted((rest_effect(R, con, paths, added + [s_]), s_) for s_ in cands)
+            if scored[0][0] >= eff - 1e-9:
+                break
+            eff, best = scored[0]; added.append(best)
+        if added:
+            leaves = sorted({lf for s_ in added for lf in _expand(R, s_)})
+            tgt = cfg["lm_head"] if con[0] == "lm_head" else (cfg[con[1]]["mlp"] if con[0] == "mlp" else cfg[con[1]][con[3]][con[2]])
+            new = [lf for lf in leaves if lf not in tgt]
+            tgt.extend(new); changed = changed or bool(new)
+            if log is not None:
+                log.append(dict(consumer=str(con), added_sources=added, leaf_paths=len(new), rest_effect_after=round(eff, 4)))
+    return changed
+
+
 def build_stage2_config(R: PathRelevance, res):
     L, H = R.L, R.H
     cfg = {l: {"q": {h: [] for h in range(H)}, "k": {h: [] for h in range(H)}, "v": {h: [] for h in range(H)}, "mlp": []}
@@ -122,6 +182,11 @@ def build_stage2_config(R: PathRelevance, res):
             l, h = map(int, hd[1:].split("H"))
             cfg[l][side][h] = paths
     _close(R, res, cfg)
+    cfg["_completion_log"] = []
+    for _ in range(4):                       # completeness may add heads / MLPs, which need closing again
+        if not complete(R, cfg, log=cfg["_completion_log"]):
+            break
+        _close(R, res, cfg)
     return cfg
 
 

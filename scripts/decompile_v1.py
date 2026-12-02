@@ -21,8 +21,17 @@ name = a.model
 out = ROOT / "runs" / "V1" / name; out.mkdir(parents=True, exist_ok=True)
 c, sd, cfg, toks = i5.setup(name)
 # ---- S1 + S2
-R, res, info = construct.relevance(sd, cfg, toks, delta=a.delta)
+_s1 = out / "s1_cache.json"
+if _s1.exists() and os.environ.get("V1_REUSE_S1") == "1":      # reuse S1 (relevance) when only S2+ changed
+    from ibdecomp.path_relevance import PathRelevance  # noqa: E402
+    _c = json.load(open(_s1)); res, info = _c["res"], _c["info"]
+    R = PathRelevance(sd, cfg, toks, delta=a.delta)
+    print("S1 reused from", _s1, flush=True)
+else:
+    R, res, info = construct.relevance(sd, cfg, toks, delta=a.delta)
+    json.dump(dict(res=res, info=info), open(_s1, "w"), default=str)
 pcfg = construct.build_stage2_config(R, res)
+info["completion"] = pcfg.pop("_completion_log", [])
 info.update(size=construct.config_size(pcfg), seconds_relevance=round(time.perf_counter() - t0, 1))
 # ---- pre-check gate (V1b): the structure on the exact network, everything outside it replaced by a position-independent
 # constant (what the decompiler's stand-ins are). Seconds, vs minutes for stage 3. Below GATE -> stop before stage 3.
