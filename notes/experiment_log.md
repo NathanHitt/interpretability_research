@@ -1392,3 +1392,24 @@ Not yet: Tomita 7 (binary-output harness).
 - Case 24 survived only because its one head attends by token.
 - Fix (`construct._close`): every program head gets its single-swap-relevant q / k sources, and always `wpe`.
 - Rerun of all five from scratch; the old case-24 run is kept in `runs/V1/24_pre_qkfix`.
+
+**V1b rerun, model 14 (2026-12-01): second structural gap.** Even with the q / k fix, stage 3 fails on 14
+(acc_match 0.028, KL starts at 11.8).
+
+Restricted-network check of 14's structure (43 paths):
+
+| stand-ins for everything outside the structure | agreement with the network |
+|---|---|
+| per-position clean means | 0.84 |
+| one global mean (what the decompiler's OA vectors are) | **0.42** |
+
+- The original decompiler's program for 14 uses L1H3 (reading MLP0) and MLP1. Ours has neither: swap relevance calls
+  them irrelevant.
+- Their contribution is mostly position information, which swaps cannot change (donor and base share positions), but
+  which a single constant destroys.
+- **Fix to make (D14 amendment):** a node or path is relevant if swapping it OR replacing it with the program's stand-in
+  (a position-independent constant) changes the answer. The relevance test must use the program's own
+  ablation, not only swaps.
+
+Case 24 (rerun): size 8 (6 + 2 wpe q / k paths); results unchanged (5/6 fitted tests pass; MLP0-line deletion 0.82,
+ceiling 0.88).
