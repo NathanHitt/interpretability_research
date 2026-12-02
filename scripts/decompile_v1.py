@@ -36,11 +36,15 @@ info.update(size=construct.config_size(pcfg), seconds_relevance=round(time.perf_
 # ---- pre-check gate (V1b): the structure on the exact network, everything outside it replaced by a position-independent
 # constant (what the decompiler's stand-ins are). Seconds, vs minutes for stage 3. Below GATE -> stop before stage 3.
 from ibdecomp.restricted import Restricted  # noqa: E402
+GATE = float(os.environ.get("V1_GATE", "0.9"))
+if os.environ.get("V1_REPAIR", "1") == "1":          # program-level completeness (greedy on the pre-check itself)
+    _t = time.perf_counter(); info["repair"] = []
+    construct.repair_precheck(R, res, pcfg, gate=GATE + 0.01, log=info["repair"])
+    info.update(size=construct.config_size(pcfg), seconds_repair=round(time.perf_counter() - _t, 1))
 _n = min(R.N, 3000)
 _Rr = Restricted(R, pcfg, global_means=True)
 _pr, _ = _Rr.forward(R.toks[:_n])
 info["precheck_agreement"] = round((_pr == R.base[:_n]).float().mean().item(), 4)
-GATE = float(os.environ.get("V1_GATE", "0.9"))
 json.dump(dict(info, config={str(k): v for k, v in pcfg.items()}), open(out / "structure.json", "w"), indent=1, default=str)
 print("structure:", json.dumps({k: v for k, v in info.items()}), flush=True)
 if info["precheck_agreement"] < GATE and os.environ.get("V1_FORCE") != "1":

@@ -166,6 +166,60 @@ def complete(R, cfg, max_add=6, log=None):
     return changed
 
 
+def _cfg_target(cfg, con):
+    return cfg["lm_head"] if con[0] == "lm_head" else (cfg[con[1]]["mlp"] if con[0] == "mlp" else cfg[con[1]][con[3]][con[2]])
+
+
+@torch.no_grad()
+def repair_precheck(R, res, cfg, gate=0.9, n=1500, max_rounds=12, top_consumers=3, log=None):
+    """Program-level completeness (V1b fix 2, 2026-12-01; 19n). `complete` tests each consumer on the EXACT network, where
+    every leftover input is harmless (<= delta); inside the program the stand-in errors compound (19n: 0.77; every q/k
+    input exact jointly 0.92). Greedy on the pre-check itself (Restricted, global stand-ins):
+      1. oracle per consumer: give it its exact full input -> agreement gain; keep the top consumers;
+      2. oracle per (consumer, first-order source): stand-in = mean(rest - src) + exact src -> gain;
+      3. add the best source's leaf paths, close, rebuild; repeat until agreement >= gate (or no gain / max_rounds).
+    Returns the final agreement on the sample."""
+    from .restricted import Restricted
+    idx = torch.randperm(R.N, generator=torch.Generator().manual_seed(17))[:min(n, R.N)]
+    tk, ref = R.toks[idx], R.base[idx]
+    agree = lambda Rr: (Rr.forward(tk)[0] == ref).float().mean().item()
+    Rr = Restricted(R, cfg, global_means=True); cur = agree(Rr)
+    for rnd in range(max_rounds):
+        if cur >= gate:
+            break
+        cons = Rr.consumers(); saved = dict(Rr.means); cscore = []
+        for con, paths in cons:
+            full = Rr._full_input(con, idx)
+            Rr.means[con] = full - sum((R.comp(p, idx) for p in paths), torch.zeros_like(full))
+            cscore.append((agree(Rr), con, paths)); Rr.means = dict(saved)
+        cscore.sort(key=lambda x: -x[0])
+        best = (cur, None, None)
+        for _, con, paths in cscore[:top_consumers]:
+            covered = set(paths)
+            for s_ in R.first_order_sources(con):
+                if s_ in covered or all(lf in covered for lf in _expand(R, s_)):
+                    continue
+                sv = R.comp(s_, idx)
+                Rr.means[con] = saved[con] - sv.mean((0, 1), keepdim=True) + sv
+                g = agree(Rr); Rr.means = dict(saved)
+                if g > best[0]:
+                    best = (g, con, s_)
+        if best[1] is None:
+            if log is not None:
+                log.append(dict(round=rnd, agreement=round(cur, 4), stop="no source improves the pre-check",
+                                consumer_oracle=[(str(c_), round(a_, 4)) for a_, c_, _ in cscore[:top_consumers]]))
+            break
+        tgt = _cfg_target(cfg, best[1])
+        new = [lf for lf in _expand(R, best[2]) if lf not in tgt]; tgt.extend(new)
+        _close(R, res, cfg)
+        Rr = Restricted(R, cfg, global_means=True); prev, cur = cur, agree(Rr)
+        if log is not None:
+            log.append(dict(round=rnd, consumer=str(best[1]), source=best[2], leaf_paths=len(new), oracle=round(best[0], 4),
+                            agreement_before=round(prev, 4), agreement_after=round(cur, 4), size=config_size(cfg)))
+        print("repair:", log[-1] if log else (best, cur), flush=True)
+    return cur
+
+
 def build_stage2_config(R: PathRelevance, res):
     L, H = R.L, R.H
     cfg = {l: {"q": {h: [] for h in range(H)}, "k": {h: [] for h in range(H)}, "v": {h: [] for h in range(H)}, "mlp": []}

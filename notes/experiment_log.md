@@ -1511,3 +1511,17 @@ constants:
   source that most reduces the effect (≤ 6 per consumer), close, and repeat.
 - S1 results are now cached (`s1_cache.json`, `V1_REUSE_S1=1`).
 - 2 was restarted under the new code; 103 continues in S3'.
+
+### V1b results after context relevance + consumer completeness (2026-12-01)
+| model | size | pre-check | relevance s | outcome |
+|---|---|---|---|---|
+| 103 | 75 (was 14) | 0.9997 (was 0.48) | 1249 | stage-3 acc 1.0; S3' 107/124 tests, 54/59 fitted. Fails: swap L0H0 0.68, delete_line mlp-0 0.78, delete_output L2H0-mlp-1 0.79, delete_output L2H0-mlp-0 0.89, delete_line L0H0-wte 0.90; all 12 value settings on L0H0-wte (0.50-0.83). Ceilings uninformative (term values too many, groups < 5). |
+| 19n | 41 | 0.7727 (unchanged) | 745 | pre-check failed. `complete` added NOTHING: per consumer, the joint constant-replacement of the rest is <= delta on the exact network. |
+| 2 | 1488 | 0.8777 | 3736 | pre-check failed; `complete` added nothing either. |
+
+Finding: consumer completeness measured on the exact network is the wrong test. Each consumer's leftover input is harmless
+alone; inside the program the stand-in errors compound (19n: one consumer exact <= 0.87, all q/k exact 0.92).
+Fix 2 (`construct.repair_precheck`, on by default, `V1_REPAIR=0` disables): greedy on the pre-check itself, i.e.
+(1) oracle per consumer (exact full input) -> top 3 consumers; (2) oracle per (consumer, first-order source): stand-in
+= mean(rest - src) + exact src; (3) add the best source's leaf paths, close, rebuild; until agreement >= gate + 0.01,
+no gain, or 12 rounds. Log in structure.json["repair"]. Rerun 19n and 2 with the S1 cache.
