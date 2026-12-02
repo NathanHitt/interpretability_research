@@ -1443,3 +1443,40 @@ by their position paths.
   The redundant quick check is now opt-in (`V1_QUICK=1`).
 - **Result on 14:** stage-3 KL starts at 0.001; final acc_match **1.000**, KL 0.00015. Whole S1 → stage 3 takes
   **55 s** wall, versus 20+ minutes and a failure before.
+
+### V1b results, five models (2026-12-01)
+Constant test, closure fix, analytic stand-ins and the two-pass S3' are all in.
+
+| model | size | pre-check (global constants) | stage 3 | S3' fitted tests passing | relevance time |
+|---|---|---|---|---|---|
+| 24 | 8 | 1.000 | acc 1.000 | 5/6 (MLP0-line deletion 0.82, ceiling 0.88) | 2–4 min |
+| 14 | 44 | 0.9997 | acc 1.000, KL 0.00015 | **38/38** | 50 s |
+| 2 | 14 | 0.29 | skipped | — | 56 min |
+| 103 | 14 | 0.48 | skipped | — | 25 min |
+| 19n | 15 | 0.77 | skipped | — | 12 min |
+
+**Model 14:** all 38 swap / deletion tests pass, single head swaps, every line and every output term included.
+The only failures are value settings on L0H0's line (0.00), where groups are too small for a ceiling. S3' takes
+about 1 min with the two-pass decomposition.
+
+**2, 103, 19n:** the structure is insufficient. Restricted network with per-position means instead of global
+constants:
+
+| model | per-position means | global constants |
+|---|---|---|
+| 2 | 0.89 | 0.29 |
+| 103 | 0.60 | 0.48 |
+| 19n | 0.60 | 0.77 |
+
+- So 2 is mostly position-carried information.
+- 103 and 19n are missing structure: the known backups (19n L1H0 / L1H2; 103 MLP0 / MLP1).
+- S1 finds backup groups (now larger under the constant test: 5–6 nodes), but S2 keeps only paths that are relevant
+  *individually*. A backup member's paths are individually irrelevant by definition (the other member covers), so
+  they never enter the structure.
+
+**Next:**
+1. S2 must add backup-group members' paths jointly.
+2. Relevance speed: the constant test has no early exit and runs on all inputs; the backup-group search multiplies
+   it.
+3. Then the strict-reading repair loop. Decision 2026-12-01: the user chose the **strict reading**, so mean-ablation
+   deletions and expressible value settings are required. Budget TBD (proposed 3× size).
