@@ -42,11 +42,47 @@ def backup_members(R: PathRelevance, max_candidates=14):
     return nodes, groups, members
 
 
-def relevance(sd, cfg, toks, delta=0.01, n_donors=5):
+def _node_key(n):
+    if n.startswith("attn_output"):
+        _, l, h = n.split("-"); return ("head", int(l), int(h))
+    return ("mlp", int(n[4:]))
+
+
+def relevance(sd, cfg, toks, delta=0.01, n_donors=5, context=True, ctx_n=1500, ctx_donors=3):
+    """S1. context=True (V1b fix 2026-12-01): a backup member's paths are individually irrelevant by definition (its
+    partners cover for it), so S2 never kept them. For each member n of each backup group, rerun the anchored path
+    search with the OTHER members held at their clean mean (inputs x positions); n's paths that are relevant in that
+    context join the result. Paths through, or consumers of, the ablated members are discarded."""
     R = PathRelevance(sd, cfg, toks, delta=delta, n_donors=n_donors)
     nodes, groups, members = backup_members(R)
     res = R.run(anchored=True, extra_anchor_nodes=members)
-    return R, res, dict(node_relevance={k: v[0] for k, v in nodes.items()}, backup_groups=groups, anchors_added=members)
+    rel_nodes = sorted({k for k, v in nodes.items() if v[0]})
+    ctx_log = []
+    if context and groups:
+        gm = {}
+        for n in members:
+            k = _node_key(n)
+            gm[n] = R.ho[k[1]][:, :, k[2]].mean((0, 1)) if k[0] == "head" else R.mlp[k[1]].mean((0, 1))
+        sub = toks[torch.randperm(toks.shape[0], generator=torch.Generator().manual_seed(11))[:ctx_n]]
+        for G in groups:
+            for n in G:
+                others = [m for m in G if m != n]
+                Rn = PathRelevance(sd, cfg, sub, delta=delta, n_donors=ctx_donors, ablate={_node_key(m): gm[m] for m in others})
+                rn = Rn.run(anchored=True, anchors=set(rel_nodes) | {n})
+                added = 0
+                for ckey, d in rn.items():
+                    cnode = ckey if ckey.startswith("mlp") else (None if ckey == "lm_head" else
+                            "attn_output-" + ckey.split(".")[0][1:].replace("H", "-"))
+                    if cnode in others:
+                        continue
+                    for path, e in d.items():
+                        if not e["relevant"] or any(x in others for x in PAT.findall(path)):
+                            continue
+                        if not res.get(ckey, {}).get(path, {}).get("relevant"):
+                            res.setdefault(ckey, {})[path] = dict(e, context=n); added += 1
+                ctx_log.append(dict(member=n, ablated=others, paths_added=added))
+    return R, res, dict(node_relevance={k: v[0] for k, v in nodes.items()}, backup_groups=groups, anchors_added=members,
+                        context_runs=ctx_log)
 
 
 # ----------------------------------------------------------------------------- S2

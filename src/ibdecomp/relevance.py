@@ -29,6 +29,7 @@ class TLForward:
         self.L, self.H = cfg["n_layers"], cfg["n_heads"]
         self.act = {"gelu": F.gelu, "gelu_new": lambda z: F.gelu(z, approximate="tanh")}[cfg["act_fn"]]
         self.causal = cfg["attention_dir"] == "causal"
+        self.ablate = {}   # {("head", l, h) | ("mlp", l): constant [1,1,d]} held fixed everywhere (context ablation)
 
     def heads(self, l, x):
         sd, p, T = self.sd, f"blocks.{l}.", x.shape[1]
@@ -39,11 +40,17 @@ class TLForward:
         if self.causal:
             s = s.masked_fill(~torch.tril(torch.ones(T, T, dtype=torch.bool, device=x.device)), float("-inf"))
         z = torch.einsum("bhqk,bkhe->bqhe", s.softmax(-1), v)
-        return torch.einsum("bqhe,hed->bqhd", z, sd[p + "attn.W_O"])
+        out = torch.einsum("bqhe,hed->bqhd", z, sd[p + "attn.W_O"])
+        for key, vec in self.ablate.items():
+            if key[0] == "head" and key[1] == l:
+                out[:, :, key[2]] = vec.view(1, 1, -1)
+        return out
 
     def finish_layer(self, l, x, ho):
         sd, p = self.sd, f"blocks.{l}."
         x = x + ho.sum(2) + sd[p + "attn.b_O"]
+        if ("mlp", l) in self.ablate:
+            return x + self.ablate[("mlp", l)].view(1, 1, -1)
         return x + self.act(x @ sd[p + "mlp.W_in"] + sd[p + "mlp.b_in"]) @ sd[p + "mlp.W_out"] + sd[p + "mlp.b_out"]
 
     def embed(self, toks):

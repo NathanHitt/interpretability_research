@@ -27,9 +27,16 @@ PAT = re.compile(r"attn_output-\d+-\d+|mlp-\d+|wte|wpe")
 
 
 class PathRelevance:
-    def __init__(self, sd, cfg, toks, delta=0.01, n_donors=5, chunk=2048, seed=0, const_test=True):
+    def __init__(self, sd, cfg, toks, delta=0.01, n_donors=5, chunk=2048, seed=0, const_test=True, const_n=2000,
+                 ablate=None):
+        """const_n: the constant test runs on a fixed sample of at most const_n inputs, with early exit (V1b speedup).
+        ablate: {("head", l, h) | ("mlp", l): constant} held fixed in every forward (context ablation: relevance of a
+        backup member with the other members knocked out)."""
         self.const_test, self._gmean = const_test, {}
         self.M = M = TLForward(sd, cfg)
+        self.ablate = dict(ablate or {})
+        M.ablate = self.ablate
+        self.const_idx = torch.randperm(toks.shape[0], generator=torch.Generator().manual_seed(seed + 1))[:const_n]
         self.sd, self.cfg, self.toks = sd, cfg, toks
         self.L, self.H, self.N, self.T = M.L, M.H, toks.shape[0], toks.shape[1]
         self.delta, self.chunk = delta, chunk
@@ -50,10 +57,14 @@ class PathRelevance:
         if self.M.causal:
             s = s.masked_fill(~torch.tril(torch.ones(T, T, dtype=torch.bool)), float("-inf"))
         A = s.softmax(-1)
+        if ("head", l, h) in self.ablate:
+            return A, self.ablate[("head", l, h)].view(1, 1, -1).expand(xq.shape[0], T, -1)
         return A, (A @ v) @ sd[p + "attn.W_O"][h]
 
     def _mlp(self, l, xm):
         sd, p = self.sd, f"blocks.{l}."
+        if ("mlp", l) in self.ablate:
+            return self.ablate[("mlp", l)].view(1, 1, -1).expand(xm.shape[0], xm.shape[1], -1)
         return self.M.act(xm @ sd[p + "mlp.W_in"] + sd[p + "mlp.b_in"]) @ sd[p + "mlp.W_out"] + sd[p + "mlp.b_out"]
 
     def _cache(self):
@@ -154,12 +165,14 @@ class PathRelevance:
         return self._gmean[path]
 
     def _const_frac(self, fn):
-        """fraction of inputs whose answer changes under fn(idx) -> answers"""
-        flips = 0
-        for i in range(0, self.N, self.chunk):
-            idx = torch.arange(i, min(i + self.chunk, self.N))
+        """fraction of the const_n sample whose answer changes under fn(idx) -> answers; early exit once relevant"""
+        flips, n = 0, len(self.const_idx)
+        for i in range(0, n, self.chunk):
+            idx = self.const_idx[i:i + self.chunk]
             flips += (fn(idx) != self.base[idx]).any(-1).sum().item()
-        return flips / self.N
+            if flips > self.delta * n:
+                return flips / n
+        return flips / n
 
     @torch.no_grad()
     def check(self, consumer, paths, early_exit=True):
@@ -303,13 +316,16 @@ class PathRelevance:
         cs += [("mlp", l) for l in range(self.L)]
         return cs + [("lm_head",)]
 
-    def run(self, max_depth=4, anchored=True, extra_anchor_nodes=()):
+    def run(self, max_depth=4, anchored=True, extra_anchor_nodes=(), anchors=None):
         """anchored: test input paths only for nodes whose whole-output swap is relevant (D14); swapping an input path
         of an inert node can push it into states no real input produces (E014, case 24: L1H2 key <- MLP0 changes 77% of
         answers, L1H2's whole output 0.2%)."""
         res = {}
-        self.nodes = self.node_relevance()
-        rel_nodes = ({k for k, v in self.nodes.items() if v[0]} | set(extra_anchor_nodes)) if anchored else None
+        if anchors is not None:        # given anchor set: skip the node scan (context runs)
+            rel_nodes = set(anchors)
+        else:
+            self.nodes = self.node_relevance()
+            rel_nodes = ({k for k, v in self.nodes.items() if v[0]} | set(extra_anchor_nodes)) if anchored else None
         for c in self.consumers(rel_nodes):
             key = cname(c)
             res[key] = {}

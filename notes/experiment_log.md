@@ -1480,3 +1480,17 @@ constants:
    it.
 3. Then the strict-reading repair loop. Decision 2026-12-01: the user chose the **strict reading**, so mean-ablation
    deletions and expressible value settings are required. Budget TBD (proposed 3× size).
+
+**V1b fixes 1–2, before rerunning 2 / 103 / 19n (2026-12-01).**
+1. **Context relevance for backup groups** (`construct.relevance(context=True)`):
+   - for each member of each backup group, the OTHER members are held at their clean mean over inputs and positions
+     (`PathRelevance(ablate=...)`, also honoured by `TLForward`);
+   - the anchored path search reruns from the member plus the main relevant nodes (no node scan; 1,500 inputs;
+     3 donor orders);
+   - the member's newly relevant paths join the structure, except paths through, or consumers of, the ablated
+     members.
+2. **Faster constant test:** a fixed sample of ≤ 2,000 inputs with early exit once relevant.
+
+**Prediction:**
+- 19n / 103 pass the pre-check: their backups enter as context paths.
+- 2 might still need per-position constants (per-position means gave 0.89).
