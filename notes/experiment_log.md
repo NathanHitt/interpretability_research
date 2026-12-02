@@ -1540,3 +1540,28 @@ S3': 67/69 tests pass, 43/44 fitted. Fails:
 Total 1059 s with S1 cached.
 TODO: score candidates by actually adding them (or by a discounted oracle), and prune additions with low gain after the
 gate is reached (r1 cost 21 of the 23 added paths for +0.2 pt).
+
+### Query/key path tests (2026-12-01)
+New tests in S3', on by default (`QK_TESTS=0` turns them off):
+- `delete_q l h p` / `delete_k l h p`: replace path p in head (l,h)'s query (or key) input with its constant mean over
+  inputs AND positions, on both sides. The per-position mean would make position paths untestable.
+- Program side: alias the activation for that head's q/k read only (attention_forward wrapper).
+- All q/k tests are fitted.
+
+Model 14 (fit unchanged, output weights refitted):
+| | without q/k tests | with |
+|---|---|---|
+| all tests | 59/63 | 66/74 |
+| fitted tests | 38/38 | 46/49 |
+
+The 11 q/k tests before the refit: 6 at ~1.0, the rest 0.21-0.44. After the refit, two still fail:
+- delete_k L0H0 wte: 0.63;
+- delete_q L0H0 wpe: 0.68.
+
+Adding them to the fit costs:
+- delete_output L1H2-mlp-0: 0.96 -> 0.84;
+- value L0H1-wte 2: 1.0 -> 0.83.
+
+So model 14 is no longer a full pass. Its attention (L0H0) does not match the network's when an input of the head is
+held constant. The program's other q/k inputs are a single stand-in constant, while the network's are exact.
+Run time was 31 min, with model 2's repair sharing the CPU.
