@@ -15,7 +15,7 @@ spec = importlib.util.spec_from_file_location("i5", ROOT / "scripts" / "i5_head_
 i5 = importlib.util.module_from_spec(spec); spec.loader.exec_module(i5)
 import ibdecomp.adapter as ad  # noqa: E402
 from ibdecomp import construct  # noqa: E402
-torch.set_grad_enabled(False); torch.set_num_threads(4)
+torch.set_grad_enabled(False); torch.set_num_threads(int(os.environ.get("IB_THREADS", "4")))
 t0 = time.perf_counter()
 name = a.model
 out = ROOT / "runs" / "V1" / name; out.mkdir(parents=True, exist_ok=True)
@@ -24,8 +24,19 @@ c, sd, cfg, toks = i5.setup(name)
 R, res, info = construct.relevance(sd, cfg, toks, delta=a.delta)
 pcfg = construct.build_stage2_config(R, res)
 info.update(size=construct.config_size(pcfg), seconds_relevance=round(time.perf_counter() - t0, 1))
+# ---- pre-check gate (V1b): the structure on the exact network, everything outside it replaced by a position-independent
+# constant (what the decompiler's stand-ins are). Seconds, vs minutes for stage 3. Below GATE -> stop before stage 3.
+from ibdecomp.restricted import Restricted  # noqa: E402
+_n = min(R.N, 3000)
+_Rr = Restricted(R, pcfg, global_means=True)
+_pr, _ = _Rr.forward(R.toks[:_n])
+info["precheck_agreement"] = round((_pr == R.base[:_n]).float().mean().item(), 4)
+GATE = float(os.environ.get("V1_GATE", "0.9"))
 json.dump(dict(info, config={str(k): v for k, v in pcfg.items()}), open(out / "structure.json", "w"), indent=1, default=str)
 print("structure:", json.dumps({k: v for k, v in info.items()}), flush=True)
+if info["precheck_agreement"] < GATE and os.environ.get("V1_FORCE") != "1":
+    print(f"PRE-CHECK FAILED: structure agrees {info['precheck_agreement']} < {GATE} with constant stand-ins; stage 3 skipped", flush=True)
+    sys.exit(3)
 # ---- injection + stage-3 fit with the decompiler
 exp_id, prefix = i5.ORIG_RUNS[name]
 d = next((ROOT / "runs" / exp_id).glob(prefix + "*"))
@@ -37,7 +48,8 @@ inj = construct.make_stage3_input(model, pcfg, out / "stage2_injected")
 y = construct.stage3_yaml(base, inj, out, "fit", steps=a.steps)
 (out / "fit").mkdir(exist_ok=True)
 yaml.safe_dump(y, open(out / "fit" / "config.yaml", "w"))
-env = dict(os.environ, IB_DECOMPILER=os.environ.get("IB_DECOMPILER", "prims"), IB_THREADS="4")
+env = dict(os.environ, IB_DECOMPILER=os.environ.get("IB_DECOMPILER", "prims"), IB_THREADS=os.environ.get("IB_THREADS", "4"),
+           IB_PRETRAIN_STEPS=os.environ.get("IB_PRETRAIN_STEPS", "200"), IB_TEST_STEPS=os.environ.get("IB_TEST_STEPS", "25"))
 r = subprocess.run([str(ROOT / ".venv" / "bin" / "python"), str(ROOT / "scripts" / "run_patching.py"), str(out / "fit" / "config.yaml")],
                    cwd=str(ROOT), env=env, capture_output=True, text=True)
 open(out / "fit" / "stdout_v1.txt", "w").write(r.stdout[-20000:] + "\n" + r.stderr[-20000:])

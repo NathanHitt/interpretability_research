@@ -1413,3 +1413,19 @@ Restricted-network check of 14's structure (43 paths):
 
 Case 24 (rerun): size 8 (6 + 2 wpe q / k paths); results unchanged (5/6 fitted tests pass; MLP0-line deletion 0.82,
 ceiling 0.88).
+
+**V1b changes, before rerunning all five (2026-12-01).**
+1. **Relevance gets a constant test (D14 amendment)** (`PathRelevance(const_test=True)`, the default). A path or node
+   is relevant if swapping it OR replacing it with its mean over inputs and positions changes the answer on more than
+   δ of the inputs. Swaps cannot see information carried by position; the decompiler's constant stand-ins destroy it.
+2. **Pre-check gate before stage 3:** the structure on the exact network with position-independent stand-ins
+   (`Restricted(global_means=True)`). Takes seconds. If agreement is below `V1_GATE` (0.9), stage 3 is skipped and
+   reported.
+3. **Smaller stage 3:** pretraining 500 → 200 steps; testing 24,000 → 3,000 samples (env `IB_PRETRAIN_STEPS`,
+   `IB_TEST_STEPS`; the decompiler's defaults are unchanged).
+4. **Threads:** two chains at 4 threads each on 8 cores. Previously three at 4, load average 10–17.
+
+The swap-only case-24 run is kept as `runs/V1/24_v1b_swaponly`.
+
+**Prediction:** 14 passes the pre-check and picks up L1H3 and MLP1, or their position-carrying parts. Structures grow
+by their position paths.

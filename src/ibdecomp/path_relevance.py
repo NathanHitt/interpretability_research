@@ -9,6 +9,9 @@ everything downstream of the consumer is recomputed (path patching). Without Lay
 Search (coarse to fine): level 1 = every (consumer, first-order source) edge; level 2 = every relevant edge whose source
 is a head is split into that head's value sources, recursively along relevant splits.
 Relevance: a swap is relevant iff it changes the answer (at any position) on more than delta of (input, donor) pairs.
+Constant test (const_test=True, D14 amendment 2026-12-01, V1b): ALSO relevant if replacing the path / node by its mean
+over inputs AND positions (the decompiler's position-independent stand-in) changes the answer on more than delta of the
+inputs. Swaps cannot see position-carried information (donor and base share positions); a constant destroys it.
 """
 from __future__ import annotations
 
@@ -24,7 +27,8 @@ PAT = re.compile(r"attn_output-\d+-\d+|mlp-\d+|wte|wpe")
 
 
 class PathRelevance:
-    def __init__(self, sd, cfg, toks, delta=0.01, n_donors=5, chunk=2048, seed=0):
+    def __init__(self, sd, cfg, toks, delta=0.01, n_donors=5, chunk=2048, seed=0, const_test=True):
+        self.const_test, self._gmean = const_test, {}
         self.M = M = TLForward(sd, cfg)
         self.sd, self.cfg, self.toks = sd, cfg, toks
         self.L, self.H, self.N, self.T = M.L, M.H, toks.shape[0], toks.shape[1]
@@ -139,10 +143,34 @@ class PathRelevance:
         d = sum(self.comp(p, perm[idx]) - self.comp(p, idx) for p in paths)
         return self._run(consumer, d, idx)
 
+    def gmean(self, path):
+        """mean of a path's value over inputs AND positions (the decompiler's constant stand-in)"""
+        if path not in self._gmean:
+            acc = 0
+            for i in range(0, self.N, self.chunk):
+                idx = torch.arange(i, min(i + self.chunk, self.N))
+                acc = acc + self.comp(path, idx).sum((0, 1))
+            self._gmean[path] = (acc / (self.N * self.T)).view(1, 1, -1)
+        return self._gmean[path]
+
+    def _const_frac(self, fn):
+        """fraction of inputs whose answer changes under fn(idx) -> answers"""
+        flips = 0
+        for i in range(0, self.N, self.chunk):
+            idx = torch.arange(i, min(i + self.chunk, self.N))
+            flips += (fn(idx) != self.base[idx]).any(-1).sum().item()
+        return flips / self.N
+
     @torch.no_grad()
     def check(self, consumer, paths, early_exit=True):
-        """Relevance of swapping the given path(s) (jointly) into consumer. Returns (relevant, change_frac, exact)."""
+        """Relevance of swapping (or, with const_test, constant-replacing) the given path(s) (jointly) into consumer.
+        Returns (relevant, change_frac, exact)."""
         paths = [paths] if isinstance(paths, str) else paths
+        if self.const_test:
+            cf = self._const_frac(lambda idx: self._run(consumer, sum(self.gmean(p) - self.comp(p, idx) for p in paths), idx))
+            if cf > self.delta:
+                self.n_checks += 1
+                return True, cf, True
         self.n_checks += 1
         flips, decided = 0, False
         for perm in self.perms:
@@ -159,7 +187,20 @@ class PathRelevance:
     # ------------------------------------------------------------------ node relevance (whole-output swaps)
     @torch.no_grad()
     def check_node(self, node, early_exit=True):
-        """node = ("head", l, h) or ("mlp", l): replace its whole output by its donor value (a real output)."""
+        """node = ("head", l, h) or ("mlp", l): replace its whole output by its donor value (a real output); with const_test
+        also by its mean over inputs and positions."""
+        if self.const_test:
+            def fn(idx):
+                if node[0] == "head":
+                    _, l, h = node
+                    ho = self.ho[l][idx].clone()
+                    ho[:, :, h] = self.ho[l][:, :, h].mean((0, 1), keepdim=True)
+                    return self.M.run_from(l + 1, self.M.finish_layer(l, self.pre[l][idx], ho))[:, 1:].argmax(-1)
+                l = node[1]
+                return self.M.run_from(l + 1, self.mid[l][idx] + self.mlp[l].mean((0, 1), keepdim=True))[:, 1:].argmax(-1)
+            cf = self._const_frac(fn)
+            if cf > self.delta:
+                return True, cf, True
         flips, decided = 0, False
         for perm in self.perms:
             for i in range(0, self.N, self.chunk):
@@ -191,6 +232,19 @@ class PathRelevance:
             else:
                 mlps.add(int(n[4:]))
         l0 = min(list(heads) + list(mlps))
+        if self.const_test:
+            def fn(idx):
+                x = self.pre[l0][idx]
+                for l in range(l0, self.L):
+                    ho = self.M.heads(l, x)
+                    for h in heads.get(l, []):
+                        ho[:, :, h] = self.ho[l][:, :, h].mean((0, 1), keepdim=True)
+                    xm = x + ho.sum(2) + self.sd[f"blocks.{l}.attn.b_O"]
+                    x = xm + (self.mlp[l].mean((0, 1), keepdim=True).expand_as(xm) if l in mlps else self._mlp(l, xm))
+                return self.M.logits(x)[:, 1:].argmax(-1)
+            cf = self._const_frac(fn)
+            if cf > self.delta:
+                return True, cf, True
         flips, decided = 0, False
         for perm in self.perms:
             for i in range(0, self.N, self.chunk):

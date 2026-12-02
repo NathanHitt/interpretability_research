@@ -17,7 +17,7 @@ spec = importlib.util.spec_from_file_location("lb", ROOT / "scripts" / "e012_lev
 lb = importlib.util.module_from_spec(spec); sys.argv = sys.argv[:1]; spec.loader.exec_module(lb)
 i5 = lb.i5
 from ibdecomp.path_relevance import PAT  # noqa: E402
-torch.set_num_threads(4)
+torch.set_num_threads(int(os.environ.get("IB_THREADS", "4")))
 
 name = a.model
 c, sd, cfgm, toks = i5.setup(name)

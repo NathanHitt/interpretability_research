@@ -16,6 +16,11 @@ for name in sys.argv[1:]:
     log = open(out / "v1b.log", "a")
     if not (out / "fit" / "output.json").exists():
         r = subprocess.run([PY, str(ROOT / "scripts" / "decompile_v1.py"), name], cwd=str(ROOT), env=env, stdout=log, stderr=subprocess.STDOUT)
+        if r.returncode == 3:
+            st = json.load(open(out / "structure.json"))
+            print(json.dumps(dict(model=name, size_paths=st.get("size"), precheck=st.get("precheck_agreement"),
+                                  result="PRE-CHECK FAILED: structure insufficient with constant stand-ins; stage 3 skipped",
+                                  seconds=round(time.perf_counter() - t0, 1))), flush=True); continue
         if r.returncode != 0:
             print(name, "S1-S2/stage-3 FAILED (see", out / "v1b.log", ")", flush=True); continue
     r = subprocess.run([PY, str(ROOT / "scripts" / "v1_interv_fit.py"), name], cwd=str(ROOT),
@@ -26,7 +31,7 @@ for name in sys.argv[1:]:
     st = json.load(open(out / "structure.json"))
     T = res["tests"]
     fails = {t: v for t, v in T.items() if v["after"] < res["tol"]}
-    print(json.dumps(dict(model=name, size_paths=st.get("size"), weights=res["weights"],
+    print(json.dumps(dict(model=name, size_paths=st.get("size"), precheck=st.get("precheck_agreement"), weights=res["weights"],
                           passing=f"{res['passing_after']}/{res['n_tests']}",
                           passing_fitted=f"{sum(v['after'] >= res['tol'] for v in T.values() if v['fitted'])}/{sum(v['fitted'] for v in T.values())}",
                           failing={t: dict(before=v["before"], after=v["after"], ceiling=v.get("ceiling"), diagnosis=v.get("diagnosis"))

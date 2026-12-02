@@ -18,8 +18,11 @@ from .path_relevance import PAT, PathRelevance
 
 
 class Restricted:
-    def __init__(self, R: PathRelevance, cfg):
-        self.R, self.cfg = R, cfg
+    def __init__(self, R: PathRelevance, cfg, global_means=False):
+        """global_means=True: stand-ins are means over inputs AND positions (what the decompiler's OA vectors are);
+        False: per-position clean means (the original surrogate)."""
+        self.R, self.cfg, self.global_means = R, cfg, global_means
+        self._red = (0, 1) if global_means else (0,)
         self.sd, self.L, self.H = R.sd, R.L, R.H
         self.means = self._means()
 
@@ -51,7 +54,7 @@ class Restricted:
         for con, paths in self.consumers():
             full = self._full_input(con, idx)
             part = sum((R.comp(p, idx) for p in paths), torch.zeros_like(full))
-            out[con] = (full - part).mean(0, keepdim=True)
+            out[con] = (full - part).mean(self._red, keepdim=True)
         # heads without a config side still need a value for q / k (uniform attention is fine): use full clean mean
         return out
 
@@ -89,8 +92,8 @@ class Restricted:
                 q_p, k_p = self.cfg[l]["q"][h], self.cfg[l]["k"][h]
                 if not (q_p or k_p or self.cfg[l]["v"][h]):
                     continue
-                qin = sum((self._comp(p_, cache, iv) for p_ in q_p), torch.zeros(1)) + self.means.get(("head", l, h, "q"), self.R.pre[l].mean(0, keepdim=True))
-                kin = sum((self._comp(p_, cache, iv) for p_ in k_p), torch.zeros(1)) + self.means.get(("head", l, h, "k"), self.R.pre[l].mean(0, keepdim=True))
+                qin = sum((self._comp(p_, cache, iv) for p_ in q_p), torch.zeros(1)) + self.means.get(("head", l, h, "q"), self.R.pre[l].mean(self._red, keepdim=True))
+                kin = sum((self._comp(p_, cache, iv) for p_ in k_p), torch.zeros(1)) + self.means.get(("head", l, h, "k"), self.R.pre[l].mean(self._red, keepdim=True))
                 pf = f"blocks.{l}."
                 q = qin @ sd[pf + "attn.W_Q"][h] + sd[pf + "attn.b_Q"][h]
                 k = kin @ sd[pf + "attn.W_K"][h] + sd[pf + "attn.b_K"][h]
@@ -103,7 +106,7 @@ class Restricted:
                 m_in = sum((self._comp(p_, cache, iv) for p_ in self.cfg[l]["mlp"]), torch.zeros(1)) + self.means[("mlp", l)]
                 cache["mlp"][l] = self.R._mlp(l, m_in)
             else:
-                cache["mlp"][l] = self.R.mlp[l].mean(0, keepdim=True).expand(toks.shape[0], -1, -1)
+                cache["mlp"][l] = self.R.mlp[l].mean(self._red, keepdim=True).expand(toks.shape[0], T, -1)
         fin = self.means[("lm_head",)].expand(toks.shape[0], -1, -1).clone()
         for p_ in self.cfg["lm_head"]:
             if iv and iv[0] == "delete_output" and iv[1] == p_:
