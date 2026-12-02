@@ -1383,3 +1383,12 @@ Not yet: Tomita 7 (binary-output harness).
 - 19n: deleting a backup member stays a missing-information failure (the backup is outside the structure), unless
   relevance already includes both members.
 - 2 and 103: carrier errors show up under swaps; the ceiling should call them missing information.
+
+**V1b first attempt (2026-12-01): pipeline bug, not a result.** Stage 3 failed on 14 (acc_match 0.028, KL about 11,
+"loss stuck") and on 103 ("total product count 0, nothing to prune" → placeholder metrics 0 / 0).
+- Cause: S2's closure added heads through their value paths only, leaving q / k EMPTY (uniform or token-only
+  attention). Position-only q / k paths were dropped because swaps cannot test them; E014 had already flagged them
+  as untested, not irrelevant.
+- Case 24 survived only because its one head attends by token.
+- Fix (`construct._close`): every program head gets its single-swap-relevant q / k sources, and always `wpe`.
+- Rerun of all five from scratch; the old case-24 run is kept in `runs/V1/24_pre_qkfix`.

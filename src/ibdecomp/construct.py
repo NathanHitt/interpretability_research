@@ -89,11 +89,31 @@ def build_stage2_config(R: PathRelevance, res):
     return cfg
 
 
-def _close(R, res, cfg):
-    """closure: tails of head paths in the head's value list; MLP inputs for every MLP used as a source"""
+def _close(R, res, cfg, qk_done=None):
+    """closure: tails of head paths in the head's value list; MLP inputs for every MLP used as a source;
+    q / k inputs for every head in the program (fix 2026-12-01, V1b): a head added only through its value paths had
+    EMPTY q / k (uniform or token-only attention). Each program head now gets (a) its relevant q / k sources (single-swap
+    checked, as MLP inputs) and (b) always the position embedding `wpe`: position-only paths cannot be tested by swaps
+    (all inputs share positions) - untestable is not irrelevant (E014)."""
+    qk_done = set() if qk_done is None else qk_done
     changed = True
     while changed:
         changed = False
+        for l in range(R.L):
+            for h in range(R.H):
+                if not any(cfg[l][s][h] for s in "qkv") or (l, h) in qk_done:
+                    continue
+                qk_done.add((l, h))
+                for side in "qk":
+                    cur = set(cfg[l][side][h])
+                    if not cur - {"wpe"}:
+                        con = ("head", l, h, side)
+                        for s_ in R.first_order_sources(con):
+                            if R.check(con, s_)[0]:
+                                cur |= set(_expand(R, s_))
+                    cur.add("wpe")
+                    if cur != set(cfg[l][side][h]):
+                        cfg[l][side][h] = sorted(cur); changed = True
         used = list(cfg["lm_head"])
         for l in range(R.L):
             used += cfg[l]["mlp"]
