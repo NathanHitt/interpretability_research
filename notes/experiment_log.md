@@ -1494,3 +1494,20 @@ constants:
 **Prediction:**
 - 19n / 103 pass the pre-check: their backups enter as context paths.
 - 2 might still need per-position constants (per-position means gave 0.89).
+
+**V1b 19n diagnosis and fix 3 (2026-12-01).**
+- With context relevance, 19n grew 15 → 41 paths, but the pre-check stayed at 0.77.
+- Culprit test (restricted network, one consumer at a time given its exact input): no single consumer restores it.
+
+| consumers given their exact input | agreement |
+|---|---|
+| all heads' q / k | 0.92 |
+| everything | 1.00 |
+
+- The loss is **redundancy within consumers**: several sources feed a head's q / k, each irrelevant alone. Most program
+  heads had only `wpe` as q / k input.
+- **Fix: consumer completeness** (`construct.complete`). For every consumer in the structure, replace everything
+  outside its config paths with its constant, jointly. If that changes more than δ, greedily add the first-order
+  source that most reduces the effect (≤ 6 per consumer), close, and repeat.
+- S1 results are now cached (`s1_cache.json`, `V1_REUSE_S1=1`).
+- 2 was restarted under the new code; 103 continues in S3'.
