@@ -437,3 +437,37 @@ exactly those tests on N. Whatever preprocessing removes, the test list must als
 
 **Key decision:** the test granularity. At per-head/per-path granularity, the size is mostly irreducible. At
 per-variable granularity (merged groups), options 2 and 4 become available and the program can be small.
+
+## Q38. Can abstraction (like loops and functions in code) make the program more compact, losslessly?
+
+Yes, but each kind of abstraction has a different gain, and a different catch for an editable twin. Two meanings of lossless:
+- **(a) Exact refactoring:** the same function, and the same response to every intervention we map.
+- **(b) Lossless only with respect to the test list.**
+
+Only (a) is free. Anything that merges things that are only approximately equal needs certification.
+The finite input domains help here: equalities can be checked exhaustively.
+
+**Abstractions available:**
+1. **Variables instead of paths (common-subexpression elimination).**
+   - Path enumeration is the program "inlined": a head output read by several readers is copied into every path through it. RASP's native form names it once (`a = aggregate(select(q, k), v)`) and reuses it.
+   - Exact, because attention is linear in its values for a fixed pattern and readers sum their inputs. The path form is the expanded polynomial; the variable form is the factored one.
+   - Path count can grow exponentially with depth; the variable form grows linearly.
+   - Measured (reader paths -> components / read-edges): 14 folded 9 -> 4 / 12; 19n folded 33 -> 8 / 39; 103 folded 26 -> 6 / 29; 2 pre-repair 646 -> 19 / 181.
+   - Shallow models gain nothing. Model 2 shrinks 3.6x.
+   - Catch: a test that deletes one route through two heads becomes "difference of two edges" rather than one edit.
+2. **Functions (templates).**
+   - Heads or MLP tables that are the same function up to parameters become one named primitive, instantiated with arguments. Examples: attend-to-previous, attend-to-BOS, count, histogram.
+   - Lossless when the instances are exactly equal on the domain; checked by enumeration.
+   - Catch: editing the function edits every instance. In the network they are separate weights, so the editable unit changes, as in Q37 option 2.
+3. **Closed forms for tables.**
+   - An MLP or select table over a finite domain may be a simple function (threshold, x+1 mod k, equality). Swapping a table for its formula is exact if it matches every entry.
+   - The biggest readability gain per unit of effort. Primitive matching already does part of this.
+4. **Symmetry / quotienting.**
+   - Tokens or positions the network treats identically in every reachable state become one category. E.g. on 14, b and c gave identical answers under every L0H0 value setting so far.
+   - Exact only if verified over all states and interventions.
+5. **Loops.**
+   - RASP already loops over positions implicitly: select / aggregate is per-position SIMD.
+   - Loops over layers only exist if layers repeat the same computation. Rare in 1-4 layer models.
+6. **Constant folding (M2) and dedupe (M1)**: already tried. Only exact copies are lossless.
+
+**The rule for a twin:** an abstraction must commute with the edits we want to make. Mapping an abstract edit (change the function, merge the category) back to the network must give the network the behaviour the edited abstract program predicts. Factoring into variables (1) and closed forms (3) satisfy this automatically. Templates (2) and quotients (4) only satisfy it for edits that respect the sharing.
