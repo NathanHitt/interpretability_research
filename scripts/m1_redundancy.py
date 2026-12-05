@@ -53,7 +53,8 @@ def att_tv(R, a, b):
 
 for name in sys.argv[1:]:
     t0 = time.perf_counter()
-    st = json.load(open(ROOT / "runs/V1" / name / "s1_cache.json"))["info"]
+    _c = ROOT / "runs/V1" / name / "s1_cache.json"
+    st = json.load(open(_c))["info"] if _c.exists() else json.load(open(ROOT / "runs/V1" / name / "structure.json"))
     groups = st["backup_groups"]
     c, sd, cfg, toks = i5.setup(name)
     toks = toks[torch.randperm(toks.shape[0], generator=torch.Generator().manual_seed(0))[:N_IN]]

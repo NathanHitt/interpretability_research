@@ -1,0 +1,115 @@
+"""M2: intervention-aware constant folding of a V1 structure (option 1 of Q37). See experiment_log M2.
+usage: python scripts/m2_fold.py <model> [...] -> runs/M2/<model>/{structure.json (folded config), fold.json}"""
+import copy, importlib.util, json, os, sys, time
+from pathlib import Path
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "src"))
+_argv = sys.argv; sys.argv = [sys.argv[0], "x"]
+spec = importlib.util.spec_from_file_location("rv", ROOT / "scripts" / "repair_v1.py")
+rv = importlib.util.module_from_spec(spec); spec.loader.exec_module(rv)
+sys.argv = _argv
+from ibdecomp.path_relevance import PathRelevance  # noqa: E402
+from ibdecomp.restricted import Restricted  # noqa: E402
+from ibdecomp import construct  # noqa: E402
+torch.set_grad_enabled(False); torch.set_num_threads(int(os.environ.get("IB_THREADS", "4")))
+TOL, EPS, N_IN = 0.9, float(os.environ.get("M2_EPS", "0.005")), int(os.environ.get("M2_N", "1500"))
+
+
+def paths_of(cfg):
+    out = [(("lm_head",), p) for p in cfg["lm_head"]]
+    for l in sorted(k for k in cfg if k != "lm_head"):
+        out += [(("mlp", l), p) for p in cfg[l]["mlp"]]
+        for s in "qkv":
+            for h in sorted(cfg[l][s]):
+                out += [((s, l, h), p) for p in cfg[l][s][h]]
+    return out
+
+
+def tgt(cfg, con):
+    return cfg["lm_head"] if con[0] == "lm_head" else (cfg[con[1]]["mlp"] if con[0] == "mlp" else cfg[con[1]][con[0]][con[2]])
+
+
+def program_answers(R, cfg, toks, tests, perm):
+    Rr = Restricted(R, cfg, global_means=True)
+    base, _ = Rr.forward(toks); _, dc = Rr.forward(toks[perm])
+    present = {p for _, p in paths_of(cfg)} | {f"mlp-{l}" for l in cfg if l != "lm_head" and cfg[l]["mlp"]}
+    out = {}
+    for name, iv in tests:
+        if iv is None:
+            out[name] = base; continue
+        k = iv[0]
+        if k == "swap_head":
+            out[name] = Rr.forward(toks, iv=iv, donor_cache=dc)[0]
+        elif k == "delete_output":
+            out[name] = Rr.forward(toks, iv=iv)[0]
+        elif k == "delete_line":
+            out[name] = Rr.forward(toks, iv=iv, line_mean=Rr.line_mean(iv[1]))[0] if iv[1] in present else base
+        else:
+            v, c = iv[1], iv[2]; _, l_, h_, src = v.split("-"); p = f"blocks.{l_}."
+            emb = R.sd["embed.W_E"][c] if src == "wte" else R.sd["pos_embed.W_pos"][c]
+            vec = (emb @ R.sd[p + "attn.W_V"][int(h_)] @ R.sd[p + "attn.W_O"][int(h_)]).view(1, 1, -1)
+            out[name] = Rr.forward(toks, iv=("value", v), value_vec=vec)[0]
+    return out
+
+
+def network_answers_all(R, toks, tests, perm):
+    _, dnet = rv.network_answers(R, toks[perm], ("none",))
+    base, _ = rv.network_answers(R, toks, ("none",))
+    out = {}
+    for name, iv in tests:
+        if iv is None:
+            out[name] = base
+        elif iv[0] == "swap_head":
+            out[name] = rv.network_answers(R, toks, iv, dnet)[0]
+        elif iv[0] == "delete_output":
+            out[name] = rv.network_answers(R, toks, iv)[0]
+        elif iv[0] == "delete_line":
+            out[name] = rv.network_answers(R, toks, ("delete_line", iv[1], rv.net_line_mean(R, iv[1])))[0]
+        else:
+            v, c = iv[1], iv[2]; _, l_, h_, src = v.split("-"); p = f"blocks.{l_}."
+            emb = R.sd["embed.W_E"][c] if src == "wte" else R.sd["pos_embed.W_pos"][c]
+            vec = (emb @ R.sd[p + "attn.W_V"][int(h_)] @ R.sd[p + "attn.W_O"][int(h_)]).view(1, 1, -1)
+            out[name] = rv.network_answers(R, toks, ("value", v, vec))[0]
+    return out
+
+
+for name in sys.argv[1:]:
+    t0 = time.perf_counter()
+    st = json.load(open(ROOT / "runs/V1" / name / "structure.json"))
+    cfg = rv.int_cfg(st["config"])
+    c, sd, cfgm, toks = rv.i5.setup(name)
+    toks = toks[torch.randperm(toks.shape[0], generator=torch.Generator().manual_seed(21))[:N_IN]]
+    R = PathRelevance(sd, cfgm, toks, const_test=False)
+    tests = rv.build_tests(R, cfg, toks)                     # FIXED: from the unfolded structure
+    perm = torch.randperm(toks.shape[0], generator=torch.Generator().manual_seed(9))
+    net = network_answers_all(R, toks, tests, perm)
+    score = lambda cf: {n: (a == net[n]).float().mean().item() for n, a in program_answers(R, cf, toks, tests, perm).items()}
+    cur = score(cfg); start = dict(cur)
+    idx = torch.arange(R.N)
+    var = []
+    for con, p in paths_of(cfg):
+        v = R.comp(p, idx)
+        var.append((((v - v.mean(0, keepdim=True)).norm(dim=-1).mean() / (v.norm(dim=-1).mean() + 1e-9)).item(), con, p))
+    var.sort(key=lambda x: x[0])
+    folded, log = [], []
+    for rel, con, p in var:
+        trial = copy.deepcopy(cfg); tgt(trial, con).remove(p)
+        new = score(trial)
+        ok = all(new[t] >= min(TOL, cur[t]) - EPS for t in cur)
+        worst = min(cur, key=lambda t: new[t] - cur[t])
+        log.append(dict(consumer=str(con), path=p, variability=round(rel, 4), accepted=ok, worst_test=worst,
+                        worst_change=round(new[worst] - cur[worst], 4)))
+        if ok:
+            cfg, cur = trial, new; folded.append((str(con), p))
+        print(f"{name} {'FOLD' if ok else 'keep'} {str(con):18s} {p:45s} var {rel:.3f}  worst {worst} {new[worst] - cur[worst]:+.3f}"
+              if not ok else f"{name} FOLD {str(con):18s} {p:45s} var {rel:.3f}", flush=True)
+    out = ROOT / "runs/M2" / name; out.mkdir(parents=True, exist_ok=True)
+    size0, size1 = st["size"], construct.config_size(cfg)
+    passing = lambda d: sum(v >= TOL for v in d.values())
+    summ = dict(model=name, size_before=size0, size_after=size1, n_folded=len(folded), n_tests=len(tests),
+                passing_before=passing(start), passing_after=passing(cur), clean_before=round(start["clean"], 4),
+                clean_after=round(cur["clean"], 4), seconds=round(time.perf_counter() - t0, 1))
+    json.dump(dict(summ, folded=folded, log=log, tests_before=start, tests_after=cur), open(out / "fold.json", "w"), indent=1)
+    json.dump(dict(st, size=size1, config={str(k): v for k, v in cfg.items()}, m2_folded=folded), open(out / "structure.json", "w"), indent=1)
+    print("SUMMARY", json.dumps(summ), flush=True)

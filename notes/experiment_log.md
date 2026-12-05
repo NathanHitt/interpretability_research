@@ -1595,3 +1595,32 @@ Models: 19n, 103, 2 (14 and 24 have no groups).
 - merge into one line = sum of the members' paths, intervened jointly;
 - per-member tests replaced by group tests;
 - report size (paths, lines), pre-check and test pass rate vs current.
+
+### M1 phase 1 results (2026-12-05)
+Only ONE real copy pair, in 19n: L0H1 / L0H3.
+- Swap either alone: 0. Swap both: 0.79. R^2 0.97 / 0.96. Attention distance 0.25.
+- Every other pair in 19n, 103 and 2 is complementary.
+
+| model | other groups | joint swap / constant effect | R^2 |
+|---|---|---|---|
+| 19n | 3 pairs | 0.02-0.05 | 0.27-0.64 |
+| 103 | 2 groups (6 and 5 members) | 0.11 and 0.009 | mostly < 0.6 |
+| 2 | 3 groups | about 0.01 each | |
+
+In 103 and 2 the groups are sets of weak components that matter only together, around delta. They are not backups.
+Merging cannot shrink these programs. Phase 2 applies only to 19n's L0H1+L0H3.
+
+## M2: intervention-aware constant folding (option 1 of Q37), planned 2026-12-05
+**Fold.** Remove a path from the structure; its contribution joins the stand-in constant (global mean).
+**Test list.** FIXED from the original structure.
+- A folded path's tests still run on the network.
+- On the program side they are no-ops.
+- So a fold is accepted only if the path is constant (irrelevant) under the whole test family.
+
+**Acceptance.** Every test t keeps agree_t >= min(TOL, agree_t before) - 0.005. Checked jointly: greedy, cumulative.
+**Order.** Paths by clean variability (std of the contribution / mean norm), smallest first.
+**Surrogate.** Restricted network with global means: clean, swaps, output deletions, line deletions, value settings.
+Not yet the q/k tests.
+**Then.** Decompile the folded structure and run S3' (with q/k tests) for the real numbers.
+**Models.** 14, 24, 19n, 103 (2 has no passing structure).
+**Script.** `scripts/m2_fold.py`.
