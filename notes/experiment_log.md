@@ -1950,3 +1950,31 @@ differs from the unedited program's.
   some previous-token information (smeared heads). On real inputs it agrees with L0H0, so MLP0 = table[tok, prev] is exact;
   after the edit they disagree and the network's MLP0 sees both. The twin hides this redundancy.
 - The original E3 ('a is never a duplicate') had zero effect: a duplicate's blank output is shown as 'a'. Replaced.
+
+### M4-G: gradient refit on the 20-path 14 program under the intervention tests (plan) — 2026-12-05
+Stand-in fixes for delete_k L0H0 wte did not carry over to the fitted program (fitted constants / LN vs global means).
+v1_interv_fit gradient mode trains the program's stand-in constants + q biases (+ MLP0 weights with FIT_MLP=1) on
+clean + swaps + line deletions + q/k tests (CE vs network answers); held out: output deletions, value settings.
+Runs: runs/M4/14_20/v1/interv_fit_G.json (constants only), interv_fit_GM.json (FIT_MLP=1). 300 steps.
+
+### M6-S: systematic edit suite on 19n (plan) — 2026-12-05
+Why: interventions are point edits of VALUES; edits of RULES create value combinations no intervention does (M6 E1b:
+L0H0 says tok[i-2] while L0H1/L0H3 still say tok[i-1]). The swap L0H0 test saw it faintly (0.968 per position, 0.55 per
+sequence) and passed on the per-position bar. So: enumerate the program's edit space and test all of it.
+Families (program edit -> weight mapping):
+- T: every table row := every other row (13 x 12 = 156); min-norm MLP0 W_out on the 13 key means.
+- A: L0H0 attention := look n back (n = 0, 2, 3, 4, 5) or BOS; optimise only L0H0 q/k to the program's pattern.
+  (uniform is not expressible: the table needs one pointed-at token.)
+- Z: switch off each other head (zero its output) on both sides (L0H0 off is not expressible, as for delete).
+Scored per edit: effect, agreement on changed positions (pass >= 0.9), all positions, per sequence. Grouped: pass count,
+Clopper-Pearson 95% bounds on the pass rate; pooled agreement. No-effect edits counted separately.
+
+### M4-G result — 2026-12-05
+| variant | passing | trained | delete_k L0H0 wte | delete_q L0H0 wpe |
+|---|---|---|---|---|
+| LP fit (S_MAX=2), 20 paths | 25/28 | 20/22 | 0.54 | 0.77 |
+| **G: gradient, constants + q biases + output scales** | **26/28** | 17/18 | **0.942** | 0.773 |
+| GM: + MLP0 weights (drift 7.7%) | 25/28 | 16/18 | 0.865 | 0.773 |
+G closes the key-token gap: the 3 added paths + refitted stand-in constants. All held-out tests pass except value L0H0:=a
+(impossible state). Caveat: G's output scales are uncapped (L1H3 term x7.06, L1H2-L0H2 x2.28) vs S_MAX=2 in the LP fit.
+delete_q L0H0 wpe stays at 0.771-0.773 in every fit (LP, G, GM): unaffected by constants, scales or MLP0 -> structural.
