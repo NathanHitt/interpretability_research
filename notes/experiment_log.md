@@ -1795,3 +1795,14 @@ Real fit (S_MAX=2): 16 paths, pre-check 0.9997, **17/19 fitted** (was 14/17), 22
   - delete_k L0H0 wte 0.54 (ceiling 0.88, missing information);
   - delete_q L0H0 wpe 0.77 (refittable);
   - value L0H0:=a 0.0 (impossible state).
+
+### S3' variants on folded 14 (2026-12-05)
+
+| variant | overall | fitted | notes |
+|---|---|---|---|
+| default | 17/23 | 14/17 | term scale 4.7, breaks 2 L0H2 value tests |
+| S_MAX=2 | **19/23** | 14/17 | adopted |
+| FIT_VALUES=1 | 17/23 | 17/23 | worse: delete_output L1H2-mlp-0 0.84 -> 0.25; delete_k L1H2 wpe, value L0H2 2 also fail |
+| both | 17/23 | identical to FIT_VALUES (the cap does not bind) | |
+
+Fitting the value tests hurts. The unsatisfiable impossible-state test (L0H0:=a) pulls the LP away from the others. Keep value tests held out, and use the cap.
