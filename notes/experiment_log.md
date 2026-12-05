@@ -1840,3 +1840,11 @@ Next (M5-B): intervention check of the formula program; a closed form or table f
 
 - 103: all 11 L0H0 value tests fail (0.52-0.83, held out).
 - The unfolded results (19n 43/44, 103 54/59 fitted) predate the q/k and value-test changes, so they are not comparable yet. Rerunning unfolded S3' with the current tests (S_MAX=2).
+
+### M2qk check: unfolded 19n / 103 refit on the current test list (S_MAX=2) — 2026-12-05
+Fair comparison for the M2qk folds (same tests: corrected value tests + q/k tests).
+- 19n unfolded (64 paths): 62/63 fitted, 77/78 overall. Only failure: delete_output mlp-0 0.58 — identical to the folded (48-path) program.
+- 103 unfolded (75 paths): 70/75 fitted, 114/130 overall. Failures: swap L0H0 0.63, delete_line mlp-0 0.83, delete_q L0H0 wte 0.88,
+  delete_q L2H0 mlp-1 0.29, delete_output L2H0-mlp-1 0.75, all 11 L0H0 value settings 0.52–0.86 (held out).
+  Folded (36 paths): swap L0H0 0.62, delete_q L2H0 mlp-1 0.28, delete_line mlp-0 0.82, delete_output L2H0-mlp-1 0.74, L0H0 values 0.52–0.83.
+**Conclusion: folding cost nothing on 19n or 103; the 103 failures pre-exist in the unfolded program.** Next: M4 intervention-aware repair on folded 103.

@@ -1,0 +1,598 @@
+{
+ "model": "19n",
+ "terms": [
+  "attn_output-1-0-mlp-0",
+  "attn_output-1-1-mlp-0",
+  "attn_output-1-2-mlp-0",
+  "mlp-0",
+  "attn_output-1-0-wte",
+  "attn_output-1-0-wpe",
+  "attn_output-1-0-attn_output-0-0-wte",
+  "attn_output-1-0-attn_output-0-0-wpe",
+  "attn_output-1-0-attn_output-0-1-wte",
+  "attn_output-1-0-attn_output-0-1-wpe",
+  "attn_output-1-0-attn_output-0-2-wte",
+  "attn_output-1-0-attn_output-0-2-wpe",
+  "attn_output-1-0-attn_output-0-3-wte",
+  "attn_output-1-0-attn_output-0-3-wpe"
+ ],
+ "weights": {
+  "attn_output-1-0-mlp-0": 0.0,
+  "attn_output-1-1-mlp-0": 0.0,
+  "attn_output-1-2-mlp-0": 0.0035,
+  "mlp-0": 0.0873,
+  "attn_output-1-0-wte": 1.0061,
+  "attn_output-1-0-wpe": 0.134,
+  "attn_output-1-0-attn_output-0-0-wte": 0.1251,
+  "attn_output-1-0-attn_output-0-0-wpe": 0.0,
+  "attn_output-1-0-attn_output-0-1-wte": 0.0,
+  "attn_output-1-0-attn_output-0-1-wpe": 0.0,
+  "attn_output-1-0-attn_output-0-2-wte": 0.0,
+  "attn_output-1-0-attn_output-0-2-wpe": 0.0448,
+  "attn_output-1-0-attn_output-0-3-wte": 0.4302,
+  "attn_output-1-0-attn_output-0-3-wpe": 0.0811
+ },
+ "dc": [
+  -1.7089,
+  4.4189,
+  0.0
+ ],
+ "n_fit": 200,
+ "n_eval": 1000,
+ "tol": 0.9,
+ "s_max": 2.0,
+ "fit_values": false,
+ "passing_after": 77,
+ "n_tests": 78,
+ "tests": {
+  "clean": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "realisable"
+  },
+  "swap 0 0": {
+   "before": 0.9624,
+   "after": 0.9918,
+   "fitted": true,
+   "answer_patterns": 998,
+   "state": "realisable"
+  },
+  "swap 0 1": {
+   "before": 0.8686,
+   "after": 0.9186,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "realisable"
+  },
+  "swap 0 2": {
+   "before": 0.9951,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "realisable"
+  },
+  "swap 0 3": {
+   "before": 0.9877,
+   "after": 0.996,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "realisable"
+  },
+  "swap 1 0": {
+   "before": 0.9911,
+   "after": 0.9999,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "realisable"
+  },
+  "swap 1 1": {
+   "before": 0.9953,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "realisable"
+  },
+  "swap 1 2": {
+   "before": 0.9885,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "realisable"
+  },
+  "delete_line attn_output-0-0-wpe": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-0-wte": {
+   "before": 0.6677,
+   "after": 0.9461,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-1-wpe": {
+   "before": 0.9926,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-1-wte": {
+   "before": 0.9766,
+   "after": 0.9994,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-2-wpe": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-2-wte": {
+   "before": 0.9951,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-3-wpe": {
+   "before": 0.9936,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-3-wte": {
+   "before": 0.9936,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-0-wpe": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-0-wte": {
+   "before": 0.9952,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-1-wpe": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-1-wte": {
+   "before": 0.995,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-2-wpe": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-2-wte": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-3-wpe": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-3-wte": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-mlp-0": {
+   "before": 0.9998,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-wpe": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-wte": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-1-mlp-0": {
+   "before": 0.9955,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-2-mlp-0": {
+   "before": 0.9952,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line mlp-0": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_k 0 0 wpe": {
+   "before": 0.8838,
+   "after": 0.9653,
+   "fitted": true,
+   "answer_patterns": 997,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 0 0 wte": {
+   "before": 0.9517,
+   "after": 0.9846,
+   "fitted": true,
+   "answer_patterns": 996,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 0 1 wpe": {
+   "before": 0.9909,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 0 1 wte": {
+   "before": 0.9772,
+   "after": 0.9991,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 0 2 wpe": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 0 3 wpe": {
+   "before": 0.993,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 1 0 wpe": {
+   "before": 0.9966,
+   "after": 0.9999,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 1 1 wpe": {
+   "before": 0.9952,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 1 2 mlp-0": {
+   "before": 0.9142,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 1 2 wpe": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (k input)"
+  },
+  "delete_q 0 0 wpe": {
+   "before": 0.8899,
+   "after": 0.9239,
+   "fitted": true,
+   "answer_patterns": 991,
+   "state": "constant replacement (q input)"
+  },
+  "delete_q 0 0 wte": {
+   "before": 0.9882,
+   "after": 0.9994,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (q input)"
+  },
+  "delete_q 0 1 wpe": {
+   "before": 0.9963,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (q input)"
+  },
+  "delete_q 0 1 wte": {
+   "before": 0.9429,
+   "after": 0.9989,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (q input)"
+  },
+  "delete_q 0 2 wpe": {
+   "before": 0.9947,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (q input)"
+  },
+  "delete_q 0 3 wpe": {
+   "before": 0.9952,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (q input)"
+  },
+  "delete_q 0 3 wte": {
+   "before": 0.9927,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (q input)"
+  },
+  "delete_q 1 1 wpe": {
+   "before": 0.995,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (q input)"
+  },
+  "delete_q 1 2 wpe": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "constant replacement (q input)"
+  },
+  "delete_output attn_output-1-0-mlp-0": {
+   "before": 0.9997,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-1-1-mlp-0": {
+   "before": 0.9961,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-1-2-mlp-0": {
+   "before": 0.9673,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "edit (term removed)"
+  },
+  "delete_output mlp-0": {
+   "before": 0.556,
+   "after": 0.584,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "edit (term removed)",
+   "ceiling": 0.9967,
+   "ceiling_group_size": 1.6,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "delete_output attn_output-1-0-wte": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-1-0-wpe": {
+   "before": 0.995,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-1-0-attn_output-0-0-wte": {
+   "before": 0.9956,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-1-0-attn_output-0-0-wpe": {
+   "before": 0.9954,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-1-0-attn_output-0-1-wte": {
+   "before": 0.9951,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-1-0-attn_output-0-1-wpe": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-1-0-attn_output-0-2-wte": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-1-0-attn_output-0-2-wpe": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-1-0-attn_output-0-3-wte": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-1-0-attn_output-0-3-wpe": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 993,
+   "state": "edit (term removed)"
+  },
+  "value attn_output-0-0-wte 2": {
+   "before": 0.9969,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-0-wte 3": {
+   "before": 0.9911,
+   "after": 0.9992,
+   "fitted": false,
+   "answer_patterns": 896,
+   "state": "value setting"
+  },
+  "value attn_output-0-0-wte 4": {
+   "before": 0.9314,
+   "after": 0.9835,
+   "fitted": false,
+   "answer_patterns": 904,
+   "state": "value setting"
+  },
+  "value attn_output-0-1-wte 2": {
+   "before": 0.9636,
+   "after": 0.9893,
+   "fitted": false,
+   "answer_patterns": 993,
+   "state": "value setting"
+  },
+  "value attn_output-0-1-wte 3": {
+   "before": 0.8895,
+   "after": 0.9474,
+   "fitted": false,
+   "answer_patterns": 993,
+   "state": "value setting"
+  },
+  "value attn_output-0-1-wte 4": {
+   "before": 0.9895,
+   "after": 0.9956,
+   "fitted": false,
+   "answer_patterns": 993,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 2": {
+   "before": 0.9945,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 993,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 3": {
+   "before": 0.9954,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 993,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 4": {
+   "before": 0.9951,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 993,
+   "state": "value setting"
+  },
+  "value attn_output-0-3-wte 2": {
+   "before": 0.9938,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 993,
+   "state": "value setting"
+  },
+  "value attn_output-0-3-wte 3": {
+   "before": 0.9917,
+   "after": 0.9864,
+   "fitted": false,
+   "answer_patterns": 993,
+   "state": "value setting"
+  },
+  "value attn_output-0-3-wte 4": {
+   "before": 0.9946,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 993,
+   "state": "value setting"
+  },
+  "value attn_output-1-0-wte 2": {
+   "before": 0.995,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 993,
+   "state": "value setting"
+  },
+  "value attn_output-1-0-wte 3": {
+   "before": 0.995,
+   "after": 0.9999,
+   "fitted": false,
+   "answer_patterns": 993,
+   "state": "value setting"
+  },
+  "value attn_output-1-0-wte 4": {
+   "before": 0.9949,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 993,
+   "state": "value setting"
+  }
+ }
+}

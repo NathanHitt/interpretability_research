@@ -1,0 +1,81 @@
+WARNING:absl:Creating a SequenceMap with both inputs being the same SOp is discouraged. You should use a Map instead.
+linearity error (max): 8e-06
+weights {'attn_output-1-0-mlp-0': 0.0, 'attn_output-1-1-mlp-0': 0.0, 'attn_output-1-2-mlp-0': 0.0035, 'mlp-0': 0.0873, 'attn_output-1-0-wte': 1.0061, 'attn_output-1-0-wpe': 0.134, 'attn_output-1-0-attn_output-0-0-wte': 0.1251, 'attn_output-1-0-attn_output-0-0-wpe': 0.0, 'attn_output-1-0-attn_output-0-1-wte': 0.0, 'attn_output-1-0-attn_output-0-1-wpe': 0.0, 'attn_output-1-0-attn_output-0-2-wte': 0.0, 'attn_output-1-0-attn_output-0-2-wpe': 0.0448, 'attn_output-1-0-attn_output-0-3-wte': 0.4302, 'attn_output-1-0-attn_output-0-3-wpe': 0.0811} dc [-1.7089, 4.4189, 0.0]
+  clean                                         0.995 -> 1.000
+  swap 0 0                                      0.962 -> 0.992
+  swap 0 1                                      0.869 -> 0.919
+  swap 0 2                                      0.995 -> 1.000
+  swap 0 3                                      0.988 -> 0.996
+  swap 1 0                                      0.991 -> 1.000
+  swap 1 1                                      0.995 -> 1.000
+  swap 1 2                                      0.989 -> 1.000
+  delete_line attn_output-0-0-wpe               0.995 -> 1.000
+  delete_line attn_output-0-0-wte               0.668 -> 0.946
+  delete_line attn_output-0-1-wpe               0.993 -> 1.000
+  delete_line attn_output-0-1-wte               0.977 -> 0.999
+  delete_line attn_output-0-2-wpe               0.995 -> 1.000
+  delete_line attn_output-0-2-wte               0.995 -> 1.000
+  delete_line attn_output-0-3-wpe               0.994 -> 1.000
+  delete_line attn_output-0-3-wte               0.994 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-0-wpe 0.995 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-0-wte 0.995 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-1-wpe 0.995 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-1-wte 0.995 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-2-wpe 0.995 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-2-wte 0.995 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-3-wpe 0.995 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-3-wte 0.995 -> 1.000
+  delete_line attn_output-1-0-mlp-0             1.000 -> 1.000
+  delete_line attn_output-1-0-wpe               0.995 -> 1.000
+  delete_line attn_output-1-0-wte               0.995 -> 1.000
+  delete_line attn_output-1-1-mlp-0             0.996 -> 1.000
+  delete_line attn_output-1-2-mlp-0             0.995 -> 1.000
+  delete_line mlp-0                             1.000 -> 1.000
+  delete_k 0 0 wpe                              0.884 -> 0.965
+  delete_k 0 0 wte                              0.952 -> 0.985
+  delete_k 0 1 wpe                              0.991 -> 1.000
+  delete_k 0 1 wte                              0.977 -> 0.999
+  delete_k 0 2 wpe                              0.995 -> 1.000
+  delete_k 0 3 wpe                              0.993 -> 1.000
+  delete_k 1 0 wpe                              0.997 -> 1.000
+  delete_k 1 1 wpe                              0.995 -> 1.000
+  delete_k 1 2 mlp-0                            0.914 -> 1.000
+  delete_k 1 2 wpe                              0.995 -> 1.000
+  delete_q 0 0 wpe                              0.890 -> 0.924
+  delete_q 0 0 wte                              0.988 -> 0.999
+  delete_q 0 1 wpe                              0.996 -> 1.000
+  delete_q 0 1 wte                              0.943 -> 0.999
+  delete_q 0 2 wpe                              0.995 -> 1.000
+  delete_q 0 3 wpe                              0.995 -> 1.000
+  delete_q 0 3 wte                              0.993 -> 1.000
+  delete_q 1 1 wpe                              0.995 -> 1.000
+  delete_q 1 2 wpe                              0.995 -> 1.000
+  delete_output attn_output-1-0-mlp-0           1.000 -> 1.000
+  delete_output attn_output-1-1-mlp-0           0.996 -> 1.000
+  delete_output attn_output-1-2-mlp-0           0.967 -> 1.000
+  delete_output mlp-0                           0.556 -> 0.584  ceiling 0.9967 (grp 1.6): ceiling uninformative (groups too small)
+  delete_output attn_output-1-0-wte             0.995 -> 1.000
+  delete_output attn_output-1-0-wpe             0.995 -> 1.000
+  delete_output attn_output-1-0-attn_output-0-0-wte 0.996 -> 1.000
+  delete_output attn_output-1-0-attn_output-0-0-wpe 0.995 -> 1.000
+  delete_output attn_output-1-0-attn_output-0-1-wte 0.995 -> 1.000
+  delete_output attn_output-1-0-attn_output-0-1-wpe 0.995 -> 1.000
+  delete_output attn_output-1-0-attn_output-0-2-wte 0.995 -> 1.000
+  delete_output attn_output-1-0-attn_output-0-2-wpe 0.995 -> 1.000
+  delete_output attn_output-1-0-attn_output-0-3-wte 0.995 -> 1.000
+  delete_output attn_output-1-0-attn_output-0-3-wpe 0.995 -> 1.000
+  value attn_output-0-0-wte 2                   0.997 -> 1.000  (not fitted)
+  value attn_output-0-0-wte 3                   0.991 -> 0.999  (not fitted)
+  value attn_output-0-0-wte 4                   0.931 -> 0.984  (not fitted)
+  value attn_output-0-1-wte 2                   0.964 -> 0.989  (not fitted)
+  value attn_output-0-1-wte 3                   0.889 -> 0.947  (not fitted)
+  value attn_output-0-1-wte 4                   0.990 -> 0.996  (not fitted)
+  value attn_output-0-2-wte 2                   0.995 -> 1.000  (not fitted)
+  value attn_output-0-2-wte 3                   0.995 -> 1.000  (not fitted)
+  value attn_output-0-2-wte 4                   0.995 -> 1.000  (not fitted)
+  value attn_output-0-3-wte 2                   0.994 -> 1.000  (not fitted)
+  value attn_output-0-3-wte 3                   0.992 -> 0.986  (not fitted)
+  value attn_output-0-3-wte 4                   0.995 -> 1.000  (not fitted)
+  value attn_output-1-0-wte 2                   0.995 -> 1.000  (not fitted)
+  value attn_output-1-0-wte 3                   0.995 -> 1.000  (not fitted)
+  value attn_output-1-0-wte 4                   0.995 -> 1.000  (not fitted)

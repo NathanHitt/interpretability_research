@@ -1,0 +1,1019 @@
+{
+ "model": "103",
+ "terms": [
+  "attn_output-2-0-attn_output-0-0-wte",
+  "attn_output-2-0-attn_output-1-0-attn_output-0-0-wpe",
+  "attn_output-2-0-attn_output-1-0-attn_output-0-0-wte",
+  "attn_output-2-0-attn_output-1-0-attn_output-0-1-wpe",
+  "attn_output-2-0-attn_output-1-0-attn_output-0-1-wte",
+  "attn_output-2-0-attn_output-1-0-attn_output-0-2-wpe",
+  "attn_output-2-0-attn_output-1-0-attn_output-0-2-wte",
+  "attn_output-2-0-attn_output-1-0-attn_output-0-3-wpe",
+  "attn_output-2-0-attn_output-1-0-attn_output-0-3-wte",
+  "attn_output-2-0-attn_output-1-0-mlp-0",
+  "attn_output-2-0-attn_output-1-0-wpe",
+  "attn_output-2-0-attn_output-1-0-wte",
+  "attn_output-2-0-mlp-0",
+  "attn_output-2-0-mlp-1",
+  "mlp-1",
+  "mlp-2"
+ ],
+ "weights": {
+  "attn_output-2-0-attn_output-0-0-wte": 0.0573,
+  "attn_output-2-0-attn_output-1-0-attn_output-0-0-wpe": 0.0736,
+  "attn_output-2-0-attn_output-1-0-attn_output-0-0-wte": 0.0,
+  "attn_output-2-0-attn_output-1-0-attn_output-0-1-wpe": 0.0,
+  "attn_output-2-0-attn_output-1-0-attn_output-0-1-wte": 0.1555,
+  "attn_output-2-0-attn_output-1-0-attn_output-0-2-wpe": 0.0,
+  "attn_output-2-0-attn_output-1-0-attn_output-0-2-wte": 0.5319,
+  "attn_output-2-0-attn_output-1-0-attn_output-0-3-wpe": 0.1134,
+  "attn_output-2-0-attn_output-1-0-attn_output-0-3-wte": 0.0,
+  "attn_output-2-0-attn_output-1-0-mlp-0": 0.0,
+  "attn_output-2-0-attn_output-1-0-wpe": 0.0,
+  "attn_output-2-0-attn_output-1-0-wte": 0.0613,
+  "attn_output-2-0-mlp-0": 0.053,
+  "attn_output-2-0-mlp-1": 0.026,
+  "mlp-1": 0.0239,
+  "mlp-2": 0.0082
+ },
+ "dc": [
+  -4.302,
+  0.7225,
+  -2.5647,
+  0.0,
+  2.4953,
+  2.5268,
+  -1.8764,
+  -0.2841,
+  0.0534,
+  0.305,
+  -0.6688
+ ],
+ "n_fit": 200,
+ "n_eval": 1000,
+ "tol": 0.9,
+ "s_max": 2.0,
+ "fit_values": false,
+ "passing_after": 114,
+ "n_tests": 130,
+ "tests": {
+  "clean": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "realisable"
+  },
+  "swap 0 0": {
+   "before": 0.6381,
+   "after": 0.6337,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "realisable",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "swap 0 1": {
+   "before": 0.9999,
+   "after": 0.9999,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "realisable"
+  },
+  "swap 0 2": {
+   "before": 0.9999,
+   "after": 0.9999,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "realisable"
+  },
+  "swap 0 3": {
+   "before": 0.9999,
+   "after": 0.9999,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "realisable"
+  },
+  "swap 1 0": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "realisable"
+  },
+  "swap 2 0": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "realisable"
+  },
+  "delete_line attn_output-0-0-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-0-wte": {
+   "before": 0.8703,
+   "after": 0.9032,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-1-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-1-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-2-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-2-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-3-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-3-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-0-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-0-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-1-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-1-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-2-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-2-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-3-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-attn_output-0-3-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-mlp-0": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-0-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-2-0-attn_output-0-0-wte": {
+   "before": 0.9938,
+   "after": 0.9972,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-2-0-attn_output-1-0-attn_output-0-0-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-2-0-attn_output-1-0-attn_output-0-0-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-2-0-attn_output-1-0-attn_output-0-1-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-2-0-attn_output-1-0-attn_output-0-1-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-2-0-attn_output-1-0-attn_output-0-2-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-2-0-attn_output-1-0-attn_output-0-2-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-2-0-attn_output-1-0-attn_output-0-3-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-2-0-attn_output-1-0-attn_output-0-3-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-2-0-attn_output-1-0-mlp-0": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-2-0-attn_output-1-0-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-2-0-attn_output-1-0-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-2-0-mlp-0": {
+   "before": 0.9906,
+   "after": 0.9396,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-2-0-mlp-1": {
+   "before": 0.7693,
+   "after": 0.9768,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line mlp-0": {
+   "before": 0.9037,
+   "after": 0.8314,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "delete_line mlp-1": {
+   "before": 0.7899,
+   "after": 0.9803,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line mlp-2": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_k 0 0 wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 0 0 wte": {
+   "before": 0.9321,
+   "after": 0.9404,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 0 1 wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 0 2 wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 0 3 wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 1 0 wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 2 0 mlp-1": {
+   "before": 0.9051,
+   "after": 0.9127,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 2 0 wpe": {
+   "before": 0.9998,
+   "after": 0.9998,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (k input)"
+  },
+  "delete_q 0 0 wpe": {
+   "before": 1.0,
+   "after": 0.9999,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (q input)"
+  },
+  "delete_q 0 0 wte": {
+   "before": 0.8543,
+   "after": 0.8806,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (q input)",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "delete_q 0 1 wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (q input)"
+  },
+  "delete_q 0 2 wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (q input)"
+  },
+  "delete_q 0 3 wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (q input)"
+  },
+  "delete_q 1 0 wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (q input)"
+  },
+  "delete_q 2 0 mlp-1": {
+   "before": 0.2896,
+   "after": 0.2899,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (q input)",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "delete_q 2 0 wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "constant replacement (q input)"
+  },
+  "delete_output attn_output-2-0-attn_output-0-0-wte": {
+   "before": 0.9947,
+   "after": 0.9992,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-2-0-attn_output-1-0-attn_output-0-0-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-2-0-attn_output-1-0-attn_output-0-0-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-2-0-attn_output-1-0-attn_output-0-1-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-2-0-attn_output-1-0-attn_output-0-1-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-2-0-attn_output-1-0-attn_output-0-2-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-2-0-attn_output-1-0-attn_output-0-2-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-2-0-attn_output-1-0-attn_output-0-3-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-2-0-attn_output-1-0-attn_output-0-3-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-2-0-attn_output-1-0-mlp-0": {
+   "before": 0.999,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-2-0-attn_output-1-0-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-2-0-attn_output-1-0-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-2-0-mlp-0": {
+   "before": 0.9416,
+   "after": 0.9051,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-2-0-mlp-1": {
+   "before": 0.5006,
+   "after": 0.7478,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "delete_output mlp-1": {
+   "before": 0.8627,
+   "after": 0.9272,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)"
+  },
+  "delete_output mlp-2": {
+   "before": 0.9527,
+   "after": 0.9998,
+   "fitted": true,
+   "answer_patterns": 1000,
+   "state": "edit (term removed)"
+  },
+  "value attn_output-0-0-wte 0": {
+   "before": 0.8378,
+   "after": 0.7918,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "value attn_output-0-0-wte 1": {
+   "before": 0.8316,
+   "after": 0.8612,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "value attn_output-0-0-wte 2": {
+   "before": 0.6512,
+   "after": 0.6724,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "value attn_output-0-0-wte 3": {
+   "before": 0.7324,
+   "after": 0.6601,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "value attn_output-0-0-wte 4": {
+   "before": 0.6178,
+   "after": 0.5623,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "value attn_output-0-0-wte 5": {
+   "before": 0.5982,
+   "after": 0.5219,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "value attn_output-0-0-wte 6": {
+   "before": 0.6678,
+   "after": 0.7041,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "value attn_output-0-0-wte 7": {
+   "before": 0.7571,
+   "after": 0.7336,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "value attn_output-0-0-wte 8": {
+   "before": 0.6493,
+   "after": 0.6647,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "value attn_output-0-0-wte 9": {
+   "before": 0.6446,
+   "after": 0.6898,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "value attn_output-0-0-wte 10": {
+   "before": 0.7042,
+   "after": 0.7103,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting",
+   "ceiling": 1.0,
+   "ceiling_group_size": 1.0,
+   "diagnosis": "ceiling uninformative (groups too small)"
+  },
+  "value attn_output-0-1-wte 0": {
+   "before": 1.0,
+   "after": 0.9999,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-1-wte 1": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-1-wte 2": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-1-wte 3": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-1-wte 4": {
+   "before": 0.9999,
+   "after": 0.9999,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-1-wte 5": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-1-wte 6": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-1-wte 7": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-1-wte 8": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-1-wte 9": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-1-wte 10": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 0": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 1": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 2": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 3": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 4": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 5": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 6": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 7": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 8": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 9": {
+   "before": 1.0,
+   "after": 0.9999,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 10": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-3-wte 0": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-3-wte 1": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-3-wte 2": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-3-wte 3": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-3-wte 4": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-3-wte 5": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-3-wte 6": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-3-wte 7": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-3-wte 8": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-3-wte 9": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-0-3-wte 10": {
+   "before": 0.9998,
+   "after": 0.9998,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-1-0-wte 0": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-1-0-wte 1": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-1-0-wte 2": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-1-0-wte 3": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-1-0-wte 4": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-1-0-wte 5": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-1-0-wte 6": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-1-0-wte 7": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-1-0-wte 8": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-1-0-wte 9": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  },
+  "value attn_output-1-0-wte 10": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1000,
+   "state": "value setting"
+  }
+ }
+}

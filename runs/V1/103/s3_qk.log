@@ -1,0 +1,133 @@
+WARNING:absl:Creating a SequenceMap with both inputs being the same SOp is discouraged. You should use a Map instead.
+linearity error (max): 7e-06
+weights {'attn_output-2-0-attn_output-0-0-wte': 0.0573, 'attn_output-2-0-attn_output-1-0-attn_output-0-0-wpe': 0.0736, 'attn_output-2-0-attn_output-1-0-attn_output-0-0-wte': 0.0, 'attn_output-2-0-attn_output-1-0-attn_output-0-1-wpe': 0.0, 'attn_output-2-0-attn_output-1-0-attn_output-0-1-wte': 0.1555, 'attn_output-2-0-attn_output-1-0-attn_output-0-2-wpe': 0.0, 'attn_output-2-0-attn_output-1-0-attn_output-0-2-wte': 0.5319, 'attn_output-2-0-attn_output-1-0-attn_output-0-3-wpe': 0.1134, 'attn_output-2-0-attn_output-1-0-attn_output-0-3-wte': 0.0, 'attn_output-2-0-attn_output-1-0-mlp-0': 0.0, 'attn_output-2-0-attn_output-1-0-wpe': 0.0, 'attn_output-2-0-attn_output-1-0-wte': 0.0613, 'attn_output-2-0-mlp-0': 0.053, 'attn_output-2-0-mlp-1': 0.026, 'mlp-1': 0.0239, 'mlp-2': 0.0082} dc [-4.302, 0.7225, -2.5647, 0.0, 2.4953, 2.5268, -1.8764, -0.2841, 0.0534, 0.305, -0.6688]
+  clean                                         1.000 -> 1.000
+  swap 0 0                                      0.638 -> 0.634  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  swap 0 1                                      1.000 -> 1.000
+  swap 0 2                                      1.000 -> 1.000
+  swap 0 3                                      1.000 -> 1.000
+  swap 1 0                                      1.000 -> 1.000
+  swap 2 0                                      1.000 -> 1.000
+  delete_line attn_output-0-0-wpe               1.000 -> 1.000
+  delete_line attn_output-0-0-wte               0.870 -> 0.903
+  delete_line attn_output-0-1-wpe               1.000 -> 1.000
+  delete_line attn_output-0-1-wte               1.000 -> 1.000
+  delete_line attn_output-0-2-wpe               1.000 -> 1.000
+  delete_line attn_output-0-2-wte               1.000 -> 1.000
+  delete_line attn_output-0-3-wpe               1.000 -> 1.000
+  delete_line attn_output-0-3-wte               1.000 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-0-wpe 1.000 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-0-wte 1.000 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-1-wpe 1.000 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-1-wte 1.000 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-2-wpe 1.000 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-2-wte 1.000 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-3-wpe 1.000 -> 1.000
+  delete_line attn_output-1-0-attn_output-0-3-wte 1.000 -> 1.000
+  delete_line attn_output-1-0-mlp-0             1.000 -> 1.000
+  delete_line attn_output-1-0-wpe               1.000 -> 1.000
+  delete_line attn_output-1-0-wte               1.000 -> 1.000
+  delete_line attn_output-2-0-attn_output-0-0-wte 0.994 -> 0.997
+  delete_line attn_output-2-0-attn_output-1-0-attn_output-0-0-wpe 1.000 -> 1.000
+  delete_line attn_output-2-0-attn_output-1-0-attn_output-0-0-wte 1.000 -> 1.000
+  delete_line attn_output-2-0-attn_output-1-0-attn_output-0-1-wpe 1.000 -> 1.000
+  delete_line attn_output-2-0-attn_output-1-0-attn_output-0-1-wte 1.000 -> 1.000
+  delete_line attn_output-2-0-attn_output-1-0-attn_output-0-2-wpe 1.000 -> 1.000
+  delete_line attn_output-2-0-attn_output-1-0-attn_output-0-2-wte 1.000 -> 1.000
+  delete_line attn_output-2-0-attn_output-1-0-attn_output-0-3-wpe 1.000 -> 1.000
+  delete_line attn_output-2-0-attn_output-1-0-attn_output-0-3-wte 1.000 -> 1.000
+  delete_line attn_output-2-0-attn_output-1-0-mlp-0 1.000 -> 1.000
+  delete_line attn_output-2-0-attn_output-1-0-wpe 1.000 -> 1.000
+  delete_line attn_output-2-0-attn_output-1-0-wte 1.000 -> 1.000
+  delete_line attn_output-2-0-mlp-0             0.991 -> 0.940
+  delete_line attn_output-2-0-mlp-1             0.769 -> 0.977
+  delete_line mlp-0                             0.904 -> 0.831  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  delete_line mlp-1                             0.790 -> 0.980
+  delete_line mlp-2                             1.000 -> 1.000
+  delete_k 0 0 wpe                              1.000 -> 1.000
+  delete_k 0 0 wte                              0.932 -> 0.940
+  delete_k 0 1 wpe                              1.000 -> 1.000
+  delete_k 0 2 wpe                              1.000 -> 1.000
+  delete_k 0 3 wpe                              1.000 -> 1.000
+  delete_k 1 0 wpe                              1.000 -> 1.000
+  delete_k 2 0 mlp-1                            0.905 -> 0.913
+  delete_k 2 0 wpe                              1.000 -> 1.000
+  delete_q 0 0 wpe                              1.000 -> 1.000
+  delete_q 0 0 wte                              0.854 -> 0.881  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  delete_q 0 1 wpe                              1.000 -> 1.000
+  delete_q 0 2 wpe                              1.000 -> 1.000
+  delete_q 0 3 wpe                              1.000 -> 1.000
+  delete_q 1 0 wpe                              1.000 -> 1.000
+  delete_q 2 0 mlp-1                            0.290 -> 0.290  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  delete_q 2 0 wpe                              1.000 -> 1.000
+  delete_output attn_output-2-0-attn_output-0-0-wte 0.995 -> 0.999
+  delete_output attn_output-2-0-attn_output-1-0-attn_output-0-0-wpe 1.000 -> 1.000
+  delete_output attn_output-2-0-attn_output-1-0-attn_output-0-0-wte 1.000 -> 1.000
+  delete_output attn_output-2-0-attn_output-1-0-attn_output-0-1-wpe 1.000 -> 1.000
+  delete_output attn_output-2-0-attn_output-1-0-attn_output-0-1-wte 1.000 -> 1.000
+  delete_output attn_output-2-0-attn_output-1-0-attn_output-0-2-wpe 1.000 -> 1.000
+  delete_output attn_output-2-0-attn_output-1-0-attn_output-0-2-wte 1.000 -> 1.000
+  delete_output attn_output-2-0-attn_output-1-0-attn_output-0-3-wpe 1.000 -> 1.000
+  delete_output attn_output-2-0-attn_output-1-0-attn_output-0-3-wte 1.000 -> 1.000
+  delete_output attn_output-2-0-attn_output-1-0-mlp-0 0.999 -> 1.000
+  delete_output attn_output-2-0-attn_output-1-0-wpe 1.000 -> 1.000
+  delete_output attn_output-2-0-attn_output-1-0-wte 1.000 -> 1.000
+  delete_output attn_output-2-0-mlp-0           0.942 -> 0.905
+  delete_output attn_output-2-0-mlp-1           0.501 -> 0.748  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  delete_output mlp-1                           0.863 -> 0.927
+  delete_output mlp-2                           0.953 -> 1.000
+  value attn_output-0-0-wte 0                   0.838 -> 0.792  (not fitted)  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  value attn_output-0-0-wte 1                   0.832 -> 0.861  (not fitted)  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  value attn_output-0-0-wte 2                   0.651 -> 0.672  (not fitted)  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  value attn_output-0-0-wte 3                   0.732 -> 0.660  (not fitted)  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  value attn_output-0-0-wte 4                   0.618 -> 0.562  (not fitted)  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  value attn_output-0-0-wte 5                   0.598 -> 0.522  (not fitted)  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  value attn_output-0-0-wte 6                   0.668 -> 0.704  (not fitted)  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  value attn_output-0-0-wte 7                   0.757 -> 0.734  (not fitted)  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  value attn_output-0-0-wte 8                   0.649 -> 0.665  (not fitted)  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  value attn_output-0-0-wte 9                   0.645 -> 0.690  (not fitted)  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  value attn_output-0-0-wte 10                  0.704 -> 0.710  (not fitted)  ceiling 1.0 (grp 1.0): ceiling uninformative (groups too small)
+  value attn_output-0-1-wte 0                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-1-wte 1                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-1-wte 2                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-1-wte 3                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-1-wte 4                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-1-wte 5                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-1-wte 6                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-1-wte 7                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-1-wte 8                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-1-wte 9                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-1-wte 10                  1.000 -> 1.000  (not fitted)
+  value attn_output-0-2-wte 0                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-2-wte 1                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-2-wte 2                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-2-wte 3                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-2-wte 4                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-2-wte 5                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-2-wte 6                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-2-wte 7                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-2-wte 8                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-2-wte 9                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-2-wte 10                  1.000 -> 1.000  (not fitted)
+  value attn_output-0-3-wte 0                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-3-wte 1                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-3-wte 2                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-3-wte 3                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-3-wte 4                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-3-wte 5                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-3-wte 6                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-3-wte 7                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-3-wte 8                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-3-wte 9                   1.000 -> 1.000  (not fitted)
+  value attn_output-0-3-wte 10                  1.000 -> 1.000  (not fitted)
+  value attn_output-1-0-wte 0                   1.000 -> 1.000  (not fitted)
+  value attn_output-1-0-wte 1                   1.000 -> 1.000  (not fitted)
+  value attn_output-1-0-wte 2                   1.000 -> 1.000  (not fitted)
+  value attn_output-1-0-wte 3                   1.000 -> 1.000  (not fitted)
+  value attn_output-1-0-wte 4                   1.000 -> 1.000  (not fitted)
+  value attn_output-1-0-wte 5                   1.000 -> 1.000  (not fitted)
+  value attn_output-1-0-wte 6                   1.000 -> 1.000  (not fitted)
+  value attn_output-1-0-wte 7                   1.000 -> 1.000  (not fitted)
+  value attn_output-1-0-wte 8                   1.000 -> 1.000  (not fitted)
+  value attn_output-1-0-wte 9                   1.000 -> 1.000  (not fitted)
+  value attn_output-1-0-wte 10                  1.000 -> 1.000  (not fitted)
