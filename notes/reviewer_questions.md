@@ -403,3 +403,37 @@ the network. Backup heads that carry the same variable fall inside one aligned s
 
 **Cheaper middle way inside the current framework.** Group paths that carry the same information into one line;
 test the group jointly. This removes the backup blow-up but keeps the path basis.
+
+## Q37. Since the decompiled programs are too big, could we preprocess the network (prune / simplify it, as in Sparse Feature Circuits or Causal Mechanism Reduction) before handing it to the decompiler?
+(Asked 2026-12-05, after reading Marks et al. 2024 and Asiaee 2026.)
+
+**Guarantees compose.** Write N' for the preprocessed network and P for the program.
+- If P matches N' under each test with disagreement d2, and N' matches N under the same test with disagreement d1,
+  then P matches N with disagreement <= d1 + d2 (union bound).
+- So preprocessing is allowed only if N' is itself certified against N on the same intervention family. Clean
+  accuracy is not enough.
+
+**Deleting backups cannot help under per-head tests.** The size comes from backup routes that matter only under
+interventions: delete the main head and the network falls back on the backup. A pruned N' without the backup fails
+exactly those tests on N. Whatever preprocessing removes, the test list must also stop asking about it.
+
+**What preprocessing can legitimately do:**
+1. **Intervention-aware constant folding** (CMR adapted).
+   - Fold units/paths into biases if they are constant under the WHOLE test family, not just on clean data.
+   - Check jointly, not per unit. CMR's large off-diagonal curvature is our 19n compounding.
+   - Exact where it applies; gains are probably modest.
+2. **Merge redundant components into virtual components.**
+   - A backup group computing one variable becomes one component (sum of the members); one program line.
+   - Exact on clean inputs and on group-level interventions.
+   - Per-member tests ("delete only the backup") are then below the program's granularity. This is a decision about
+     the test list, not a technical step.
+3. **Basis change** (the SAE lesson): re-express the residual / head circuits in a feature basis (token, position,
+   aggregate values) so each component reads few features. Exact (a rotation); shrinks q/k pair lists and
+   primitives, not the number of components.
+4. **Certified distillation** (interchange intervention training): train a smaller N' on clean + mapped interventions,
+   certify d1, decompile N'. Consistent with Q35 (the certificate claims the test list only). Risk: N' may pass with
+   a different mechanism; held-out families are the check.
+5. **Not allowed:** fine-tuning N itself to drop redundancy. It changes the object being explained.
+
+**Key decision:** the test granularity. At per-head/per-path granularity, the size is mostly irreducible. At
+per-variable granularity (merged groups), options 2 and 4 become available and the program can be small.
