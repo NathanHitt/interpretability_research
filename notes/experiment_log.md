@@ -1763,3 +1763,16 @@ Held-out failures: value L0H0:=a 0.0 (an impossible state); L0H2 value tests 3/4
    - Pick the candidate with the most tests passing, provided no passing test breaks. Budget 6.
 2. Real fit with S_MAX=2.
 3. Edit-direction test: edit the program, map the edit to network weights, and check the network does what the edited program predicts.
+
+## M5: variable form + formulas (Q38 options 1 and 3), lossless? (2026-12-05)
+
+The decompiler's code generator already writes variable form (`drasp_code_noprims.txt`: each head / MLP output named once). Its primitive matcher (`drasp_code.txt`) replaces score matrices with named formulas (e.g. `k==q`) and MLPs with converted tables.
+- Variable form is a re-rendering of the same computation, so it is lossless by construction. Measure only the line count.
+- Formulas are accepted at acc_match >= 0.9 / 0.95 (clean only); KL rose in earlier runs. Not known to be lossless, and never checked under interventions.
+
+Plan:
+- A. `postprocess.py` on folded 14 (M2qk) and repaired 14 (M4). Report:
+  - paths -> variable-form lines -> formula lines;
+  - per formula: exact (same attention pattern / table on every input) or approximate;
+  - clean acc / KL after substitution.
+- B. Run the formula-substituted program through the S3' test suite (v1_interv_fit). Lossless = the same answers as the unsubstituted program on every input, clean and under every test.
