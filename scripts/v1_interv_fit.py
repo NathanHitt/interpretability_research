@@ -130,7 +130,20 @@ def _af_qk(module, layer=None):
         cf["qk"][h], cf["k"][h] = old_qk, old_k; acts.pop(alias, None)
 
 
-hk.attention_forward = _af_qk
+VAL = dict(patch=None)     # (l, h, u_bos, u_c): head output on the wte line := a_BOS u(BOS) + (1 - a_BOS) u(c)
+
+
+def _af_val(module, layer=None):
+    r = _af_qk(module, layer=layer)
+    pt = VAL["patch"]
+    if pt is not None and pt[0] == layer and hk.activation_name_to_keep[pt[1]] == "wte":
+        l, h, ub, uc = pt
+        w = hk.activations[f"attn_weights-{l}"][:, h, :, 0:1]          # program's attention on BOS (position 0)
+        hk.activations[f"attn_output-{l}-{h}-wte"] = w * ub + (1 - w) * uc
+    return r
+
+
+hk.attention_forward = _af_val
 
 
 def prog_logits(tk, patch_heads=None, patch_pre=None, patch_mlp=None):
@@ -188,7 +201,10 @@ def net_logits(tk, iv=None, donor=None, mean_line=None, value_vec=None):
             ho[:, :, iv[2]] = donor["ho"][l][:, :, iv[2]]
         if iv and iv[0] in ("delete_line", "value") and iv[1].startswith("attn_output") and int(iv[1].split("-")[1]) == l:
             h_ = int(iv[1].split("-")[2]); cur = comp_net(iv[1], A, mlp, tk)
-            new = mean_line if iv[0] == "delete_line" else value_vec.expand_as(cur)
+            if iv[0] == "delete_line":
+                new = mean_line
+            else:                                    # value_vec = (u(BOS), u(c)); keep the head's attention on BOS
+                w = A[l][:, h_, :, 0:1]; new = w * value_vec[0] + (1 - w) * value_vec[1]
             ho[:, :, h_] += new - cur
         xm = x + ho.sum(2) + sd[f"blocks.{l}.attn.b_O"]
         m = M.act(xm @ sd[f"blocks.{l}.mlp.W_in"] + sd[f"blocks.{l}.mlp.b_in"]) @ sd[f"blocks.{l}.mlp.W_out"] + sd[f"blocks.{l}.mlp.b_out"]
@@ -225,6 +241,10 @@ def prog_qk_mean(p):
 TRAIN_OUTPUTS = os.environ.get("TRAIN_OUTPUTS") == "1"     # variant B: output-term deletions also trained on
 
 
+INPUT_TOKENS = sorted(set(toks[:, 1:].flatten().tolist()))     # real input values (not BOS / PAD)
+BOS = int(toks[0, 0])
+
+
 def interventions(train=True):
     ivs = [("clean",)] + [("swap", l, h) for (l, h) in heads] + [("delete_line", v) for v in lines]
     ivs += [("delete_" + sd_, l, h, p) for sd_, l, h, p in qk_paths]
@@ -233,7 +253,7 @@ def interventions(train=True):
     if not train:
         for v in lines:
             if v.startswith("attn") and v.count("attn_output") == 1 and v.endswith("-wte"):
-                ivs += [("value", v, cc) for cc in range(len(c.token_map))]
+                ivs += [("value", v, cc) for cc in INPUT_TOKENS]
     return ivs
 
 
@@ -279,15 +299,23 @@ def run_iv(tk, iv, perm):
     if kind == "value":
         v, cc = iv[1], iv[2]
         l, h = int(v.split("-")[1]), int(v.split("-")[2])
-        conv_id = meta["tl_in_to_id"][cc]
-        blk = hk.model.transformer.h[l]; at = blk.attn
-        x_ = hk.model.transformer.wte.weight[conv_id].view(1, 1, -1)
+        at = hk.model.transformer.h[l].attn
         LN = hk.oa_vecs.LN_var[hk.oa_vecs.to_LN_idx[(l, "v", h, "wte")]].exp()
-        xn = hk.linear_layer_norm(hk.ln_1[l], x_, LN, bias=False)
         sp, hd = at.split_size, at.head_dim
-        pvec = (xn @ at.c_attn.weight[:, 2 * sp + h * hd: 2 * sp + (h + 1) * hd]) @ at.c_proj.weight[h * hd:(h + 1) * hd]
-        nvec = (sd["embed.W_E"][cc] @ sd[f"blocks.{l}.attn.W_V"][h] @ sd[f"blocks.{l}.attn.W_O"][h]).view(1, 1, -1)
-        return prog_logits(tk, patch_heads=[(l, h, {v: pvec.detach()})]), net_logits(tk, iv=("value", v), value_vec=nvec)[0]
+
+        def pu(t):     # program: token t's value vector on this line (LN -> V -> O)
+            x_ = hk.model.transformer.wte.weight[meta["tl_in_to_id"][t]].view(1, 1, -1)
+            xn = hk.linear_layer_norm(hk.ln_1[l], x_, LN, bias=False)
+            return ((xn @ at.c_attn.weight[:, 2 * sp + h * hd: 2 * sp + (h + 1) * hd]) @ at.c_proj.weight[h * hd:(h + 1) * hd]).detach()
+
+        def nu(t):     # network: token t's value vector on this line
+            return (sd["embed.W_E"][t] @ sd[f"blocks.{l}.attn.W_V"][h] @ sd[f"blocks.{l}.attn.W_O"][h]).view(1, 1, -1)
+        VAL["patch"] = (l, h, pu(BOS), pu(cc))
+        try:
+            pl = prog_logits(tk)
+        finally:
+            VAL["patch"] = None
+        return pl, net_logits(tk, iv=("value", v), value_vec=(nu(BOS), nu(cc)))[0]
 
 
 EVAL_IDX = torch.randperm(N, generator=torch.Generator().manual_seed(42))[:3000]
@@ -430,6 +458,8 @@ if os.environ.get("LPG"):
     for t in tests_all:
         before, after = agree(ident, ev_data, t), agree(x, ev_data, t)
         row = dict(before=before, after=after, fitted=(t in fit_tests))
+        _y, _pos = ev_data[t][2], ev_data[t][3]
+        row["answer_patterns"] = int(len(np.unique(_y.reshape(-1, int(_pos.max()) + 1), axis=0)))   # distinct network answer vectors = effective observations
         kind = t.split()[0]
         row["state"] = {"clean": "realisable", "swap": "realisable", "delete_line": "mean-ablation (unrealisable)",
                         "delete_q": "constant replacement (q input)", "delete_k": "constant replacement (k input)",

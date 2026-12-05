@@ -1702,3 +1702,20 @@ Suspicion: value settings on L0H0-wte score exactly 0.0 (model 14, categories 1-
 - Categories include BOS and PAD, which are not input values.
 
 Fix (not yet applied): only real input categories; keep BOS's share (the head output = attention on BOS x v(BOS) + rest x v(c), the state of the real input "c c ... c"); count each value setting as one observation.
+
+### Value-test fix applied and rerun (2026-12-05)
+
+Changes in `scripts/v1_interv_fit.py`:
+- Categories are the real input tokens only (14: a, b, c; 24: its 3 used tokens). BOS and PAD are dropped.
+- Both sides keep the head's attention on BOS: line := a_BOS * u(BOS) + (1 - a_BOS) * u(c). The program side reads its own `attn_weights-{l}`.
+- Every test row now reports `answer_patterns`, the number of distinct network answer vectors on the eval inputs. This is the effective number of observations.
+
+| program | overall before -> after | fitted | value tests failing |
+|---|---|---|---|
+| 14 unfolded | 66/74 -> 59/64 | 46/49 (unchanged) | L0H0 := a (0.0, 1 pattern); L0H1 := a (0.87, 8 patterns) |
+| 14 folded | 11/18 -> 12/16 | 10/13 (unchanged) | L0H0 := a (0.0, 1 pattern) |
+| 24 unfolded | 7/11 -> 12/13 | 9/10 | none (L0H0 := cat 3 now 0.98) |
+| 24 folded | 7/13 -> 8/11 | 5/8 (unchanged) | none |
+
+- The remaining 0.0, L0H0 := a on 14, is a single observation. The network answers 9 on every input; the program answers 8. Answer 9 never occurs on real inputs. This is still extrapolation: the other heads see the real input while L0H0 sees all a's.
+- The old 24-unfolded result predates the q/k tests. Its q/k tests pass, while the folded 24's L0H0 q/k tests fail (0.64 / 0.71). Folding 24 cost those two tests.
