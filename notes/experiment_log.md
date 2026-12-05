@@ -1885,3 +1885,14 @@ Attention profiles by relative offset (network, 2000 inputs) + structure of the 
 - **Loops:** fixed-depth 2-3 layer nets with distinct weights per layer have no repeated body; loops only help for weight
   sharing across layers or iterative tasks. Functions = closed forms of tables (partner, prev, count) are the real win.
 - **Factoring by linearity (variables):** 103 lm_head: 6 of 8 terms go through L2H0 -> y = aggregate(partner, v = sum).
+
+### M5-D: lossless rewrite checks on the networks (scripts/m5/rewrite_checks.py) — 2026-12-05
+Replace one component of the NETWORK by a closed form / small table (mean output per key), all 20000 inputs, agreement with
+the unmodified network (per position / per sequence).
+**103 (swap pairs):** MLP0 := table[pos] 0.99999/0.9999 (tok alone 0.31; parity 0.43); MLP1 := table[pos] 0.99999/0.9999;
+MLP2 := ONE constant 1.0/1.0 (dead). All together + layer-2 heads := partner(q): 0.99998/0.9998.
+=> 103's three MLPs are position lookups or a constant: they fold into the position embedding / a bias. No opaque MLP left.
+**19n (dedupe):** MLP0 := table[tok, prev tok] (13 rows) 1.0/1.0 (tok only 0.75; tok==prev only 0.51; tok,pos 0.79).
+L0H0 := hard previous-token alone 0.953/0.336, but together with MLP0 := table[tok, prev]: 1.0/1.0
+(L0H0's soft leakage only matters through MLP0, which the table absorbs).
+Not yet done: same rewrites inside the PROGRAM, and the intervention tests on the rewritten program.
