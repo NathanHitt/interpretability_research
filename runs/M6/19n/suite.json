@@ -1,0 +1,1673 @@
+{
+ "summary": {
+  "T": {
+   "edits": 156,
+   "no_effect": 77,
+   "with_effect": 79,
+   "pass_": 74,
+   "pass_rate_CP95": [
+    0.858,
+    0.979
+   ],
+   "pooled_agree_changed": 0.9685,
+   "mean_agree_seq": 0.9254,
+   "worst": [
+    {
+     "effect": 0.1035,
+     "agree_changed": 0.8748,
+     "agree_pos": 0.9854,
+     "agree_seq": 0.8079,
+     "n_changed": 28984,
+     "n_agree_changed": 25354,
+     "edit": "row (a,c) := row (c,a)"
+    },
+    {
+     "effect": 0.1035,
+     "agree_changed": 0.8827,
+     "agree_pos": 0.9848,
+     "agree_seq": 0.8002,
+     "n_changed": 28984,
+     "n_agree_changed": 25585,
+     "edit": "row (a,c) := row (c,b)"
+    },
+    {
+     "effect": 0.1034,
+     "agree_changed": 0.8852,
+     "agree_pos": 0.963,
+     "agree_seq": 0.5788,
+     "n_changed": 28946,
+     "n_agree_changed": 25622,
+     "edit": "row (a,a) := row (c,a)"
+    },
+    {
+     "effect": 0.1034,
+     "agree_changed": 0.8912,
+     "agree_pos": 0.9556,
+     "agree_seq": 0.5128,
+     "n_changed": 28946,
+     "n_agree_changed": 25797,
+     "edit": "row (a,a) := row (c,b)"
+    },
+    {
+     "effect": 0.1034,
+     "agree_changed": 0.8931,
+     "agree_pos": 0.9889,
+     "agree_seq": 0.8511,
+     "n_changed": 28953,
+     "n_agree_changed": 25859,
+     "edit": "row (b,a) := row (b,BOS)"
+    }
+   ]
+  },
+  "A": {
+   "edits": 6,
+   "no_effect": 0,
+   "with_effect": 6,
+   "pass_": 2,
+   "pass_rate_CP95": [
+    0.043,
+    0.777
+   ],
+   "pooled_agree_changed": 0.6545,
+   "mean_agree_seq": 0.1129,
+   "worst": [
+    {
+     "effect": 0.4122,
+     "agree_changed": 0.0265,
+     "agree_pos": 0.0467,
+     "agree_seq": 0.0,
+     "n_changed": 115422,
+     "n_agree_changed": 3057,
+     "edit": "L0H0 look at BOS",
+     "head_mass_on_target": 1.0
+    },
+    {
+     "effect": 0.3176,
+     "agree_changed": 0.6336,
+     "agree_pos": 0.6873,
+     "agree_seq": 0.0,
+     "n_changed": 88930,
+     "n_agree_changed": 56349,
+     "edit": "L0H0 look 5 back",
+     "head_mass_on_target": 0.997
+    },
+    {
+     "effect": 0.3066,
+     "agree_changed": 0.7208,
+     "agree_pos": 0.7528,
+     "agree_seq": 0.0,
+     "n_changed": 85843,
+     "n_agree_changed": 61879,
+     "edit": "L0H0 look 4 back",
+     "head_mass_on_target": 0.996
+    },
+    {
+     "effect": 0.2974,
+     "agree_changed": 0.8047,
+     "agree_pos": 0.8149,
+     "agree_seq": 0.0269,
+     "n_changed": 83277,
+     "n_agree_changed": 67016,
+     "edit": "L0H0 look 3 back",
+     "head_mass_on_target": 0.997
+    },
+    {
+     "effect": 0.2853,
+     "agree_changed": 0.9135,
+     "agree_pos": 0.895,
+     "agree_seq": 0.0978,
+     "n_changed": 79875,
+     "n_agree_changed": 72969,
+     "edit": "L0H0 look 2 back",
+     "head_mass_on_target": 0.997
+    }
+   ]
+  },
+  "Z": {
+   "edits": 7,
+   "no_effect": 7,
+   "with_effect": 0,
+   "pass_": 0,
+   "pass_rate_CP95": null,
+   "pooled_agree_changed": null,
+   "mean_agree_seq": null,
+   "worst": []
+  }
+ },
+ "edits": {
+  "T": [
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (BOS,BOS) := row (a,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (BOS,BOS) := row (a,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (BOS,BOS) := row (a,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (BOS,BOS) := row (a,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (BOS,BOS) := row (b,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (BOS,BOS) := row (b,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (BOS,BOS) := row (b,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (BOS,BOS) := row (b,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (BOS,BOS) := row (c,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (BOS,BOS) := row (c,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (BOS,BOS) := row (c,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (BOS,BOS) := row (c,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,BOS) := row (BOS,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,BOS) := row (a,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,BOS) := row (a,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,BOS) := row (a,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,BOS) := row (b,BOS)"
+   },
+   {
+    "effect": 0.024,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 6716,
+    "n_agree_changed": 6716,
+    "edit": "row (a,BOS) := row (b,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,BOS) := row (b,b)"
+   },
+   {
+    "effect": 0.024,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 0.9999,
+    "n_changed": 6716,
+    "n_agree_changed": 6716,
+    "edit": "row (a,BOS) := row (b,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,BOS) := row (c,BOS)"
+   },
+   {
+    "effect": 0.024,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 6716,
+    "n_agree_changed": 6716,
+    "edit": "row (a,BOS) := row (c,a)"
+   },
+   {
+    "effect": 0.024,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 6716,
+    "n_agree_changed": 6716,
+    "edit": "row (a,BOS) := row (c,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,BOS) := row (c,c)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.9061,
+    "agree_pos": 0.9493,
+    "agree_seq": 0.4625,
+    "n_changed": 28946,
+    "n_agree_changed": 26228,
+    "edit": "row (a,a) := row (BOS,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,a) := row (a,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,a) := row (a,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,a) := row (a,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,a) := row (b,BOS)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.9187,
+    "agree_pos": 0.9601,
+    "agree_seq": 0.5451,
+    "n_changed": 28946,
+    "n_agree_changed": 26594,
+    "edit": "row (a,a) := row (b,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,a) := row (b,b)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.9294,
+    "agree_pos": 0.9596,
+    "agree_seq": 0.5397,
+    "n_changed": 28946,
+    "n_agree_changed": 26901,
+    "edit": "row (a,a) := row (b,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,a) := row (c,BOS)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.8852,
+    "agree_pos": 0.963,
+    "agree_seq": 0.5788,
+    "n_changed": 28946,
+    "n_agree_changed": 25622,
+    "edit": "row (a,a) := row (c,a)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.8912,
+    "agree_pos": 0.9556,
+    "agree_seq": 0.5128,
+    "n_changed": 28946,
+    "n_agree_changed": 25797,
+    "edit": "row (a,a) := row (c,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,a) := row (c,c)"
+   },
+   {
+    "effect": 0.1038,
+    "agree_changed": 0.9989,
+    "agree_pos": 0.9999,
+    "agree_seq": 0.9984,
+    "n_changed": 29054,
+    "n_agree_changed": 29022,
+    "edit": "row (a,b) := row (BOS,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,b) := row (a,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,b) := row (a,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,b) := row (a,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,b) := row (b,BOS)"
+   },
+   {
+    "effect": 0.1038,
+    "agree_changed": 0.9991,
+    "agree_pos": 0.9999,
+    "agree_seq": 0.9987,
+    "n_changed": 29054,
+    "n_agree_changed": 29027,
+    "edit": "row (a,b) := row (b,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,b) := row (b,b)"
+   },
+   {
+    "effect": 0.1038,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 29054,
+    "n_agree_changed": 29054,
+    "edit": "row (a,b) := row (b,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,b) := row (c,BOS)"
+   },
+   {
+    "effect": 0.1038,
+    "agree_changed": 0.9927,
+    "agree_pos": 0.9992,
+    "agree_seq": 0.9894,
+    "n_changed": 29054,
+    "n_agree_changed": 28842,
+    "edit": "row (a,b) := row (c,a)"
+   },
+   {
+    "effect": 0.1038,
+    "agree_changed": 0.9945,
+    "agree_pos": 0.9994,
+    "agree_seq": 0.992,
+    "n_changed": 29054,
+    "n_agree_changed": 28895,
+    "edit": "row (a,b) := row (c,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,b) := row (c,c)"
+   },
+   {
+    "effect": 0.1035,
+    "agree_changed": 0.9128,
+    "agree_pos": 0.9865,
+    "agree_seq": 0.8239,
+    "n_changed": 28984,
+    "n_agree_changed": 26457,
+    "edit": "row (a,c) := row (BOS,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,c) := row (a,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,c) := row (a,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,c) := row (a,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 0.9998,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,c) := row (b,BOS)"
+   },
+   {
+    "effect": 0.1035,
+    "agree_changed": 0.9116,
+    "agree_pos": 0.9905,
+    "agree_seq": 0.8729,
+    "n_changed": 28984,
+    "n_agree_changed": 26421,
+    "edit": "row (a,c) := row (b,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,c) := row (b,b)"
+   },
+   {
+    "effect": 0.1035,
+    "agree_changed": 0.9482,
+    "agree_pos": 0.9938,
+    "agree_seq": 0.9141,
+    "n_changed": 28984,
+    "n_agree_changed": 27483,
+    "edit": "row (a,c) := row (b,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,c) := row (c,BOS)"
+   },
+   {
+    "effect": 0.1035,
+    "agree_changed": 0.8748,
+    "agree_pos": 0.9854,
+    "agree_seq": 0.8079,
+    "n_changed": 28984,
+    "n_agree_changed": 25354,
+    "edit": "row (a,c) := row (c,a)"
+   },
+   {
+    "effect": 0.1035,
+    "agree_changed": 0.8827,
+    "agree_pos": 0.9848,
+    "agree_seq": 0.8002,
+    "n_changed": 28984,
+    "n_agree_changed": 25585,
+    "edit": "row (a,c) := row (c,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (a,c) := row (c,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,BOS) := row (BOS,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,BOS) := row (a,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,BOS) := row (a,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,BOS) := row (a,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,BOS) := row (a,c)"
+   },
+   {
+    "effect": 0.024,
+    "agree_changed": 1.0,
+    "agree_pos": 0.992,
+    "agree_seq": 0.8879,
+    "n_changed": 6719,
+    "n_agree_changed": 6719,
+    "edit": "row (b,BOS) := row (b,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,BOS) := row (b,b)"
+   },
+   {
+    "effect": 0.024,
+    "agree_changed": 1.0,
+    "agree_pos": 0.992,
+    "agree_seq": 0.8879,
+    "n_changed": 6719,
+    "n_agree_changed": 6719,
+    "edit": "row (b,BOS) := row (b,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,BOS) := row (c,BOS)"
+   },
+   {
+    "effect": 0.024,
+    "agree_changed": 1.0,
+    "agree_pos": 0.992,
+    "agree_seq": 0.8879,
+    "n_changed": 6719,
+    "n_agree_changed": 6719,
+    "edit": "row (b,BOS) := row (c,a)"
+   },
+   {
+    "effect": 0.024,
+    "agree_changed": 1.0,
+    "agree_pos": 0.992,
+    "agree_seq": 0.8879,
+    "n_changed": 6719,
+    "n_agree_changed": 6719,
+    "edit": "row (b,BOS) := row (c,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,BOS) := row (c,c)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.9806,
+    "agree_pos": 0.998,
+    "agree_seq": 0.9719,
+    "n_changed": 28953,
+    "n_agree_changed": 28392,
+    "edit": "row (b,a) := row (BOS,BOS)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.9249,
+    "agree_pos": 0.9922,
+    "agree_seq": 0.8907,
+    "n_changed": 28953,
+    "n_agree_changed": 26778,
+    "edit": "row (b,a) := row (a,BOS)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.9601,
+    "agree_pos": 0.9958,
+    "agree_seq": 0.9416,
+    "n_changed": 28953,
+    "n_agree_changed": 27797,
+    "edit": "row (b,a) := row (a,a)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.9969,
+    "agree_pos": 0.9995,
+    "agree_seq": 0.9928,
+    "n_changed": 28953,
+    "n_agree_changed": 28864,
+    "edit": "row (b,a) := row (a,b)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.9855,
+    "agree_pos": 0.9985,
+    "agree_seq": 0.9784,
+    "n_changed": 28953,
+    "n_agree_changed": 28534,
+    "edit": "row (b,a) := row (a,c)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.8931,
+    "agree_pos": 0.9889,
+    "agree_seq": 0.8511,
+    "n_changed": 28953,
+    "n_agree_changed": 25859,
+    "edit": "row (b,a) := row (b,BOS)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.936,
+    "agree_pos": 0.9934,
+    "agree_seq": 0.9076,
+    "n_changed": 28953,
+    "n_agree_changed": 27100,
+    "edit": "row (b,a) := row (b,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,a) := row (b,c)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.9671,
+    "agree_pos": 0.9966,
+    "agree_seq": 0.9517,
+    "n_changed": 28953,
+    "n_agree_changed": 28001,
+    "edit": "row (b,a) := row (c,BOS)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.9746,
+    "agree_pos": 0.9974,
+    "agree_seq": 0.9631,
+    "n_changed": 28953,
+    "n_agree_changed": 28217,
+    "edit": "row (b,a) := row (c,a)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.9998,
+    "agree_pos": 1.0,
+    "agree_seq": 0.9996,
+    "n_changed": 28953,
+    "n_agree_changed": 28947,
+    "edit": "row (b,a) := row (c,b)"
+   },
+   {
+    "effect": 0.1034,
+    "agree_changed": 0.9829,
+    "agree_pos": 0.9982,
+    "agree_seq": 0.9747,
+    "n_changed": 28953,
+    "n_agree_changed": 28457,
+    "edit": "row (b,a) := row (c,c)"
+   },
+   {
+    "effect": 0.1043,
+    "agree_changed": 0.9232,
+    "agree_pos": 0.9917,
+    "agree_seq": 0.8839,
+    "n_changed": 29196,
+    "n_agree_changed": 26954,
+    "edit": "row (b,b) := row (BOS,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,b) := row (a,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,b) := row (a,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,b) := row (a,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,b) := row (a,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,b) := row (b,BOS)"
+   },
+   {
+    "effect": 0.1043,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 29196,
+    "n_agree_changed": 29196,
+    "edit": "row (b,b) := row (b,a)"
+   },
+   {
+    "effect": 0.1043,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 29196,
+    "n_agree_changed": 29196,
+    "edit": "row (b,b) := row (b,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,b) := row (c,BOS)"
+   },
+   {
+    "effect": 0.1043,
+    "agree_changed": 0.9232,
+    "agree_pos": 0.992,
+    "agree_seq": 0.8879,
+    "n_changed": 29196,
+    "n_agree_changed": 26954,
+    "edit": "row (b,b) := row (c,a)"
+   },
+   {
+    "effect": 0.1043,
+    "agree_changed": 0.9232,
+    "agree_pos": 0.9919,
+    "agree_seq": 0.887,
+    "n_changed": 29196,
+    "n_agree_changed": 26954,
+    "edit": "row (b,b) := row (c,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,b) := row (c,c)"
+   },
+   {
+    "effect": 0.1024,
+    "agree_changed": 0.9987,
+    "agree_pos": 0.9983,
+    "agree_seq": 0.9759,
+    "n_changed": 28673,
+    "n_agree_changed": 28637,
+    "edit": "row (b,c) := row (BOS,BOS)"
+   },
+   {
+    "effect": 0.1024,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 28673,
+    "n_agree_changed": 28673,
+    "edit": "row (b,c) := row (a,BOS)"
+   },
+   {
+    "effect": 0.1024,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 28673,
+    "n_agree_changed": 28673,
+    "edit": "row (b,c) := row (a,a)"
+   },
+   {
+    "effect": 0.1024,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 28673,
+    "n_agree_changed": 28673,
+    "edit": "row (b,c) := row (a,b)"
+   },
+   {
+    "effect": 0.1024,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 28673,
+    "n_agree_changed": 28673,
+    "edit": "row (b,c) := row (a,c)"
+   },
+   {
+    "effect": 0.1024,
+    "agree_changed": 0.9812,
+    "agree_pos": 0.9981,
+    "agree_seq": 0.9731,
+    "n_changed": 28673,
+    "n_agree_changed": 28135,
+    "edit": "row (b,c) := row (b,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (b,c) := row (b,a)"
+   },
+   {
+    "effect": 0.1024,
+    "agree_changed": 0.9992,
+    "agree_pos": 0.9999,
+    "agree_seq": 0.9989,
+    "n_changed": 28673,
+    "n_agree_changed": 28651,
+    "edit": "row (b,c) := row (b,b)"
+   },
+   {
+    "effect": 0.1024,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 28673,
+    "n_agree_changed": 28673,
+    "edit": "row (b,c) := row (c,BOS)"
+   },
+   {
+    "effect": 0.1024,
+    "agree_changed": 0.988,
+    "agree_pos": 0.9984,
+    "agree_seq": 0.9778,
+    "n_changed": 28673,
+    "n_agree_changed": 28329,
+    "edit": "row (b,c) := row (c,a)"
+   },
+   {
+    "effect": 0.1024,
+    "agree_changed": 0.9992,
+    "agree_pos": 0.9985,
+    "agree_seq": 0.9787,
+    "n_changed": 28673,
+    "n_agree_changed": 28649,
+    "edit": "row (b,c) := row (c,b)"
+   },
+   {
+    "effect": 0.1024,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 28673,
+    "n_agree_changed": 28673,
+    "edit": "row (b,c) := row (c,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,BOS) := row (BOS,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,BOS) := row (a,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,BOS) := row (a,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,BOS) := row (a,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 0.9974,
+    "agree_seq": 0.9639,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,BOS) := row (a,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,BOS) := row (b,BOS)"
+   },
+   {
+    "effect": 0.0234,
+    "agree_changed": 1.0,
+    "agree_pos": 0.9991,
+    "agree_seq": 0.9881,
+    "n_changed": 6565,
+    "n_agree_changed": 6565,
+    "edit": "row (c,BOS) := row (b,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,BOS) := row (b,b)"
+   },
+   {
+    "effect": 0.0234,
+    "agree_changed": 1.0,
+    "agree_pos": 0.9974,
+    "agree_seq": 0.9639,
+    "n_changed": 6565,
+    "n_agree_changed": 6565,
+    "edit": "row (c,BOS) := row (b,c)"
+   },
+   {
+    "effect": 0.0234,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 6565,
+    "n_agree_changed": 6565,
+    "edit": "row (c,BOS) := row (c,a)"
+   },
+   {
+    "effect": 0.0234,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 6565,
+    "n_agree_changed": 6565,
+    "edit": "row (c,BOS) := row (c,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,BOS) := row (c,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,a) := row (BOS,BOS)"
+   },
+   {
+    "effect": 0.1037,
+    "agree_changed": 0.9999,
+    "agree_pos": 1.0,
+    "agree_seq": 0.9999,
+    "n_changed": 29033,
+    "n_agree_changed": 29031,
+    "edit": "row (c,a) := row (a,BOS)"
+   },
+   {
+    "effect": 0.1037,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 29033,
+    "n_agree_changed": 29033,
+    "edit": "row (c,a) := row (a,a)"
+   },
+   {
+    "effect": 0.1037,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 29033,
+    "n_agree_changed": 29033,
+    "edit": "row (c,a) := row (a,b)"
+   },
+   {
+    "effect": 0.1037,
+    "agree_changed": 1.0,
+    "agree_pos": 0.9974,
+    "agree_seq": 0.9632,
+    "n_changed": 29033,
+    "n_agree_changed": 29033,
+    "edit": "row (c,a) := row (a,c)"
+   },
+   {
+    "effect": 0.1037,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 29033,
+    "n_agree_changed": 29033,
+    "edit": "row (c,a) := row (b,BOS)"
+   },
+   {
+    "effect": 0.1037,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 29033,
+    "n_agree_changed": 29033,
+    "edit": "row (c,a) := row (b,a)"
+   },
+   {
+    "effect": 0.1037,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 29033,
+    "n_agree_changed": 29033,
+    "edit": "row (c,a) := row (b,b)"
+   },
+   {
+    "effect": 0.1037,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 29033,
+    "n_agree_changed": 29033,
+    "edit": "row (c,a) := row (b,c)"
+   },
+   {
+    "effect": 0.1037,
+    "agree_changed": 0.9996,
+    "agree_pos": 1.0,
+    "agree_seq": 0.9994,
+    "n_changed": 29033,
+    "n_agree_changed": 29020,
+    "edit": "row (c,a) := row (c,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,a) := row (c,b)"
+   },
+   {
+    "effect": 0.1037,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 29033,
+    "n_agree_changed": 29033,
+    "edit": "row (c,a) := row (c,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,b) := row (BOS,BOS)"
+   },
+   {
+    "effect": 0.1027,
+    "agree_changed": 0.9491,
+    "agree_pos": 0.9948,
+    "agree_seq": 0.9269,
+    "n_changed": 28763,
+    "n_agree_changed": 27300,
+    "edit": "row (c,b) := row (a,BOS)"
+   },
+   {
+    "effect": 0.1027,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 28763,
+    "n_agree_changed": 28763,
+    "edit": "row (c,b) := row (a,a)"
+   },
+   {
+    "effect": 0.1027,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 28763,
+    "n_agree_changed": 28763,
+    "edit": "row (c,b) := row (a,b)"
+   },
+   {
+    "effect": 0.1027,
+    "agree_changed": 1.0,
+    "agree_pos": 0.9988,
+    "agree_seq": 0.9826,
+    "n_changed": 28763,
+    "n_agree_changed": 28763,
+    "edit": "row (c,b) := row (a,c)"
+   },
+   {
+    "effect": 0.1027,
+    "agree_changed": 0.9491,
+    "agree_pos": 0.9948,
+    "agree_seq": 0.9269,
+    "n_changed": 28763,
+    "n_agree_changed": 27300,
+    "edit": "row (c,b) := row (b,BOS)"
+   },
+   {
+    "effect": 0.1027,
+    "agree_changed": 0.9748,
+    "agree_pos": 0.9974,
+    "agree_seq": 0.9636,
+    "n_changed": 28763,
+    "n_agree_changed": 28037,
+    "edit": "row (c,b) := row (b,a)"
+   },
+   {
+    "effect": 0.1027,
+    "agree_changed": 0.9748,
+    "agree_pos": 0.9974,
+    "agree_seq": 0.9637,
+    "n_changed": 28763,
+    "n_agree_changed": 28037,
+    "edit": "row (c,b) := row (b,b)"
+   },
+   {
+    "effect": 0.1027,
+    "agree_changed": 1.0,
+    "agree_pos": 0.9983,
+    "agree_seq": 0.9764,
+    "n_changed": 28763,
+    "n_agree_changed": 28763,
+    "edit": "row (c,b) := row (b,c)"
+   },
+   {
+    "effect": 0.1027,
+    "agree_changed": 0.9491,
+    "agree_pos": 0.9948,
+    "agree_seq": 0.9268,
+    "n_changed": 28763,
+    "n_agree_changed": 27299,
+    "edit": "row (c,b) := row (c,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,b) := row (c,a)"
+   },
+   {
+    "effect": 0.1027,
+    "agree_changed": 1.0,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 28763,
+    "n_agree_changed": 28763,
+    "edit": "row (c,b) := row (c,c)"
+   },
+   {
+    "effect": 0.1014,
+    "agree_changed": 0.9239,
+    "agree_pos": 0.9845,
+    "agree_seq": 0.806,
+    "n_changed": 28398,
+    "n_agree_changed": 26237,
+    "edit": "row (c,c) := row (BOS,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,c) := row (a,BOS)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,c) := row (a,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,c) := row (a,b)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,c) := row (a,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,c) := row (b,BOS)"
+   },
+   {
+    "effect": 0.1014,
+    "agree_changed": 0.9239,
+    "agree_pos": 0.9911,
+    "agree_seq": 0.8777,
+    "n_changed": 28398,
+    "n_agree_changed": 26237,
+    "edit": "row (c,c) := row (b,a)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,c) := row (b,b)"
+   },
+   {
+    "effect": 0.1014,
+    "agree_changed": 0.9239,
+    "agree_pos": 0.9835,
+    "agree_seq": 0.7891,
+    "n_changed": 28398,
+    "n_agree_changed": 26237,
+    "edit": "row (c,c) := row (b,c)"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "row (c,c) := row (c,BOS)"
+   },
+   {
+    "effect": 0.1014,
+    "agree_changed": 0.9239,
+    "agree_pos": 0.9883,
+    "agree_seq": 0.8439,
+    "n_changed": 28398,
+    "n_agree_changed": 26237,
+    "edit": "row (c,c) := row (c,a)"
+   },
+   {
+    "effect": 0.1014,
+    "agree_changed": 0.9239,
+    "agree_pos": 0.9873,
+    "agree_seq": 0.8318,
+    "n_changed": 28398,
+    "n_agree_changed": 26237,
+    "edit": "row (c,c) := row (c,b)"
+   }
+  ],
+  "A": [
+   {
+    "effect": 0.4122,
+    "agree_changed": 0.9617,
+    "agree_pos": 0.9681,
+    "agree_seq": 0.5527,
+    "n_changed": 115422,
+    "n_agree_changed": 111005,
+    "edit": "L0H0 look 0 back",
+    "head_mass_on_target": 0.998
+   },
+   {
+    "effect": 0.2853,
+    "agree_changed": 0.9135,
+    "agree_pos": 0.895,
+    "agree_seq": 0.0978,
+    "n_changed": 79875,
+    "n_agree_changed": 72969,
+    "edit": "L0H0 look 2 back",
+    "head_mass_on_target": 0.997
+   },
+   {
+    "effect": 0.2974,
+    "agree_changed": 0.8047,
+    "agree_pos": 0.8149,
+    "agree_seq": 0.0269,
+    "n_changed": 83277,
+    "n_agree_changed": 67016,
+    "edit": "L0H0 look 3 back",
+    "head_mass_on_target": 0.997
+   },
+   {
+    "effect": 0.3066,
+    "agree_changed": 0.7208,
+    "agree_pos": 0.7528,
+    "agree_seq": 0.0,
+    "n_changed": 85843,
+    "n_agree_changed": 61879,
+    "edit": "L0H0 look 4 back",
+    "head_mass_on_target": 0.996
+   },
+   {
+    "effect": 0.3176,
+    "agree_changed": 0.6336,
+    "agree_pos": 0.6873,
+    "agree_seq": 0.0,
+    "n_changed": 88930,
+    "n_agree_changed": 56349,
+    "edit": "L0H0 look 5 back",
+    "head_mass_on_target": 0.997
+   },
+   {
+    "effect": 0.4122,
+    "agree_changed": 0.0265,
+    "agree_pos": 0.0467,
+    "agree_seq": 0.0,
+    "n_changed": 115422,
+    "n_agree_changed": 3057,
+    "edit": "L0H0 look at BOS",
+    "head_mass_on_target": 1.0
+   }
+  ],
+  "Z": [
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "L0H1 off"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "L0H2 off"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "L0H3 off"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "L1H0 off"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "L1H1 off"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "L1H2 off"
+   },
+   {
+    "effect": 0.0,
+    "agree_changed": null,
+    "agree_pos": 1.0,
+    "agree_seq": 1.0,
+    "n_changed": 0,
+    "n_agree_changed": 0,
+    "edit": "L1H3 off"
+   }
+  ]
+ },
+ "seconds": 685
+}

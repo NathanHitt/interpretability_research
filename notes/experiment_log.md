@@ -1978,3 +1978,25 @@ Clopper-Pearson 95% bounds on the pass rate; pooled agreement. No-effect edits c
 G closes the key-token gap: the 3 added paths + refitted stand-in constants. All held-out tests pass except value L0H0:=a
 (impossible state). Caveat: G's output scales are uncapped (L1H3 term x7.06, L1H2-L0H2 x2.28) vs S_MAX=2 in the LP fit.
 delete_q L0H0 wpe stays at 0.771-0.773 in every fit (LP, G, GM): unaffected by constants, scales or MLP0 -> structural.
+
+### M6-S result: systematic edit suite on 19n — 2026-12-05 (runs/M6/19n/suite.json, redundancy.json)
+| family | edits | no effect | with effect | pass (agree on changed >= 0.9) | CP95 pass rate | pooled agree (changed) | mean per-seq |
+|---|---|---|---|---|---|---|---|
+| T table rows (min-norm W_out) | 156 | 77 | 79 | **74** | [0.858, 0.979] | **0.969** | 0.925 |
+| A L0H0 attention (q/k optimised) | 6 | 0 | 6 | 2 | [0.043, 0.777] | 0.655 | 0.113 |
+| Z other head off (both sides) | 7 | 7 | 0 | - | - | - (agree 1.0 everywhere) | 1.0 |
+T fails (5) are all near the bar (0.875-0.893). A by edit: look 0 back 0.962, 2 back 0.914, 3 back 0.805, 4 back 0.721,
+5 back 0.634, BOS 0.027 -> degrades with distance from the trained pattern; heads reach >= 0.996 of the target pattern.
+**Correction of M6 E1b reading:** redundancy via L0H1/L0H3 is NOT the cause. Switching them off on both sides makes
+agreement worse (2 back: 0.914 -> 0.733 with L0H1+L0H3 off; 0.565 with L0H1-3 off). New hypothesis: MLP0 reads more
+than (tok, pointed-at token): e.g. the POSITION content of L0H0's value (L0H0 v reads wte AND wpe) and the position
+itself. On real inputs all are functions of (tok, prev); edits decouple them and the table's key choice is exposed.
+Next: probe MLP0 directly with independently varied (tok, pointed-at token, pointed-at position, own position).
+
+### M4-Q: localizing 14's query-position gap — 2026-12-05 (scripts/m4_qgap_localize.py, m4_bundle_mlp.py)
+- Complete layer-0 head bundles (L0H1/2/3 with q/k/v) into MLP0: query-position test stays 0.64 on the stand-in.
+- Network under 'L0H0 query position := mean': mean attention change ~0 (max 0.24), but answers change at 23.5%:
+  EVERY count-2 input -> 1, every count-8 -> 9. The program instead flips count 5 -> 7.
+- Clean logit margins per count: 5: 23, 2: 43, 8: 64, others 90-2190. The intervention tips over the narrowest classes;
+  which one tips depends on the logit geometry, which the program matches in argmax only (clean KL 0.048).
+=> not missing information: a decision-margin effect. Every fit stuck at 0.771-0.773 = all non-count-2/8 positions.

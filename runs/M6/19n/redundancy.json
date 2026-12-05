@@ -1,0 +1,122 @@
+{
+ "look 2 back | off ()": {
+  "effect": 0.2853,
+  "agree_changed": 0.9135,
+  "agree_pos": 0.895,
+  "agree_seq": 0.0978
+ },
+ "look 2 back | off (1,)": {
+  "effect": 0.2853,
+  "agree_changed": 0.8689,
+  "agree_pos": 0.8558,
+  "agree_seq": 0.0571
+ },
+ "look 2 back | off (3,)": {
+  "effect": 0.2853,
+  "agree_changed": 0.8892,
+  "agree_pos": 0.8994,
+  "agree_seq": 0.254
+ },
+ "look 2 back | off (1, 3)": {
+  "effect": 0.2853,
+  "agree_changed": 0.7334,
+  "agree_pos": 0.7654,
+  "agree_seq": 0.0206
+ },
+ "look 2 back | off (1, 2, 3)": {
+  "effect": 0.2853,
+  "agree_changed": 0.5651,
+  "agree_pos": 0.5871,
+  "agree_seq": 0.0011
+ },
+ "look 3 back | off ()": {
+  "effect": 0.2974,
+  "agree_changed": 0.8047,
+  "agree_pos": 0.8149,
+  "agree_seq": 0.0269
+ },
+ "look 3 back | off (1,)": {
+  "effect": 0.2974,
+  "agree_changed": 0.7992,
+  "agree_pos": 0.8117,
+  "agree_seq": 0.0261
+ },
+ "look 3 back | off (3,)": {
+  "effect": 0.2974,
+  "agree_changed": 0.8041,
+  "agree_pos": 0.8563,
+  "agree_seq": 0.1496
+ },
+ "look 3 back | off (1, 3)": {
+  "effect": 0.2974,
+  "agree_changed": 0.7212,
+  "agree_pos": 0.7841,
+  "agree_seq": 0.0318
+ },
+ "look 3 back | off (1, 2, 3)": {
+  "effect": 0.2974,
+  "agree_changed": 0.5739,
+  "agree_pos": 0.5999,
+  "agree_seq": 0.0026
+ },
+ "look 5 back | off ()": {
+  "effect": 0.3176,
+  "agree_changed": 0.6336,
+  "agree_pos": 0.6873,
+  "agree_seq": 0.0
+ },
+ "look 5 back | off (1,)": {
+  "effect": 0.3176,
+  "agree_changed": 0.6124,
+  "agree_pos": 0.6666,
+  "agree_seq": 0.0
+ },
+ "look 5 back | off (3,)": {
+  "effect": 0.3176,
+  "agree_changed": 0.6317,
+  "agree_pos": 0.7313,
+  "agree_seq": 0.0679
+ },
+ "look 5 back | off (1, 3)": {
+  "effect": 0.3176,
+  "agree_changed": 0.6208,
+  "agree_pos": 0.7311,
+  "agree_seq": 0.017
+ },
+ "look 5 back | off (1, 2, 3)": {
+  "effect": 0.3176,
+  "agree_changed": 0.5602,
+  "agree_pos": 0.5833,
+  "agree_seq": 0.0023
+ },
+ "look at BOS | off ()": {
+  "effect": 0.4122,
+  "agree_changed": 0.0265,
+  "agree_pos": 0.0467,
+  "agree_seq": 0.0
+ },
+ "look at BOS | off (1,)": {
+  "effect": 0.4122,
+  "agree_changed": 0.0356,
+  "agree_pos": 0.0544,
+  "agree_seq": 0.0
+ },
+ "look at BOS | off (3,)": {
+  "effect": 0.4122,
+  "agree_changed": 0.0532,
+  "agree_pos": 0.1357,
+  "agree_seq": 0.0
+ },
+ "look at BOS | off (1, 3)": {
+  "effect": 0.4122,
+  "agree_changed": 0.1316,
+  "agree_pos": 0.3165,
+  "agree_seq": 0.0003
+ },
+ "look at BOS | off (1, 2, 3)": {
+  "effect": 0.4122,
+  "agree_changed": 0.4251,
+  "agree_pos": 0.4199,
+  "agree_seq": 0.0019
+ }
+}

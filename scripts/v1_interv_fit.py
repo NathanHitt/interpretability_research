@@ -2,7 +2,7 @@
 Loss = KL(program || network) on answer positions under: clean, swap of each program head, deletion (average value)
 of each line. Held out: deletion of each output term; value interventions on aggregates over wte (all categories).
 usage: python scripts/v1_interv_fit.py <model> [--steps 300] [--lr 0.01]   (program = runs/V1/<model>/fit)"""
-import argparse, copy, importlib.util, json, os, sys, time
+import argparse, math, copy, importlib.util, json, os, sys, time
 from collections import defaultdict
 from pathlib import Path
 import torch
@@ -728,6 +728,10 @@ with torch.enable_grad():
             else:  # cross-entropy against the network's answers, each test weighted equally
                 loss = loss + F.cross_entropy(pl.reshape(-1, pl.shape[-1]), nl.argmax(-1).reshape(-1)) / len(train_ivs)
         opt.zero_grad(); loss.backward(); opt.step()
+        if os.environ.get("S_MAX") and USE_SCALES:          # cap on output-term scales, as in the LP fit
+            with torch.no_grad():
+                for v_ in log_scale.values():
+                    v_.clamp_(max=math.log(float(os.environ["S_MAX"])))
         if step % 50 == 0:
             print("step", step, "loss", round(loss.item(), 4), "scales", {k: round(v.exp().item(), 3) for k, v in log_scale.items()}, flush=True)
 for p_ in params + mlp_params + attn_params:
