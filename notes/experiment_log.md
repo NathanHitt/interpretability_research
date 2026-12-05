@@ -1866,3 +1866,22 @@ Replace mlp-0's output by the mean output per key (scripts/m5/mlp0_table.py, PRO
 **Lossless formula: `m1 = TABLE[count(token == a)]` for non-BOS positions (10 rows), constant at BOS.** The BOS position was what broke
 the count-only key. Not linear in count. With logits2 = project(m1, inp==out) this is m1 = count_a as a categorical variable,
 i.e. the program reads: `prediction = count(token == a)`. Caveat: fixed length 9, so frequency and count coincide.
+
+### M4-L: locate what "delete_k L0H0 wte" needs on 14 (plan) — 2026-12-05
+The failure is structural, not fitting: the network-space stand-in of the repaired 16-path program also fails it (0.61; real fit 0.54).
+L0H0's attention already matches the network under this test (TV <= 0.008), so the missing information is downstream.
+M4 never tried a consumer that is absent from the program (14 has no MLP1) and refused trades that break another test.
+scripts/m4_locate.py: on the stand-in, score every single addition (incl. new "MLP bundles": a missing MLP with all its leaf
+inputs, read by the unembedding) on the target test, list what each breaks / fixes; then pairs of the 8 best.
+
+### M5-C: loops / functions on the larger models — 2026-12-05
+Attention profiles by relative offset (network, 2000 inputs) + structure of the folded programs.
+- **103 (swap consecutive pairs):** all four layer-2 heads attend ~one-hot (0.997) to partner(i) = i+1 (i odd), i-1 (i even),
+  i (last). Replacing their attention by that closed form (scripts/m5/partner_103.py) keeps network answers: 0.99999 per
+  position, 0.99990 per sequence (all 20000 inputs). L2H0's 10x10 attention table -> one-line function. The program's
+  q/k reads of mlp-1 in L2H0 are then unnecessary for clean answers (cf. failing delete_q L2H0 mlp-1 test).
+- **19n (dedupe):** L0H0 = previous token (offset -1, 0.80). L0H1/L0H3 are smeared (no clean offset). L0H0/L0H1/L0H3
+  share an input signature (q,k: tok+pos; v: tok+pos) -> a loop over heads would shorten declarations only, not content.
+- **Loops:** fixed-depth 2-3 layer nets with distinct weights per layer have no repeated body; loops only help for weight
+  sharing across layers or iterative tasks. Functions = closed forms of tables (partner, prev, count) are the real win.
+- **Factoring by linearity (variables):** 103 lm_head: 6 of 8 terms go through L2H0 -> y = aggregate(partner, v = sum).
