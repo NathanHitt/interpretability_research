@@ -1,0 +1,898 @@
+From 449ad3b434629061df4ac17920f7902422041241 Mon Sep 17 00:00:00 2001
+From: NathanHitt <nathanmhitt@gmail.com>
+Date: Mon, 30 Nov 2026 11:26:39 -0600
+Subject: [PATCH 1/9] Selective LayerNorm linearisation (first departure from
+ upstream)
+
+Adds per-LayerNorm modes via config key ln_modes: 'linear' (upstream behaviour: one learned
+variance per receiver, the linear-LayerNorm assumption) or 'frozen' (use the full, unpruned
+model's per-input, per-position LayerNorm input variance, captured by hooks on orig_model, which
+the training and testing loops always run before the hooked model). Paths still decompose and,
+with nothing pruned, the computation equals the original model. Modes are chosen beforehand by an
+exhaustive check of whether linearising each LayerNorm changes any answer.
+
+Unspecified LayerNorms default to 'linear', so configs without ln_modes behave exactly as upstream
+(tag huang2026-original).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ crasp/scripts/patching/patching.py      |  2 +
+ crasp/scripts/patching/pruning_model.py |  4 ++
+ crasp/scripts/patching/selective_ln.py  | 65 +++++++++++++++++++++++++
+ 3 files changed, 71 insertions(+)
+ create mode 100644 crasp/scripts/patching/selective_ln.py
+
+diff --git a/crasp/scripts/patching/patching.py b/crasp/scripts/patching/patching.py
+index f060300..28aef37 100644
+--- a/crasp/scripts/patching/patching.py
++++ b/crasp/scripts/patching/patching.py
+@@ -1,3 +1,4 @@
++import selective_ln  # [ours]
+ from torch.utils.data import Dataset, DataLoader
+ from functools import partial
+ from matplotlib import pyplot as plt
+@@ -44,6 +45,7 @@ def run(config_path):
+ 
+     orig_model = GPT2LMHeadModel.from_pretrained(Path(config_dict["path_to_saved_model"]) / config_dict["model_name"]).to(device)
+     orig_model.eval()
++    selective_ln.setup(config_dict, model, orig_model)  # [ours] per-LayerNorm modes (config key ln_modes)
+ 
+     task_name = config_dict["model_name"].split("-")[0]
+     tokenizer, iterable_dataset = get_tokenizer_and_dataset_for_task(task_name, config_dict["length_range"], config_dict["max_test_length"], config_dict)
+diff --git a/crasp/scripts/patching/pruning_model.py b/crasp/scripts/patching/pruning_model.py
+index ed4b406..5d42917 100644
+--- a/crasp/scripts/patching/pruning_model.py
++++ b/crasp/scripts/patching/pruning_model.py
+@@ -1,3 +1,4 @@
++import selective_ln  # [ours] selective LayerNorm linearisation
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as F
+@@ -282,6 +283,7 @@ class PruningModelWithHooks:
+         return self.model(*args, **kwargs)
+ 
+     def linear_layer_norm(self, module: nn.LayerNorm, input, scalar, bias=True):    # default value for bias is different from later models
++        scalar = selective_ln.scale_for(module, scalar, input.shape)  # [ours] frozen per-position variance if configured
+         out = (input - input.mean(dim=-1, keepdim=True)) / (scalar + module.eps).sqrt() * module.weight.view(1, 1, -1)
+         if bias:    
+             out = out + module.bias.view(1, 1, -1)
+@@ -635,6 +637,7 @@ class PruningModelWithHooksFullPaths:
+         return self.model(*args, **kwargs)
+ 
+     def linear_layer_norm(self, module: nn.LayerNorm, input, scalar, bias=False):
++        scalar = selective_ln.scale_for(module, scalar, input.shape)  # [ours] frozen per-position variance if configured
+         out = (input - input.mean(dim=-1, keepdim=True)) / (scalar + module.eps).sqrt() * module.weight.view(1, 1, -1)
+         if bias:    # let output vertex oa absorb this
+             out = out + module.bias.view(1, 1, -1)
+@@ -945,6 +948,7 @@ class PruningModelWithHooksForQK:
+         return self.model(*args, **kwargs)
+ 
+     def linear_layer_norm(self, module: nn.LayerNorm, input, scalar, bias=False):
++        scalar = selective_ln.scale_for(module, scalar, input.shape)  # [ours] frozen per-position variance if configured
+         out = (input - input.mean(dim=-1, keepdim=True)) / (scalar + module.eps).sqrt() * module.weight.view(1, 1, -1)
+         if bias:    # let output vertex oa absorb this
+             out = out + module.bias.view(1, 1, -1)
+diff --git a/crasp/scripts/patching/selective_ln.py b/crasp/scripts/patching/selective_ln.py
+new file mode 100644
+index 0000000..bfcdaf9
+--- /dev/null
++++ b/crasp/scripts/patching/selective_ln.py
+@@ -0,0 +1,65 @@
++"""Selective LayerNorm linearisation (our modification; not in Huang et al. 2026).
++
++The original decompiler replaces EVERY LayerNorm's input variance by one learned constant per receiver (the linear
++LayerNorm assumption, LLNA). Here each LayerNorm gets a mode, chosen beforehand by an exhaustive check of whether
++linearising it changes any answer of the model:
++
++  "linear" : original behaviour (constant variance; paths decompose; may be inexact).
++  "frozen" : use the variance the FULL, UNPRUNED model has at that LayerNorm, per input and position. Paths still
++             decompose (all are divided by the same per-position scalar) and with nothing pruned the computation is
++             exactly the original model. Caveat: the scale is computed by the full network, so the program is exact
++             but not self-contained at frozen LayerNorms.
++
++Config key (YAML): ln_modes: {"L0.ln_1": "frozen", "ln_f": "linear", ...}; unspecified LayerNorms are "linear".
++Mechanism: forward hooks on the ORIGINAL model's LayerNorm modules record the input variance on every forward pass
++(the training/testing loops always run orig_model before the hooked model on the same batch); the pruning models'
++linear_layer_norm() reads it for LayerNorms in "frozen" mode.
++"""
++import torch
++
++MODES: dict = {}            # LN name -> "linear" | "frozen"
++FROZEN_VAR: dict = {}       # LN name -> tensor [B, T, 1], variance of the original model's LN input
++_MODULE_NAME: dict = {}     # id(LN module in the hooked model) -> LN name
++_HOOKS: list = []
++
++
++def ln_modules(model):
++    out = {}
++    for l, blk in enumerate(model.transformer.h):
++        out[f"L{l}.ln_1"] = blk.ln_1
++        out[f"L{l}.ln_2"] = blk.ln_2
++    out["ln_f"] = model.transformer.ln_f
++    return out
++
++
++def setup(config_dict, model, orig_model):
++    """Call once after both models are loaded. No-op unless config has ln_modes with some 'frozen' entry."""
++    MODES.clear(); FROZEN_VAR.clear(); _MODULE_NAME.clear()
++    for h in _HOOKS:
++        h.remove()
++    _HOOKS.clear()
++    modes = dict(config_dict.get("ln_modes") or {})
++    for k, v in modes.items():
++        assert v in ("linear", "frozen"), (k, v)
++    MODES.update(modes)
++    names = ln_modules(model)
++    for name, m in names.items():
++        _MODULE_NAME[id(m)] = name
++    orig = ln_modules(orig_model)
++    for name, m in orig.items():
++        if MODES.get(name) == "frozen":
++            _HOOKS.append(m.register_forward_hook(
++                lambda mod, inp, out, name=name: FROZEN_VAR.__setitem__(
++                    name, inp[0].detach().var(dim=-1, unbiased=False, keepdim=True))))
++
++
++def scale_for(module, default_scalar, input_shape):
++    """Variance to use for this LayerNorm call: frozen per-position variance if configured, else the default."""
++    name = _MODULE_NAME.get(id(module))
++    if name is not None and MODES.get(name) == "frozen":
++        v = FROZEN_VAR.get(name)
++        assert v is not None, f"no frozen variance captured for {name}: run orig_model on the batch first"
++        # the hooked model may see a repeated batch; orig_model sees the same repeated batch in the training loop
++        assert v.shape[0] == input_shape[0] and v.shape[1] == input_shape[1], (name, v.shape, input_shape)
++        return v
++    return default_scalar
+-- 
+2.32.0 (Apple Git-132)
+
+
+From 0ed232c96029a7ea3bbe45f1b7f5011503921aae Mon Sep 17 00:00:00 2001
+From: NathanHitt <nathanmhitt@gmail.com>
+Date: Mon, 30 Nov 2026 11:55:45 -0600
+Subject: [PATCH 2/9] Optional target-sparsity schedule for stage-1 pruning
+ (speedup experiment S3)
+
+New config key target_schedule (stage 1 only). Replaces lamb*penalty by the Edge Pruning /
+CoFi Lagrangian lam1*(t-s) + lam2*(t-s)^2, with s the expected number of kept edges and t a
+target edge count lowered linearly over ramp_steps; lam1, lam2 are updated by gradient ascent.
+Runs exactly total_steps (no early stopping) and evaluates the current program at K checkpoints
+along the ramp, recording edges and match accuracy under two binarisations (upstream theta>0 and
+top-k by target) in output.json['target_schedule_checkpoints'], so one run traces a frontier.
+Absent the key, behaviour is unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ crasp/scripts/patching/patching.py        |  27 +++++-
+ crasp/scripts/patching/target_schedule.py | 105 ++++++++++++++++++++++
+ 2 files changed, 129 insertions(+), 3 deletions(-)
+ create mode 100644 crasp/scripts/patching/target_schedule.py
+
+diff --git a/crasp/scripts/patching/patching.py b/crasp/scripts/patching/patching.py
+index 28aef37..f70ea8f 100644
+--- a/crasp/scripts/patching/patching.py
++++ b/crasp/scripts/patching/patching.py
+@@ -1,3 +1,4 @@
++import target_schedule  # [ours] S3 target-sparsity schedule
+ import selective_ln  # [ours]
+ from torch.utils.data import Dataset, DataLoader
+ from functools import partial
+@@ -85,6 +86,7 @@ def run(config_path):
+ 
+     for global_removal_iteration in stages:
+         set_seed(config_dict["seed"])
++        ts = None  # [ours] target-sparsity schedule (stage 1 only, config key target_schedule)
+         logger("\n", "*"*10, "global iteration", global_removal_iteration, "*"*10)
+         
+         if global_removal_iteration == 0:
+@@ -128,6 +130,7 @@ def run(config_path):
+             
+             lamb = config_dict["sparsity_coef0_for_pruning"]
+             num_steps = config_dict["training_steps0_for_pruning"]
++            ts = target_schedule.make(config_dict, 0, mask_sampler, logger)  # [ours]
+             
+ 
+         elif global_removal_iteration == 1:
+@@ -318,10 +321,15 @@ def run(config_path):
+             penalty, (reg_edge, reg_node) = mask_sampler.get_penalty(gamma)
+             training_logs["reg_edge"].append(reg_edge)
+             training_logs["reg_node"].append(reg_node)
+-            loss = loss + lamb * penalty
++            if ts is None:
++                loss = loss + lamb * penalty
++            else:  # [ours] Lagrangian with a moving target edge count
++                loss = loss + ts.term(current_step, penalty)
+ 
+             sampling_optimizer.zero_grad()
+             oa_optimizer.zero_grad()
++            if ts is not None:
++                ts.zero_grad()
+             loss.backward()
+             
+             training_logs["oa_grad_norm"].append(torch.nn.utils.clip_grad_norm_(oa_vecs.parameters(), max_norm=float('inf')).item())
+@@ -329,6 +337,8 @@ def run(config_path):
+             torch.nn.utils.clip_grad_norm_(mask_sampler.parameters(), 5)
+             sampling_optimizer.step()
+             oa_optimizer.step()
++            if ts is not None:
++                ts.step()
+ 
+             nan_count = sum(p.isnan().sum().item() for p in mask_sampler.parameters())
+             if nan_count > 0:
+@@ -340,11 +350,11 @@ def run(config_path):
+                 hist, bin_edges = torch.histogram(all_sample_p.cpu(), bins=5)
+                 logger("histgram of sampling param", "\nhist", hist, "\nbin edges", bin_edges)
+ 
+-                if all_sample_p.max().item() < -2:
++                if ts is None and all_sample_p.max().item() < -2:
+                     logger("All pruned, training is failed. Stop early...")
+                     break
+ 
+-                if "baseline_loss" in config_dict and (sum(training_logs["kl_div"]) / len(training_logs["kl_div"])) > config_dict["baseline_loss"]:
++                if ts is None and "baseline_loss" in config_dict and (sum(training_logs["kl_div"]) / len(training_logs["kl_div"])) > config_dict["baseline_loss"]:
+                     patience -= 1
+                     if patience == 0:
+                         logger("Loss stuck at high value, training is failed. Stop early...")
+@@ -357,6 +367,15 @@ def run(config_path):
+ 
+                 training_logs = defaultdict(list)
+ 
++            if ts is not None:  # [ours] fixed-length run with frontier checkpoints, no early stopping
++                if current_step in ts.ckpt_steps:
++                    ts.evaluate(current_step, iterable_dataset=iterable_dataset, collator=collator, orig_model=orig_model,
++                                hooked_model=hooked_model, mask_sampler=mask_sampler, oa_vecs=oa_vecs,
++                                current_config=current_config, batch_size=batch_size, use_BCE=use_BCE,
++                                tokenizer=tokenizer, device=device, convert_mask_to_config_=convert_mask_to_config_)
++                if current_step + 1 >= ts.total_steps:
++                    break
++                continue
+             count_down -= 1
+             if count_down == 0:
+                 break
+@@ -364,6 +383,8 @@ def run(config_path):
+                 break
+ 
+         logger(f"finish training ({current_step+1} steps)")
++        if ts is not None:
++            output_dict["target_schedule_checkpoints"] = ts.records  # [ours]
+         
+         # testing
+         num_test_step = 200
+diff --git a/crasp/scripts/patching/target_schedule.py b/crasp/scripts/patching/target_schedule.py
+new file mode 100644
+index 0000000..8e3abae
+--- /dev/null
++++ b/crasp/scripts/patching/target_schedule.py
+@@ -0,0 +1,105 @@
++"""Target-sparsity schedule for stage-1 pruning (our modification; speedup experiment S3).
++
++Replaces the fixed sparsity penalty `lamb * penalty` with the Lagrangian of Edge Pruning (Bhaskar et al. 2024) /
++CoFi (Xia et al. 2022):  lam1 * (t - s) + lam2 * (t - s)**2,  where s = expected number of kept edges (Σσ(θ), the
++existing penalty) and t = target edge count, lowered linearly from start_frac*E to end_frac*E over ramp_steps.
++lam1, lam2 are scalars updated by gradient ASCENT. At K evenly spaced points along the ramp (and at the end) the
++current binary-mask program is evaluated with the same match-accuracy rule as the testing block, so one run traces a
++(edges, accuracy) frontier instead of one point per sparsity coefficient.
++
++Config key (stage 1 only; absent -> upstream behaviour):
++  target_schedule: {start_frac: 1.0, end_frac: 0.02, ramp_steps: 2400, total_steps: 3000, lambda_lr: 1e-3,
++                    checkpoints: 10, test_steps: 100}
++"""
++from copy import deepcopy
++
++import torch
++import torch.nn.functional as F
++from torch.utils.data import DataLoader
++
++
++class TargetSchedule:
++    def __init__(self, cfg, mask_sampler, logger):
++        self.start_frac = float(cfg.get("start_frac", 1.0))
++        self.end_frac = float(cfg["end_frac"])
++        self.ramp_steps = int(cfg["ramp_steps"])
++        self.total_steps = int(cfg["total_steps"])
++        self.test_steps = int(cfg.get("test_steps", 100))
++        k = int(cfg.get("checkpoints", 10))
++        self.total_edges = sum(p.numel() for p in mask_sampler.parameters())
++        dev = next(mask_sampler.parameters()).device
++        self.lam = torch.zeros(2, device=dev, requires_grad=True)
++        self.lam_opt = torch.optim.SGD([self.lam], lr=float(cfg.get("lambda_lr", 1e-3)), maximize=True)
++        # checkpoints at evenly spaced steps along the ramp, plus the final step
++        self.ckpt_steps = sorted({int(round(self.ramp_steps * (i + 1) / k)) - 1 for i in range(k)} | {self.total_steps - 1})
++        self.records = []
++        self.logger = logger
++        self.last_t = None
++        logger(f"[target_schedule] E={self.total_edges} ramp {self.start_frac}->{self.end_frac} over {self.ramp_steps} "
++               f"steps, total {self.total_steps}, checkpoints at {self.ckpt_steps}")
++
++    def target(self, step):
++        f = min(1.0, step / max(1, self.ramp_steps))
++        return (self.start_frac + (self.end_frac - self.start_frac) * f) * self.total_edges
++
++    def term(self, step, penalty):
++        t = self.target(step)
++        self.last_t = t
++        d = t - penalty
++        return self.lam[0] * d + self.lam[1] * d ** 2
++
++    def zero_grad(self):
++        self.lam_opt.zero_grad()
++
++    def step(self):
++        self.lam_opt.step()
++
++    @torch.no_grad()
++    def _eval_masks(self, masks_bin, *, iterable_dataset, collator, orig_model, hooked_model, oa_vecs, batch_size, use_BCE,
++                    tokenizer, device):
++        loader = DataLoader(iterable_dataset, batch_size=batch_size, shuffle=False, collate_fn=collator)
++        n_match = n_tot = 0
++        for i, batch in enumerate(loader):
++            batch = {k: v.to(device) for k, v in batch.items()}
++            labels = batch.pop("labels")
++            target_logits = orig_model(**batch).logits
++            logits = hooked_model(masks=masks_bin[: batch["input_ids"].shape[0]], oa_vecs=oa_vecs, **batch).logits
++            if not use_BCE:
++                match = ((logits[:, :-1].argmax(-1) == target_logits[:, :-1].argmax(-1)) | (labels[:, 1:] == -100)).all(dim=1)
++            else:
++                mask = (batch["input_ids"] == tokenizer.pad_token_id) | (batch["input_ids"] == tokenizer.eos_token_id)
++                match = (((logits > 0) == (target_logits > 0)).all(dim=-1) | mask).all(dim=1)
++            n_match += match.sum().item()
++            n_tot += match.numel()
++            if i + 1 == self.test_steps:
++                break
++        return n_match / max(n_tot, 1)
++
++    @torch.no_grad()
++    def evaluate(self, step, *, mask_sampler, current_config, batch_size, convert_mask_to_config_, **kw):
++        """Two binarisations: 'pos' = upstream rule (theta > 0, then dangling-edge removal); 'topk' = keep the
++        round(target) edges with largest theta (Edge Pruning-style threshold), then dangling-edge removal."""
++        theta = torch.cat([p.view(-1) for p in mask_sampler.parameters()])
++        k = max(1, int(round(self.last_t)))
++        thr = torch.topk(theta, min(k, theta.numel())).values[-1].item() - 1e-9
++        rec = dict(step=step + 1, target=round(self.last_t, 3), expected_edges=round(torch.sigmoid(theta).sum().item(), 3),
++                   lam=[round(x, 5) for x in self.lam.tolist()])
++        for name, th in (("pos", 0.0), ("topk", thr)):
++            mb = mask_sampler.sample_binary_masks(batch_size, threshold=th)
++            rec[f"num_edges_{name}"] = int((mb[0] == 1).sum().item())
++            rec[f"acc_match_{name}"] = self._eval_masks(mb, batch_size=batch_size, **kw)
++            cfg = deepcopy(current_config)
++            convert_mask_to_config_(mask_sampler.sample_binary_masks(1, threshold=th).squeeze(0), cfg, mask_sampler.mapping_to_param_idx)
++            rec[f"config_{name}"] = cfg
++        self.records.append(rec)
++        self.logger(f"[target_schedule] step {step + 1}: target {rec['target']:.1f} expected {rec['expected_edges']:.1f} | "
++                    f"pos: {rec['num_edges_pos']} edges acc {rec['acc_match_pos']:.4f} | topk: {rec['num_edges_topk']} "
++                    f"edges acc {rec['acc_match_topk']:.4f} | lam {rec['lam']}")
++        return rec
++
++
++def make(config_dict, stage, mask_sampler, logger):
++    cfg = config_dict.get("target_schedule")
++    if cfg is None or stage != 0:
++        return None
++    return TargetSchedule(cfg, mask_sampler, logger)
+-- 
+2.32.0 (Apple Git-132)
+
+
+From dc4531086d5d9d439e49e2954dd21df0cfb5967b Mon Sep 17 00:00:00 2001
+From: NathanHitt <nathanmhitt@gmail.com>
+Date: Mon, 30 Nov 2026 13:03:48 -0600
+Subject: [PATCH 3/9] target_schedule: optional geometric ramp (more
+ steps/checkpoints at small edge counts)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ crasp/scripts/patching/target_schedule.py | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/crasp/scripts/patching/target_schedule.py b/crasp/scripts/patching/target_schedule.py
+index 8e3abae..d395d82 100644
+--- a/crasp/scripts/patching/target_schedule.py
++++ b/crasp/scripts/patching/target_schedule.py
+@@ -9,7 +9,7 @@ current binary-mask program is evaluated with the same match-accuracy rule as th
+ 
+ Config key (stage 1 only; absent -> upstream behaviour):
+   target_schedule: {start_frac: 1.0, end_frac: 0.02, ramp_steps: 2400, total_steps: 3000, lambda_lr: 1e-3,
+-                    checkpoints: 10, test_steps: 100}
++                    checkpoints: 10, test_steps: 100, ramp: linear|geometric}
+ """
+ from copy import deepcopy
+ 
+@@ -25,6 +25,8 @@ class TargetSchedule:
+         self.ramp_steps = int(cfg["ramp_steps"])
+         self.total_steps = int(cfg["total_steps"])
+         self.test_steps = int(cfg.get("test_steps", 100))
++        self.ramp = cfg.get("ramp", "linear")  # "linear" | "geometric"
++        assert self.ramp in ("linear", "geometric"), self.ramp
+         k = int(cfg.get("checkpoints", 10))
+         self.total_edges = sum(p.numel() for p in mask_sampler.parameters())
+         dev = next(mask_sampler.parameters()).device
+@@ -40,6 +42,8 @@ class TargetSchedule:
+ 
+     def target(self, step):
+         f = min(1.0, step / max(1, self.ramp_steps))
++        if self.ramp == "geometric":  # proportionally more steps (and checkpoints) at small edge counts
++            return self.start_frac * (self.end_frac / self.start_frac) ** f * self.total_edges
+         return (self.start_frac + (self.end_frac - self.start_frac) * f) * self.total_edges
+ 
+     def term(self, step, penalty):
+-- 
+2.32.0 (Apple Git-132)
+
+
+From 4d8dae0b2484e4a160e7684ec477d58996d9eae1 Mon Sep 17 00:00:00 2001
+From: NathanHitt <nathanmhitt@gmail.com>
+Date: Mon, 30 Nov 2026 13:23:52 -0600
+Subject: [PATCH 4/9] Add device: mps option (Apple GPU) to patching.py
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ crasp/scripts/patching/patching.py | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/crasp/scripts/patching/patching.py b/crasp/scripts/patching/patching.py
+index f70ea8f..705f597 100644
+--- a/crasp/scripts/patching/patching.py
++++ b/crasp/scripts/patching/patching.py
+@@ -28,7 +28,10 @@ def run(config_path):
+     with open(config_path, 'r') as file:
+         config_dict = yaml.safe_load(file)
+     torch.set_printoptions(sci_mode=False, precision=5)
+-    device = torch.device("cuda") if config_dict["device"] == "cuda" and torch.cuda.is_available() else torch.device("cpu")
++    if config_dict["device"] == "mps" and torch.backends.mps.is_available():  # [ours] Apple GPU option
++        device = torch.device("mps")
++    else:
++        device = torch.device("cuda") if config_dict["device"] == "cuda" and torch.cuda.is_available() else torch.device("cpu")
+     set_seed(config_dict["seed"])
+     output_dir: Path = Path(config_dict["output_dir"]) / config_dict["exp_name"]
+     if not output_dir.exists():
+-- 
+2.32.0 (Apple Git-132)
+
+
+From 31824a29d94c199c8b6dcdca360a3b67274c23f0 Mon Sep 17 00:00:00 2001
+From: NathanHitt <nathanmhitt@gmail.com>
+Date: Mon, 30 Nov 2026 20:11:39 -0600
+Subject: [PATCH 5/9] Extended primitive library, stage 1 (template
+ primitives): offsets, windows, past, mirror, pairswap, neq, numeric
+ order/successor (attention); suppress, succ/pred, gt/lt/ge/le (outputs). Fix
+ third_diag op label (k==q-3).
+
+Departure point for sub-project P (notes/primitives/). Select with IB_DECOMPILER=prims.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../patching/primitives_for_coefficients.py   |  16 ++-
+ crasp/scripts/patching/primitives_lm.py       | 134 ++++++++++++++++++
+ 2 files changed, 148 insertions(+), 2 deletions(-)
+ create mode 100644 crasp/scripts/patching/primitives_lm.py
+
+diff --git a/crasp/scripts/patching/primitives_for_coefficients.py b/crasp/scripts/patching/primitives_for_coefficients.py
+index 423ce33..de77657 100644
+--- a/crasp/scripts/patching/primitives_for_coefficients.py
++++ b/crasp/scripts/patching/primitives_for_coefficients.py
+@@ -73,7 +73,7 @@ class AttentionPrimitives:
+         matrix[torch.arange(3, min(shape_left, shape_right)), torch.arange(0, min(shape_left, shape_right) - 3)] = 1.
+         return matrix
+     def op_third_diag():
+-        return "k==q-2"
++        return "k==q-3"  # fixed (new-primitives branch): the matrix is offset 3; upstream printed "k==q-2"
+     def every_second(shape_left, shape_right, tokenizer):
+         matrix = torch.zeros(shape_left, shape_right)
+         for x in range(min(shape_left, shape_right) // 2 + (min(shape_left, shape_right) % 2 != 0)):
+@@ -252,4 +252,16 @@ LOGITS_ALL_PRIMITIVES = [
+         operation=(getattr(LogitsPrimitives, "op_" + name) if hasattr(LogitsPrimitives, "op_" + name) else None),
+     )
+     for name, is_only_token in LogitsPrimitives.primitives
+-]
+\ No newline at end of file
++]
++
++# ---- extended library, stage 1 (branch new-primitives; see primitives_lm.py and notes/primitives/)
++from primitives_lm import ATTENTION_LM, LOGITS_LM  # noqa: E402
++
++ATTENTION_ALL_PRIMITIVES += [
++    Primitive(name=n, is_only_token=t, contruct_matrix=f, has_default_scalar=True, operation=op)
++    for n, t, f, op in ATTENTION_LM
++]
++LOGITS_ALL_PRIMITIVES += [
++    Primitive(name=n, is_only_token=t, contruct_matrix=f, has_default_scalar=True, operation=op)
++    for n, t, f, op in LOGITS_LM
++]
+diff --git a/crasp/scripts/patching/primitives_lm.py b/crasp/scripts/patching/primitives_lm.py
+new file mode 100644
+index 0000000..5aebbee
+--- /dev/null
++++ b/crasp/scripts/patching/primitives_lm.py
+@@ -0,0 +1,134 @@
++"""Extended primitive library, stage 1 (branch new-primitives; sub-project P, notes/primitives/).
++
++Template primitives: each matrix is fixed by a few parameters and the tokenizer (no fit to the target matrix), so they
++plug into the decompiler's existing greedy search unchanged. Motivation and literature: notes/primitives/lit_gpt2_circuits.md.
++
++Attention (select), rows = query value, cols = key value:
++  offset(d)        k == q-d                      previous-token heads (d=1 exists as second_diag)
++  window(w)        q-w < k <= q                  local / recency heads
++  past             k < q                         "any earlier position" (duplicate-token style, excl. self)
++  mirror(c)        k == c-q                      reversal (InterpBench "reverse")
++  pairswap(p)      k == q+1 if (q-p) even else q-1   neighbour swap (InterpBench "swap neighbours")
++  neq              k != q   (tokens)             inhibition of the same token
++  num_lt / num_gt  num(k) < / > num(q)           ordinal comparison of numeric tokens (greater-than)
++  num_succ         num(k) == num(q)+1            successor relation between numeric tokens
++Output (project), rows = input value, cols = output token:
++  suppress         -(inp==out)                   negative copy (negative name movers, copy suppression)
++  succ / pred      num(out) == num(inp) +/- 1    successor heads
++  gt / lt / ge / le  num(out) >,<,>=,<= num(inp) greater-than style order outputs
++Numeric order: tokens whose string parses as an integer, ordered by value; other tokens give zero rows / columns.
++"""
++import torch
++
++
++def _num(tokenizer, n):
++    """value of each token id (or None), for ids < n"""
++    inv = getattr(tokenizer, "vocab_inv", {})
++    vals = []
++    for i in range(n):
++        try:
++            vals.append(int(inv.get(i, "")))
++        except (TypeError, ValueError):
++            vals.append(None)
++    return vals
++
++
++def _rel(shape_left, shape_right, tokenizer, f):
++    a, b = _num(tokenizer, shape_left), _num(tokenizer, shape_right)
++    m = torch.zeros(shape_left, shape_right)
++    for i, x in enumerate(a):
++        if x is None:
++            continue
++        for j, y in enumerate(b):
++            if y is not None and f(x, y):
++                m[i, j] = 1.
++    return m
++
++
++# ---------------------------------------------------------------- attention, two-sided
++def make_offset(d):
++    def f(sl, sr, tok):
++        m = torch.zeros(sl, sr)
++        for i in range(d, min(sl, sr + d)):
++            m[i, i - d] = 1.
++        return m
++    return f, (lambda: f"k==q-{d}")
++
++
++def make_window(w):
++    def f(sl, sr, tok):
++        m = torch.zeros(sl, sr)
++        for i in range(sl):
++            for j in range(max(0, i - w + 1), min(i + 1, sr)):
++                m[i, j] = 1.
++        return m
++    return f, (lambda: f"q-{w}<k<=q")
++
++
++def make_mirror(c):
++    def f(sl, sr, tok):
++        m = torch.zeros(sl, sr)
++        for i in range(sl):
++            if 0 <= c - i < sr:
++                m[i, c - i] = 1.
++        return m
++    return f, (lambda: f"k=={c}-q")
++
++
++def make_pairswap(p):
++    def f(sl, sr, tok):
++        m = torch.zeros(sl, sr)
++        for i in range(sl):
++            j = i + 1 if (i - p) % 2 == 0 else i - 1
++            if 0 <= j < sr:
++                m[i, j] = 1.
++        return m
++    return f, (lambda: f"k==q+1 if (q-{p})%2==0 else q-1")
++
++
++def past(sl, sr, tok):
++    return torch.tril(torch.ones(sl, sr), diagonal=-1)
++
++
++def neq(sl, sr, tok):
++    m = torch.ones(sl, sr)
++    n = min(sl, sr)
++    m[range(n), range(n)] = 0.
++    return m
++
++
++ATTENTION_LM = []  # (name, is_only_token, constructor, op)
++for d in range(2, 9):
++    if d == 3:
++        continue  # exists as third_diag (offset 3; its original op string said q-2, fixed in primitives_for_coefficients)
++    ATTENTION_LM.append((f"offset_{d}", False, *make_offset(d)))
++for w in range(2, 7):
++    ATTENTION_LM.append((f"window_{w}", False, *make_window(w)))
++ATTENTION_LM.append(("past", False, past, lambda: "k<q"))
++for c in range(2, 22):
++    ATTENTION_LM.append((f"mirror_{c}", False, *make_mirror(c)))
++for p in (0, 1):
++    ATTENTION_LM.append((f"pairswap_{p}", False, *make_pairswap(p)))
++ATTENTION_LM.append(("neq", True, neq, lambda: "k!=q"))
++ATTENTION_LM.append(("num_lt", True, lambda sl, sr, t: _rel(sl, sr, t, lambda x, y: y < x), lambda: "num(k)<num(q)"))
++ATTENTION_LM.append(("num_gt", True, lambda sl, sr, t: _rel(sl, sr, t, lambda x, y: y > x), lambda: "num(k)>num(q)"))
++ATTENTION_LM.append(("num_succ", True, lambda sl, sr, t: _rel(sl, sr, t, lambda x, y: y == x + 1), lambda: "num(k)==num(q)+1"))
++
++
++# ---------------------------------------------------------------- output projections
++def suppress(sl, sr, tok):
++    m = torch.zeros(sl, sr)
++    n = min(sl, sr)
++    m[range(n), range(n)] = -1.
++    return m
++
++
++LOGITS_LM = [
++    ("suppress", True, suppress, lambda: "-(inp==out)"),
++    ("succ", True, lambda sl, sr, t: _rel(sl, sr, t, lambda x, y: y == x + 1), lambda: "num(out)==num(inp)+1"),
++    ("pred", True, lambda sl, sr, t: _rel(sl, sr, t, lambda x, y: y == x - 1), lambda: "num(out)==num(inp)-1"),
++    ("gt", True, lambda sl, sr, t: _rel(sl, sr, t, lambda x, y: y > x), lambda: "num(out)>num(inp)"),
++    ("lt", True, lambda sl, sr, t: _rel(sl, sr, t, lambda x, y: y < x), lambda: "num(out)<num(inp)"),
++    ("ge", True, lambda sl, sr, t: _rel(sl, sr, t, lambda x, y: y >= x), lambda: "num(out)>=num(inp)"),
++    ("le", True, lambda sl, sr, t: _rel(sl, sr, t, lambda x, y: y <= x), lambda: "num(out)<=num(inp)"),
++]
+-- 
+2.32.0 (Apple Git-132)
+
+
+From ea1852a6aa1d35e7a8034b87bf33a4d1c707c604 Mon Sep 17 00:00:00 2001
+From: NathanHitt <nathanmhitt@gmail.com>
+Date: Mon, 30 Nov 2026 21:55:58 -0600
+Subject: [PATCH 6/9] Primitives stage 1b: forward offsets, symmetric windows,
+ factor-wise primitives on token_x_pos products (posfactor / tokeq_posfactor,
+ copy_token_factor); search: 3 soft scales, special-row primitives limited to
+ the original library
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ crasp/scripts/patching/primitives_lm.py     | 72 +++++++++++++++++++++
+ crasp/scripts/patching/primitives_search.py | 12 ++--
+ 2 files changed, 79 insertions(+), 5 deletions(-)
+
+diff --git a/crasp/scripts/patching/primitives_lm.py b/crasp/scripts/patching/primitives_lm.py
+index 5aebbee..1777229 100644
+--- a/crasp/scripts/patching/primitives_lm.py
++++ b/crasp/scripts/patching/primitives_lm.py
+@@ -132,3 +132,75 @@ LOGITS_LM = [
+     ("ge", True, lambda sl, sr, t: _rel(sl, sr, t, lambda x, y: y >= x), lambda: "num(out)>=num(inp)"),
+     ("le", True, lambda sl, sr, t: _rel(sl, sr, t, lambda x, y: y <= x), lambda: "num(out)<=num(inp)"),
+ ]
++
++
++# ================================================================ stage 1b (P2b): fixes for the P4 gaps
++# (1) forward offsets and symmetric windows (bidirectional models)
++def make_fwd_offset(d):
++    def f(sl, sr, tok):
++        m = torch.zeros(sl, sr)
++        for i in range(sl):
++            if i + d < sr:
++                m[i, i + d] = 1.
++        return m
++    return f, (lambda: f"k==q+{d}")
++
++
++def make_symwindow(w):
++    def f(sl, sr, tok):
++        m = torch.zeros(sl, sr)
++        for i in range(sl):
++            for j in range(max(0, i - w), min(sr, i + w + 1)):
++                m[i, j] = 1.
++        return m
++    return f, (lambda: f"|k-q|<={w}")
++
++
++for d in range(1, 9):
++    ATTENTION_LM.append((f"fwd_offset_{d}", False, *make_fwd_offset(d)))
++for w in (1, 2):
++    ATTENTION_LM.append((f"symwindow_{w}", False, *make_symwindow(w)))
++
++
++# (3) factor-wise primitives on product variables token_x_pos (index = token * P + pos; V = len(tokenizer.vocab))
++def _factor_shape(n, tok):
++    V = len(getattr(tok, "vocab", {}))
++    if V == 0 or n % V != 0 or n == V:
++        return None
++    return V, n // V
++
++
++def make_posfactor(pos_ctor, pos_name, tok_eq):
++    def f(sl, sr, tok):
++        a, b = _factor_shape(sl, tok), _factor_shape(sr, tok)
++        if a is None or b is None or a != b:
++            return torch.zeros(sl, sr)
++        V, P = a
++        Ppos = pos_ctor(P, P, tok)
++        Ptok = torch.eye(V) if tok_eq else torch.ones(V, V)
++        return torch.kron(Ptok, Ppos)
++    return f, (lambda: (f"tok(k)==tok(q) & " if tok_eq else "") + f"pos: {pos_name}")
++
++
++_POS_FACTORS = [(f"mirror_{c}", make_mirror(c)) for c in range(2, 22)] + \
++               [(f"pairswap_{p}", make_pairswap(p)) for p in (0, 1)] + \
++               [(f"offset_{d}", make_offset(d)) for d in (1, 2)] + \
++               [(f"fwd_offset_{d}", make_fwd_offset(d)) for d in (1, 2)] + \
++               [("diag", (lambda sl, sr, t: torch.eye(sl, sr), lambda: "k==q"))]
++for nm, (ctor, op) in _POS_FACTORS:
++    ATTENTION_LM.append((f"posfactor_{nm}", False, *make_posfactor(ctor, op(), False)))
++    ATTENTION_LM.append((f"tokeq_posfactor_{nm}", False, *make_posfactor(ctor, op(), True)))
++
++
++def copy_token_factor(sl, sr, tok):
++    a = _factor_shape(sl, tok)
++    if a is None:
++        return torch.zeros(sl, sr)
++    V, P = a
++    m = torch.zeros(sl, sr)
++    for t in range(min(V, sr)):
++        m[t * P:(t + 1) * P, t] = 1.
++    return m
++
++
++LOGITS_LM.append(("copy_token_factor", False, copy_token_factor, lambda: "out==tok(inp)"))
+diff --git a/crasp/scripts/patching/primitives_search.py b/crasp/scripts/patching/primitives_search.py
+index 2e7f073..ebc9755 100644
+--- a/crasp/scripts/patching/primitives_search.py
++++ b/crasp/scripts/patching/primitives_search.py
+@@ -19,7 +19,9 @@ def greedy_primitives(primitives_before_search,
+     if only_default_scalars:
+         SCALING_FACTORS = [1e4]
+     else:
+-        SCALING_FACTORS = [1e4, 1., 0.01, 0.1, 10, 100]
++        SCALING_FACTORS = [1e4, 10., 1.]  # new-primitives branch: 3 soft scales (upstream: 1e4, 1, .01, .1, 10, 100)
++    from primitives_for_coefficients import AttentionPrimitives as _AP
++    _ORIG = {n for n, _ in _AP.primitives}  # special (BOS/SEP-row) primitives: original library only (cost)
+     hooked_model.logger("Start searching for attention: greedy_attention_primitives")
+     primitives_to_try = copy.deepcopy(primitives_before_search)
+     acc, kl, acc_match, _ = try_primitives(hooked_model, original_model, primitives_to_try, iterable_dataset, test_batch_size,
+@@ -55,10 +57,10 @@ def greedy_primitives(primitives_before_search,
+                         if q_token_dim:
+                             if only_default_scalars:
+                                 primitives_parameters["primitive"] = [p for p in ATTENTION_ALL_PRIMITIVES if p.has_default_scalar]
+-                                primitives_parameters["special_primitive"] = [p for p in ATTENTION_ALL_PRIMITIVES if p.has_default_scalar]
++                                primitives_parameters["special_primitive"] = [p for p in ATTENTION_ALL_PRIMITIVES if p.has_default_scalar and p.name in _ORIG]
+                             else:
+                                 primitives_parameters["primitive"] = ATTENTION_ALL_PRIMITIVES
+-                                primitives_parameters["special_primitive"] = ATTENTION_ALL_PRIMITIVES
++                                primitives_parameters["special_primitive"] = [p for p in ATTENTION_ALL_PRIMITIVES if p.name in _ORIG]
+                         else:
+                             if only_default_scalars:
+                                 primitives_parameters["primitive"] = [p for p in ATTENTION_ALL_PRIMITIVES if p.has_default_scalar]
+@@ -69,10 +71,10 @@ def greedy_primitives(primitives_before_search,
+                         if q_token_dim:
+                             if only_default_scalars:
+                                 primitives_parameters["primitive"] = [p for p in ATTENTION_ALL_PRIMITIVES if p.has_default_scalar and not p.is_only_token]
+-                                primitives_parameters["special_primitive"] = [p for p in ATTENTION_ALL_PRIMITIVES if p.has_default_scalar and not p.is_only_token]
++                                primitives_parameters["special_primitive"] = [p for p in ATTENTION_ALL_PRIMITIVES if p.has_default_scalar and not p.is_only_token and p.name in _ORIG]
+                             else:
+                                 primitives_parameters["primitive"] = [p for p in ATTENTION_ALL_PRIMITIVES if not p.is_only_token]
+-                                primitives_parameters["special_primitive"] = [p for p in ATTENTION_ALL_PRIMITIVES if not p.is_only_token]
++                                primitives_parameters["special_primitive"] = [p for p in ATTENTION_ALL_PRIMITIVES if not p.is_only_token and p.name in _ORIG]
+                         else:
+                             if only_default_scalars:
+                                 primitives_parameters["primitive"] = [p for p in ATTENTION_ALL_PRIMITIVES if p.has_default_scalar and not p.is_only_token]
+-- 
+2.32.0 (Apple Git-132)
+
+
+From 7c5eadc67ad4619aa55f05a2642d5a3d0d199544 Mon Sep 17 00:00:00 2001
+From: NathanHitt <nathanmhitt@gmail.com>
+Date: Mon, 30 Nov 2026 23:10:30 -0600
+Subject: [PATCH 7/9] Code generation: allow soft-scale primitives (printed
+ with strength)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ crasp/scripts/patching/convert_to_code.py | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/crasp/scripts/patching/convert_to_code.py b/crasp/scripts/patching/convert_to_code.py
+index 8d05ab1..9f9cf95 100644
+--- a/crasp/scripts/patching/convert_to_code.py
++++ b/crasp/scripts/patching/convert_to_code.py
+@@ -311,16 +311,17 @@ def get_code_line_given_predefined_primitives_with_ops(select_name, counter, pri
+     assert len(primitive_instance) == 1
+     primitive_instance = primitive_instance[0]
+     scaling_factor = primitive['scaling_factor_primitive']
+-    assert scaling_factor == 1e4, scaling_factor
++    # new-primitives branch: soft scales (P2b) are allowed; a non-hard primitive is printed with its strength
++    soft = "" if scaling_factor in (1e4, "inf") else f", strength={scaling_factor:g}"
+ 
+     if var_mapping_q is None and var_mapping_k is None and var_mapping_inp == "bias":
+-        code_line = f"project(op=({primitive_instance.operation()})"
++        code_line = f"project(op=({primitive_instance.operation()}){soft}"
+     elif var_mapping_q is None and var_mapping_k is None:
+-        code_line = f"project(inp={var_mapping_inp}, op=({primitive_instance.operation()})"
++        code_line = f"project(inp={var_mapping_inp}, op=({primitive_instance.operation()}){soft}"
+     elif var_mapping_q == "bias":
+-        code_line = f"select(k={var_mapping_k}, op=({primitive_instance.operation()})"
++        code_line = f"select(k={var_mapping_k}, op=({primitive_instance.operation()}){soft}"
+     else:
+-        code_line = f"select(q={var_mapping_q}, k={var_mapping_k}, op=({primitive_instance.operation()})"
++        code_line = f"select(q={var_mapping_q}, k={var_mapping_k}, op=({primitive_instance.operation()}){soft}"
+         
+     if "predefined_special_primitive" in primitive and primitive["predefined_special_primitive"] != primitive["predefined_primitive"]:
+         special_primitive_instance = [p for p in list_of_all_primitives if p.name == primitive["predefined_special_primitive"]]
+-- 
+2.32.0 (Apple Git-132)
+
+
+From 9a4b4227eb24c4f852b77605847e75f117ac5ffc Mon Sep 17 00:00:00 2001
+From: NathanHitt <nathanmhitt@gmail.com>
+Date: Tue, 1 Dec 2026 19:12:40 -0600
+Subject: [PATCH 8/9] patching: env overrides IB_PRETRAIN_STEPS / IB_TEST_STEPS
+ (defaults unchanged)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ crasp/scripts/patching/patching.py | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/crasp/scripts/patching/patching.py b/crasp/scripts/patching/patching.py
+index 705f597..72c128e 100644
+--- a/crasp/scripts/patching/patching.py
++++ b/crasp/scripts/patching/patching.py
+@@ -1,3 +1,4 @@
++import os
+ import target_schedule  # [ours] S3 target-sparsity schedule
+ import selective_ln  # [ours]
+ from torch.utils.data import Dataset, DataLoader
+@@ -192,7 +193,7 @@ def run(config_path):
+             
+         if global_removal_iteration > 0:
+             logger("***** pretrain oa vecs for output node *****")
+-            num_pretrain_steps = 500
++            num_pretrain_steps = int(os.environ.get("IB_PRETRAIN_STEPS", 500))   # [ours] env override
+             batch_size = 64
+             log_interval = 50
+             if global_removal_iteration == 1:
+@@ -390,7 +391,7 @@ def run(config_path):
+             output_dict["target_schedule_checkpoints"] = ts.records  # [ours]
+         
+         # testing
+-        num_test_step = 200
++        num_test_step = int(os.environ.get("IB_TEST_STEPS", 200))   # [ours] env override (x batch size = test samples)
+         num_correct = 0
+         num_match = 0
+         task_loss = 0
+-- 
+2.32.0 (Apple Git-132)
+
+
+From 529611e53cdbece8f39de34e941c2cc22aa5dc39 Mon Sep 17 00:00:00 2001
+From: NathanHitt <nathanmhitt@gmail.com>
+Date: Tue, 1 Dec 2026 19:21:28 -0600
+Subject: [PATCH 9/9] patching: optional analytic q-bias init (IB_QBIAS_INIT)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ crasp/scripts/patching/patching.py | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/crasp/scripts/patching/patching.py b/crasp/scripts/patching/patching.py
+index 72c128e..03b6aa6 100644
+--- a/crasp/scripts/patching/patching.py
++++ b/crasp/scripts/patching/patching.py
+@@ -179,6 +179,13 @@ def run(config_path):
+             logger("total product count", sum(p.numel() for p in mask_sampler.parameters()))
+ 
+             oa_vecs = OptimalQueryBiasVectors(mask_sampler.key_names, model.transformer.h[0].attn.head_dim, oa_vecs).to(device)
++            if os.environ.get("IB_QBIAS_INIT"):     # [ours] analytic query-bias init (V1b), one vector per head
++                _qi = torch.load(os.environ["IB_QBIAS_INIT"], map_location=device)
++                with torch.no_grad():
++                    for (_l, _h, _k), _i in oa_vecs.to_q_bias.items():
++                        if f"{_l} {_h}" in _qi:
++                            oa_vecs.q_bias_term[_i] = _qi[f"{_l} {_h}"]
++                logger(f"q_bias initialised from {os.environ['IB_QBIAS_INIT']} ({len(_qi)} heads)")
+ 
+             lamb = config_dict["sparsity_coef2_for_pruning"]
+             num_steps = config_dict["training_steps2_for_pruning"]
+-- 
+2.32.0 (Apple Git-132)
+
