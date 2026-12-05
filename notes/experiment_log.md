@@ -1681,3 +1681,24 @@ mismatch. To check.
 | 2 (pre-repair) | 1488 | 1393 | 0 | 12 | 83 |
 
 Model 2: 94% of its paths are rank 0, i.e. the reader sees them as constant. Folding should shrink it massively.
+
+## Value-test check (2026-12-05): not an id bug; the test is off-distribution and all-or-nothing
+
+Suspicion: value settings on L0H0-wte score exactly 0.0 (model 14, categories 1-4; model 24, category 3).
+
+`DIAG=1 v1_interv_fit.py 14` prints each side's answer counts under every test (3000 inputs x 9 positions):
+
+| setting L0H0's token line to | network answers | program answers |
+|---|---|---|
+| BOS (cat 0) | all 2 | all 2 |
+| PAD (cat 1) | all 4 | all 7 |
+| a (cat 2) | all 9 | all 8 |
+| b (cat 3) | all 1 | all 0 |
+| c (cat 4) | all 1 | all 0 |
+
+- The token-id mapping is right: BOS agrees exactly, and the program-side vector follows the program's own LN + V + O path.
+- Each setting makes the answer the same for every input, so a score is 0 or 1. It is one observation, not 3000. The per-size bounds must count it as one.
+- The states are unreachable. The setting replaces BOS's share of the head's value too, and BOS is in every input. The network then gives answer 9, which it never gives on real inputs (clean answers are 0-8). The program is off by one there: extrapolation, not a mapping error.
+- Categories include BOS and PAD, which are not input values.
+
+Fix (not yet applied): only real input categories; keep BOS's share (the head output = attention on BOS x v(BOS) + rest x v(c), the state of the real input "c c ... c"); count each value setting as one observation.
