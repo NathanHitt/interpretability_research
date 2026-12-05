@@ -1565,3 +1565,33 @@ Adding them to the fit costs:
 So model 14 is no longer a full pass. Its attention (L0H0) does not match the network's when an input of the head is
 held constant. The program's other q/k inputs are a single stand-in constant, while the network's are exact.
 Run time was 31 min, with model 2's repair sharing the CPU.
+
+## M1: merging redundant components (option 2 of Q37), planned 2026-12-05
+**Question:** what happens if a group of redundant components becomes one program line, with tests at the group level?
+The user has not decided whether the program should describe variables (merged) or storage (separate). This is to see.
+
+**Caveat found before starting.** S1's "backup groups" are not copy sets. They are greedy-minimal sets of individually
+irrelevant nodes whose joint swap is relevant:
+- 103: two groups, of 6 and 5 nodes, across 3 layers, one with an MLP;
+- 19n: 4 pairs, one head + MLP;
+- 2: 3 groups of 3-6 nodes.
+
+Such a set can be a chain (A feeds B), complementary pieces, or real copies. Only copies can merge into one line.
+
+**Phase 1 (diagnostic, `scripts/m1_redundancy.py`).** Per pair (A, B) inside each group:
+- swap effects: A alone, B alone, A and B jointly; redundancy = joint - max(single);
+- copy score: R^2 of a linear map A -> B and B -> A over inputs x positions (same information?);
+- reads: does B read A (A is a relevant source of one of B's inputs)? That would be a chain, not a copy;
+- same layer and both heads: attention similarity (mean total variation distance of attention rows).
+
+Classification of a pair:
+- copy: joint relevant, each alone not, R^2 >= 0.9 both ways;
+- chain: B reads A;
+- complementary: otherwise.
+
+Models: 19n, 103, 2 (14 and 24 have no groups).
+
+**Phase 2** (only for copy pairs):
+- merge into one line = sum of the members' paths, intervened jointly;
+- per-member tests replaced by group tests;
+- report size (paths, lines), pre-check and test pass rate vs current.
