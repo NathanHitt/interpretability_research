@@ -1830,3 +1830,13 @@ Fitting the value tests hurts. The unsatisfiable impossible-state test (L0H0:=a)
 - The formula form is over discrete token / position ids. q/k constant-replacement tests (mean embedding) cannot be stated in it. Swaps, value settings and deletions can.
 
 Next (M5-B): intervention check of the formula program; a closed form or table for MLP0 (its inputs are token frequencies + mean position, a finite set).
+
+### M2qk real fits: 19n and 103 (2026-12-05)
+
+| model | paths | pre-check | fitted | overall | failing fitted |
+|---|---|---|---|---|---|
+| 19n folded | 64 -> 48 | 0.917 | 47/48 | 59/60 | delete_output mlp-0 0.58 |
+| 103 folded | 75 -> 36 | 0.9999 | 29/35 | 29/46 | swap L0H0 0.62; delete_q L2H0 mlp-1 0.28; delete_line mlp-0 0.82; delete_output L2H0-mlp-1 0.74; delete_q L0H0 wte 0.89; delete_line L0H0-wte 0.90 |
+
+- 103: all 11 L0H0 value tests fail (0.52-0.83, held out).
+- The unfolded results (19n 43/44, 103 54/59 fitted) predate the q/k and value-test changes, so they are not comparable yet. Rerunning unfolded S3' with the current tests (S_MAX=2).
