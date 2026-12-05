@@ -22,6 +22,16 @@ def consistent(cfg):
     a path through a head from the path itself), so v entries are never fold candidates."""
     from ibdecomp.path_relevance import PAT
     L = [k for k in cfg if k != "lm_head"]
+    dead = {f"mlp-{l}" for l in L if not cfg[l]["mlp"]}     # an MLP with no inputs is a constant: fold its routes too
+    if dead:
+        from ibdecomp.path_relevance import PAT as _P
+        keep = lambda p_: not (_P.findall(p_)[-1] in dead)
+        cfg["lm_head"] = [p_ for p_ in cfg["lm_head"] if keep(p_)]
+        for l in L:
+            cfg[l]["mlp"] = [p_ for p_ in cfg[l]["mlp"] if keep(p_)]
+            for s_ in "qk":
+                for h in cfg[l][s_]:
+                    cfg[l][s_][h] = [p_ for p_ in cfg[l][s_][h] if keep(p_)]
     for l in L:
         for h in cfg[l]["v"]:
             cfg[l]["v"][h] = []

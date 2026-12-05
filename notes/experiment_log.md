@@ -1640,3 +1640,44 @@ Rank 0 (share < 1%): the reader sees a constant, so the path is foldable. Rank 1
 
 Models: 24, 14, 19n, 103 (V1 structures), and 2 (pre-repair structure, 1488 paths). Also on the M2-folded
 structures once available. Script: `scripts/m3_readrank.py` -> runs/M3/<model>.json.
+
+### M2/M3 results so far (2026-12-05)
+**Bug fixes on the way.**
+- Value lists are now derived from the routes still in use. The first pass folded head value inputs that the surrogate
+  never reads; 14 came out at 8, wrong.
+- An MLP with no inputs is a constant, so its routes fold too. Otherwise the decompiler crashes (KeyError mlp-0).
+
+**Folding on the surrogate** (fixed test list from the unfolded structure):
+- 14: 44 -> 11 paths. 100/113 tests pass both before and after.
+- 24: 8 -> 6 paths. Only position folds out of L0H0's q/k.
+
+Folded 14 (11 paths):
+- a = L0H0, query by position, key by position + token, copies token + position;
+- m = MLP0(a);
+- b = L1H2, attention by key position only (no query input), copies m;
+- answer <- m + b.
+L0H1-3 are gone, along with 10 of 12 output routes.
+
+**Real fit** (decompiler stage 3 + S3' with q/k tests):
+- 14 folded: stage-3 accuracy 1.0, pre-check 0.9997, 10/13 fitted tests pass. The 3 failures are the SAME as in the
+  unfolded program (46/49): delete_k L0H0 wte 0.55 (was 0.63), delete_q L0H0 wpe 0.68, delete_output L1H2-mlp-0 0.84.
+- 24 folded: pre-check 1.0, 5/8 fitted tests. Failures: delete_line mlp-0 0.82 (as before), plus the new q/k tests on
+  L0H0 (0.64, 0.71).
+- Caveat: S3' builds its tests from the program it fits, so the folded programs are checked on 18 / 13 tests, not the
+  original 74 / 11. The dropped tests (those on folded paths) were checked only on the surrogate.
+
+**Suspected bug.** Value settings on L0H0-wte give EXACTLY 0.0 for categories 1-4 (14, in both the original and the
+folded program) and for category 3 (24). That looks like a category / id mapping error in the value test, not a real
+mismatch. To check.
+
+**M3 read rank** (r90 counts; rank 0 = share < 1%):
+
+| model | paths | rank 0 | rank 1 | rank 2 | rank 3+ |
+|---|---|---|---|---|---|
+| 24 | 8 | 0 | 3 | 5 | 0 |
+| 14 | 44 | 21 | 23 | 0 | 0 |
+| 19n | 64 | 22 | 8 | 13 | 21 |
+| 103 | 75 | 30 | 4 | 11 | 40 |
+| 2 (pre-repair) | 1488 | 1393 | 0 | 12 | 83 |
+
+Model 2: 94% of its paths are rank 0, i.e. the reader sees them as constant. Folding should shrink it massively.
