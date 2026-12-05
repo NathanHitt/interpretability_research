@@ -1806,3 +1806,27 @@ Real fit (S_MAX=2): 16 paths, pre-check 0.9997, **17/19 fitted** (was 14/17), 22
 | both | 17/23 | identical to FIT_VALUES (the cap does not bind) | |
 
 Fitting the value tests hurts. The unsatisfiable impossible-state test (L0H0:=a) pulls the LP away from the others. Keep value tests held out, and use the cap.
+
+### M5-A result: folded 14 (2026-12-05)
+
+`postprocess.py` on a copy of the fit (`runs/M2qk/14/v1/fit_pp`).
+
+| form | size | clean agreement with network | KL |
+|---|---|---|---|
+| path list | 14 entries | 0.99996 | - |
+| variable form (noprims) | 12 statements (16 lines) | 0.99996 (same computation) | - |
+| formulas (prims) | 8 statements (11 lines) | 0.99933 | 0.0026 |
+
+- Variable form is lossless but no shorter than the path list on this shallow model (as Q38 predicted).
+- Formula form saves 4 statements. It is not strictly lossless: 0.06% of inputs change answer.
+- The savings come from deletions, not abstraction:
+  - L0H0's key-only selects became uniform (exact: answers unchanged);
+  - the L0H2 -> L1H2 -> answer term was zeroed (`uniform_zeros` on the unembedding). That term is what carried the L0H2 value tests, so its tests become no-ops.
+- Formulas found:
+  - L0H0 = rounded tables ⓐ / ⓑ: query position 0 -> BOS, every other query avoids BOS. In words: "attend uniformly to real tokens (not BOS)", i.e. L0H0 computes token frequencies so far.
+  - L1H2 = `k is last` (gradually_bigger).
+  - Unembedding of the L1H2-mlp term is about 0 (entries about 0.01).
+- **MLP0 not converted** ("no MLP is replaced"): the core computation is still an opaque `mlp(a1 + a2)` read directly as the answer. Formulas did not reach it.
+- The formula form is over discrete token / position ids. q/k constant-replacement tests (mean embedding) cannot be stated in it. Swaps, value settings and deletions can.
+
+Next (M5-B): intervention check of the formula program; a closed form or table for MLP0 (its inputs are token frequencies + mean position, a finite set).
