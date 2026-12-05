@@ -69,6 +69,20 @@ def tgt(cfg, con):
     return cfg["lm_head"] if con[0] == "lm_head" else (cfg[con[1]]["mlp"] if con[0] == "mlp" else cfg[con[1]][con[0]][con[2]])
 
 
+def value_pair(R, v, c, toks):
+    """(u(BOS), u(c)) for a value setting on line v: BOS = first token / position 0"""
+    _, l_, h_, src = v.split("-"); p = f"blocks.{l_}."
+    E = R.sd["embed.W_E"] if src == "wte" else R.sd["pos_embed.W_pos"]
+    b = int(toks[0, 0]) if src == "wte" else 0
+    u = lambda i: (E[i] @ R.sd[p + "attn.W_V"][int(h_)] @ R.sd[p + "attn.W_O"][int(h_)]).view(1, 1, -1)
+    return (u(b), u(c))
+
+
+def qk_tests(cfg):
+    return [(f"delete_{s} L{l}H{h} {p}", (f"delete_{s}", l, h, p)) for l in sorted(k for k in cfg if k != "lm_head")
+            for s in "qk" for h in sorted(cfg[l][s]) for p in cfg[l][s][h]]
+
+
 def program_answers(R, cfg, toks, tests, perm):
     Rr = Restricted(R, cfg, global_means=True)
     base, _ = Rr.forward(toks); _, dc = Rr.forward(toks[perm])
@@ -84,11 +98,15 @@ def program_answers(R, cfg, toks, tests, perm):
             out[name] = Rr.forward(toks, iv=iv)[0]
         elif k == "delete_line":
             out[name] = Rr.forward(toks, iv=iv, line_mean=Rr.line_mean(iv[1]))[0] if iv[1] in present else base
+        elif k in ("delete_q", "delete_k"):        # the stand-in replaces a path left out of a consumer by its global mean
+            _, l_, h_, p_ = iv
+            if p_ in cfg[l_][k[-1]][h_]:
+                c2 = copy.deepcopy(cfg); c2[l_][k[-1]][h_].remove(p_)
+                out[name] = Restricted(R, c2, global_means=True).forward(toks)[0]
+            else:
+                out[name] = base
         else:
-            v, c = iv[1], iv[2]; _, l_, h_, src = v.split("-"); p = f"blocks.{l_}."
-            emb = R.sd["embed.W_E"][c] if src == "wte" else R.sd["pos_embed.W_pos"][c]
-            vec = (emb @ R.sd[p + "attn.W_V"][int(h_)] @ R.sd[p + "attn.W_O"][int(h_)]).view(1, 1, -1)
-            out[name] = Rr.forward(toks, iv=("value", v), value_vec=vec)[0]
+            out[name] = Rr.forward(toks, iv=("value", iv[1]), value_vec=value_pair(R, iv[1], iv[2], toks))[0]
     return out
 
 
@@ -105,11 +123,12 @@ def network_answers_all(R, toks, tests, perm):
             out[name] = rv.network_answers(R, toks, iv)[0]
         elif iv[0] == "delete_line":
             out[name] = rv.network_answers(R, toks, ("delete_line", iv[1], rv.net_line_mean(R, iv[1])))[0]
+        elif iv[0] in ("delete_q", "delete_k"):
+            _, cc = rv.network_answers(R, R.toks, ("none",))
+            m_ = rv.comp_net(R, iv[3], cc).mean((0, 1), keepdim=True)          # global mean (inputs x positions)
+            out[name] = rv.network_answers(R, toks, iv + (m_,))[0]
         else:
-            v, c = iv[1], iv[2]; _, l_, h_, src = v.split("-"); p = f"blocks.{l_}."
-            emb = R.sd["embed.W_E"][c] if src == "wte" else R.sd["pos_embed.W_pos"][c]
-            vec = (emb @ R.sd[p + "attn.W_V"][int(h_)] @ R.sd[p + "attn.W_O"][int(h_)]).view(1, 1, -1)
-            out[name] = rv.network_answers(R, toks, ("value", v, vec))[0]
+            out[name] = rv.network_answers(R, toks, ("value", iv[1], value_pair(R, iv[1], iv[2], toks)))[0]
     return out
 
 
@@ -121,6 +140,8 @@ for name in sys.argv[1:]:
     toks = toks[torch.randperm(toks.shape[0], generator=torch.Generator().manual_seed(21))[:N_IN]]
     R = PathRelevance(sd, cfgm, toks, const_test=False)
     tests = rv.build_tests(R, cfg, toks)                     # FIXED: from the unfolded structure
+    if os.environ.get("M2_QK", "1") == "1":
+        tests += qk_tests(cfg)                               # q / k constant replacements (2026-12-05)
     perm = torch.randperm(toks.shape[0], generator=torch.Generator().manual_seed(9))
     net = network_answers_all(R, toks, tests, perm)
     score = lambda cf: {n: (a == net[n]).float().mean().item() for n, a in program_answers(R, cf, toks, tests, perm).items()}
@@ -146,7 +167,7 @@ for name in sys.argv[1:]:
             cfg, cur = trial, new; folded.append((str(con), p))
         print(f"{name} {'FOLD' if ok else 'keep'} {str(con):18s} {p:45s} var {rel:.3f}  worst {worst} {new[worst] - cur[worst]:+.3f}"
               if not ok else f"{name} FOLD {str(con):18s} {p:45s} var {rel:.3f}", flush=True)
-    out = ROOT / "runs/M2" / name; out.mkdir(parents=True, exist_ok=True)
+    out = ROOT / os.environ.get("M2_OUT", "runs/M2") / name; out.mkdir(parents=True, exist_ok=True)
     size0, size1 = st["size"], construct.config_size(cfg)
     passing = lambda d: sum(v >= TOL for v in d.values())
     summ = dict(model=name, size_before=size0, size_after=size1, n_folded=len(folded), n_tests=len(tests),

@@ -42,7 +42,14 @@ def network_answers(R, toks, iv, dcache_net=None):
     for l in range(R.L):
         A_l, hs = [], []
         for h in range(R.H):
-            A, o = R._head(l, h, x, x, x); A_l.append(A); hs.append(o)
+            xq = xk = x
+            if iv[0] in ("delete_q", "delete_k") and iv[1] == l and iv[2] == h:   # path iv[3] in q / k := constant iv[4]
+                d_ = iv[4] - comp_net(R, iv[3], caches)
+                if iv[0] == "delete_q":
+                    xq = x + d_
+                else:
+                    xk = x + d_
+            A, o = R._head(l, h, xq, xk, x); A_l.append(A); hs.append(o)
         ho = torch.stack(hs, 2); caches["A"][l] = torch.stack(A_l, 1); caches["ho"][l] = ho.clone()
         if iv[0] == "swap_head" and iv[1] == l:
             ho[:, :, iv[2]] = dcache_net["ho"][l][:, :, iv[2]]
@@ -50,7 +57,12 @@ def network_answers(R, toks, iv, dcache_net=None):
             nodes = PAT.findall(iv[1]); _, vl, vh = nodes[0].split("-")
             if int(vl) == l:
                 cur = comp_net(R, iv[1], caches)
-                new = iv[2] if iv[0] == "delete_line" else iv[2].expand_as(cur)
+                if iv[0] == "delete_line":
+                    new = iv[2]
+                elif isinstance(iv[2], tuple):          # (u(BOS), u(c)): keep the head's attention on position 0
+                    w = caches["A"][l][:, int(vh), :, 0:1]; new = w * iv[2][0] + (1 - w) * iv[2][1]
+                else:
+                    new = iv[2].expand_as(cur)
                 ho[:, :, int(vh)] += new - cur
         xm = x + ho.sum(2) + sd[f"blocks.{l}.attn.b_O"]
         m = R._mlp(l, xm)
@@ -93,8 +105,9 @@ def build_tests(R, cfg, toks):
     for v in lines:
         src = v.split("-")[-1]
         if v.startswith("attn_output") and v.count("attn_output") == 1 and src in ("wte", "wpe"):
-            ncat = R.sd["embed.W_E"].shape[0] if src == "wte" else toks.shape[1]
-            for c in range(ncat):
+            # real values only (2026-12-05): input tokens (not BOS / PAD), positions after BOS
+            cats = sorted(set(toks[:, 1:].flatten().tolist())) if src == "wte" else range(1, toks.shape[1])
+            for c in cats:
                 tests.append((f"value {v}={c}", ("value", v, c)))
     return tests
 

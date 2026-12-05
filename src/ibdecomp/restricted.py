@@ -66,7 +66,11 @@ class Restricted:
         if iv and iv[0] == "delete_line" and iv[1] == path:
             return cache["line_mean"][path]
         if iv and iv[0] == "value" and iv[1] == path:
-            return cache["value_vec"].expand(cache["toks"].shape[0], cache["toks"].shape[1], -1)
+            vv = cache["value_vec"]
+            if isinstance(vv, tuple):       # (u(BOS), u(c)): keep the head's attention on position 0
+                _, l0, h0 = nodes[0].split("-"); w = cache["A"][int(l0)][:, int(h0), :, 0:1]
+                return w * vv[0] + (1 - w) * vv[1]
+            return vv.expand(cache["toks"].shape[0], cache["toks"].shape[1], -1)
         first = nodes[0]
         if iv and iv[0] == "swap_head" and first == f"attn_output-{iv[1]}-{iv[2]}":
             return self._comp(path, cache["donor"], None)

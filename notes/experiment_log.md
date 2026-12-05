@@ -1719,3 +1719,14 @@ Changes in `scripts/v1_interv_fit.py`:
 
 - The remaining 0.0, L0H0 := a on 14, is a single observation. The network answers 9 on every input; the program answers 8. Answer 9 never occurs on real inputs. This is still extrapolation: the other heads see the real input while L0H0 sees all a's.
 - The old 24-unfolded result predates the q/k tests. Its q/k tests pass, while the folded 24's L0H0 q/k tests fail (0.64 / 0.71). Folding 24 cost those two tests.
+
+### M2 refold with q/k tests protected (2026-12-05)
+
+The fixed test list in `m2_fold.py` now also has:
+- a constant-replacement test for every q / k path of the unfolded structure. On the network, the path is replaced by its global mean over inputs and positions. On the stand-in, the path is dropped from the consumer, which replaces it by the same mean.
+- value tests with real categories and BOS's share kept (as in v1_interv_fit). Shared code changed: `repair_v1.network_answers` (q/k, BOS-share values), `restricted.py` (BOS-share values), and `repair_v1.build_tests` (real categories).
+
+Output: `runs/M2qk/`; the old folds stay in `runs/M2/`.
+
+- 24: **nothing folds** (8 -> 8; stand-in 12/13). The old 8 -> 6 fold broke L0H0's q/k tests.
+- 14, 19n, 103: running, each followed by the real fit.
