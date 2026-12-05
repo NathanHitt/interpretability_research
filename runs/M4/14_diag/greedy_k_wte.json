@@ -1,0 +1,97 @@
+{
+ "steps": [
+  {
+   "add": "('lm_head',) <- attn_output-1-3-attn_output-0-2-wte",
+   "target": 0.839,
+   "size": 18,
+   "passing": 106
+  },
+  {
+   "add": "('lm_head',) <- attn_output-1-3-attn_output-0-2-wte",
+   "target": 0.881,
+   "size": 19,
+   "passing": 106
+  },
+  {
+   "add": "('mlp', 0) <- wte",
+   "target": 0.923,
+   "size": 20,
+   "passing": 107
+  }
+ ],
+ "config": {
+  "0": {
+   "q": {
+    "0": [
+     "wpe",
+     "wte"
+    ],
+    "1": [],
+    "2": [],
+    "3": []
+   },
+   "k": {
+    "0": [
+     "wpe",
+     "wte"
+    ],
+    "1": [],
+    "2": [],
+    "3": []
+   },
+   "v": {
+    "0": [
+     "wte",
+     "wpe"
+    ],
+    "1": [],
+    "2": [
+     "wte"
+    ],
+    "3": []
+   },
+   "mlp": [
+    "attn_output-0-0-wpe",
+    "attn_output-0-0-wte",
+    "wte"
+   ]
+  },
+  "1": {
+   "q": {
+    "0": [],
+    "1": [],
+    "2": [],
+    "3": []
+   },
+   "k": {
+    "0": [],
+    "1": [],
+    "2": [
+     "wpe",
+     "wte"
+    ],
+    "3": []
+   },
+   "v": {
+    "0": [],
+    "1": [],
+    "2": [
+     "mlp-0",
+     "attn_output-0-2-wte"
+    ],
+    "3": [
+     "attn_output-0-2-wte"
+    ]
+   },
+   "mlp": []
+  },
+  "lm_head": [
+   "attn_output-1-2-attn_output-0-2-wte",
+   "attn_output-1-2-mlp-0",
+   "mlp-0",
+   "attn_output-1-3-attn_output-0-2-wte",
+   "attn_output-1-3-attn_output-0-2-wte"
+  ]
+ },
+ "size": 20
+}

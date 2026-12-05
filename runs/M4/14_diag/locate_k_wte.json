@@ -1,0 +1,1341 @@
+{
+ "target": "delete_k L0H0 wte",
+ "initial": 0.6147407293319702,
+ "singles": [
+  {
+   "cand": "('lm_head',) <- attn_output-1-3-attn_output-0-2-wte",
+   "target": 0.839,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('mlp', 0) <- attn_output-0-1-wpe",
+   "target": 0.832,
+   "breaks": [
+    "value attn_output-0-0-wpe=9",
+    "delete_k L0H0 wpe"
+   ],
+   "fixes": []
+  },
+  {
+   "cand": "('mlp', 0) <- attn_output-0-2-wpe",
+   "target": 0.775,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-1-attn_output-0-2-wte",
+   "target": 0.647,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-0-attn_output-0-2-wte",
+   "target": 0.644,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-3-attn_output-0-2-wpe",
+   "target": 0.625,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('mlp', 0) <- wte",
+   "target": 0.622,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-0-0-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-0-0-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-0-1-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-0-1-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-0-2-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-0-2-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-0-3-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-0-3-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-0-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-0-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-0-attn_output-0-0-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-0-attn_output-0-0-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-0-attn_output-0-1-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-0-attn_output-0-1-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-0-attn_output-0-2-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-0-attn_output-0-3-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-0-attn_output-0-3-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-1-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-1-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-1-attn_output-0-0-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-1-attn_output-0-0-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-1-attn_output-0-1-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-1-attn_output-0-1-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-1-attn_output-0-2-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-1-attn_output-0-3-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-1-attn_output-0-3-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-2-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-2-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-2-attn_output-0-0-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-2-attn_output-0-0-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-2-attn_output-0-1-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-2-attn_output-0-1-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-2-attn_output-0-2-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-2-attn_output-0-3-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-2-attn_output-0-3-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-3-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-3-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-3-attn_output-0-0-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-3-attn_output-0-0-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-3-attn_output-0-1-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-3-attn_output-0-1-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-3-attn_output-0-3-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-3-attn_output-0-3-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- mlp-1",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('mlp', 0) <- wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 0, 2, 'q') <- wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 0, 2, 'q') <- wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 0, 2, 'k') <- wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 0, 2, 'k') <- wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'q') <- wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'q') <- wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'q') <- attn_output-0-0-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'q') <- attn_output-0-0-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'q') <- attn_output-0-1-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'q') <- attn_output-0-1-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'q') <- attn_output-0-2-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'q') <- attn_output-0-2-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'q') <- attn_output-0-3-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'q') <- attn_output-0-3-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'k') <- attn_output-0-0-wte",
+   "target": 0.615,
+   "breaks": [
+    "delete line mlp-0"
+   ],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'k') <- attn_output-0-0-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'k') <- attn_output-0-1-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'k') <- attn_output-0-1-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'k') <- attn_output-0-2-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'k') <- attn_output-0-2-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'k') <- attn_output-0-3-wte",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'k') <- attn_output-0-3-wpe",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'k') <- mlp-0",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('bundle', 0, 1) <- 2 paths",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('bundle', 0, 3) <- 2 paths",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('bundle', 1, 0) <- 11 paths",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('bundle', 1, 1) <- 11 paths",
+   "target": 0.615,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('head', 1, 2, 'q') <- mlp-0",
+   "target": 0.613,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('mlp', 0) <- attn_output-0-2-wte",
+   "target": 0.585,
+   "breaks": [],
+   "fixes": []
+  },
+  {
+   "cand": "('mlp', 0) <- attn_output-0-1-wte",
+   "target": 0.555,
+   "breaks": [
+    "swap L0H1",
+    "value attn_output-0-0-wpe=2",
+    "value attn_output-0-0-wpe=3",
+    "value attn_output-0-0-wpe=6",
+    "value attn_output-0-0-wpe=9",
+    "delete_k L0H0 wpe"
+   ],
+   "fixes": []
+  },
+  {
+   "cand": "('bundle', 1, 3) <- 11 paths",
+   "target": 0.549,
+   "breaks": [
+    "delete_k L0H0 wpe"
+   ],
+   "fixes": []
+  },
+  {
+   "cand": "('mlp', 0) <- attn_output-0-3-wpe",
+   "target": 0.523,
+   "breaks": [
+    "clean",
+    "swap L0H0",
+    "swap L0H1",
+    "swap L0H2",
+    "swap L0H3",
+    "swap L1H2",
+    "delete output attn_output-1-2-attn_output-0-0-wpe",
+    "delete output attn_output-1-2-attn_output-0-0-wte",
+    "delete output attn_output-1-2-attn_output-0-1-wpe",
+    "delete output attn_output-1-2-attn_output-0-1-wte",
+    "delete output attn_output-1-2-attn_output-0-2-wpe",
+    "delete output attn_output-1-2-attn_output-0-2-wte",
+    "delete output attn_output-1-2-attn_output-0-3-wpe",
+    "delete output attn_output-1-2-attn_output-0-3-wte",
+    "delete output attn_output-1-2-mlp-0",
+    "delete output attn_output-1-2-wpe",
+    "delete output attn_output-1-2-wte",
+    "delete output mlp-0",
+    "delete line attn_output-0-0-wpe",
+    "delete line attn_output-0-0-wte",
+    "delete line attn_output-0-1-wpe",
+    "delete line attn_output-0-1-wte",
+    "delete line attn_output-0-2-wpe",
+    "delete line attn_output-0-2-wte",
+    "delete line attn_output-0-3-wpe",
+    "delete line attn_output-0-3-wte",
+    "delete line attn_output-1-2-attn_output-0-0-wpe",
+    "delete line attn_output-1-2-attn_output-0-0-wte",
+    "delete line attn_output-1-2-attn_output-0-1-wpe",
+    "delete line attn_output-1-2-attn_output-0-1-wte",
+    "delete line attn_output-1-2-attn_output-0-2-wpe",
+    "delete line attn_output-1-2-attn_output-0-2-wte",
+    "delete line attn_output-1-2-attn_output-0-3-wpe",
+    "delete line attn_output-1-2-attn_output-0-3-wte",
+    "delete line attn_output-1-2-mlp-0",
+    "delete line attn_output-1-2-wpe",
+    "delete line attn_output-1-2-wte",
+    "delete line mlp-0",
+    "value attn_output-0-0-wpe=1",
+    "value attn_output-0-0-wpe=2",
+    "value attn_output-0-0-wpe=3",
+    "value attn_output-0-0-wpe=4",
+    "value attn_output-0-0-wpe=5",
+    "value attn_output-0-0-wpe=6",
+    "value attn_output-0-0-wpe=7",
+    "value attn_output-0-0-wpe=8",
+    "value attn_output-0-0-wpe=9",
+    "value attn_output-0-1-wpe=1",
+    "value attn_output-0-1-wpe=2",
+    "value attn_output-0-1-wpe=3",
+    "value attn_output-0-1-wpe=4",
+    "value attn_output-0-1-wpe=5",
+    "value attn_output-0-1-wpe=6",
+    "value attn_output-0-1-wpe=7",
+    "value attn_output-0-1-wpe=8",
+    "value attn_output-0-1-wpe=9",
+    "value attn_output-0-1-wte=2",
+    "value attn_output-0-1-wte=3",
+    "value attn_output-0-1-wte=4",
+    "value attn_output-0-2-wpe=1",
+    "value attn_output-0-2-wpe=2",
+    "value attn_output-0-2-wpe=3",
+    "value attn_output-0-2-wpe=4",
+    "value attn_output-0-2-wpe=5",
+    "value attn_output-0-2-wpe=6",
+    "value attn_output-0-2-wpe=7",
+    "value attn_output-0-2-wpe=8",
+    "value attn_output-0-2-wpe=9",
+    "value attn_output-0-2-wte=2",
+    "value attn_output-0-2-wte=3",
+    "value attn_output-0-2-wte=4",
+    "value attn_output-0-3-wte=2",
+    "value attn_output-0-3-wte=3",
+    "value attn_output-0-3-wte=4",
+    "value attn_output-1-2-wpe=1",
+    "value attn_output-1-2-wpe=2",
+    "value attn_output-1-2-wpe=3",
+    "value attn_output-1-2-wpe=4",
+    "value attn_output-1-2-wpe=5",
+    "value attn_output-1-2-wpe=6",
+    "value attn_output-1-2-wpe=7",
+    "value attn_output-1-2-wpe=8",
+    "value attn_output-1-2-wpe=9",
+    "value attn_output-1-2-wte=2",
+    "value attn_output-1-2-wte=3",
+    "value attn_output-1-2-wte=4",
+    "delete_q L0H1 wpe",
+    "delete_q L0H2 wpe",
+    "delete_q L0H3 wpe",
+    "delete_k L0H0 wpe",
+    "delete_k L0H1 wpe",
+    "delete_k L0H2 wpe",
+    "delete_k L0H3 wpe",
+    "delete_q L1H2 wpe",
+    "delete_k L1H2 wpe"
+   ],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-1-mlp-0",
+   "target": 0.399,
+   "breaks": [
+    "delete output attn_output-1-2-mlp-0",
+    "delete output mlp-0",
+    "value attn_output-0-0-wte=3",
+    "value attn_output-0-0-wte=4"
+   ],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-3-mlp-0",
+   "target": 0.312,
+   "breaks": [
+    "clean",
+    "swap L0H0",
+    "swap L0H1",
+    "swap L0H2",
+    "swap L0H3",
+    "swap L1H2",
+    "delete output attn_output-1-2-attn_output-0-0-wpe",
+    "delete output attn_output-1-2-attn_output-0-0-wte",
+    "delete output attn_output-1-2-attn_output-0-1-wpe",
+    "delete output attn_output-1-2-attn_output-0-1-wte",
+    "delete output attn_output-1-2-attn_output-0-2-wpe",
+    "delete output attn_output-1-2-attn_output-0-2-wte",
+    "delete output attn_output-1-2-attn_output-0-3-wpe",
+    "delete output attn_output-1-2-attn_output-0-3-wte",
+    "delete output attn_output-1-2-mlp-0",
+    "delete output attn_output-1-2-wpe",
+    "delete output attn_output-1-2-wte",
+    "delete output mlp-0",
+    "delete line attn_output-0-0-wpe",
+    "delete line attn_output-0-0-wte",
+    "delete line attn_output-0-1-wpe",
+    "delete line attn_output-0-1-wte",
+    "delete line attn_output-0-2-wpe",
+    "delete line attn_output-0-2-wte",
+    "delete line attn_output-0-3-wpe",
+    "delete line attn_output-0-3-wte",
+    "delete line attn_output-1-2-attn_output-0-0-wpe",
+    "delete line attn_output-1-2-attn_output-0-0-wte",
+    "delete line attn_output-1-2-attn_output-0-1-wpe",
+    "delete line attn_output-1-2-attn_output-0-1-wte",
+    "delete line attn_output-1-2-attn_output-0-2-wpe",
+    "delete line attn_output-1-2-attn_output-0-2-wte",
+    "delete line attn_output-1-2-attn_output-0-3-wpe",
+    "delete line attn_output-1-2-attn_output-0-3-wte",
+    "delete line attn_output-1-2-mlp-0",
+    "delete line attn_output-1-2-wpe",
+    "delete line attn_output-1-2-wte",
+    "delete line mlp-0",
+    "value attn_output-0-0-wpe=1",
+    "value attn_output-0-0-wpe=2",
+    "value attn_output-0-0-wpe=3",
+    "value attn_output-0-0-wpe=4",
+    "value attn_output-0-0-wpe=5",
+    "value attn_output-0-0-wpe=6",
+    "value attn_output-0-0-wpe=7",
+    "value attn_output-0-0-wpe=8",
+    "value attn_output-0-0-wpe=9",
+    "value attn_output-0-0-wte=3",
+    "value attn_output-0-0-wte=4",
+    "value attn_output-0-1-wpe=1",
+    "value attn_output-0-1-wpe=2",
+    "value attn_output-0-1-wpe=3",
+    "value attn_output-0-1-wpe=4",
+    "value attn_output-0-1-wpe=5",
+    "value attn_output-0-1-wpe=6",
+    "value attn_output-0-1-wpe=7",
+    "value attn_output-0-1-wpe=8",
+    "value attn_output-0-1-wpe=9",
+    "value attn_output-0-1-wte=2",
+    "value attn_output-0-1-wte=3",
+    "value attn_output-0-1-wte=4",
+    "value attn_output-0-2-wpe=1",
+    "value attn_output-0-2-wpe=2",
+    "value attn_output-0-2-wpe=3",
+    "value attn_output-0-2-wpe=4",
+    "value attn_output-0-2-wpe=5",
+    "value attn_output-0-2-wpe=6",
+    "value attn_output-0-2-wpe=7",
+    "value attn_output-0-2-wpe=8",
+    "value attn_output-0-2-wpe=9",
+    "value attn_output-0-2-wte=2",
+    "value attn_output-0-2-wte=3",
+    "value attn_output-0-2-wte=4",
+    "value attn_output-0-3-wpe=1",
+    "value attn_output-0-3-wpe=2",
+    "value attn_output-0-3-wpe=3",
+    "value attn_output-0-3-wpe=4",
+    "value attn_output-0-3-wpe=5",
+    "value attn_output-0-3-wpe=6",
+    "value attn_output-0-3-wpe=7",
+    "value attn_output-0-3-wpe=8",
+    "value attn_output-0-3-wpe=9",
+    "value attn_output-0-3-wte=2",
+    "value attn_output-0-3-wte=3",
+    "value attn_output-0-3-wte=4",
+    "value attn_output-1-2-wpe=1",
+    "value attn_output-1-2-wpe=2",
+    "value attn_output-1-2-wpe=3",
+    "value attn_output-1-2-wpe=4",
+    "value attn_output-1-2-wpe=5",
+    "value attn_output-1-2-wpe=6",
+    "value attn_output-1-2-wpe=7",
+    "value attn_output-1-2-wpe=8",
+    "value attn_output-1-2-wpe=9",
+    "value attn_output-1-2-wte=2",
+    "value attn_output-1-2-wte=3",
+    "value attn_output-1-2-wte=4",
+    "delete_q L0H1 wpe",
+    "delete_q L0H2 wpe",
+    "delete_q L0H3 wpe",
+    "delete_k L0H0 wpe",
+    "delete_k L0H1 wpe",
+    "delete_k L0H2 wpe",
+    "delete_k L0H3 wpe",
+    "delete_q L1H2 wpe",
+    "delete_k L1H2 wpe"
+   ],
+   "fixes": [
+    "value attn_output-0-0-wte=2"
+   ]
+  },
+  {
+   "cand": "('mlp', 0) <- attn_output-0-3-wte",
+   "target": 0.305,
+   "breaks": [
+    "clean",
+    "swap L0H0",
+    "swap L0H1",
+    "swap L0H2",
+    "swap L0H3",
+    "swap L1H2",
+    "delete output attn_output-1-2-attn_output-0-0-wpe",
+    "delete output attn_output-1-2-attn_output-0-0-wte",
+    "delete output attn_output-1-2-attn_output-0-1-wpe",
+    "delete output attn_output-1-2-attn_output-0-1-wte",
+    "delete output attn_output-1-2-attn_output-0-2-wpe",
+    "delete output attn_output-1-2-attn_output-0-2-wte",
+    "delete output attn_output-1-2-attn_output-0-3-wpe",
+    "delete output attn_output-1-2-attn_output-0-3-wte",
+    "delete output attn_output-1-2-mlp-0",
+    "delete output attn_output-1-2-wpe",
+    "delete output attn_output-1-2-wte",
+    "delete output mlp-0",
+    "delete line attn_output-0-0-wpe",
+    "delete line attn_output-0-0-wte",
+    "delete line attn_output-0-1-wpe",
+    "delete line attn_output-0-1-wte",
+    "delete line attn_output-0-2-wpe",
+    "delete line attn_output-0-2-wte",
+    "delete line attn_output-0-3-wpe",
+    "delete line attn_output-0-3-wte",
+    "delete line attn_output-1-2-attn_output-0-0-wpe",
+    "delete line attn_output-1-2-attn_output-0-0-wte",
+    "delete line attn_output-1-2-attn_output-0-1-wpe",
+    "delete line attn_output-1-2-attn_output-0-1-wte",
+    "delete line attn_output-1-2-attn_output-0-2-wpe",
+    "delete line attn_output-1-2-attn_output-0-2-wte",
+    "delete line attn_output-1-2-attn_output-0-3-wpe",
+    "delete line attn_output-1-2-attn_output-0-3-wte",
+    "delete line attn_output-1-2-mlp-0",
+    "delete line attn_output-1-2-wpe",
+    "delete line attn_output-1-2-wte",
+    "delete line mlp-0",
+    "value attn_output-0-0-wpe=1",
+    "value attn_output-0-0-wpe=2",
+    "value attn_output-0-0-wpe=3",
+    "value attn_output-0-0-wpe=4",
+    "value attn_output-0-0-wpe=5",
+    "value attn_output-0-0-wpe=6",
+    "value attn_output-0-0-wpe=7",
+    "value attn_output-0-0-wpe=8",
+    "value attn_output-0-0-wpe=9",
+    "value attn_output-0-1-wpe=1",
+    "value attn_output-0-1-wpe=2",
+    "value attn_output-0-1-wpe=3",
+    "value attn_output-0-1-wpe=4",
+    "value attn_output-0-1-wpe=5",
+    "value attn_output-0-1-wpe=6",
+    "value attn_output-0-1-wpe=7",
+    "value attn_output-0-1-wpe=8",
+    "value attn_output-0-1-wpe=9",
+    "value attn_output-0-1-wte=2",
+    "value attn_output-0-1-wte=3",
+    "value attn_output-0-1-wte=4",
+    "value attn_output-0-2-wpe=1",
+    "value attn_output-0-2-wpe=2",
+    "value attn_output-0-2-wpe=3",
+    "value attn_output-0-2-wpe=4",
+    "value attn_output-0-2-wpe=5",
+    "value attn_output-0-2-wpe=6",
+    "value attn_output-0-2-wpe=7",
+    "value attn_output-0-2-wpe=8",
+    "value attn_output-0-2-wpe=9",
+    "value attn_output-0-2-wte=2",
+    "value attn_output-0-2-wte=3",
+    "value attn_output-0-2-wte=4",
+    "value attn_output-0-3-wpe=1",
+    "value attn_output-0-3-wpe=2",
+    "value attn_output-0-3-wpe=3",
+    "value attn_output-0-3-wpe=4",
+    "value attn_output-0-3-wpe=5",
+    "value attn_output-0-3-wpe=6",
+    "value attn_output-0-3-wpe=7",
+    "value attn_output-0-3-wpe=8",
+    "value attn_output-0-3-wpe=9",
+    "value attn_output-1-2-wpe=1",
+    "value attn_output-1-2-wpe=2",
+    "value attn_output-1-2-wpe=3",
+    "value attn_output-1-2-wpe=4",
+    "value attn_output-1-2-wpe=5",
+    "value attn_output-1-2-wpe=6",
+    "value attn_output-1-2-wpe=7",
+    "value attn_output-1-2-wpe=8",
+    "value attn_output-1-2-wpe=9",
+    "value attn_output-1-2-wte=2",
+    "value attn_output-1-2-wte=3",
+    "value attn_output-1-2-wte=4",
+    "delete_q L0H1 wpe",
+    "delete_q L0H2 wpe",
+    "delete_q L0H3 wpe",
+    "delete_k L0H0 wpe",
+    "delete_k L0H1 wpe",
+    "delete_k L0H2 wpe",
+    "delete_k L0H3 wpe",
+    "delete_q L1H2 wpe",
+    "delete_k L1H2 wpe"
+   ],
+   "fixes": []
+  },
+  {
+   "cand": "('lm_head',) <- attn_output-1-0-mlp-0",
+   "target": 0.113,
+   "breaks": [
+    "clean",
+    "swap L0H0",
+    "swap L0H1",
+    "swap L0H2",
+    "swap L0H3",
+    "swap L1H2",
+    "delete output attn_output-1-2-attn_output-0-0-wpe",
+    "delete output attn_output-1-2-attn_output-0-0-wte",
+    "delete output attn_output-1-2-attn_output-0-1-wpe",
+    "delete output attn_output-1-2-attn_output-0-1-wte",
+    "delete output attn_output-1-2-attn_output-0-2-wpe",
+    "delete output attn_output-1-2-attn_output-0-2-wte",
+    "delete output attn_output-1-2-attn_output-0-3-wpe",
+    "delete output attn_output-1-2-attn_output-0-3-wte",
+    "delete output attn_output-1-2-mlp-0",
+    "delete output attn_output-1-2-wpe",
+    "delete output attn_output-1-2-wte",
+    "delete output mlp-0",
+    "delete line attn_output-0-0-wpe",
+    "delete line attn_output-0-1-wpe",
+    "delete line attn_output-0-1-wte",
+    "delete line attn_output-0-2-wpe",
+    "delete line attn_output-0-2-wte",
+    "delete line attn_output-0-3-wpe",
+    "delete line attn_output-0-3-wte",
+    "delete line attn_output-1-2-attn_output-0-0-wpe",
+    "delete line attn_output-1-2-attn_output-0-0-wte",
+    "delete line attn_output-1-2-attn_output-0-1-wpe",
+    "delete line attn_output-1-2-attn_output-0-1-wte",
+    "delete line attn_output-1-2-attn_output-0-2-wpe",
+    "delete line attn_output-1-2-attn_output-0-2-wte",
+    "delete line attn_output-1-2-attn_output-0-3-wpe",
+    "delete line attn_output-1-2-attn_output-0-3-wte",
+    "delete line attn_output-1-2-mlp-0",
+    "delete line attn_output-1-2-wpe",
+    "delete line attn_output-1-2-wte",
+    "value attn_output-0-0-wpe=1",
+    "value attn_output-0-0-wpe=2",
+    "value attn_output-0-0-wpe=3",
+    "value attn_output-0-0-wpe=4",
+    "value attn_output-0-0-wpe=5",
+    "value attn_output-0-0-wpe=6",
+    "value attn_output-0-0-wpe=7",
+    "value attn_output-0-0-wpe=8",
+    "value attn_output-0-0-wpe=9",
+    "value attn_output-0-0-wte=3",
+    "value attn_output-0-0-wte=4",
+    "value attn_output-0-1-wpe=1",
+    "value attn_output-0-1-wpe=2",
+    "value attn_output-0-1-wpe=3",
+    "value attn_output-0-1-wpe=4",
+    "value attn_output-0-1-wpe=5",
+    "value attn_output-0-1-wpe=6",
+    "value attn_output-0-1-wpe=7",
+    "value attn_output-0-1-wpe=8",
+    "value attn_output-0-1-wpe=9",
+    "value attn_output-0-1-wte=2",
+    "value attn_output-0-1-wte=3",
+    "value attn_output-0-1-wte=4",
+    "value attn_output-0-2-wpe=1",
+    "value attn_output-0-2-wpe=2",
+    "value attn_output-0-2-wpe=3",
+    "value attn_output-0-2-wpe=4",
+    "value attn_output-0-2-wpe=5",
+    "value attn_output-0-2-wpe=6",
+    "value attn_output-0-2-wpe=7",
+    "value attn_output-0-2-wpe=8",
+    "value attn_output-0-2-wpe=9",
+    "value attn_output-0-2-wte=2",
+    "value attn_output-0-2-wte=3",
+    "value attn_output-0-2-wte=4",
+    "value attn_output-0-3-wpe=1",
+    "value attn_output-0-3-wpe=2",
+    "value attn_output-0-3-wpe=3",
+    "value attn_output-0-3-wpe=4",
+    "value attn_output-0-3-wpe=5",
+    "value attn_output-0-3-wpe=6",
+    "value attn_output-0-3-wpe=7",
+    "value attn_output-0-3-wpe=8",
+    "value attn_output-0-3-wpe=9",
+    "value attn_output-0-3-wte=2",
+    "value attn_output-0-3-wte=3",
+    "value attn_output-0-3-wte=4",
+    "value attn_output-1-2-wpe=1",
+    "value attn_output-1-2-wpe=2",
+    "value attn_output-1-2-wpe=3",
+    "value attn_output-1-2-wpe=4",
+    "value attn_output-1-2-wpe=5",
+    "value attn_output-1-2-wpe=6",
+    "value attn_output-1-2-wpe=7",
+    "value attn_output-1-2-wpe=8",
+    "value attn_output-1-2-wpe=9",
+    "value attn_output-1-2-wte=2",
+    "value attn_output-1-2-wte=3",
+    "value attn_output-1-2-wte=4",
+    "delete_q L0H1 wpe",
+    "delete_q L0H2 wpe",
+    "delete_q L0H3 wpe",
+    "delete_k L0H0 wpe",
+    "delete_k L0H1 wpe",
+    "delete_k L0H2 wpe",
+    "delete_k L0H3 wpe",
+    "delete_q L1H2 wpe",
+    "delete_k L1H2 wpe"
+   ],
+   "fixes": []
+  },
+  {
+   "cand": "('mlpbundle', 1) <- 23 paths",
+   "target": 0.0,
+   "breaks": [
+    "clean",
+    "swap L0H0",
+    "swap L0H1",
+    "swap L0H2",
+    "swap L0H3",
+    "swap L1H2",
+    "delete output attn_output-1-2-attn_output-0-0-wpe",
+    "delete output attn_output-1-2-attn_output-0-0-wte",
+    "delete output attn_output-1-2-attn_output-0-1-wpe",
+    "delete output attn_output-1-2-attn_output-0-1-wte",
+    "delete output attn_output-1-2-attn_output-0-2-wpe",
+    "delete output attn_output-1-2-attn_output-0-2-wte",
+    "delete output attn_output-1-2-attn_output-0-3-wpe",
+    "delete output attn_output-1-2-attn_output-0-3-wte",
+    "delete output attn_output-1-2-mlp-0",
+    "delete output attn_output-1-2-wpe",
+    "delete output attn_output-1-2-wte",
+    "delete output mlp-0",
+    "delete line attn_output-0-0-wpe",
+    "delete line attn_output-0-0-wte",
+    "delete line attn_output-0-1-wpe",
+    "delete line attn_output-0-1-wte",
+    "delete line attn_output-0-2-wpe",
+    "delete line attn_output-0-2-wte",
+    "delete line attn_output-0-3-wpe",
+    "delete line attn_output-0-3-wte",
+    "delete line attn_output-1-2-attn_output-0-0-wpe",
+    "delete line attn_output-1-2-attn_output-0-0-wte",
+    "delete line attn_output-1-2-attn_output-0-1-wpe",
+    "delete line attn_output-1-2-attn_output-0-1-wte",
+    "delete line attn_output-1-2-attn_output-0-2-wpe",
+    "delete line attn_output-1-2-attn_output-0-2-wte",
+    "delete line attn_output-1-2-attn_output-0-3-wpe",
+    "delete line attn_output-1-2-attn_output-0-3-wte",
+    "delete line attn_output-1-2-mlp-0",
+    "delete line attn_output-1-2-wpe",
+    "delete line attn_output-1-2-wte",
+    "delete line mlp-0",
+    "value attn_output-0-0-wpe=1",
+    "value attn_output-0-0-wpe=2",
+    "value attn_output-0-0-wpe=3",
+    "value attn_output-0-0-wpe=4",
+    "value attn_output-0-0-wpe=5",
+    "value attn_output-0-0-wpe=6",
+    "value attn_output-0-0-wpe=7",
+    "value attn_output-0-0-wpe=8",
+    "value attn_output-0-0-wpe=9",
+    "value attn_output-0-0-wte=3",
+    "value attn_output-0-0-wte=4",
+    "value attn_output-0-1-wpe=1",
+    "value attn_output-0-1-wpe=2",
+    "value attn_output-0-1-wpe=3",
+    "value attn_output-0-1-wpe=4",
+    "value attn_output-0-1-wpe=5",
+    "value attn_output-0-1-wpe=6",
+    "value attn_output-0-1-wpe=7",
+    "value attn_output-0-1-wpe=8",
+    "value attn_output-0-1-wpe=9",
+    "value attn_output-0-1-wte=2",
+    "value attn_output-0-1-wte=3",
+    "value attn_output-0-1-wte=4",
+    "value attn_output-0-2-wpe=1",
+    "value attn_output-0-2-wpe=2",
+    "value attn_output-0-2-wpe=3",
+    "value attn_output-0-2-wpe=4",
+    "value attn_output-0-2-wpe=5",
+    "value attn_output-0-2-wpe=6",
+    "value attn_output-0-2-wpe=7",
+    "value attn_output-0-2-wpe=8",
+    "value attn_output-0-2-wpe=9",
+    "value attn_output-0-2-wte=2",
+    "value attn_output-0-2-wte=3",
+    "value attn_output-0-2-wte=4",
+    "value attn_output-0-3-wpe=1",
+    "value attn_output-0-3-wpe=2",
+    "value attn_output-0-3-wpe=3",
+    "value attn_output-0-3-wpe=4",
+    "value attn_output-0-3-wpe=5",
+    "value attn_output-0-3-wpe=6",
+    "value attn_output-0-3-wpe=7",
+    "value attn_output-0-3-wpe=8",
+    "value attn_output-0-3-wpe=9",
+    "value attn_output-0-3-wte=2",
+    "value attn_output-0-3-wte=3",
+    "value attn_output-0-3-wte=4",
+    "value attn_output-1-2-wpe=1",
+    "value attn_output-1-2-wpe=2",
+    "value attn_output-1-2-wpe=3",
+    "value attn_output-1-2-wpe=4",
+    "value attn_output-1-2-wpe=5",
+    "value attn_output-1-2-wpe=6",
+    "value attn_output-1-2-wpe=7",
+    "value attn_output-1-2-wpe=8",
+    "value attn_output-1-2-wpe=9",
+    "value attn_output-1-2-wte=2",
+    "value attn_output-1-2-wte=3",
+    "value attn_output-1-2-wte=4",
+    "delete_q L0H1 wpe",
+    "delete_q L0H2 wpe",
+    "delete_q L0H3 wpe",
+    "delete_k L0H0 wpe",
+    "delete_k L0H1 wpe",
+    "delete_k L0H2 wpe",
+    "delete_k L0H3 wpe",
+    "delete_q L1H2 wpe",
+    "delete_k L1H2 wpe"
+   ],
+   "fixes": []
+  }
+ ],
+ "pairs": [
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-3-attn_output-0-2-wte",
+    "('mlp', 0) <- attn_output-0-2-wpe"
+   ],
+   "target": 0.88,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-3-attn_output-0-2-wte",
+    "('lm_head',) <- attn_output-1-1-attn_output-0-2-wte"
+   ],
+   "target": 0.861,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-3-attn_output-0-2-wte",
+    "('lm_head',) <- attn_output-1-0-attn_output-0-2-wte"
+   ],
+   "target": 0.861,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-3-attn_output-0-2-wte",
+    "('lm_head',) <- attn_output-1-3-attn_output-0-2-wpe"
+   ],
+   "target": 0.861,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('mlp', 0) <- attn_output-0-2-wpe",
+    "('lm_head',) <- attn_output-1-1-attn_output-0-2-wte"
+   ],
+   "target": 0.858,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('mlp', 0) <- attn_output-0-2-wpe",
+    "('lm_head',) <- attn_output-1-0-attn_output-0-2-wte"
+   ],
+   "target": 0.857,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('mlp', 0) <- attn_output-0-1-wpe",
+    "('mlp', 0) <- wte"
+   ],
+   "target": 0.855,
+   "breaks": [
+    "value attn_output-0-0-wpe=9",
+    "delete_k L0H0 wpe"
+   ]
+  },
+  {
+   "cand": [
+    "('mlp', 0) <- attn_output-0-2-wpe",
+    "('lm_head',) <- attn_output-1-3-attn_output-0-2-wpe"
+   ],
+   "target": 0.849,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-3-attn_output-0-2-wte",
+    "('lm_head',) <- wte"
+   ],
+   "target": 0.838,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('mlp', 0) <- attn_output-0-1-wpe",
+    "('lm_head',) <- wte"
+   ],
+   "target": 0.831,
+   "breaks": [
+    "delete_k L0H0 wpe"
+   ]
+  },
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-3-attn_output-0-2-wte",
+    "('mlp', 0) <- wte"
+   ],
+   "target": 0.813,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('mlp', 0) <- attn_output-0-2-wpe",
+    "('mlp', 0) <- wte"
+   ],
+   "target": 0.795,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-1-attn_output-0-2-wte",
+    "('lm_head',) <- attn_output-1-0-attn_output-0-2-wte"
+   ],
+   "target": 0.78,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('mlp', 0) <- attn_output-0-2-wpe",
+    "('lm_head',) <- wte"
+   ],
+   "target": 0.775,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('mlp', 0) <- attn_output-0-1-wpe",
+    "('lm_head',) <- attn_output-1-0-attn_output-0-2-wte"
+   ],
+   "target": 0.765,
+   "breaks": [
+    "value attn_output-0-0-wpe=9",
+    "delete_k L0H0 wpe"
+   ]
+  },
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-1-attn_output-0-2-wte",
+    "('lm_head',) <- attn_output-1-3-attn_output-0-2-wpe"
+   ],
+   "target": 0.735,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('mlp', 0) <- attn_output-0-1-wpe",
+    "('lm_head',) <- attn_output-1-1-attn_output-0-2-wte"
+   ],
+   "target": 0.731,
+   "breaks": [
+    "value attn_output-0-0-wpe=9",
+    "delete_k L0H0 wpe"
+   ]
+  },
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-0-attn_output-0-2-wte",
+    "('lm_head',) <- attn_output-1-3-attn_output-0-2-wpe"
+   ],
+   "target": 0.728,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-1-attn_output-0-2-wte",
+    "('mlp', 0) <- wte"
+   ],
+   "target": 0.701,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-0-attn_output-0-2-wte",
+    "('mlp', 0) <- wte"
+   ],
+   "target": 0.696,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('mlp', 0) <- attn_output-0-1-wpe",
+    "('lm_head',) <- attn_output-1-3-attn_output-0-2-wpe"
+   ],
+   "target": 0.677,
+   "breaks": [
+    "value attn_output-0-0-wpe=6",
+    "value attn_output-0-0-wpe=9",
+    "delete_k L0H0 wpe"
+   ]
+  },
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-3-attn_output-0-2-wpe",
+    "('mlp', 0) <- wte"
+   ],
+   "target": 0.671,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-1-attn_output-0-2-wte",
+    "('lm_head',) <- wte"
+   ],
+   "target": 0.646,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-0-attn_output-0-2-wte",
+    "('lm_head',) <- wte"
+   ],
+   "target": 0.643,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-3-attn_output-0-2-wpe",
+    "('lm_head',) <- wte"
+   ],
+   "target": 0.625,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('mlp', 0) <- wte",
+    "('lm_head',) <- wte"
+   ],
+   "target": 0.621,
+   "breaks": []
+  },
+  {
+   "cand": [
+    "('lm_head',) <- attn_output-1-3-attn_output-0-2-wte",
+    "('mlp', 0) <- attn_output-0-1-wpe"
+   ],
+   "target": 0.618,
+   "breaks": [
+    "value attn_output-0-0-wpe=9",
+    "delete_k L0H0 wpe"
+   ]
+  },
+  {
+   "cand": [
+    "('mlp', 0) <- attn_output-0-1-wpe",
+    "('mlp', 0) <- attn_output-0-2-wpe"
+   ],
+   "target": 0.599,
+   "breaks": [
+    "delete output attn_output-1-2-mlp-0",
+    "value attn_output-0-0-wpe=2",
+    "value attn_output-0-0-wpe=6",
+    "value attn_output-0-0-wpe=9",
+    "delete_k L0H0 wpe"
+   ]
+  }
+ ],
+ "seconds": 129.6
+}

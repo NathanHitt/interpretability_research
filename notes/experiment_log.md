@@ -1896,3 +1896,28 @@ MLP2 := ONE constant 1.0/1.0 (dead). All together + layer-2 heads := partner(q):
 L0H0 := hard previous-token alone 0.953/0.336, but together with MLP0 := table[tok, prev]: 1.0/1.0
 (L0H0's soft leakage only matters through MLP0, which the table absorbs).
 Not yet done: same rewrites inside the PROGRAM, and the intervention tests on the rewritten program.
+
+### M5-E: intervention tests on the rewritten twins (plan) — 2026-12-05
+Twin = network with the M5-D rewrites (103: MLP0/MLP1 := table[pos], MLP2 := const, all layer-2 heads := partner;
+19n: L0H0 := hard prev, MLP0 := table[tok, prev] with prev = the token L0H0 points at). Compare twin vs original network
+under the same interventions on every head and MLP: swap (donor input), delete (mean output), value (layer-0 head token
+line := c, BOS share kept). Per-position agreement, TOL 0.9, plus per-sequence. 3000 inputs, fixed donors.
+19n: delete L0H0 is not expressible in the table form (no category for "average") -> reported as out of scope, not scored.
+
+### M5-E result — 2026-12-05 (scripts/m5/twin_tests.py; runs/M5/<m>/twin_tests*.json)
+**19n twin** (L0H0 := hard prev, MLP0 := table[tok, prev]): 32/32 scored tests pass; delete L0H0 out of scope (1).
+**103 twin**, all rewrites: 59/75. Ablating rewrites (DROP=...):
+| rewrites kept | passing | failing |
+|---|---|---|
+| all (partner, MLP0/1 := table[pos], MLP2 := const) | 59/75 | swap L0H0, swap/delete L2H0, delete MLP0/1, all 11 L0H0 value settings |
+| partner + MLP2 const (MLP0/1 kept) | 72/75 | delete L2H0 0.64, delete MLP0 0.41, delete MLP1 0.75 |
+| MLP2 const only | 74/75 | delete L2H0 0.64 |
+Reading: rewrites that are exact on clean inputs are NOT automatically faithful under interventions.
+- MLP0/MLP1 ignore tokens on real inputs, but react to L0H0 when it is swapped / set -> position tables break 13 tests.
+- MLP2 is constant on real inputs but reacts when L2H0 is deleted.
+- partner(q) attention is faithful to swaps and value settings, but the network's layer-2 attention moves when MLP0/MLP1
+  are deleted (it reads them in q / k) -> 2 tests.
+Rule (Q38): a rewrite is admissible only if it passes the intervention tests, not just clean agreement.
+**14 with the 3 added paths (20 paths), real fit S_MAX=2:** 20/22 fitted, 25/28 overall. delete_k L0H0 wte stays 0.54
+(ceiling 0.88 -> 0.90): the stand-in fix (0.92) does NOT carry over to the fitted program. delete_q L0H0 wpe 0.77 (stand-in
+search found no non-breaking fix: best L0H1-wpe -> MLP0 0.87, breaks 5).

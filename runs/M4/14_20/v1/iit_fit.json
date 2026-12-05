@@ -1,0 +1,242 @@
+{
+ "model": "14",
+ "terms": [
+  "attn_output-1-2-attn_output-0-2-wte",
+  "attn_output-1-2-mlp-0",
+  "mlp-0",
+  "attn_output-1-3-attn_output-0-2-wte",
+  "attn_output-1-3-attn_output-0-2-wte"
+ ],
+ "weights": {
+  "attn_output-1-2-attn_output-0-2-wte": 1.3914,
+  "attn_output-1-2-mlp-0": 0.0036,
+  "mlp-0": 0.0119,
+  "attn_output-1-3-attn_output-0-2-wte": 0.0
+ },
+ "dc": [
+  887.6212,
+  437.4832,
+  349.7651,
+  274.3148,
+  214.2891,
+  189.2937,
+  0.0,
+  34.5866,
+  115.3078,
+  442.3964
+ ],
+ "n_fit": 200,
+ "n_eval": 1000,
+ "tol": 0.9,
+ "s_max": 2.0,
+ "fit_values": false,
+ "passing_after": 25,
+ "n_tests": 28,
+ "tests": {
+  "clean": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "realisable"
+  },
+  "swap 0 0": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "realisable"
+  },
+  "swap 0 2": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "realisable"
+  },
+  "swap 1 2": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "realisable"
+  },
+  "swap 1 3": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "realisable"
+  },
+  "delete_line attn_output-0-0-wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-0-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-0-2-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-2-attn_output-0-2-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-2-mlp-0": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line attn_output-1-3-attn_output-0-2-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_line mlp-0": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1,
+   "state": "mean-ablation (unrealisable)"
+  },
+  "delete_k 0 0 wpe": {
+   "before": 0.907,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 0 0 wte": {
+   "before": 0.6311,
+   "after": 0.5438,
+   "fitted": true,
+   "answer_patterns": 81,
+   "state": "constant replacement (k input)",
+   "ceiling": 0.8987,
+   "ceiling_group_size": 23.6,
+   "diagnosis": "missing information -> structure (repair) or scope"
+  },
+  "delete_k 1 2 wpe": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "constant replacement (k input)"
+  },
+  "delete_k 1 2 wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "constant replacement (k input)"
+  },
+  "delete_q 0 0 wpe": {
+   "before": 0.678,
+   "after": 0.771,
+   "fitted": true,
+   "answer_patterns": 7,
+   "state": "constant replacement (q input)",
+   "ceiling": 1.0,
+   "ceiling_group_size": 31.8,
+   "diagnosis": "refittable -> line functions"
+  },
+  "delete_q 0 0 wte": {
+   "before": 0.9627,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "constant replacement (q input)"
+  },
+  "delete_output attn_output-1-2-attn_output-0-2-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-1-2-mlp-0": {
+   "before": 0.991,
+   "after": 0.958,
+   "fitted": true,
+   "answer_patterns": 4,
+   "state": "edit (term removed)"
+  },
+  "delete_output mlp-0": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 1,
+   "state": "edit (term removed)"
+  },
+  "delete_output attn_output-1-3-attn_output-0-2-wte": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": true,
+   "answer_patterns": 8,
+   "state": "edit (term removed)"
+  },
+  "value attn_output-0-0-wte 2": {
+   "before": 0.0,
+   "after": 0.0,
+   "fitted": false,
+   "answer_patterns": 1,
+   "state": "value setting",
+   "ceiling": 1.0,
+   "ceiling_group_size": 24.5,
+   "diagnosis": "refittable -> line functions"
+  },
+  "value attn_output-0-0-wte 3": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1,
+   "state": "value setting"
+  },
+  "value attn_output-0-0-wte 4": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 1,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 2": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 8,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 3": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 8,
+   "state": "value setting"
+  },
+  "value attn_output-0-2-wte 4": {
+   "before": 1.0,
+   "after": 1.0,
+   "fitted": false,
+   "answer_patterns": 8,
+   "state": "value setting"
+  }
+ }
+}
