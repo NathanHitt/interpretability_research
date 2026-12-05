@@ -1848,3 +1848,21 @@ Fair comparison for the M2qk folds (same tests: corrected value tests + q/k test
   delete_q L2H0 mlp-1 0.29, delete_output L2H0-mlp-1 0.75, all 11 L0H0 value settings 0.52–0.86 (held out).
   Folded (36 paths): swap L0H0 0.62, delete_q L2H0 mlp-1 0.28, delete_line mlp-0 0.82, delete_output L2H0-mlp-1 0.74, L0H0 values 0.52–0.83.
 **Conclusion: folding cost nothing on 19n or 103; the 103 failures pre-exist in the unfolded program.** Next: M4 intervention-aware repair on folded 103.
+
+### M4 on folded 103 (plan) — 2026-12-05
+Run m4_irepair.py on runs/M2qk/103/structure.json (budget 6). Then real S3' fit (S_MAX=2) of the repaired structure.
+Expectation: the L0H0 swap / L2H0 q failures are "missing information" in the stand-in → adding a q/k path should fix some; value settings on L0H0 may stay.
+
+### M5-A2: MLP0 of folded 14 as a closed form — 2026-12-05
+Task 14 = count of 'a' (length 9, all 3^9 = 19683 inputs). Program (runs/M2qk/14/v1/fit_pp) answers count_a at every position (0.99995).
+Replace mlp-0's output by the mean output per key (scripts/m5/mlp0_table.py, PROGRAM_DIR=runs/M2qk/14/v1/fit_pp), agreement with the program:
+| key | rows | vs program | vs network |
+|---|---|---|---|
+| count_a (all positions incl. BOS) | 10 | 0.185 | 0.185 |
+| A[count_a] + G[pos] (additive) | 20 | 0.692 | |
+| alpha + beta*count_a at pos>=1 (linear) | 2 | 0.889 | |
+| count_a at pos>=1, **one constant at BOS** | 10+1 | **1.00000** | 0.99995 |
+| count_a x pos | 110 | 1.00000 | 0.99995 |
+**Lossless formula: `m1 = TABLE[count(token == a)]` for non-BOS positions (10 rows), constant at BOS.** The BOS position was what broke
+the count-only key. Not linear in count. With logits2 = project(m1, inp==out) this is m1 = count_a as a categorical variable,
+i.e. the program reads: `prediction = count(token == a)`. Caveat: fixed length 9, so frequency and count coincide.
