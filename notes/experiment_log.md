@@ -2000,3 +2000,5 @@ Next: probe MLP0 directly with independently varied (tok, pointed-at token, poin
 - Clean logit margins per count: 5: 23, 2: 43, 8: 64, others 90-2190. The intervention tips over the narrowest classes;
   which one tips depends on the logit geometry, which the program matches in argmax only (clean KL 0.048).
 => not missing information: a decision-margin effect. Every fit stuck at 0.771-0.773 = all non-count-2/8 positions.
+**M4-G with scale cap (S_MAX=2, gradient fit now clamps scales):** 26/28, delete_k L0H0 wte 0.901 (uncapped 0.942),
+query-position 0.773, value L0H0:=a 0.0; both capped terms at 2.0. The fix holds with the cap, but only just above the bar.
