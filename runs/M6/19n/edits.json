@@ -1,0 +1,40 @@
+{
+ "E1b L0H0 points 2 back (q/k optimised to the program's pattern)": {
+  "rel_dW": 1.563,
+  "final_loss": 0.003,
+  "effect": 0.2853,
+  "agree_pos": 0.895,
+  "agree_seq": 0.0978,
+  "agree_on_changed": 0.9135,
+  "net_unchanged_where_prog_changed": 0.0591,
+  "edited_net_L0H0_mass_on_i-2": 0.997
+ },
+ "E1 L0H0 points 2 back": {
+  "rel_dW": 2.0305,
+  "fit_resid": 0.0,
+  "effect": 0.2853,
+  "agree_pos": 0.8565,
+  "agree_seq": 0.0631,
+  "agree_on_changed": 0.7577,
+  "net_unchanged_where_prog_changed": 0.2423,
+  "edited_net_L0H0_mass_on_i-2": 0.533
+ },
+ "E2 b and c count as equal": {
+  "rel_dW": 2.0403,
+  "fit_resid": 6.4e-05,
+  "effect": 0.2051,
+  "agree_pos": 0.9992,
+  "agree_seq": 0.9892,
+  "agree_on_changed": 0.9962,
+  "net_unchanged_where_prog_changed": 0.0038
+ },
+ "E3 c is never a duplicate": {
+  "rel_dW": 1.8636,
+  "fit_resid": 5e-05,
+  "effect": 0.1014,
+  "agree_pos": 0.9883,
+  "agree_seq": 0.8439,
+  "agree_on_changed": 0.9239,
+  "net_unchanged_where_prog_changed": 0.0761
+ }
+}

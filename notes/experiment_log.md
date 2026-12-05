@@ -1921,3 +1921,32 @@ Rule (Q38): a rewrite is admissible only if it passes the intervention tests, no
 **14 with the 3 added paths (20 paths), real fit S_MAX=2:** 20/22 fitted, 25/28 overall. delete_k L0H0 wte stays 0.54
 (ceiling 0.88 -> 0.90): the stand-in fix (0.92) does NOT carry over to the fitted program. delete_q L0H0 wpe 0.77 (stand-in
 search found no non-breaking fix: best L0H1-wpe -> MLP0 0.87, breaks 5).
+
+### M6: edit-direction test on 19n (plan) — 2026-12-05
+Question: if we edit the PROGRAM and translate the edit into NETWORK weights, does the edited network do what the edited
+program predicts? Program = 19n twin (L0H0 := hard prev; MLP0 := table[tok, ptr], ptr = token L0H0 points at; rest network).
+Task: out_i = tok_i unless tok_i == tok_{i-1} (then blank, shown as 'a').
+Edits (program side -> weight mapping, both closed form, no training):
+- E1 attention: L0H0 points 2 back instead of 1. Program: L0H0 := shift(-2). Weights: new W_Q of L0H0 by least squares
+  so that every query looks like the old query one position earlier (wpe[i] W_Q' = wpe[i-1] W_Q, wte W_Q' = wte W_Q).
+- E2 table: b and c count as equal. Program: rows (c,b) := (c,c), (b,c) := (b,b). Weights: min-norm change of MLP0 W_out so
+  that the mean hidden activation of each of the 13 (tok, prev) keys maps to its (edited) table row.
+- E3 table: 'a' is never a duplicate. Program: row (a,a) := row (a,b). Weights: as E2.
+Metrics per edit (all 20000 inputs): effect size (fraction of positions where the edited program's answer changes),
+agreement edited network vs edited program (per position, per sequence, and on the changed positions only).
+Pass: agreement >= 0.9 on changed positions.
+
+### M6 result: edit-direction test on 19n — 2026-12-05 (scripts/m6_edit_19n.py, runs/M6/19n/edits.json)
+Unedited twin vs network: 1.0. All 20000 inputs x 14 positions. "changed" = positions where the edited program's answer
+differs from the unedited program's.
+| edit | weight mapping | effect | agree (changed) | agree (all pos) | per seq |
+|---|---|---|---|---|---|
+| E2 b and c count as equal (2 table rows) | min-norm MLP0 W_out (closed form) | 20.5% | **0.996** | 0.999 | 0.989 |
+| E3 c is never a duplicate (1 row) | min-norm MLP0 W_out | 10.1% | **0.924** | 0.988 | 0.844 |
+| E1 L0H0 points 2 back | least-squares W_Q (closed form) | 28.5% | 0.758 | 0.857 | 0.063 |
+| E1b same | optimise only L0H0 q/k to the program's pattern (no answers used) | 28.5% | **0.914** | 0.895 | 0.098 |
+- E1 (closed form): edited head only 53% on i-2 (shifted queries see keys never seen in training); E1b: 99.7% on i-2.
+- E1b residual: on positions the program says are UNCHANGED, the edited network changes ~11%. Reading: L0H1/L0H3 also carry
+  some previous-token information (smeared heads). On real inputs it agrees with L0H0, so MLP0 = table[tok, prev] is exact;
+  after the edit they disagree and the network's MLP0 sees both. The twin hides this redundancy.
+- The original E3 ('a is never a duplicate') had zero effect: a duplicate's blank output is shown as 'a'. Replaced.
