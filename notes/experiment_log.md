@@ -1776,3 +1776,22 @@ Plan:
   - per formula: exact (same attention pattern / table on every input) or approximate;
   - clean acc / KL after substitution.
 - B. Run the formula-substituted program through the S3' test suite (v1_interv_fit). Lossless = the same answers as the unsubstituted program on every input, clean and under every test.
+
+### M4 result on 14 (2026-12-05)
+
+`m4_irepair.py 14 runs/M2qk/14/structure.json` on the stand-in: 14 -> 16 paths, 102 -> 106/109.
+
+| step | fixed |
+|---|---|
+| + wte -> L0H0 q | value L0H0-wpe=6, value L0H0-wpe=9, delete_k L0H0 wpe |
+| + wte -> L1H2 k | delete_k L1H2 wpe |
+
+- delete_q L0H0 wpe 0.18 -> 0.64 and delete_k L0H0 wte 0.35 -> 0.62: improved but still failing. No single path adds a pass.
+- Correction to the M4 diagnosis: the query token does matter. A small change in attention (TV 0.02) flips answers downstream.
+
+Real fit (S_MAX=2): 16 paths, pre-check 0.9997, **17/19 fitted** (was 14/17), 22/25 overall.
+- Now passing: delete_output L1H2-mlp-0, and the new q/k tests.
+- Remaining failures:
+  - delete_k L0H0 wte 0.54 (ceiling 0.88, missing information);
+  - delete_q L0H0 wpe 0.77 (refittable);
+  - value L0H0:=a 0.0 (impossible state).
