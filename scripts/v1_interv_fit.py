@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ap = argparse.ArgumentParser(); ap.add_argument("model"); ap.add_argument("--steps", type=int, default=300)
 ap.add_argument("--lr", type=float, default=0.01); ap.add_argument("--batch", type=int, default=256)
 a = ap.parse_args()
-os.environ["PROGRAM_DIR"] = str(ROOT / "runs" / "V1" / a.model / "fit")
+OUTD = Path(os.environ["V1_OUT"]) if os.environ.get("V1_OUT") else ROOT / "runs" / "V1" / a.model
+os.environ["PROGRAM_DIR"] = str(OUTD / "fit")
 spec = importlib.util.spec_from_file_location("lb", ROOT / "scripts" / "e012_levelB.py")
 lb = importlib.util.module_from_spec(spec); sys.argv = sys.argv[:1]; spec.loader.exec_module(lb)
 i5 = lb.i5
@@ -442,7 +443,7 @@ if os.environ.get("LPG"):
     res = dict(model=name, terms=terms, weights={k: round(float(v), 4) for k, v in zip(terms, x[:K])},
                dc=[round(float(v), 4) for v in x[K:]], n_fit=n_fit, n_eval=n_ev, tol=TOL,
                passing_after=sum(r_["after"] >= TOL for r_ in report.values()), n_tests=len(report), tests=report)
-    json.dump(res, open(ROOT / "runs" / "V1" / name / "iit_fit.json", "w"), indent=1)
+    json.dump(res, open(OUTD / "iit_fit.json", "w"), indent=1)
     print("weights", res["weights"], "dc", res["dc"], flush=True)
     for t, r_ in report.items():
         print(f"  {t:45s} {r_['before']:.3f} -> {r_['after']:.3f}" + ("" if r_["fitted"] else "  (not fitted)") +
@@ -597,7 +598,7 @@ if os.environ.get("LP"):
                     g2[(int(c_clean[i, p]), p, e)].append(int(y[i, p]))
             out2[f"ceiling_given_a1_pos_{extra.replace(' ', '_')}"] = round(float(sum(max(np.bincount(v)) for v in g2.values()) / (B * n_pos)), 4)
         print("ceilings:", json.dumps({k: v for k, v in out2.items() if k.startswith("ceiling")}), flush=True)
-        json.dump(out2, open(ROOT / "runs" / "V1" / name / "interv_fit_lp2.json", "w"), indent=1)
+        json.dump(out2, open(OUTD / "interv_fit_lp2.json", "w"), indent=1)
         sys.exit(0)
     allt = list(data)
     traint = [" ".join(map(str, i)) for i in interventions(train=True)]
@@ -607,7 +608,7 @@ if os.environ.get("LP"):
         x = np.array([1.0, 1.0, 0, 0, 0]) if tests is None else solve(tests)
         out[nm] = dict(params=[round(float(v), 4) for v in x], agreement={t: agree(x, t) for t in allt})
         print(nm, json.dumps(out[nm]), flush=True)
-    json.dump(out, open(ROOT / "runs" / "V1" / name / "interv_fit_lp.json", "w"), indent=1)
+    json.dump(out, open(OUTD / "interv_fit_lp.json", "w"), indent=1)
     sys.exit(0)
 before = evaluate()
 print("before:", json.dumps(before), flush=True)
@@ -694,7 +695,7 @@ res = dict(model=name, steps=a.steps, loss=LOSS, fit_mlp=FIT_MLP, mlp_relative_d
            attn_score_relative_drift=attn_drift, score_tables=score_tables_out, fit_inter=FIT_INTER,
            inter_weights={f"{l}<-{src}": round(float(w.exp()), 4) for (l, src), w in inter_scale.items()} if FIT_INTER else None, scales={k: round(v.exp().item(), 4) for k, v in log_scale.items()} if USE_SCALES else None, train_interventions=[" ".join(map(str, i)) for i in train_ivs],
            before=before, after=after, seconds=round(time.perf_counter() - t0, 1))
-outd = ROOT / "runs" / "V1" / name
+outd = OUTD
 json.dump(res, open(outd / f"interv_fit{TAG}.json", "w"), indent=1)
 torch.save(oa, outd / f"oa_vecs_interv_fit{TAG}.pt")
 print(json.dumps({k: v for k, v in res.items() if k not in ("before", "after")}), flush=True)

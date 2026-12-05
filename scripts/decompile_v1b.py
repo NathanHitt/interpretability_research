@@ -12,7 +12,8 @@ env = dict(os.environ, IB_DECOMPILER=os.environ.get("IB_DECOMPILER", "prims"))
 
 for name in sys.argv[1:]:
     t0 = time.perf_counter()
-    out = ROOT / "runs" / "V1" / name; out.mkdir(parents=True, exist_ok=True)
+    out = Path(os.environ["V1_OUT"]) if os.environ.get("V1_OUT") else ROOT / "runs" / "V1" / name
+    out.mkdir(parents=True, exist_ok=True)
     log = open(out / "v1b.log", "a")
     if not (out / "fit" / "output.json").exists():
         r = subprocess.run([PY, str(ROOT / "scripts" / "decompile_v1.py"), name], cwd=str(ROOT), env=env, stdout=log, stderr=subprocess.STDOUT)

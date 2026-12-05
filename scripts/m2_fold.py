@@ -16,11 +16,40 @@ torch.set_grad_enabled(False); torch.set_num_threads(int(os.environ.get("IB_THRE
 TOL, EPS, N_IN = 0.9, float(os.environ.get("M2_EPS", "0.005")), int(os.environ.get("M2_N", "1500"))
 
 
+def consistent(cfg):
+    """value lists are DERIVED (fix 2026-12-05): v[l][h] = tails of every used path that starts at head (l,h), recursively;
+    heads no used path goes through lose their q / k lists. Folding a v entry alone was meaningless (the surrogate computes
+    a path through a head from the path itself), so v entries are never fold candidates."""
+    from ibdecomp.path_relevance import PAT
+    L = [k for k in cfg if k != "lm_head"]
+    for l in L:
+        for h in cfg[l]["v"]:
+            cfg[l]["v"][h] = []
+    todo = list(cfg["lm_head"]) + [p for l in L for p in cfg[l]["mlp"]] + [p for l in L for s in "qk" for ps in cfg[l][s].values() for p in ps]
+    used = set()
+    while todo:
+        p = todo.pop(); nodes = PAT.findall(p)
+        if len(nodes) < 2:
+            continue
+        _, l, h = nodes[0].split("-"); l, h = int(l), int(h); tail = "-".join(nodes[1:])
+        used.add((l, h))
+        if tail not in cfg[l]["v"][h]:
+            cfg[l]["v"][h].append(tail); todo.append(tail)
+    for l in L:
+        for s in "qk":
+            for h in cfg[l][s]:
+                if (l, h) not in used:
+                    cfg[l][s][h] = []
+    return cfg
+
+
 def paths_of(cfg):
     out = [(("lm_head",), p) for p in cfg["lm_head"]]
     for l in sorted(k for k in cfg if k != "lm_head"):
         out += [(("mlp", l), p) for p in cfg[l]["mlp"]]
         for s in "qkv":
+            if s == "v":
+                continue
             for h in sorted(cfg[l][s]):
                 out += [((s, l, h), p) for p in cfg[l][s][h]]
     return out
@@ -90,11 +119,14 @@ for name in sys.argv[1:]:
     var = []
     for con, p in paths_of(cfg):
         v = R.comp(p, idx)
-        var.append((((v - v.mean(0, keepdim=True)).norm(dim=-1).mean() / (v.norm(dim=-1).mean() + 1e-9)).item(), con, p))
+        var.append((((v - v.mean((0, 1), keepdim=True)).norm(dim=-1).mean() / (v.norm(dim=-1).mean() + 1e-9)).item(), con, p))
     var.sort(key=lambda x: x[0])
     folded, log = [], []
     for rel, con, p in var:
-        trial = copy.deepcopy(cfg); tgt(trial, con).remove(p)
+        trial = copy.deepcopy(cfg)
+        if p not in tgt(trial, con):
+            continue                                         # already gone (its head left the program)
+        tgt(trial, con).remove(p); consistent(trial)
         new = score(trial)
         ok = all(new[t] >= min(TOL, cur[t]) - EPS for t in cur)
         worst = min(cur, key=lambda t: new[t] - cur[t])

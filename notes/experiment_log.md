@@ -1624,3 +1624,19 @@ Not yet the q/k tests.
 **Then.** Decompile the folded structure and run S3' (with q/k tests) for the real numbers.
 **Models.** 14, 24, 19n, 103 (2 has no passing structure).
 **Script.** `scripts/m2_fold.py`.
+
+## M3: read rank of each path (option 3 of Q37, diagnostic), planned 2026-12-05
+For each (reader, path) in a V1 structure:
+1. collect the path's contribution over inputs x positions, minus its global mean;
+2. project it through the reader's matrix:
+   - W_Q / W_K / W_V of the head;
+   - W_in of an MLP;
+   - for the unembedding, W_U on the answer columns, centred across classes (only logit differences matter);
+3. measure:
+   - share = the path's projected variance / the reader's whole projected input variance;
+   - r90 / r99 = number of directions holding 90% / 99% of the path's projected variance.
+
+Rank 0 (share < 1%): the reader sees a constant, so the path is foldable. Rank 1-2: a nameable low-dimensional variable.
+
+Models: 24, 14, 19n, 103 (V1 structures), and 2 (pre-repair structure, 1488 paths). Also on the M2-folded
+structures once available. Script: `scripts/m3_readrank.py` -> runs/M3/<model>.json.

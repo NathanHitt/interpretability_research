@@ -107,7 +107,7 @@ class Restricted:
                 cache["mlp"][l] = self.R._mlp(l, m_in)
             else:
                 cache["mlp"][l] = self.R.mlp[l].mean(self._red, keepdim=True).expand(toks.shape[0], T, -1)
-        fin = self.means[("lm_head",)].expand(toks.shape[0], -1, -1).clone()
+        fin = self.means[("lm_head",)].expand(toks.shape[0], T, -1).clone()
         for p_ in self.cfg["lm_head"]:
             if iv and iv[0] == "delete_output" and iv[1] == p_:
                 continue

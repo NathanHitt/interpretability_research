@@ -18,11 +18,18 @@ from ibdecomp import construct  # noqa: E402
 torch.set_grad_enabled(False); torch.set_num_threads(int(os.environ.get("IB_THREADS", "4")))
 t0 = time.perf_counter()
 name = a.model
-out = ROOT / "runs" / "V1" / name; out.mkdir(parents=True, exist_ok=True)
+out = Path(os.environ["V1_OUT"]) if os.environ.get("V1_OUT") else ROOT / "runs" / "V1" / name
+out.mkdir(parents=True, exist_ok=True)
 c, sd, cfg, toks = i5.setup(name)
 # ---- S1 + S2
 _s1 = out / "s1_cache.json"
-if _s1.exists() and os.environ.get("V1_REUSE_S1") == "1":      # reuse S1 (relevance) when only S2+ changed
+if os.environ.get("V1_STRUCTURE"):                              # a given structure (e.g. M2-folded): skip S1 / S2 / repair
+    from ibdecomp.path_relevance import PathRelevance  # noqa: E402
+    _st = json.load(open(os.environ["V1_STRUCTURE"]))
+    res, info = {}, {k: v for k, v in _st.items() if k not in ("config", "size", "precheck_agreement")}
+    R = PathRelevance(sd, cfg, toks, delta=a.delta, const_test=False)
+    print("structure given:", os.environ["V1_STRUCTURE"], flush=True)
+elif _s1.exists() and os.environ.get("V1_REUSE_S1") == "1":      # reuse S1 (relevance) when only S2+ changed
     from ibdecomp.path_relevance import PathRelevance  # noqa: E402
     _c = json.load(open(_s1)); res, info = _c["res"], _c["info"]
     R = PathRelevance(sd, cfg, toks, delta=a.delta)
@@ -30,14 +37,19 @@ if _s1.exists() and os.environ.get("V1_REUSE_S1") == "1":      # reuse S1 (relev
 else:
     R, res, info = construct.relevance(sd, cfg, toks, delta=a.delta)
     json.dump(dict(res=res, info=info), open(_s1, "w"), default=str)
-pcfg = construct.build_stage2_config(R, res)
-info["completion"] = pcfg.pop("_completion_log", [])
+if os.environ.get("V1_STRUCTURE"):
+    pcfg = {(int(k) if k != "lm_head" else k): (list(v) if k == "lm_head" else
+            {kk: ({int(h): list(p_) for h, p_ in vv.items()} if isinstance(vv, dict) else list(vv)) for kk, vv in v.items()})
+            for k, v in _st["config"].items()}
+else:
+    pcfg = construct.build_stage2_config(R, res)
+    info["completion"] = pcfg.pop("_completion_log", [])
 info.update(size=construct.config_size(pcfg), seconds_relevance=round(time.perf_counter() - t0, 1))
 # ---- pre-check gate (V1b): the structure on the exact network, everything outside it replaced by a position-independent
 # constant (what the decompiler's stand-ins are). Seconds, vs minutes for stage 3. Below GATE -> stop before stage 3.
 from ibdecomp.restricted import Restricted  # noqa: E402
 GATE = float(os.environ.get("V1_GATE", "0.9"))
-if os.environ.get("V1_REPAIR", "1") == "1":          # program-level completeness (greedy on the pre-check itself)
+if os.environ.get("V1_REPAIR", "1") == "1" and not os.environ.get("V1_STRUCTURE"):          # program-level completeness (greedy on the pre-check itself)
     _t = time.perf_counter(); info["repair"] = []
     construct.repair_precheck(R, res, pcfg, gate=GATE + 0.01, log=info["repair"])
     info.update(size=construct.config_size(pcfg), seconds_repair=round(time.perf_counter() - _t, 1))
