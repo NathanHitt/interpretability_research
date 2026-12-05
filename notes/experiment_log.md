@@ -1730,3 +1730,36 @@ Output: `runs/M2qk/`; the old folds stay in `runs/M2/`.
 
 - 24: **nothing folds** (8 -> 8; stand-in 12/13). The old 8 -> 6 fold broke L0H0's q/k tests.
 - 14, 19n, 103: running, each followed by the real fit.
+
+## M4: closing the intervention gaps on 14 (2026-12-05), then the edit-direction test
+
+Folded 14 (M2qk, 14 paths), S3' real fit: 14/17 fitted. Fitted failures:
+- delete_k L0H0 wte 0.64 (ceiling 0.88, missing information)
+- delete_q L0H0 wpe 0.77
+- delete_output L1H2-mlp-0 0.84
+
+Held-out failures: value L0H0:=a 0.0 (an impossible state); L0H2 value tests 3/4 at 0.71.
+
+**Scale cap (S_MAX=2).** The LP had scaled the L1H2<-L0H2-wte term by 4.7. Capped at 2: both L0H2 value tests pass again and the fitted count is unchanged. Overall 17/23 -> 19/23. Adopted.
+
+**Diagnosis (ATT_DIAG mode of v1_interv_fit): the gap is not L0H0's attention.**
+
+| test | L0H0 attention, program vs network (TV) |
+|---|---|
+| clean | 0.004 |
+| delete_k wte | 0.008 |
+| delete_q wpe | 0.007 |
+
+- The query lacks wte, but in the network the query token moves L0H0's attention by only TV 0.02-0.04.
+- The stand-in reproduces the failures (0.18 / 0.69 / 0.35), so they are structural. Most likely MLP0 is pushed off its clean operating point, and inputs frozen at their mean (direct wte / wpe, other layer-0 heads) start to matter.
+- Side findings:
+  - L0H2's attention does not match even when clean (TV 0.68): the program has no q/k for L0H2.
+  - L1H2's attention is wrong under delete_k L1H2 wpe (TV 0.9), yet that test passes. Its output weight is only 0.003.
+
+**Plan:**
+1. `scripts/m4_irepair.py`: greedy intervention-aware repair on the stand-in.
+   - Candidates: every excluded leaf path into q / k of program heads, MLPs and the unembedding, plus missing head bundles.
+   - Tests: M2's fixed list (unfolded structure + q/k).
+   - Pick the candidate with the most tests passing, provided no passing test breaks. Budget 6.
+2. Real fit with S_MAX=2.
+3. Edit-direction test: edit the program, map the edit to network weights, and check the network does what the edited program predicts.

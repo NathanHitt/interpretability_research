@@ -335,6 +335,25 @@ def evaluate(n_eval=3000):
 
 
 t0 = time.perf_counter()
+if os.environ.get("ATT_DIAG"):        # program vs network attention of each program head, clean and under q / k tests
+    with torch.no_grad():
+        tk = toks[torch.randperm(N, generator=torch.Generator().manual_seed(42))[:2000]]; T = tk.shape[1]
+        for iv in [("clean",)] + [("delete_" + sd_, l, h, p_) for sd_, l, h, p_ in qk_paths]:
+            if iv[0] == "clean":
+                prog_logits(tk); _, nf = net_logits(tk)
+            else:
+                QK["patch"] = (iv[0][-1], iv[1], iv[2], iv[3], prog_qk_mean(iv[3]))
+                try:
+                    prog_logits(tk)
+                finally:
+                    QK["patch"] = None
+                _, nf = net_logits(tk, iv=iv, mean_line=net_qk_mean[iv[3]])
+            row = {}
+            for (l, h) in heads:
+                pa = hk.activations[f"attn_weights-{l}"][:, h, :T, :T]; na = nf["A"][l][:, h]
+                row[f"L{l}H{h}"] = round(((pa - na).abs().sum(-1) / 2)[:, 1:].mean().item(), 3)
+            print(" ".join(map(str, iv)), "attention TV prog vs net:", row, flush=True)
+    sys.exit(0)
 if os.environ.get("DIAG"):
     with torch.no_grad():
         idx = torch.randperm(N, generator=torch.Generator().manual_seed(42))[:3000]
@@ -407,6 +426,9 @@ if os.environ.get("LPG"):
     print("linearity error (max):", round(max(lin1, lin2), 6), flush=True)
     K = len(terms)
 
+    SMAX = float(os.environ["S_MAX"]) if os.environ.get("S_MAX") else None
+    FIT_VALUES = os.environ.get("FIT_VALUES") == "1"
+
     def solve(tests, margin=float(os.environ.get("MARGIN", "0.1"))):
         rows, cols, vals, b, wts = [], [], [], [], []
         r = 0
@@ -424,7 +446,7 @@ if os.environ.get("LPG"):
         nv = K + C + r
         A = coo_matrix((vals, (rows, cols)), shape=(r, nv))
         cost = np.r_[np.zeros(K + C), np.array(wts)]
-        bounds = [(0, None)] * K + [(None, None)] * C + [(0, None)] * r
+        bounds = [(0, SMAX)] * K + [(None, None)] * C + [(0, None)] * r     # SMAX: cap on output-term scales (env S_MAX)
         sol = linprog(cost, A_ub=A, b_ub=np.array(b), bounds=bounds, method="highs")
         if sol.x is None:
             print("LP failed:", sol.status, sol.message, flush=True); return np.r_[np.ones(K), np.zeros(C)]
@@ -451,7 +473,7 @@ if os.environ.get("LPG"):
         return round(float(best / len(y)), 4), round(float(len(y) / (inv.max() + 1)), 1)
 
     tests_all = list(fit_data)
-    fit_tests = [t for t in tests_all if not t.startswith("value")]
+    fit_tests = [t for t in tests_all if FIT_VALUES or not t.startswith("value")]   # FIT_VALUES=1: value settings fitted too
     ident = np.r_[np.ones(K), np.zeros(C)]
     x = solve(fit_tests)
     report = {}
@@ -471,9 +493,9 @@ if os.environ.get("LPG"):
                                   ("missing information -> structure (repair) or scope" if c_ < TOL else "refittable -> line functions")))
         report[t] = row
     res = dict(model=name, terms=terms, weights={k: round(float(v), 4) for k, v in zip(terms, x[:K])},
-               dc=[round(float(v), 4) for v in x[K:]], n_fit=n_fit, n_eval=n_ev, tol=TOL,
+               dc=[round(float(v), 4) for v in x[K:]], n_fit=n_fit, n_eval=n_ev, tol=TOL, s_max=SMAX, fit_values=FIT_VALUES,
                passing_after=sum(r_["after"] >= TOL for r_ in report.values()), n_tests=len(report), tests=report)
-    json.dump(res, open(OUTD / "iit_fit.json", "w"), indent=1)
+    json.dump(res, open(OUTD / f"iit_fit{os.environ.get('LPG_TAG', '')}.json", "w"), indent=1)
     print("weights", res["weights"], "dc", res["dc"], flush=True)
     for t, r_ in report.items():
         print(f"  {t:45s} {r_['before']:.3f} -> {r_['after']:.3f}" + ("" if r_["fitted"] else "  (not fitted)") +
