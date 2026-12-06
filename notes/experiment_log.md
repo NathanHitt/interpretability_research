@@ -2087,3 +2087,7 @@ First-order check on clean inputs: table alone residual 0.33%, table + Taylor 0.
   artefact (count 9 = 1 in 19683 inputs), not the algorithm. Earlier label 'impossible state' was too strong: L0H0's
   part equals the input 'aaaaaaaaa'; only its combination with the other components is unrealisable.
 - Twin here = network with MLP0 replaced (other components network functions). Cost: one d x d slope per table row (99).
+**Slope sharing (runs/M7/14/mlp0_variants_slopes.json):** one slope per COUNT (10 matrices, averaged over positions):
+105/105 (q-pos 0.959, k-token 0.954). One shared slope: 103/105 (0.638 / 0.533). One slope for non-BOS: 102/105.
+=> readable robust form: MLP0 = TABLE[pos, count] + J_count (x - xbar_{pos,count}); the slope must depend on the count
+(MLP0's steepness differs per count, i.e. per decision boundary).

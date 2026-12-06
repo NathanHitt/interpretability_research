@@ -1,0 +1,90 @@
+{
+ "V6 table + Taylor, ONE slope per count": {
+  "clean": [
+   1.0,
+   1.0
+  ],
+  "passing": "105/105",
+  "failing": {},
+  "watch": {
+   "qk q 0 0 wpe": [
+    0.959,
+    0.959
+   ],
+   "qk k 0 0 wte": [
+    0.954,
+    0.953
+   ],
+   "value 0 0 2": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "V7 table + Taylor, ONE shared slope": {
+  "clean": [
+   1.0,
+   1.0
+  ],
+  "passing": "103/105",
+  "failing": {
+   "qk q 0 0 wpe": [
+    0.638,
+    0.638
+   ],
+   "qk k 0 0 wte": [
+    0.533,
+    0.461
+   ]
+  },
+  "watch": {
+   "qk q 0 0 wpe": [
+    0.638,
+    0.638
+   ],
+   "qk k 0 0 wte": [
+    0.533,
+    0.461
+   ],
+   "value 0 0 2": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "V8 table + Taylor, one slope for non-BOS (BOS rows own)": {
+  "clean": [
+   1.0,
+   1.0
+  ],
+  "passing": "102/105",
+  "failing": {
+   "value 0 3 2": [
+    0.898,
+    0.898
+   ],
+   "qk q 0 0 wpe": [
+    0.784,
+    0.784
+   ],
+   "qk k 0 0 wte": [
+    0.533,
+    0.461
+   ]
+  },
+  "watch": {
+   "qk q 0 0 wpe": [
+    0.784,
+    0.784
+   ],
+   "qk k 0 0 wte": [
+    0.533,
+    0.461
+   ],
+   "value 0 0 2": [
+    1.0,
+    1.0
+   ]
+  }
+ }
+}
