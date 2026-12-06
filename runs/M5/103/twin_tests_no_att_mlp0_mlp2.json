@@ -1,0 +1,306 @@
+{
+ "model": "103",
+ "tol": 0.9,
+ "tests": {
+  "clean": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "swap head 0 0": {
+   "pos": 0.918,
+   "seq": 0.464
+  },
+  "swap head 0 1": {
+   "pos": 0.9909,
+   "seq": 0.9213
+  },
+  "swap head 0 2": {
+   "pos": 0.9994,
+   "seq": 0.9943
+  },
+  "swap head 0 3": {
+   "pos": 0.9997,
+   "seq": 0.9973
+  },
+  "swap head 1 0": {
+   "pos": 0.9996,
+   "seq": 0.9967
+  },
+  "swap head 1 1": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "swap head 1 2": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "swap head 1 3": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "swap head 2 0": {
+   "pos": 0.9966,
+   "seq": 0.9703
+  },
+  "swap head 2 1": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "swap head 2 2": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "swap head 2 3": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "swap mlp 0": {
+   "pos": 0.75,
+   "seq": 0.0767
+  },
+  "swap mlp 1": {
+   "pos": 0.9997,
+   "seq": 0.997
+  },
+  "swap mlp 2": {
+   "pos": 0.9999,
+   "seq": 0.9987
+  },
+  "delete head 0 0": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "delete head 0 1": {
+   "pos": 0.9999,
+   "seq": 0.9993
+  },
+  "delete head 0 2": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "delete head 0 3": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "delete head 1 0": {
+   "pos": 1.0,
+   "seq": 0.9997
+  },
+  "delete head 1 1": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "delete head 1 2": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "delete head 1 3": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "delete head 2 0": {
+   "pos": 0.5864,
+   "seq": 0.0103
+  },
+  "delete head 2 1": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "delete head 2 2": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "delete head 2 3": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "delete mlp 0": {
+   "pos": 0.4037,
+   "seq": 0.0
+  },
+  "delete mlp 1": {
+   "pos": 0.9988,
+   "seq": 0.9893
+  },
+  "delete mlp 2": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 0 0": {
+   "pos": 0.9993,
+   "seq": 0.9937
+  },
+  "value 0 0 1": {
+   "pos": 0.9974,
+   "seq": 0.9773
+  },
+  "value 0 0 2": {
+   "pos": 0.9145,
+   "seq": 0.4413
+  },
+  "value 0 0 3": {
+   "pos": 0.9879,
+   "seq": 0.898
+  },
+  "value 0 0 4": {
+   "pos": 0.9899,
+   "seq": 0.9113
+  },
+  "value 0 0 5": {
+   "pos": 0.8947,
+   "seq": 0.324
+  },
+  "value 0 0 6": {
+   "pos": 0.9909,
+   "seq": 0.9227
+  },
+  "value 0 0 7": {
+   "pos": 0.9978,
+   "seq": 0.98
+  },
+  "value 0 0 8": {
+   "pos": 0.9569,
+   "seq": 0.672
+  },
+  "value 0 0 9": {
+   "pos": 0.9899,
+   "seq": 0.9103
+  },
+  "value 0 0 10": {
+   "pos": 0.9669,
+   "seq": 0.7407
+  },
+  "value 0 1 0": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 1 1": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 1 2": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 1 3": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 1 4": {
+   "pos": 0.9999,
+   "seq": 0.999
+  },
+  "value 0 1 5": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 1 6": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 1 7": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 1 8": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 1 9": {
+   "pos": 0.9999,
+   "seq": 0.9993
+  },
+  "value 0 1 10": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 2 0": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 2 1": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 2 2": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 2 3": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 2 4": {
+   "pos": 1.0,
+   "seq": 0.9997
+  },
+  "value 0 2 5": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 2 6": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 2 7": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 2 8": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 2 9": {
+   "pos": 1.0,
+   "seq": 0.9997
+  },
+  "value 0 2 10": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 3 0": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 3 1": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 3 2": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 3 3": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 3 4": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 3 5": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 3 6": {
+   "pos": 1.0,
+   "seq": 0.9997
+  },
+  "value 0 3 7": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 3 8": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 3 9": {
+   "pos": 1.0,
+   "seq": 1.0
+  },
+  "value 0 3 10": {
+   "pos": 0.9997,
+   "seq": 0.9973
+  }
+ }
+}

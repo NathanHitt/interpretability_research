@@ -2029,3 +2029,16 @@ function of pos hides that dependency. Open: MLP0/MLP1 also react to L0H0 off-di
 **M4-M result:** LOSS=logit (S_MAX=2): 26/28; key-token 0.945 (best so far, capped); query-position still 0.773.
 The fit's free parameters (stand-in constants, q biases, 4 output scales) cannot reshape the margins. Next: same loss
 with MLP0 weights free (FIT_MLP=1) -> interv_fit_GlogitM.json.
+
+### 103 twin variants with L2 attention computed by the network's own q/k (not the hard partner) — 2026-12-05
+| rewrites kept | passing | failing |
+|---|---|---|
+| none (control) | 75/75 | - |
+| MLP1 := table[pos] | 71/75 | swap MLP0 0.75, delete MLP0 0.40, delete L2H0 0.59, 1 value |
+| MLP0 := table[pos] | 68/75 | swap L0H0 0.84, swap/delete MLP1, delete L2H0 0.60, 3 values |
+| MLP0 + MLP1 := table[pos] | 59/75 | + 11 value settings |
+| MLP2 := const only (earlier) | 74/75 | delete L2H0 0.64 |
+Every MLP rewrite costs 'delete L2H0': with L2H0 at its mean, MLP2 becomes sensitive to the small deviations of MLP0/MLP1
+from their position tables (and to its own input). MLP0/MLP1 react to L0H0 and to each other off-distribution.
+=> In 103, no MLP table rewrite is intervention-faithful; readable form = 'partner' as the documented clean behaviour of
+L2H0's score function on (m0, m1), MLPs kept as functions.
