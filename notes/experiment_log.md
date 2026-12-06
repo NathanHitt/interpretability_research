@@ -2214,3 +2214,33 @@ Logs: runs/M7/{14,19n,103}.log; results: runs/M7/<m>/admissible.json. Every fina
 - **MLP0 is not the limit.** With the program's own input, table + slope reproduces exactly what the MLP-as-function version does.
 - **A missing path.** The program gives L1H3 no q/k inputs (a constant), but in the network L1H3's key reads MLP0. When the count moves (value L0H0 := a, or the margin tests), MLP0 moves, and with it the network's L1H3 attention. The M7 twin passed these tests only because L1H3 there read the full network residual.
 - **Next.** Runs (d)–(f) add mlp-0 → L1H3 k (and q).
+
+### M8-E: edits applied to the network as activation interventions (plan, 2026-12-05)
+- **Decision (user, 2026-12-05).** Program edits are tested by applying the matching change to the network's activations, the same way interventions are applied. Nothing is compiled into weights.
+  - "Network weights can implement the edit" is a separate, optional claim. It is no longer part of "editable like code".
+  - The realisation / reach problem (M7-14c) disappears, because the change is applied directly at the component.
+- **Table-row edit** k := k', where k and k' differ only in the edited variable (e.g. same pos, count 3 := 4).
+  - Program side: row_k := row_k', and slope J_k := J_k'. x̄_k is kept.
+  - Network side: wherever the network's key is k, MLP-l runs on its input shifted by x̄net_k' − x̄net_k. The program form row_k' + J_k'(x − x̄_k) is the first-order expansion of this shifted MLP.
+  - Score: agreement on the positions whose program answer changes (TOL 0.9 per edit), the pooled value, and overall agreement.
+- **Attention-pattern edits** (set the head's pattern to the program's pattern) come next.
+
+### M8 diagnosis on 14 (DIAG=1, runs (d)/(g)) and the M8-R plan, 2026-12-06
+- **Adding mlp-0 to L1H3's key changed nothing (d).** The diagnosis shows why:
+  - qk k 1 3 mlp0: in BOTH network and program, L1H3 leaves BOS (0.97 → 0.00 / 0.10). The network's answers then change heavily (65% → 0); the program's do not, because its only L1H3 value path is attn_output-0-2-wte. **L1H3 is dormant**: on clean inputs it sits on BOS, so its value paths are inert there and were folded away; off-distribution it reads them.
+  - value 0 0 a: the network's L1H2 leaves BOS completely (0.94 → 0.00, answer 9). The program's L1H2 has no q input, so it stays at 1.00 and answers 8.
+- **(g)** = q1.2 + q1.3 + k1.3 from mlp-0 → 100/105. This breaks delete head 1 2 and fixes nothing.
+- **(h)/(i)** = L1H3 value paths into lm_head, ± q1.2:mlp-0 (running).
+- **Plan M8-R (scripts/m8_repair.py).** Greedy single-path additions on the self-contained program, scored on the full M7 suite and never breaking a passing test, as M4 but on the self-contained program and the new tests. Candidates (145 for 14): every source into every head's q/k, the MLP inputs, and the readout, including value paths through layer-1 heads.
+
+### M7 v4 results (runs/M7/{14,19n}_v4.log), 2026-12-06
+- **14: 105/105** (min 0.954).
+  - Accepted: MLP0 table+slope (edit check inconclusive, as in v3), plus L1H0/L1H1 → BOS. Nothing new in layer 1.
+  - L1H2 output = TABLE[count_a] fails only qk q 0 0 wpe (0.858, the margin test).
+  - L1H3 output tables fail value L0H0 := a and the margin tests: L1H3 is dormant on clean inputs (see M8).
+  - MLP1 table[cnt0_2] was still not reached within 14 tries: many other 10-row sets come before it.
+- **19n: 105/105** (min 0.953).
+  - Accepted: L1H0 output = constant, **L1H2 output = TABLE[tok, ptr0]** (10 rows), L1H3 output = constant.
+  - MLP1 = constant is no longer accepted once L1H2 is a table: it fails delete L0H0 0.879 and qk q 0 0 wpe. The greedy order matters.
+  - MLP0, soft-pointer table (Σ_v attn(v)·TABLE[tok, v]): fails only qk q 0 0 wpe (0.884; best plain/slope form fails one test at 0.891).
+  - Soft + slope is not lossless (0.59), probably because a Taylor term keyed on the hard key is wrong for soft rows. Fix pending.

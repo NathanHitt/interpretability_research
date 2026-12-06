@@ -93,6 +93,8 @@ def run(tk, rw, iv=None, donor=None, means=None, marg=None, sd_=None):
         rec[("hid", l)] = hid; rec[("xin", l)] = xm
         if l in rw["mlp"]:
             m = lookup(rw["mlp"][l], var, marginalised, marg, B, xm, rec)
+        if iv and iv[0] == "edit_mlp" and iv[1] == l:                  # program edit applied as an activation intervention
+            m = iv[2](m, xm, var)
         if iv and iv[1] == "mlp" and iv[2] == l:
             m = donor["comps"][("mlp", l)] if iv[0] == "swap" else means["pmean"][("mlp", l)].expand_as(m)
         comps[("mlp", l)] = m

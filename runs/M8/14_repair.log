@@ -1,0 +1,3 @@
+{"step": "initial", "adds": [], "passing": 101, "failing": {"value 0 0 2": 0.0, "qk q 0 0 wpe": 0.6787, "qk k 0 0 wte": 0.6437, "qk k 1 3 mlp0": 0.0375}}
+{"step": "stop: no single addition raises the pass count", "tried": 162}
+FINAL adds [] passing 101 / 105

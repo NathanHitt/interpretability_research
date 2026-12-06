@@ -1,0 +1,1042 @@
+{
+ "summary": {
+  "model": "19n",
+  "n_tests": 105,
+  "accepted": [
+   {
+    "component": "L1H0 output",
+    "rewrite": "table[constant] (1 rows)",
+    "clean": [
+     1.0,
+     1.0
+    ],
+    "failing": {},
+    "verdict": "ACCEPTED"
+   },
+   {
+    "component": "L1H2 output",
+    "rewrite": "table[tok, ptr0] (10 rows)",
+    "clean": [
+     1.0,
+     1.0
+    ],
+    "failing": {},
+    "verdict": "ACCEPTED"
+   },
+   {
+    "component": "L1H3 output",
+    "rewrite": "table[constant] (1 rows)",
+    "clean": [
+     1.0,
+     1.0
+    ],
+    "failing": {},
+    "verdict": "ACCEPTED"
+   }
+  ],
+  "final_passing": 105,
+  "final_min": 0.953,
+  "final_seq_min": 0.5143,
+  "seconds": 3904
+ },
+ "log": [
+  {
+   "component": "L0H0 attention",
+   "rewrite": "hard positional [0, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] (cons 1.000, mass 0.816)",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "qk q 0 0 wpe": [
+     0.808,
+     0.05
+    ],
+    "qk k 0 0 wpe": [
+     0.835,
+     0.089
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[tok, ptr0] (10 rows) plain",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "qk q 0 0 wpe": [
+     0.796,
+     0.043
+    ],
+    "qk k 0 0 wpe": [
+     0.835,
+     0.107
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[tok, ptr0] (10 rows) + slope per tok",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "qk k 0 0 wpe": [
+     0.891,
+     0.206
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[tok, ptr0] (10 rows) + slope per ptr0",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "qk q 0 0 wpe": [
+     0.847,
+     0.101
+    ],
+    "qk k 0 0 wpe": [
+     0.857,
+     0.149
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[tok, ptr0] (10 rows) + slope per row",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "qk q 0 0 wpe": [
+     0.892,
+     0.18
+    ],
+    "qk k 0 0 wpe": [
+     0.888,
+     0.203
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[tok, ptr0] (10 rows) soft ptr0",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "qk q 0 0 wpe": [
+     0.884,
+     0.178
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[tok, ptr0] (10 rows) soft ptr0 + slope per row",
+   "clean": [
+    0.58778,
+    0.0
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "L1H0 output",
+   "rewrite": "table[constant] (1 rows)",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {},
+   "verdict": "ACCEPTED"
+  },
+  {
+   "component": "L1H1 output",
+   "rewrite": "table[constant] (1 rows)",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "swap head 1 2": [
+     0.883,
+     0.126
+    ],
+    "delete head 1 2": [
+     0.879,
+     0.118
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "L1H1 output",
+   "rewrite": "table[ptr0] (4 rows)",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete mlp 0": [
+     0.788,
+     0.026
+    ],
+    "qk q 0 0 wpe": [
+     0.894,
+     0.22
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "L1H1 output",
+   "rewrite": "table[tok] (4 rows)",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete mlp 0": [
+     0.897,
+     0.25
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "L1H1 output",
+   "rewrite": "table[tok, ptr0] (10 rows)",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete mlp 0": [
+     0.796,
+     0.005
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "L1H1 output",
+   "rewrite": "table[cnt1_2] (15 rows)",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete mlp 0": [
+     0.898,
+     0.287
+    ],
+    "value 0 1 2": [
+     0.85,
+     0.059
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "L1H1 output",
+   "rewrite": "table[cnt1_3] (15 rows)",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete mlp 0": [
+     0.812,
+     0.098
+    ],
+    "value 0 1 3": [
+     0.803,
+     0.012
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "L1H2 output",
+   "rewrite": "table[constant] (1 rows)",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "swap head 1 1": [
+     0.84,
+     0.048
+    ],
+    "qk q 1 1 mlp0": [
+     0.805,
+     0.014
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "L1H2 output",
+   "rewrite": "table[ptr0] (4 rows)",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "swap head 1 1": [
+     0.845,
+     0.05
+    ],
+    "qk q 1 1 mlp0": [
+     0.806,
+     0.015
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "L1H2 output",
+   "rewrite": "table[tok] (4 rows)",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "swap head 1 1": [
+     0.892,
+     0.164
+    ],
+    "qk q 1 1 mlp0": [
+     0.864,
+     0.089
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "L1H2 output",
+   "rewrite": "table[tok, ptr0] (10 rows)",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {},
+   "verdict": "ACCEPTED"
+  },
+  {
+   "component": "L1H3 output",
+   "rewrite": "table[constant] (1 rows)",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {},
+   "verdict": "ACCEPTED"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[constant] (1 rows) plain",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete head 0 0": [
+     0.878,
+     0.114
+    ],
+    "qk q 0 0 wpe": [
+     0.874,
+     0.146
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[ptr0] (4 rows) plain",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete head 0 0": [
+     0.879,
+     0.115
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[ptr0] (4 rows) + slope per ptr0",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "qk q 0 0 wpe": [
+     0.867,
+     0.132
+    ],
+    "qk q 1 1 mlp0": [
+     0.896,
+     0.174
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[ptr0] (4 rows) + slope per row",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "qk q 0 0 wpe": [
+     0.867,
+     0.132
+    ],
+    "qk q 1 1 mlp0": [
+     0.896,
+     0.174
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[tok] (4 rows) plain",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "qk q 1 1 mlp0": [
+     0.899,
+     0.195
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[tok] (4 rows) + slope per tok",
+   "clean": [
+    0.96548,
+    0.63095
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[tok] (4 rows) + slope per row",
+   "clean": [
+    0.96548,
+    0.63095
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[tok, ptr0] (10 rows) plain",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "swap head 1 1": [
+     0.859,
+     0.068
+    ],
+    "delete mlp 0": [
+     0.899,
+     0.181
+    ],
+    "qk q 1 1 mlp0": [
+     0.819,
+     0.021
+    ]
+   },
+   "verdict": "rejected: 3 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[tok, ptr0] (10 rows) + slope per tok",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "qk q 0 0 wpe": [
+     0.873,
+     0.16
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[tok, ptr0] (10 rows) + slope per ptr0",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "swap head 1 1": [
+     0.891,
+     0.157
+    ],
+    "qk q 1 1 mlp0": [
+     0.861,
+     0.081
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[tok, ptr0] (10 rows) + slope per row",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "swap mlp 0": [
+     0.865,
+     0.088
+    ],
+    "delete mlp 0": [
+     0.611,
+     0.0
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[cnt1_2] (15 rows) plain",
+   "clean": [
+    0.99959,
+    0.99435
+   ],
+   "failing": {
+    "qk q 0 0 wpe": [
+     0.88,
+     0.172
+    ],
+    "qk q 1 1 mlp0": [
+     0.896,
+     0.165
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[cnt1_2] (15 rows) + slope per cnt1_2",
+   "clean": [
+    0.96902,
+    0.67005
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[cnt1_2] (15 rows) + slope per row",
+   "clean": [
+    0.96902,
+    0.67005
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[cnt1_3] (15 rows) plain",
+   "clean": [
+    0.99968,
+    0.9955
+   ],
+   "failing": {
+    "qk q 1 1 mlp0": [
+     0.875,
+     0.126
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[cnt1_3] (15 rows) + slope per cnt1_3",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "qk q 1 1 mlp0": [
+     0.887,
+     0.159
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[cnt1_3] (15 rows) + slope per row",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "qk q 1 1 mlp0": [
+     0.887,
+     0.159
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  }
+ ],
+ "final": {
+  "clean": [
+   1.0,
+   1.0
+  ],
+  "swap head 0 0": [
+   1.0,
+   1.0
+  ],
+  "swap head 0 1": [
+   1.0,
+   1.0
+  ],
+  "swap head 0 2": [
+   1.0,
+   1.0
+  ],
+  "swap head 0 3": [
+   1.0,
+   1.0
+  ],
+  "swap head 1 0": [
+   1.0,
+   1.0
+  ],
+  "swap head 1 1": [
+   0.9995,
+   0.9927
+  ],
+  "swap head 1 2": [
+   0.9998,
+   0.9967
+  ],
+  "swap head 1 3": [
+   1.0,
+   1.0
+  ],
+  "swap mlp 0": [
+   0.9999,
+   0.9983
+  ],
+  "swap mlp 1": [
+   0.9876,
+   0.8373
+  ],
+  "delete head 0 0": [
+   0.9986,
+   0.98
+  ],
+  "delete head 0 1": [
+   1.0,
+   1.0
+  ],
+  "delete head 0 2": [
+   1.0,
+   1.0
+  ],
+  "delete head 0 3": [
+   1.0,
+   1.0
+  ],
+  "delete head 1 0": [
+   1.0,
+   1.0
+  ],
+  "delete head 1 1": [
+   1.0,
+   1.0
+  ],
+  "delete head 1 2": [
+   1.0,
+   1.0
+  ],
+  "delete head 1 3": [
+   1.0,
+   1.0
+  ],
+  "delete mlp 0": [
+   1.0,
+   1.0
+  ],
+  "delete mlp 1": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 2": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 3": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 4": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 2": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 3": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 4": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 2": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 3": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 4": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 2": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 3": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 4": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 0 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 0 wpe": [
+   0.953,
+   0.5143
+  ],
+  "qk k 0 0 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 0 wpe": [
+   0.9767,
+   0.7647
+  ],
+  "qk q 0 1 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 1 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 1 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 1 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 2 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 2 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 2 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 2 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 3 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 3 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 3 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 3 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 mlp0": [
+   1.0,
+   1.0
+  ]
+ }
+}

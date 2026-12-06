@@ -16,6 +16,8 @@ ap = argparse.ArgumentParser(); ap.add_argument("model"); ap.add_argument("struc
 ap.add_argument("--mlp_table", action="append", default=[], help="l:var1,var2:slope_by ('' = plain, ROW = per row)")
 ap.add_argument("--add", action="append", default=[], help="consumer:path, consumer = mlp<l> | lm_head | q<l>.<h> | k<l>.<h>")
 ap.add_argument("--tag", default=""); ap.add_argument("--n", type=int, default=3000)
+ap.add_argument("--edits", default="", help="l:var = table-row edits at MLP-l between keys that differ only in var")
+ap.add_argument("--n_edits", type=int, default=60)
 A_ = ap.parse_args()
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "src"))
 from ibdecomp.path_relevance import PAT  # noqa: E402
@@ -214,6 +216,20 @@ for iv in m7.TESTS:
     a_ = prun(X, tabs, None if iv[0] == "clean" else iv, dctx, pm, gmn, marg)[0]; n_ = m7.NET_ANS[m7.tname(iv)]
     res[m7.tname(iv)] = [round((a_ == n_).float().mean().item(), 4), round((a_ == n_).all(1).float().mean().item(), 4)]
 fails = {k_: v_ for k_, v_ in res.items() if v_[0] < m7.TOL}
+import os
+if os.environ.get("DIAG"):
+    for iv in m7.TESTS:
+        if m7.tname(iv) in fails:
+            a_, c_ = prun(X, tabs, iv, dctx, pm, gmn, marg); n_ = m7.NET_ANS[m7.tname(iv)]
+            _, rnet = m7.run(X, m7.NET, iv, *(lambda mm: (m7.run(DON, m7.NET)[1], mm[0], mm[1]))(m7.means_for(m7.NET)))
+            print("DIAG", m7.tname(iv), "prog", torch.bincount(a_.flatten(), minlength=10).tolist(), "net", torch.bincount(n_.flatten(), minlength=10).tolist(), flush=True)
+            for h in range(H):
+                if (1, h) in active:
+                    print("   L1H%d BOS mass prog %.3f net %.3f" % (h, c_["A"][1][:, h, 1:, 0].mean(), rnet["A"][1][:, h, 1:, 0].mean()), flush=True)
+    _, c_ = prun(X, tabs); _, rnet = m7.run(X, m7.NET)
+    for h in range(H):
+        if (1, h) in active:
+            print("clean L1H%d BOS mass prog %.3f net %.3f" % (h, c_["A"][1][:, h, 1:, 0].mean(), rnet["A"][1][:, h, 1:, 0].mean()), flush=True)
 groups = {}
 for k_, v_ in res.items():
     g = k_.split()[0]; groups.setdefault(g, []).append(v_[0])
@@ -221,6 +237,57 @@ summ = dict(model=A_.model, structure=A_.structure, tables=A_.mlp_table, added=A
             passing=len(res) - len(fails), n_tests=len(res), min=min(v_[0] for v_ in res.values()),
             by_type={g: dict(n=len(v_), passing=sum(x_ >= m7.TOL for x_ in v_), min=min(v_)) for g, v_ in groups.items()},
             failing=fails, seconds=round(time.perf_counter() - t0))
+if A_.edits:
+    summ["edit_suite"] = None  # filled below
 print(json.dumps(summ, indent=1), flush=True)
 out = ROOT / "runs/M8" / A_.model; out.mkdir(parents=True, exist_ok=True)
 json.dump(dict(summ, tests=res, config={str(k_): v_ for k_, v_ in cfg.items()}), open(out / f"selfcontained{A_.tag}.json", "w"), indent=1)
+
+
+# ------------------------------------------------------------------------------------------------ edit suite (M8-E)
+def edit_suite(l, evar):
+    """Program edit: row k := row k' (value AND slope; x̄_k kept), k, k' differ only in `evar`.
+    Network counterpart (activation intervention, no weights changed): at positions whose NETWORK key is k, MLP-l runs on
+    its input shifted by x̄net_k' - x̄net_k (network per-key mean inputs). Score: agreement on the positions whose program
+    answer changes, plus overall agreement."""
+    tab = tabs[l]; names = tab["vars"]; j = names.index(evar); div = 100 ** (len(names) - 1 - j)
+    keys = tab["keys"]; K = len(keys)
+    rest = keys - ((keys // div) % 100) * div
+    pairs = [(a, b) for a in range(K) for b in range(K) if a != b and rest[a] == rest[b]]
+    pairs = [pairs[i_] for i_ in torch.randperm(len(pairs), generator=torch.Generator().manual_seed(1))[:A_.n_edits].tolist()]
+    _, rn_ = m7.run(ALL, m7.NET); kn = m7.encode([rn_["var"][nm] for nm in names]).reshape(-1); xn = rn_[("xin", l)].reshape(len(kn), -1)
+    uk, inv = kn.unique(return_inverse=True)
+    xbar_net = {int(u_): xn[inv == i_].mean(0) for i_, u_ in enumerate(uk)}
+    base_p = prun(X, tabs)[0]; base_n = m7.NET_ANS["clean"]; out = []
+    for a, b in pairs:
+        ka, kb = int(keys[a]), int(keys[b])
+        if ka not in xbar_net or kb not in xbar_net:
+            continue
+        t2 = dict(tab, rows=tab["rows"].clone()); t2["rows"][a] = tab["rows"][b]
+        if tab.get("taylor") is not None:
+            xb, J, part = tab["taylor"]; J2 = J.clone(); J2[a] = J[b]; t2["taylor"] = (xb, J2, part)
+        tabs2 = dict(tabs); tabs2[l] = t2
+        prog = prun(X, tabs2)[0]
+        shift = xbar_net[kb] - xbar_net[ka]
+        def fn(m, xm, var, ka=ka, shift=shift):
+            hit = (m7.encode([var[nm] for nm in names]) == ka)[..., None]
+            return torch.where(hit, mlp_fn(l, xm + shift), m)
+        net = m7.run(X, m7.NET, ("edit_mlp", l, fn))[0]
+        ch = prog != base_p; chn = net != base_n
+        out.append(dict(edit=f"{names}: {ka} := {kb}", changed_prog=int(ch.sum()), changed_net=int(chn.sum()),
+                        agree_changed=round((net == prog)[ch].float().mean().item(), 4) if ch.any() else None,
+                        agree_all=round((net == prog).float().mean().item(), 4)))
+    eff = [e for e in out if e["changed_prog"] > 0]
+    tot = sum(e["changed_prog"] for e in eff)
+    return dict(n_edits=len(out), with_effect=len(eff), passing=sum(e["agree_changed"] >= m7.TOL for e in eff),
+                pooled_changed=round(sum(e["agree_changed"] * e["changed_prog"] for e in eff) / max(tot, 1), 4),
+                min_all=min(e["agree_all"] for e in out) if out else None, edits=out)
+
+
+if A_.edits:
+    l_, ev = A_.edits.split(":"); summ["edit_suite"] = edit_suite(int(l_), ev)
+    print(json.dumps({k_: v_ for k_, v_ in summ["edit_suite"].items() if k_ != "edits"}), flush=True)
+    for e in summ["edit_suite"]["edits"]:
+        if e["changed_prog"] and e["agree_changed"] < m7.TOL:
+            print("  FAIL", e, flush=True)
+    json.dump(dict(summ, tests=res, config={str(k_): v_ for k_, v_ in cfg.items()}), open(out / f"selfcontained{A_.tag}.json", "w"), indent=1)
