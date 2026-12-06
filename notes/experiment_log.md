@@ -2285,3 +2285,6 @@ Logs: runs/M7/{14,19n,103}.log; results: runs/M7/<m>/admissible.json. Every fina
 - **Sizes ≥ 3:** no fixed bar. The pass share must not drop arbitrarily or steeply as k grows.
   - Operational check: the pass share at k must not fall more than 0.05 below the share at k−1.
   - Any drop must be explained by the worst sets (e.g. a specific component combination), not be spread across sets.
+
+## GOAL (user, 2026-12-06)
+Build the closest possible abstract causal model of each network: a **self-contained D-RASP program**, with minimal extraneous parts, that models how the network actually computes and stands up to interventions **at the granularity of its variables** (approximate causal abstraction, Geiger et al.). Gate: CP99 lower bound ≥ 0.95 at intervention sizes 1–2, and no steep drop beyond. All work below is organised around this; see reviewer question "Is the twin a causal abstraction?" for the four formal pieces (τ, ω, intermediate agreement, scope).
