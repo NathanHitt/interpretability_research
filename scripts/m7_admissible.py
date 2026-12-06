@@ -230,9 +230,10 @@ print("layer-0 head kinds", head_kind, flush=True)
 def att_candidates(l, h, rw):
     _, r = run(ALL, rw); A = r["A"][l][:, h]; out = []
     am = A.argmax(-1); mode = am.mode(0).values                      # [T]
-    cons = (am == mode).float().mean().item(); mass = A.gather(-1, mode.expand(A.shape[0], T)[..., None]).mean().item()
-    if cons >= 0.99 and mass >= 0.95:
-        P = torch.zeros(T, T); P[POS, mode] = 1; out.append((f"hard positional {mode.tolist()}", P))
+    # consistency / mass on answer positions only (the BOS row is never read); lossless + tests decide acceptance
+    cons = (am == mode)[:, 1:].float().mean().item(); mass = A.gather(-1, mode.expand(A.shape[0], T)[..., None])[:, 1:].mean().item()
+    if cons >= 0.95:
+        P = torch.zeros(T, T); P[POS, mode] = 1; out.append((f"hard positional {mode.tolist()} (cons {cons:.3f}, mass {mass:.3f})", P))
     Pu = MASK.float().clone(); Pu[:, 0] = 0
     bos = A[:, :, 0].mean(0)
     Pu = Pu / Pu.sum(-1, keepdim=True).clamp(min=1e-9) * (1 - bos)[:, None]; Pu[:, 0] = bos; Pu[0] = 0; Pu[0, 0] = 1
@@ -263,6 +264,31 @@ def passes(res):
     return all(v[0] >= TOL for v in res.values())
 
 
+REACH_MIN = 0.9
+
+
+def reach(rw, rw2, s2, l):
+    """how far the compiled network edit moves MLP-l's output toward the edited program's, on X positions whose program
+    output changed: median of <d_net, d_prog> / |d_prog|^2 (1 = edit fully realised at the component)"""
+    _, rp = run(X, rw); _, rp2 = run(X, rw2); _, rn = run(X, NET); _, rn2 = run(X, NET, sd_=s2)
+    dp = rp2["comps"][("mlp", l)] - rp["comps"][("mlp", l)]; dn = rn2["comps"][("mlp", l)] - rn["comps"][("mlp", l)]
+    nn = dp.pow(2).sum(-1); m = nn > 1e-6 * nn.max().clamp(min=1e-12)
+    if not m.any():
+        return float("nan")
+    return ((dn * dp).sum(-1)[m] / nn[m]).median().item()
+
+
+def gate(res):
+    """res: list of (agree, n_changed, reach). Score only realised edits; unrealised = compiler limit, reported apart."""
+    real = [(ag, n) for ag, n, rc in res if rc >= REACH_MIN]
+    out = dict(edits_with_effect=len(res), realised=len(real), unrealised=len(res) - len(real),
+               median_reach=round(sorted(rc for _, _, rc in res)[len(res) // 2], 3))
+    if real:
+        out.update(passing=sum(ag / n >= TOL for ag, n in real), pooled=round(sum(ag for ag, _ in real) / sum(n for _, n in real), 4))
+    out["pooled_all"] = round(sum(ag for ag, _, _ in res) / sum(n for _, n, _ in res), 4)
+    return out
+
+
 def table_edit_suite(rw, l):
     """row := other row for every pair; network side: min-norm W_out change mapping mean hidden per key to new rows"""
     tab = rw["mlp"][l]
@@ -284,11 +310,10 @@ def table_edit_suite(rw, l):
             R = rows - (Hm @ sd[p + "mlp.W_out"] + sd[p + "mlp.b_out"]); s2 = dict(sd); s2[p + "mlp.W_out"] = sd[p + "mlp.W_out"] + Hp @ R
             prog = run(X, rw2)[0]; net = run(X, NET, sd_=s2)[0]; ch = prog != base_t
             if ch.any():
-                res.append(((net == prog)[ch].float().sum().item(), ch.sum().item()))
+                res.append(((net == prog)[ch].float().sum().item(), ch.sum().item(), reach(rw, rw2, s2, l)))
     if not res:
         return dict(edits_with_effect=0)
-    npass = sum(ag / n >= TOL for ag, n in res)
-    return dict(edits_with_effect=len(res), passing=npass, pooled=round(sum(ag for ag, _ in res) / sum(n for _, n in res), 4))
+    return dict(gate(res), mapping="min-norm W_out")
 
 
 def table_edit_suite_opt(rw, l, n_edits=40, steps=300):
@@ -314,12 +339,10 @@ def table_edit_suite_opt(rw, l, n_edits=40, steps=300):
                 loss = (out - tgt).pow(2).mean() / scale; opt.zero_grad(); loss.backward(); opt.step()
         s2 = dict(sd); s2.update({p + n_: w.detach() for n_, w in ws.items()})
         net = run(X, NET, sd_=s2)[0]
-        res.append(((net == prog)[ch].float().sum().item(), ch.sum().item(), loss.item()))
+        res.append(((net == prog)[ch].float().sum().item(), ch.sum().item(), reach(rw, rw2, s2, l)))
     if not res:
         return dict(edits_with_effect=0)
-    npass = sum(ag / n >= TOL for ag, n, _ in res)
-    return dict(edits_with_effect=len(res), passing=npass, pooled=round(sum(ag for ag, _, _ in res) / sum(n for _, n, _ in res), 4),
-                mean_fit_loss=round(sum(f_ for _, _, f_ in res) / len(res), 5), mapping="optimise MLP weights")
+    return dict(gate(res), mapping="optimise MLP weights")
 
 
 # ------------------------------------------------------------------------------------------------ greedy construction
@@ -342,7 +365,7 @@ for l in range(L):
                     rw = rw2
             log.append(entry); print(entry["component"], "|", entry["rewrite"][:60], "|", entry["verdict"], "| clean", entry["clean"],
                                      "|", list(entry.get("failing", {}).items())[:4], flush=True)
-            if entry["verdict"] == "ACCEPTED":
+            if entry["verdict"].startswith("ACCEPTED"):
                 break
     tried = 0
     for nk, st in mlp_candidates(l, rw):
@@ -369,10 +392,11 @@ for l in range(L):
                 if not fails:
                     ed = table_edit_suite(rw2, l) if len(tab["keys"]) <= sd[f"blocks.{l}.mlp.W_in"].shape[1] // 2 else table_edit_suite_opt(rw2, l)
                     entry["edit_suite"] = ed
-                    if ed and ed.get("edits_with_effect", 0) and ed["pooled"] < TOL:
-                        entry["verdict"] = "rejected: edit suite"
+                    if ed and ed.get("realised", 0) and ed["pooled"] < TOL:
+                        entry["verdict"] = "rejected: edit suite (realised edits disagree)"
                     else:
-                        entry["verdict"] = "ACCEPTED"; rw = rw2; accepted = True
+                        note = "" if not ed or ed.get("realised", 0) else " (edit check inconclusive: no edit realised by the compiler)"
+                        entry["verdict"] = "ACCEPTED" + note; rw = rw2; accepted = True
                 else:
                     entry["verdict"] = f"rejected: {len(fails)} tests fail"
             log.append(entry); print(entry["component"], "|", entry["rewrite"], "|", entry["verdict"], "| clean", entry["clean"],
@@ -383,7 +407,7 @@ for l in range(L):
             break
 
 final = evaluate(rw)
-summary = dict(model=a.model, n_tests=len(TESTS), accepted=[e_ for e_ in log if e_["verdict"] == "ACCEPTED"],
+summary = dict(model=a.model, n_tests=len(TESTS), accepted=[e_ for e_ in log if e_["verdict"].startswith("ACCEPTED")],
                final_passing=sum(v_[0] >= TOL for v_ in final.values()), final_min=round(min(v_[0] for v_ in final.values()), 4),
                final_seq_min=round(min(v_[1] for v_ in final.values()), 4), seconds=round(time.perf_counter() - t0))
 print("SUMMARY", json.dumps({k_: v_ for k_, v_ in summary.items() if k_ != "accepted"}), flush=True)

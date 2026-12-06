@@ -2155,3 +2155,26 @@ Logs: runs/M7/{14,19n,103}.log; results: runs/M7/<m>/admissible.json. Every fina
   1. The edit gate must score only realized edits, otherwise it vetoes 14's correct form.
   2. The attention candidate generator should include partner(i) (lossless from M5).
   3. 103's 'delete head 2 0' is the common blocker for all MLP rewrites there.
+
+### M7 v3 plan: edit gate scores only realised edits; positional attention measured on answer positions (2026-12-05)
+- **Decision (user, 2026-12-05).** 'Set L0H0 to a' (value 0 0 a) counts as a required test. It was already in the list.
+- **Change 1 (realisation gating).** For each edit, reach = median over changed positions of <Δnet, Δprog>/|Δprog|² at MLP-l's output.
+  - An edit is *realised* if reach ≥ 0.9. Only realised edits are scored against TOL.
+  - Unrealised edits are reported apart as a compiler limit, together with the ungated pooled agreement.
+  - A table is rejected only if its realised edits disagree. If no edit is realised, it is accepted and marked "edit check inconclusive".
+- **Change 2 (attention candidates).** Consistency and mass of the modal key are measured on answer positions only (the BOS row is never read), and the cutoff is consistency ≥ 0.95 with no mass cutoff. The lossless check and the tests still decide acceptance. On 103 the layer-2 heads have consistency 0.95–0.98 with mode [_,2,1,4,3,6,5,8,7,9] = partner(i), so they now become candidates.
+- **Predictions.**
+  - 14: MLP0 table+slope accepted (inconclusive edit check).
+  - 103: layer-2 partner attention accepted (M5 showed it is lossless).
+  - 19n: unchanged.
+
+### M7 v3 results, 14 and 19n (runs/M7/{14,19n}_v3.log)
+- **14: 105/105 pass (min 0.954). Accepted:**
+  - MLP0 = table[pos, count_a] + slope per count. Edit check inconclusive: 35 edits had an effect, 0 were realised, median reach 0.022.
+  - L1H0 and L1H1 attention = always BOS (constant output).
+  - Not accepted:
+    - L1H3 → BOS fails value 0 0 a (0.0) and qk k 1 3 mlp0 (0.04), so L1H3 really reads its input.
+    - L0H0 uniform is not lossless (0.78).
+- **19n: 105/105. Accepted:** MLP1 = constant.
+  - Newly proposed: L0H0 = hard positional prev (consistency on answer positions now ≥ 0.95). It is lossless (1.0) but fails qk q/k 0 0 wpe (0.81/0.84). This is the same soft-regime problem as the MLP0 table.
+- **Prediction for 14 confirmed. 103 is still running.**

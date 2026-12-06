@@ -18,9 +18,28 @@
   "final_passing": 105,
   "final_min": 0.9347,
   "final_seq_min": 0.3987,
-  "seconds": 875
+  "seconds": 841
  },
  "log": [
+  {
+   "component": "L0H0 attention",
+   "rewrite": "hard positional [0, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] (cons 1.000, mass 0.816)",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "qk q 0 0 wpe": [
+     0.808,
+     0.05
+    ],
+    "qk k 0 0 wpe": [
+     0.835,
+     0.089
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
   {
    "component": "MLP0",
    "rewrite": "table[tok, ptr0] (10 rows) plain",
