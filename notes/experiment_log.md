@@ -2020,3 +2020,9 @@ Output: runs/M4/14_20/v1/interv_fit_Glogit.json.
 Reading: "MLP0 = table[tok, prev]" is exact for the clean regime only. For rule edits on attention, the program must
 carry L0H0's actual soft select (its score table) and MLP0 as a function of what L0H0 outputs, or use a hard L0H0 with
 the table rebuilt in the hard regime (clean agreement then 0.953 < 1).
+
+### 103: why partner(q) fails 'delete MLP0/MLP1' — 2026-12-05
+Network L2H0 mass on partner: clean 1.000; MLP0 deleted 0.374 (answers change 58.8%); MLP1 deleted 0.719 (25.3%).
+=> MLP0/MLP1 compute the position code that L2H0 uses to find the partner (they are position tables on clean inputs).
+A faithful formula: m0 = POS0[pos], m1 = POS1[pos]; L2H0 = select(q, k from (m0, m1), op = partner). 'partner' as a pure
+function of pos hides that dependency. Open: MLP0/MLP1 also react to L0H0 off-distribution (twin M5-E: 13 failures).
