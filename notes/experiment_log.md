@@ -2026,3 +2026,6 @@ Network L2H0 mass on partner: clean 1.000; MLP0 deleted 0.374 (answers change 58
 => MLP0/MLP1 compute the position code that L2H0 uses to find the partner (they are position tables on clean inputs).
 A faithful formula: m0 = POS0[pos], m1 = POS1[pos]; L2H0 = select(q, k from (m0, m1), op = partner). 'partner' as a pure
 function of pos hides that dependency. Open: MLP0/MLP1 also react to L0H0 off-distribution (twin M5-E: 13 failures).
+**M4-M result:** LOSS=logit (S_MAX=2): 26/28; key-token 0.945 (best so far, capped); query-position still 0.773.
+The fit's free parameters (stand-in constants, q biases, 4 output scales) cannot reshape the margins. Next: same loss
+with MLP0 weights free (FIT_MLP=1) -> interv_fit_GlogitM.json.
