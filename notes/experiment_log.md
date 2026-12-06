@@ -2288,3 +2288,33 @@ Logs: runs/M7/{14,19n,103}.log; results: runs/M7/<m>/admissible.json. Every fina
 
 ## GOAL (user, 2026-12-06)
 Build the closest possible abstract causal model of each network: a **self-contained D-RASP program**, with minimal extraneous parts, that models how the network actually computes and stands up to interventions **at the granularity of its variables** (approximate causal abstraction, Geiger et al.). Gate: CP99 lower bound ≥ 0.95 at intervention sizes 1–2, and no steep drop beyond. All work below is organised around this; see reviewer question "Is the twin a causal abstraction?" for the four formal pieces (τ, ω, intermediate agreement, scope).
+
+### M10: variable alignment and decode-based intervention semantics (plan, 2026-12-06), goal items 2 and 3
+- **Alignment (τ) for layer-0 head variables.** Head h's token path is y = A @ (W_E[tok] W_V W_O) = Σ_v s_v u_h(v), with u_h(v) = W_E[v] W_V W_O over v ∈ [BOS] + TOKS. The shares s are the head's variables:
+  - count_t = round(s_t / (1 − s_BOS) · (T−1));
+  - ptr = argmax_v s_v;
+  - ptrw = the shares.
+  They live in the ≤ (1 + |TOKS|)-dimensional span of u_h. Decoding is least squares on that basis: exact on clean inputs, and defined for ANY activation.
+- **Semantics (ω).** A program variable is always the decoded value of its aligned activation. For every network intervention (swap, delete, gdelete, value, q/k, combinations), the program applies the same operation to its own path, and its variables follow by decoding. This replaces the special-case rules (variable := donor's / := c / marginalised). In particular, deletion now means "the count encoded by the mean activation", not "average the table over counts" (cf. the M9 smoke-test gdelete L0H0 = 0.0).
+- **Variable-level tests.** For each decoded head and token t:
+  - swap s_t with the donor's;
+  - set count_t := c for every c;
+  - set s_t to its clean global mean.
+  In each case the BOS share is kept and the other token shares are rescaled to sum to 1; the result is re-encoded and applied to that subspace ONLY. The same operation is applied to the network's and the program's token path.
+- **Code.**
+  - m7: `decode`, `var_op`, `decoded_vars`, `var_tests`; run records ("ywte", 0, h) and accepts ("var", h, kind, ti, arg); means_for gives smean.
+  - m8: `--decode 1`, `--var_tests 1`.
+  - Both are staged behind flags while M8-R runs, so its test semantics stay fixed.
+- **First check.** Decoded vs attention-based variables on clean inputs, all three models (cond(U), agreement per count).
+
+**GOAL addendum (user, 2026-12-06): editable like code.** Modifying the program must give results similar to the corresponding set of interventions on the real network. Edits and interventions use the same machinery:
+- an intervention sets a variable to a constant or a donor's value;
+- an edit sets it to a FUNCTION of the program's variables.
+
+Every edit family needs a network counterpart through the alignment:
+- (a) variable maps, e.g. count_a := f(count_a, ...): per-input var_op "set", decode → f → re-encode;
+- (b) table rows: MLP input shift by x̄net_k' − x̄net_k (M8-E);
+- (c) attention rules: impose the edited pattern;
+- (d) wiring, i.e. a consumer reads a different variable: re-encode that variable into the consumer's input path.
+
+Edits are reported like interventions (by family, and by the number of edits combined), under the same CP99 gate.
