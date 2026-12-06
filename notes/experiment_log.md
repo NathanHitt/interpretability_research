@@ -2178,3 +2178,5 @@ Logs: runs/M7/{14,19n,103}.log; results: runs/M7/<m>/admissible.json. Every fina
 - **19n: 105/105. Accepted:** MLP1 = constant.
   - Newly proposed: L0H0 = hard positional prev (consistency on answer positions now ≥ 0.95). It is lossless (1.0) but fails qk q/k 0 0 wpe (0.81/0.84). This is the same soft-regime problem as the MLP0 table.
 - **Prediction for 14 confirmed. 103 is still running.**
+
+**Decision (user, 2026-12-05): margin effects are in scope for now.** A twin must reproduce answer flips caused by narrow clean margins (e.g. 14's query-position test). As a result, table + slope forms are needed wherever a plain table cannot reproduce the margins.

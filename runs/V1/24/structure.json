@@ -13,12 +13,14 @@
  },
  "backup_groups": [],
  "anchors_added": [],
- "size": 6,
- "seconds_relevance": 143.1,
+ "size": 8,
+ "seconds_relevance": 176.7,
+ "precheck_agreement": 1.0,
  "config": {
   "0": {
    "q": {
     "0": [
+     "wpe",
      "wte"
     ],
     "1": [],
@@ -27,6 +29,7 @@
    },
    "k": {
     "0": [
+     "wpe",
      "wte"
     ],
     "1": [],

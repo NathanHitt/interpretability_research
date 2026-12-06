@@ -88,6 +88,24 @@
   "missing_from_program": [],
   "seconds": 503.7
  },
+ "2": {
+  "relevant_nodes": [
+   "attn_output-3-0"
+  ],
+  "paths": [],
+  "excluded_through_inert_heads": [
+   "L3H0.v <- mlp-1 (0.193)",
+   "L3H0.v <- mlp-2 (0.067)",
+   "lm_head <- attn_output-3-0-mlp-1 (0.574)",
+   "lm_head <- attn_output-3-0-mlp-2 (0.172)"
+  ],
+  "decompiler_paths": 13,
+  "decompiler_relevant": 5,
+  "ours": 0,
+  "ours_in_program": 0,
+  "missing_from_program": [],
+  "seconds": 3503.3
+ },
  "24": {
   "relevant_nodes": [
    "attn_output-0-0",
@@ -111,5 +129,104 @@
    "mlp-0 <- attn_output-0-0-wte"
   ],
   "seconds": 207.1
+ },
+ "24pa50": {
+  "relevant_nodes": [
+   "attn_output-0-0",
+   "attn_output-0-1",
+   "mlp-0"
+  ],
+  "paths": [
+   "L0H0.q <- wte (0.944)",
+   "L0H0.k <- wte (0.881)",
+   "L0H0.v <- wte (0.932)",
+   "L0H1.v <- wte (0.965)",
+   "mlp-0 <- attn_output-0-0-wte (0.330)",
+   "mlp-0 <- attn_output-0-1-wte (0.330)",
+   "lm_head <- attn_output-0-0-wte (0.958)",
+   "lm_head <- attn_output-0-1-wte (0.958)",
+   "lm_head <- mlp-0 (0.986)"
+  ],
+  "excluded_through_inert_heads": [],
+  "decompiler_paths": 11,
+  "decompiler_relevant": 5,
+  "ours": 9,
+  "ours_in_program": 5,
+  "missing_from_program": [
+   "L0H1.v <- wte",
+   "lm_head <- attn_output-0-1-wte",
+   "mlp-0 <- attn_output-0-0-wte",
+   "mlp-0 <- attn_output-0-1-wte"
+  ],
+  "seconds": 299.9
+ },
+ "24pc50": {
+  "relevant_nodes": [
+   "attn_output-0-0",
+   "attn_output-0-1",
+   "mlp-0"
+  ],
+  "paths": [
+   "L0H0.q <- wte (0.930)",
+   "L0H0.k <- wte (0.865)",
+   "L0H0.v <- wte (0.920)",
+   "L0H1.q <- wte (0.930)",
+   "L0H1.k <- wte (0.865)",
+   "L0H1.v <- wte (0.920)",
+   "mlp-0 <- attn_output-0-0-wte (0.282)",
+   "mlp-0 <- attn_output-0-1-wte (0.282)",
+   "lm_head <- attn_output-0-0-wte (0.956)",
+   "lm_head <- attn_output-0-1-wte (0.956)",
+   "lm_head <- mlp-0 (0.986)"
+  ],
+  "excluded_through_inert_heads": [
+   "lm_head <- attn_output-1-1 (0.015)"
+  ],
+  "decompiler_paths": 10,
+  "decompiler_relevant": 10,
+  "ours": 11,
+  "ours_in_program": 10,
+  "missing_from_program": [
+   "mlp-0 <- attn_output-0-0-wte"
+  ],
+  "seconds": 419.1
+ },
+ "7": {
+  "relevant_nodes": [
+   "attn_output-0-0",
+   "attn_output-1-1",
+   "attn_output-1-3",
+   "mlp-0"
+  ],
+  "paths": [
+   "L0H0.q <- wte (0.913)",
+   "L0H0.k <- wte (0.949)",
+   "L0H0.v <- wte (0.991)",
+   "L1H1.q <- mlp-0 (0.038)",
+   "L1H1.k <- mlp-0 (0.065)",
+   "L1H1.v <- mlp-0 (0.114)",
+   "L1H3.q <- mlp-0 (0.010)",
+   "L1H3.v <- mlp-0 (0.026)",
+   "mlp-0 <- attn_output-0-0-wpe (0.995)",
+   "mlp-0 <- attn_output-0-0-wte (0.999)",
+   "lm_head <- attn_output-1-1-mlp-0 (0.074)",
+   "lm_head <- attn_output-1-3-mlp-0 (0.017)",
+   "lm_head <- mlp-0 (0.991)"
+  ],
+  "excluded_through_inert_heads": [],
+  "decompiler_paths": 29,
+  "decompiler_relevant": 6,
+  "ours": 13,
+  "ours_in_program": 6,
+  "missing_from_program": [
+   "L1H1.k <- mlp-0",
+   "L1H1.q <- mlp-0",
+   "L1H1.v <- mlp-0",
+   "L1H3.q <- mlp-0",
+   "L1H3.v <- mlp-0",
+   "lm_head <- attn_output-1-1-mlp-0",
+   "lm_head <- attn_output-1-3-mlp-0"
+  ],
+  "seconds": 292.8
  }
 }
