@@ -2042,3 +2042,7 @@ Every MLP rewrite costs 'delete L2H0': with L2H0 at its mean, MLP2 becomes sensi
 from their position tables (and to its own input). MLP0/MLP1 react to L0H0 and to each other off-distribution.
 => In 103, no MLP table rewrite is intervention-faithful; readable form = 'partner' as the documented clean behaviour of
 L2H0's score function on (m0, m1), MLPs kept as functions.
+**M4-M with MLP0 free (LOSS=logit, FIT_MLP=1, drift 7%):** 25/28; key-token 0.868 (worse), query-position 0.773 again.
+Five fits (LP, CE, CE+MLP0, logit, logit+MLP0) all give 0.771-0.773 = exactly the non-count-2/8 positions. The program
+never tips count 2 -> 1 / 8 -> 9. Status: query-position test = known limit (margin effect). Best 14 program: Glogit
+(20 paths, S_MAX=2) 26/28: fails only query-position (margin) and value L0H0:=a (impossible state).
