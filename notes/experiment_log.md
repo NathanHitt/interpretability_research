@@ -2002,3 +2002,21 @@ Next: probe MLP0 directly with independently varied (tok, pointed-at token, poin
 => not missing information: a decision-margin effect. Every fit stuck at 0.771-0.773 = all non-count-2/8 positions.
 **M4-G with scale cap (S_MAX=2, gradient fit now clamps scales):** 26/28, delete_k L0H0 wte 0.901 (uncapped 0.942),
 query-position 0.773, value L0H0:=a 0.0; both capped terms at 2.0. The fix holds with the cap, but only just above the bar.
+
+### M4-M: margin-matching refit on 14 (plan) — 2026-12-05
+Query-position failure = decision-margin effect (M4-Q). New LOSS=logit in the gradient fit: MSE between the program's
+centred logits (one learned global scale) and the network's centred logits / their std, + 0.1 x CE on answers. Same
+trained tests, S_MAX=2. Does matching logit shape make the program tip the same close races (count 2 -> 1, 8 -> 9)?
+Output: runs/M4/14_20/v1/interv_fit_Glogit.json.
+
+### M6-P / M6-SE: why 19n attention edits fail — 2026-12-05 (scripts/m6_mlp0_probe.py, m6_soft_edits.py, runs/M6/19n/)
+- Probe with an EXACT hard redirect of L0H0 (table built in the same hard regime): network vs table prediction on changed
+  positions 0.997 (2 back), 0.977 (3), 0.979 (5). Token content drives MLP0: moving only the pointed-at token keeps
+  0.92-1.0; moving only the position content gives 0.11-0.35. => the table's key (tok, pointed-at token) is RIGHT.
+- The real L0H0 is soft and token-dependent: mass on i-1 0.58-0.93 (median 0.82; a after a 0.73, b after a 0.89).
+  The clean table absorbs the remaining ~20%. Hard-compiled edits (99.7% on target) leave that regime; the clean-regime
+  table then mispredicts. Hard L0H0 alone vs the network: 0.953.
+- Compiling edits to the averaged, position-only soft pattern fails (10-30% on target): the softness is not positional.
+Reading: "MLP0 = table[tok, prev]" is exact for the clean regime only. For rule edits on attention, the program must
+carry L0H0's actual soft select (its score table) and MLP0 as a function of what L0H0 outputs, or use a hard L0H0 with
+the table rebuilt in the hard regime (clean agreement then 0.953 < 1).

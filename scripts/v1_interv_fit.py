@@ -715,6 +715,13 @@ def hinge(pl, y, margin=float(os.environ.get("MARGIN", "0.5"))):
     return F.relu(margin - d).sum(1).mean()
 g = torch.Generator().manual_seed(0)
 train_ivs = interventions(train=True)
+LOGIT_ALPHA = torch.zeros((), requires_grad=True); LOGIT_CE_W = float(os.environ.get("LOGIT_CE_W", "0.1"))
+if LOSS == "logit":
+    with torch.no_grad():
+        _nl = net_logits(toks[FIT_IDX[:2000]])[0]; NET_LOGIT_STD = (_nl - _nl.mean(-1, keepdim=True)).std().item()
+        _pl = prog_logits(toks[FIT_IDX[:2000]]); LOGIT_ALPHA.fill_(math.log(NET_LOGIT_STD ** -1 * 1.0 / (_pl - _pl.mean(-1, keepdim=True)).std().item() * NET_LOGIT_STD))
+    opt.add_param_group(dict(params=[LOGIT_ALPHA], lr=0.01))
+    print("logit loss: net centred-logit std", round(NET_LOGIT_STD, 2), flush=True)
 with torch.enable_grad():
     for step in range(a.steps):
         idx = FIT_IDX[torch.randint(0, len(FIT_IDX), (a.batch,), generator=g)]; tk = toks[idx]
@@ -725,6 +732,10 @@ with torch.enable_grad():
             # cross-entropy against the network's answers, each test weighted equally
             if LOSS == "hinge":
                 loss = loss + hinge(pl, nl.argmax(-1)) / len(train_ivs)
+            elif LOSS == "logit":   # match the network's logit SHAPE (margins): centred logits, one learned global scale
+                pc = pl - pl.mean(-1, keepdim=True); nc = (nl - nl.mean(-1, keepdim=True)) / NET_LOGIT_STD
+                loss = loss + ((pc * LOGIT_ALPHA.exp() - nc) ** 2).mean() / len(train_ivs) \
+                    + LOGIT_CE_W * F.cross_entropy(pl.reshape(-1, pl.shape[-1]), nl.argmax(-1).reshape(-1)) / len(train_ivs)
             else:  # cross-entropy against the network's answers, each test weighted equally
                 loss = loss + F.cross_entropy(pl.reshape(-1, pl.shape[-1]), nl.argmax(-1).reshape(-1)) / len(train_ivs)
         opt.zero_grad(); loss.backward(); opt.step()

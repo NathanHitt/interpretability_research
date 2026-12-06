@@ -1,0 +1,47 @@
+{
+ "n=2 token from i-2, position from i-2": {
+  "agree_with_twin_on_changed": 0.9969,
+  "agree_with_twin_all": 0.9978,
+  "differs_from_unedited": 0.3014
+ },
+ "n=2 token from i-2, position from i-1": {
+  "agree_with_twin_on_changed": 1.0,
+  "agree_with_twin_all": 1.0,
+  "differs_from_unedited": 0.3011
+ },
+ "n=2 token from i-1, position from i-2": {
+  "agree_with_twin_on_changed": 0.1055,
+  "agree_with_twin_all": 0.7307,
+  "differs_from_unedited": 0.0318
+ },
+ "n=3 token from i-3, position from i-3": {
+  "agree_with_twin_on_changed": 0.9768,
+  "agree_with_twin_all": 0.9787,
+  "differs_from_unedited": 0.3401
+ },
+ "n=3 token from i-3, position from i-1": {
+  "agree_with_twin_on_changed": 0.9675,
+  "agree_with_twin_all": 0.984,
+  "differs_from_unedited": 0.3341
+ },
+ "n=3 token from i-1, position from i-3": {
+  "agree_with_twin_on_changed": 0.2157,
+  "agree_with_twin_all": 0.7268,
+  "differs_from_unedited": 0.0927
+ },
+ "n=5 token from i-5, position from i-5": {
+  "agree_with_twin_on_changed": 0.9785,
+  "agree_with_twin_all": 0.9814,
+  "differs_from_unedited": 0.4032
+ },
+ "n=5 token from i-5, position from i-1": {
+  "agree_with_twin_on_changed": 0.9206,
+  "agree_with_twin_all": 0.9599,
+  "differs_from_unedited": 0.3901
+ },
+ "n=5 token from i-1, position from i-5": {
+  "agree_with_twin_on_changed": 0.3466,
+  "agree_with_twin_all": 0.7329,
+  "differs_from_unedited": 0.1739
+ }
+}

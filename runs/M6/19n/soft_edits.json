@@ -1,0 +1,37 @@
+{
+ "look 0 back (soft)": {
+  "effect": 0.4122,
+  "agree_changed": 0.0761,
+  "agree_pos": 0.5717,
+  "agree_seq": 0.0,
+  "mass_on_target": 0.097
+ },
+ "look 2 back (soft)": {
+  "effect": 0.2853,
+  "agree_changed": 0.0558,
+  "agree_pos": 0.6591,
+  "agree_seq": 0.0005,
+  "mass_on_target": 0.102
+ },
+ "look 3 back (soft)": {
+  "effect": 0.2974,
+  "agree_changed": 0.1341,
+  "agree_pos": 0.6633,
+  "agree_seq": 0.0037,
+  "mass_on_target": 0.182
+ },
+ "look 4 back (soft)": {
+  "effect": 0.3066,
+  "agree_changed": 0.1381,
+  "agree_pos": 0.6196,
+  "agree_seq": 0.0008,
+  "mass_on_target": 0.232
+ },
+ "look 5 back (soft)": {
+  "effect": 0.3176,
+  "agree_changed": 0.1343,
+  "agree_pos": 0.5692,
+  "agree_seq": 0.0,
+  "mass_on_target": 0.297
+ }
+}
