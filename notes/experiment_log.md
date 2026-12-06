@@ -2318,3 +2318,50 @@ Every edit family needs a network counterpart through the alignment:
 - (d) wiring, i.e. a consumer reads a different variable: re-encode that variable into the consumer's input path.
 
 Edits are reported like interventions (by family, and by the number of edits combined), under the same CP99 gate.
+**M10 first check: the share basis is rank-deficient (2026-12-06).**
+- Decoding all token shares by least squares fails on 14 and 103: cond(U) ≈ 1e8, decoded counts agree 0–78%. 19n is fine: cond 6–34, and only the BOS row differs.
+- Cause: u_h(v) spans at most d_head dimensions.
+  - **14** (d_head = 2): in L0H0, u(BOS), u(b), u(c) are collinear and u(a) is exactly opposite (cos −1). L0H0 carries essentially ONE number, "a versus the rest". count_b and count_c are not in the head.
+  - **103** (d_head = 6): 12 token vectors in 6 dimensions.
+- **Revised alignment:** z = y Q_h on the head's actual subspace.
+  - Counts are decoded by a linear readout fitted on clean data; pointers by nearest class mean.
+  - A variable counts as aligned only if its decoder is ≥ 0.99 accurate on clean inputs.
+  - Interventions move z along the decoder direction only (1-d, DAS-style).
+- **Note on the user's question (intervention-trained sparse dictionaries for MLPs that do not table well):**
+  - Proposal: a transcoder trained on MLP inputs collected under the whole intervention suite, with an end-to-end logit loss on the self-contained program.
+  - Table indicators and slopes act as fixed latents; free sparse latents explain the residual.
+  - Train on part of the suite, judge on held-out intervention types and sizes.
+  - Network counterpart of a latent edit: Δdecoder × encoder(network MLP input), added to the MLP output.
+  - First target: 103's MLP2. Awaiting the user's go.
+
+### M10 alignment map on clean inputs (staged decoders, 2026-12-06)
+Aligned variables (decoder ≥ 0.99):
+- **14:** L0H0 count_a (1.000) and ptr0; L0H2 all counts and ptr2 (1.000); L0H3 count_a (0.9998). count_b and count_c are NOT in L0H0 or L0H3.
+- **19n:** L0H0 ptr0 = previous token (1.000). No head carries counts.
+- **103:** none. L0H0's ptr is 0.926. 103's program variables are position codes (MLP0/MLP1) and partner(i); they need a position alignment, not token shares.
+
+### M11: intervention-trained transcoder for 103 MLP2 (plan, 2026-12-06; user go)
+- **Form** (scripts/m11_transcoder.py): y = ȳ + J(x − x̄) + W_dec·TopK(ReLU(W_enc(x − x̄) + b)). ȳ, x̄ and J are fixed (the constant + slope baseline); the sparse latents model the residual.
+- **Data:** (MLP2 input, MLP2 output, network answer) from the NETWORK under the TRAIN split, on 150 inputs × 10 positions per intervention. The train split is:
+  - clean;
+  - swap, per-position delete, value and q/k singles;
+  - even-indexed pairs.
+- **Loss:** normalised output MSE + 0.1 · CE against the network's answers. MLP2 is the last layer, so the readout is exact.
+- **Held out:** gdelete singles, odd-indexed pairs, and all random sets of size ≥ 3.
+- **Judged** inside the twin on the full single suite and the multi suite, reported by split.
+- **Readability:** per latent, firing frequency (overall and by position) and the answers its decoder pushes.
+- **Runs:**
+  - (a) baseline only, ȳ + J(x − x̄);
+  - (b) 32 latents, k = 2;
+  - (c) 64 latents, k = 4.
+- **Prediction.** The baseline fails delete L2H0 (as every table did). The transcoders pass it, since it is in the train split; the held-out results show whether this generalises.
+
+### M7 v5 results with gdelete, 14 and 19n (runs/M7/{14,19n}_v5.log), 2026-12-06
+- **14: 115/115** (min 0.900).
+  - Accepted: MLP0 = table[pos, count_a] + slope **per row**, plus L1H0/L1H1 → BOS.
+  - Slope per count (accepted in v3/v4) now fails gdelete head 0 0 (0.0). A per-row Jacobian is needed because the global-mean L0H0 output lies far from any clean count operating point.
+  - Every layer-1 table fails gdelete head 0 0 and gdelete mlp 0 (0.0).
+- **19n: 115/115** (min 0.937).
+  - Accepted: L1H0 output, L1H3 output and MLP1 all constant.
+  - **L1H2 = TABLE[tok, prev] (accepted in v4) is now rejected:** gdelete mlp 0 0.472. Removing MLP0's position information changes what L1H2 does, and a table keyed on tok/prev cannot see that.
+- **Takeaway.** Global-mean deletion is the strictest test so far. It removes several v4 readable forms, and it is exactly the off-distribution regime the M11 transcoder is trained for.

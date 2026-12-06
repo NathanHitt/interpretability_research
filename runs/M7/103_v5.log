@@ -1,0 +1,6 @@
+WARNING:absl:Creating a SequenceMap with both inputs being the same SOp is discouraged. You should use a Map instead.
+103 tests 258 seconds 114
+layer-0 head kinds {0: 'ptr', 1: 'cnt', 2: 'cnt', 3: 'cnt'}
+MLP0 | table[pos] (10 rows) plain | rejected: 8 tests fail | clean [0.99999, 0.9999] | [('swap head 0 0', [0.837, 0.204]), ('swap mlp 1', [0.73, 0.054]), ('delete head 2 0', [0.602, 0.012]), ('gdelete head 2 0', [0.676, 0.029])] 
+MLP0 | table[pos] (10 rows) + slope per pos | rejected: not lossless | clean [0.99421, 0.94895] | [] 
+MLP0 | table[pos] (10 rows) + slope per row | rejected: not lossless | clean [0.99421, 0.94895] | [] 

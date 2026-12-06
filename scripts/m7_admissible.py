@@ -102,7 +102,7 @@ def run(tk, rw, iv=None, donor=None, means=None, marg=None, sd_=None):
         hid = M.act(xm @ s[p + "mlp.W_in"] + s[p + "mlp.b_in"]); m = hid @ s[p + "mlp.W_out"] + s[p + "mlp.b_out"]
         rec[("hid", l)] = hid; rec[("xin", l)] = xm
         if l in rw["mlp"]:
-            m = lookup(rw["mlp"][l], var, marginalised, marg, B, xm, rec)
+            m = rw["mlp"][l](xm) if callable(rw["mlp"][l]) else lookup(rw["mlp"][l], var, marginalised, marg, B, xm, rec)
         for iv in ivs:
             if iv[0] == "edit_mlp" and iv[1] == l:                  # program edit applied as an activation intervention
                 m = iv[2](m, xm, var)
