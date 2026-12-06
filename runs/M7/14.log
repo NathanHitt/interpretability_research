@@ -1,0 +1,30 @@
+14 tests 105 seconds 11
+layer-0 head kinds {0: 'cnt', 1: 'cnt', 2: 'ptr', 3: 'cnt'}
+L0H0 attention | uniform over real tokens (BOS share kept, TV 0.026) | rejected: not lossless | clean [0.78013, 0.66702] | []
+MLP0 | table[tok, cnt0_2] (36 rows) plain | rejected: 5 tests fail | clean [1.0, 1.0] | [('value 0 0 2', [0.336, 0.0]), ('value 0 0 3', [0.664, 0.026]), ('value 0 0 4', [0.664, 0.026]), ('qk q 0 0 wpe', [0.784, 0.784])] 
+MLP0 | table[tok, cnt0_2] (36 rows) + slope per tok | rejected: 5 tests fail | clean [1.0, 1.0] | [('value 0 0 2', [0.336, 0.0]), ('value 0 0 3', [0.664, 0.026]), ('value 0 0 4', [0.664, 0.026]), ('qk q 0 0 wpe', [0.784, 0.784])] 
+MLP0 | table[tok, cnt0_2] (36 rows) + slope per cnt0_2 | rejected: 3 tests fail | clean [1.0, 1.0] | [('value 0 0 2', [0.336, 0.0]), ('value 0 0 3', [0.664, 0.026]), ('value 0 0 4', [0.664, 0.026])] 
+MLP0 | table[tok, cnt0_2] (36 rows) + slope per row | rejected: 3 tests fail | clean [1.0, 1.0] | [('value 0 0 2', [0.336, 0.0]), ('value 0 0 3', [0.664, 0.026]), ('value 0 0 4', [0.664, 0.026])] 
+MLP0 | table[pos, cnt0_2] (99 rows) plain | rejected: 2 tests fail | clean [1.0, 1.0] | [('qk q 0 0 wpe', [0.784, 0.784]), ('qk k 0 0 wte', [0.533, 0.461])] 
+MLP0 | table[pos, cnt0_2] (99 rows) + slope per pos | rejected: 2 tests fail | clean [1.0, 1.0] | [('qk q 0 0 wpe', [0.784, 0.784]), ('qk k 0 0 wte', [0.533, 0.461])] 
+MLP0 | table[pos, cnt0_2] (99 rows) + slope per cnt0_2 | rejected: edit suite | clean [1.0, 1.0] | [] {'edits_with_effect': 175, 'passing': 11, 'pooled': 0.0823}
+MLP0 | table[pos, cnt0_2] (99 rows) + slope per row | rejected: edit suite | clean [1.0, 1.0] | [] {'edits_with_effect': 175, 'passing': 11, 'pooled': 0.0823}
+MLP1 | table[constant] (1 rows) plain | rejected: 8 tests fail | clean [0.99995, 0.99995] | [('delete head 1 2', [0.898, 0.898]), ('value 0 0 2', [0.0, 0.0]), ('value 0 3 2', [0.683, 0.683]), ('qk q 0 0 wte', [0.898, 0.898])] 
+MLP1 | table[cnt3_2] (3 rows) plain | rejected: 9 tests fail | clean [1.0, 1.0] | [('delete head 1 2', [0.898, 0.898]), ('value 0 0 2', [0.0, 0.0]), ('value 0 3 2', [0.102, 0.102]), ('qk q 0 0 wte', [0.899, 0.899])] 
+MLP1 | table[cnt3_2] (3 rows) + slope per cnt3_2 | rejected: 5 tests fail | clean [1.0, 1.0] | [('value 0 0 2', [0.0, 0.0]), ('value 0 3 2', [0.027, 0.027]), ('qk q 0 0 wpe', [0.898, 0.898]), ('qk k 0 3 wte', [0.857, 0.849])] 
+MLP1 | table[cnt3_2] (3 rows) + slope per row | rejected: 5 tests fail | clean [1.0, 1.0] | [('value 0 0 2', [0.0, 0.0]), ('value 0 3 2', [0.027, 0.027]), ('qk q 0 0 wpe', [0.898, 0.898]), ('qk k 0 3 wte', [0.857, 0.849])] 
+MLP1 | table[ptr2] (4 rows) plain | rejected: 10 tests fail | clean [0.99995, 0.99995] | [('delete head 1 2', [0.898, 0.898]), ('value 0 0 2', [0.0, 0.0]), ('value 0 2 3', [0.889, 0.889]), ('value 0 2 4', [0.889, 0.889])] 
+MLP1 | table[ptr2] (4 rows) + slope per ptr2 | rejected: 3 tests fail | clean [0.99995, 0.99995] | [('value 0 0 2', [0.0, 0.0]), ('qk q 0 0 wpe', [0.898, 0.898]), ('qk k 1 3 mlp0', [0.682, 0.67])] 
+MLP1 | table[ptr2] (4 rows) + slope per row | rejected: 3 tests fail | clean [0.99995, 0.99995] | [('value 0 0 2', [0.0, 0.0]), ('qk q 0 0 wpe', [0.898, 0.898]), ('qk k 1 3 mlp0', [0.682, 0.67])] 
+MLP1 | table[tok] (4 rows) plain | rejected: 8 tests fail | clean [0.99995, 0.99995] | [('delete head 1 2', [0.895, 0.699]), ('value 0 0 2', [0.0, 0.0]), ('value 0 3 2', [0.693, 0.683]), ('qk q 0 0 wte', [0.828, 0.737])] 
+MLP1 | table[tok] (4 rows) + slope per tok | rejected: 2 tests fail | clean [0.99995, 0.99995] | [('value 0 0 2', [0.0, 0.0]), ('qk k 1 3 mlp0', [0.681, 0.668])] 
+MLP1 | table[tok] (4 rows) + slope per row | rejected: 2 tests fail | clean [0.99995, 0.99995] | [('value 0 0 2', [0.0, 0.0]), ('qk k 1 3 mlp0', [0.681, 0.668])] 
+MLP1 | table[ptr2, cnt3_2] (6 rows) plain | rejected: 11 tests fail | clean [1.0, 1.0] | [('delete head 1 2', [0.898, 0.898]), ('value 0 0 2', [0.0, 0.0]), ('value 0 2 3', [0.889, 0.889]), ('value 0 2 4', [0.889, 0.889])] 
+MLP1 | table[ptr2, cnt3_2] (6 rows) + slope per ptr2 | rejected: not lossless | clean [0.87992, 0.86816] | [] 
+MLP1 | table[ptr2, cnt3_2] (6 rows) + slope per cnt3_2 | rejected: not lossless | clean [0.99177, 0.99177] | [] 
+MLP1 | table[ptr2, cnt3_2] (6 rows) + slope per row | rejected: 5 tests fail | clean [1.0, 1.0] | [('value 0 0 2', [0.0, 0.0]), ('value 0 3 2', [0.027, 0.027]), ('qk q 0 0 wpe', [0.898, 0.898]), ('qk k 0 3 wte', [0.857, 0.849])] 
+MLP1 | table[tok, cnt3_2] (7 rows) plain | rejected: 8 tests fail | clean [1.0, 1.0] | [('delete head 1 2', [0.892, 0.699]), ('value 0 0 2', [0.0, 0.0]), ('value 0 3 2', [0.559, 0.026]), ('qk q 0 0 wte', [0.828, 0.738])] 
+MLP1 | table[tok, cnt3_2] (7 rows) + slope per tok | rejected: not lossless | clean [0.92359, 0.77229] | [] 
+MLP1 | table[tok, cnt3_2] (7 rows) + slope per cnt3_2 | rejected: 3 tests fail | clean [1.0, 1.0] | [('value 0 0 2', [0.0, 0.0]), ('value 0 3 2', [0.607, 0.242]), ('qk k 1 3 mlp0', [0.698, 0.661])] 
+MLP1 | table[tok, cnt3_2] (7 rows) + slope per row | rejected: 3 tests fail | clean [1.0, 1.0] | [('value 0 0 2', [0.0, 0.0]), ('value 0 3 2', [0.503, 0.026]), ('qk k 1 3 mlp0', [0.681, 0.668])] 
+SUMMARY {"model": "14", "n_tests": 105, "final_passing": 105, "final_min": 1.0, "final_seq_min": 1.0, "seconds": 535}

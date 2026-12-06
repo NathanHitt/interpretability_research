@@ -2117,3 +2117,27 @@ tests (max 5.0 / 4.3); there the expansion's attention error (TV 0.003-0.010) is
 => an expansion of the softmax is not admissible; the exact softmax over the head's score tables is. Readable form of the
 tables (scaled, centred per query row): real keys are near-equal; key 'a' gets +0.03-0.06 over b/c, BOS is down-weighted
 for real queries (-0.26..-0.31). So: "attend ~uniformly to real tokens, slight preference for a, BOS suppressed".
+
+### M7 v2 results + edit-mapping issue — 2026-12-05 (runs/M7/<m>.log)
+- 14: MLP0 table[pos, count] + per-count slope passes all 105 tests but was rejected by the EDIT suite (pooled 0.08).
+  Cause = the mapping: min-norm W_out edit cannot set 99 table rows through 32 hidden units (rank). Not a program failure.
+  Fix: when rows > d_mlp/2, compile each edit by optimising all MLP weights to the edited program's MLP output on clean
+  inputs (target from the program only). scripts/m7_edit_14.py, 60 sampled edits.
+- 19n: MLP0 table[tok, ptr0] fails qk q/k L0H0 wpe in all forms (best: + slope per tok, 1 fail 0.891, per-seq 0.21);
+  MLP1 := constant accepted. Final 105/105, min 0.935, per-seq min 0.399.
+- 103: MLP0 table[pos] fails 6 tests plain; with slopes not lossless (0.994). Run continuing.
+
+### M7-14c: compiling table edits into 14's MLP0 — 2026-12-05 (scripts/m7_edit_14.py, m7_edit_realize_14.py)
+Edit 'count 3 := count 4' (all positions): program then answers 4 on 28.7% of positions. Network compile attempts:
+| mapping | fit | reach on count-3 inputs (median, 1 = target) | net == prog on changed |
+|---|---|---|---|
+| min-norm W_out (M7 v2) | 99 rows through 32 units: rank-limited | - | 0.08 pooled over 175 edits |
+| optimise all MLP0 weights, MSE (300 / 3000 steps) | 1.7% / 1.2% | 0.21 | 0.0 |
+| + logit-weighted loss (1000 steps) | 3.1% | - | 0.0 |
+| add 4 / 16 new units (original frozen), optimise them | residual 0.72 / 0.70 | 0.28 / 0.30 | 0.0 |
+60-edit sample with whole-MLP optimisation: 52 with effect, 0 pass. The edited network keeps answering 3: the edit is
+NOT REALISED at MLP0 (reaches ~20-30% of the change). So the edit test here measures the compiler, not the program.
+Count-3 inputs sit between count 2 and 4 along MLP0's input direction; a non-monotone change needs a sharp bump that
+gradient fitting from these inits does not find. Needed: (1) score edits only when realised at the edited component
+(reach >= 0.9), report unrealised separately; (2) a constructive compiler (Tracr-like bump units along the count
+direction) for table edits.

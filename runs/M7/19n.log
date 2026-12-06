@@ -1,0 +1,10 @@
+WARNING:absl:Creating a SequenceMap with both inputs being the same SOp is discouraged. You should use a Map instead.
+19n tests 105 seconds 40
+layer-0 head kinds {0: 'ptr', 1: 'cnt', 2: 'cnt', 3: 'cnt'}
+MLP0 | table[tok, ptr0] (10 rows) plain | rejected: 2 tests fail | clean [1.0, 1.0] | [('qk q 0 0 wpe', [0.796, 0.043]), ('qk k 0 0 wpe', [0.835, 0.107])] 
+MLP0 | table[tok, ptr0] (10 rows) + slope per tok | rejected: 1 tests fail | clean [1.0, 1.0] | [('qk k 0 0 wpe', [0.891, 0.206])] 
+MLP0 | table[tok, ptr0] (10 rows) + slope per ptr0 | rejected: 2 tests fail | clean [1.0, 1.0] | [('qk q 0 0 wpe', [0.847, 0.101]), ('qk k 0 0 wpe', [0.857, 0.149])] 
+MLP0 | table[tok, ptr0] (10 rows) + slope per row | rejected: 2 tests fail | clean [1.0, 1.0] | [('qk q 0 0 wpe', [0.892, 0.18]), ('qk k 0 0 wpe', [0.888, 0.203])] 
+MLP1 | table[constant] (1 rows) plain | ACCEPTED | clean [1.0, 1.0] | [] None
+SUMMARY {"model": "19n", "n_tests": 105, "final_passing": 105, "final_min": 0.9347, "final_seq_min": 0.3987, "seconds": 875}
+  ACCEPTED MLP1 table[constant] (1 rows) plain None

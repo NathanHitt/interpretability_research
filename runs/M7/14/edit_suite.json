@@ -1,0 +1,10 @@
+{
+ "form": "table[pos, count] + slope per count",
+ "optimise": {
+  "edits_with_effect": 52,
+  "passing": 0,
+  "pooled": 0.0,
+  "mean_fit_loss": 0.00689,
+  "mapping": "optimise MLP weights"
+ }
+}

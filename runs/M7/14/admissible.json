@@ -6,7 +6,7 @@
   "final_passing": 105,
   "final_min": 1.0,
   "final_seq_min": 1.0,
-  "seconds": 272
+  "seconds": 535
  },
  "log": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "component": "MLP0",
-   "rewrite": "table[tok, cnt0_2] (36 rows)",
+   "rewrite": "table[tok, cnt0_2] (36 rows) plain",
    "clean": [
     1.0,
     1.0
@@ -51,7 +51,84 @@
   },
   {
    "component": "MLP0",
-   "rewrite": "table[pos, cnt0_2] (99 rows)",
+   "rewrite": "table[tok, cnt0_2] (36 rows) + slope per tok",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "value 0 0 2": [
+     0.336,
+     0.0
+    ],
+    "value 0 0 3": [
+     0.664,
+     0.026
+    ],
+    "value 0 0 4": [
+     0.664,
+     0.026
+    ],
+    "qk q 0 0 wpe": [
+     0.784,
+     0.784
+    ],
+    "qk k 0 0 wte": [
+     0.533,
+     0.461
+    ]
+   },
+   "verdict": "rejected: 5 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[tok, cnt0_2] (36 rows) + slope per cnt0_2",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "value 0 0 2": [
+     0.336,
+     0.0
+    ],
+    "value 0 0 3": [
+     0.664,
+     0.026
+    ],
+    "value 0 0 4": [
+     0.664,
+     0.026
+    ]
+   },
+   "verdict": "rejected: 3 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[tok, cnt0_2] (36 rows) + slope per row",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "value 0 0 2": [
+     0.336,
+     0.0
+    ],
+    "value 0 0 3": [
+     0.664,
+     0.026
+    ],
+    "value 0 0 4": [
+     0.664,
+     0.026
+    ]
+   },
+   "verdict": "rejected: 3 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt0_2] (99 rows) plain",
    "clean": [
     1.0,
     1.0
@@ -69,8 +146,57 @@
    "verdict": "rejected: 2 tests fail"
   },
   {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt0_2] (99 rows) + slope per pos",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "qk q 0 0 wpe": [
+     0.784,
+     0.784
+    ],
+    "qk k 0 0 wte": [
+     0.533,
+     0.461
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt0_2] (99 rows) + slope per cnt0_2",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {},
+   "edit_suite": {
+    "edits_with_effect": 175,
+    "passing": 11,
+    "pooled": 0.0823
+   },
+   "verdict": "rejected: edit suite"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt0_2] (99 rows) + slope per row",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {},
+   "edit_suite": {
+    "edits_with_effect": 175,
+    "passing": 11,
+    "pooled": 0.0823
+   },
+   "verdict": "rejected: edit suite"
+  },
+  {
    "component": "MLP1",
-   "rewrite": "table[constant] (1 rows)",
+   "rewrite": "table[constant] (1 rows) plain",
    "clean": [
     0.99995,
     0.99995
@@ -113,7 +239,7 @@
   },
   {
    "component": "MLP1",
-   "rewrite": "table[cnt3_2] (3 rows)",
+   "rewrite": "table[cnt3_2] (3 rows) plain",
    "clean": [
     1.0,
     1.0
@@ -160,7 +286,69 @@
   },
   {
    "component": "MLP1",
-   "rewrite": "table[ptr2] (4 rows)",
+   "rewrite": "table[cnt3_2] (3 rows) + slope per cnt3_2",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "value 0 0 2": [
+     0.0,
+     0.0
+    ],
+    "value 0 3 2": [
+     0.027,
+     0.027
+    ],
+    "qk q 0 0 wpe": [
+     0.898,
+     0.898
+    ],
+    "qk k 0 3 wte": [
+     0.857,
+     0.849
+    ],
+    "qk k 1 3 mlp0": [
+     0.683,
+     0.67
+    ]
+   },
+   "verdict": "rejected: 5 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[cnt3_2] (3 rows) + slope per row",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "value 0 0 2": [
+     0.0,
+     0.0
+    ],
+    "value 0 3 2": [
+     0.027,
+     0.027
+    ],
+    "qk q 0 0 wpe": [
+     0.898,
+     0.898
+    ],
+    "qk k 0 3 wte": [
+     0.857,
+     0.849
+    ],
+    "qk k 1 3 mlp0": [
+     0.683,
+     0.67
+    ]
+   },
+   "verdict": "rejected: 5 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[ptr2] (4 rows) plain",
    "clean": [
     0.99995,
     0.99995
@@ -211,7 +399,53 @@
   },
   {
    "component": "MLP1",
-   "rewrite": "table[tok] (4 rows)",
+   "rewrite": "table[ptr2] (4 rows) + slope per ptr2",
+   "clean": [
+    0.99995,
+    0.99995
+   ],
+   "failing": {
+    "value 0 0 2": [
+     0.0,
+     0.0
+    ],
+    "qk q 0 0 wpe": [
+     0.898,
+     0.898
+    ],
+    "qk k 1 3 mlp0": [
+     0.682,
+     0.67
+    ]
+   },
+   "verdict": "rejected: 3 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[ptr2] (4 rows) + slope per row",
+   "clean": [
+    0.99995,
+    0.99995
+   ],
+   "failing": {
+    "value 0 0 2": [
+     0.0,
+     0.0
+    ],
+    "qk q 0 0 wpe": [
+     0.898,
+     0.898
+    ],
+    "qk k 1 3 mlp0": [
+     0.682,
+     0.67
+    ]
+   },
+   "verdict": "rejected: 3 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[tok] (4 rows) plain",
    "clean": [
     0.99995,
     0.99995
@@ -254,7 +488,45 @@
   },
   {
    "component": "MLP1",
-   "rewrite": "table[ptr2, cnt3_2] (6 rows)",
+   "rewrite": "table[tok] (4 rows) + slope per tok",
+   "clean": [
+    0.99995,
+    0.99995
+   ],
+   "failing": {
+    "value 0 0 2": [
+     0.0,
+     0.0
+    ],
+    "qk k 1 3 mlp0": [
+     0.681,
+     0.668
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[tok] (4 rows) + slope per row",
+   "clean": [
+    0.99995,
+    0.99995
+   ],
+   "failing": {
+    "value 0 0 2": [
+     0.0,
+     0.0
+    ],
+    "qk k 1 3 mlp0": [
+     0.681,
+     0.668
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[ptr2, cnt3_2] (6 rows) plain",
    "clean": [
     1.0,
     1.0
@@ -309,7 +581,58 @@
   },
   {
    "component": "MLP1",
-   "rewrite": "table[tok, cnt3_2] (7 rows)",
+   "rewrite": "table[ptr2, cnt3_2] (6 rows) + slope per ptr2",
+   "clean": [
+    0.87992,
+    0.86816
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[ptr2, cnt3_2] (6 rows) + slope per cnt3_2",
+   "clean": [
+    0.99177,
+    0.99177
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[ptr2, cnt3_2] (6 rows) + slope per row",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "value 0 0 2": [
+     0.0,
+     0.0
+    ],
+    "value 0 3 2": [
+     0.027,
+     0.027
+    ],
+    "qk q 0 0 wpe": [
+     0.898,
+     0.898
+    ],
+    "qk k 0 3 wte": [
+     0.857,
+     0.849
+    ],
+    "qk k 1 3 mlp0": [
+     0.683,
+     0.67
+    ]
+   },
+   "verdict": "rejected: 5 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[tok, cnt3_2] (7 rows) plain",
    "clean": [
     1.0,
     1.0
@@ -349,6 +672,62 @@
     ]
    },
    "verdict": "rejected: 8 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[tok, cnt3_2] (7 rows) + slope per tok",
+   "clean": [
+    0.92359,
+    0.77229
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[tok, cnt3_2] (7 rows) + slope per cnt3_2",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "value 0 0 2": [
+     0.0,
+     0.0
+    ],
+    "value 0 3 2": [
+     0.607,
+     0.242
+    ],
+    "qk k 1 3 mlp0": [
+     0.698,
+     0.661
+    ]
+   },
+   "verdict": "rejected: 3 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[tok, cnt3_2] (7 rows) + slope per row",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "value 0 0 2": [
+     0.0,
+     0.0
+    ],
+    "value 0 3 2": [
+     0.503,
+     0.026
+    ],
+    "qk k 1 3 mlp0": [
+     0.681,
+     0.668
+    ]
+   },
+   "verdict": "rejected: 3 tests fail"
   }
  ],
  "final": {

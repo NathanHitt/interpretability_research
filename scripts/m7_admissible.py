@@ -291,6 +291,37 @@ def table_edit_suite(rw, l):
     return dict(edits_with_effect=len(res), passing=npass, pooled=round(sum(ag for ag, _ in res) / sum(n for _, n in res), 4))
 
 
+def table_edit_suite_opt(rw, l, n_edits=40, steps=300):
+    """edit = table row r1 := row r2 (slopes kept). Network side: optimise ALL of MLP-l's weights so that on clean inputs
+    its output matches the edited program's MLP-l output (target uses only the program); compare answers on X."""
+    tab = rw["mlp"][l]
+    K = len(tab["keys"]); pairs = [(r1, r2) for r1 in range(K) for r2 in range(K) if r1 != r2]
+    pairs = [pairs[j_] for j_ in torch.randperm(len(pairs), generator=torch.Generator().manual_seed(1))[:n_edits].tolist()]
+    p = f"blocks.{l}."; base_t = run(X, rw)[0]; fit_tk = ALL[torch.randperm(ALL.shape[0], generator=torch.Generator().manual_seed(2))[:4000]]
+    res = []
+    for r1, r2 in pairs:
+        rows = tab["rows"].clone(); rows[r1] = tab["rows"][r2]
+        rw2 = dict(att=rw["att"], mlp=dict(rw["mlp"])); rw2["mlp"][l] = dict(tab, rows=rows)
+        prog = run(X, rw2)[0]; ch = prog != base_t
+        if not ch.any():
+            continue
+        _, rf = run(fit_tk, rw2); xin = rf[("xin", l)]; tgt = rf["comps"][("mlp", l)]
+        ws = {n_: sd[p + n_].clone().requires_grad_(True) for n_ in ("mlp.W_in", "mlp.b_in", "mlp.W_out", "mlp.b_out")}
+        opt = torch.optim.Adam(list(ws.values()), lr=3e-3); scale = tgt.pow(2).mean()
+        with torch.enable_grad():
+            for _ in range(steps):
+                out = M.act(xin @ ws["mlp.W_in"] + ws["mlp.b_in"]) @ ws["mlp.W_out"] + ws["mlp.b_out"]
+                loss = (out - tgt).pow(2).mean() / scale; opt.zero_grad(); loss.backward(); opt.step()
+        s2 = dict(sd); s2.update({p + n_: w.detach() for n_, w in ws.items()})
+        net = run(X, NET, sd_=s2)[0]
+        res.append(((net == prog)[ch].float().sum().item(), ch.sum().item(), loss.item()))
+    if not res:
+        return dict(edits_with_effect=0)
+    npass = sum(ag / n >= TOL for ag, n, _ in res)
+    return dict(edits_with_effect=len(res), passing=npass, pooled=round(sum(ag for ag, _, _ in res) / sum(n for _, n, _ in res), 4),
+                mean_fit_loss=round(sum(f_ for _, _, f_ in res) / len(res), 5), mapping="optimise MLP weights")
+
+
 # ------------------------------------------------------------------------------------------------ greedy construction
 if __name__ != "__main__":
     raise ImportError("m7 imported as a library: stop before the greedy construction")
@@ -336,7 +367,8 @@ for l in range(L):
                 res = evaluate(rw2); fails = {k_: [round(v_[0], 3), round(v_[1], 3)] for k_, v_ in res.items() if v_[0] < TOL}
                 entry["failing"] = fails
                 if not fails:
-                    ed = table_edit_suite(rw2, l); entry["edit_suite"] = ed
+                    ed = table_edit_suite(rw2, l) if len(tab["keys"]) <= sd[f"blocks.{l}.mlp.W_in"].shape[1] // 2 else table_edit_suite_opt(rw2, l)
+                    entry["edit_suite"] = ed
                     if ed and ed.get("edits_with_effect", 0) and ed["pooled"] < TOL:
                         entry["verdict"] = "rejected: edit suite"
                     else:
