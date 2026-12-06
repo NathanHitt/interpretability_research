@@ -471,3 +471,8 @@ The finite input domains help here: equalities can be checked exhaustively.
 6. **Constant folding (M2) and dedupe (M1)**: already tried. Only exact copies are lossless.
 
 **The rule for a twin:** an abstraction must commute with the edits we want to make. Mapping an abstract edit (change the function, merge the category) back to the network must give the network the behaviour the edited abstract program predicts. Factoring into variables (1) and closed forms (3) satisfy this automatically. Templates (2) and quotients (4) only satisfy it for edits that respect the sharing.
+
+**Q (2026-12-06). Is per-position mean deletion a meaningful test for position-coded components?** On 103, MLP0 and MLP1 output position codes on clean inputs, so "delete = per-position clean mean" leaves them unchanged, and the hard partner(i) rewrite passes these tests trivially. With global-mean deletion (M5), partner fails, because the network's L2 heads lose the partner when the position code is removed. Options:
+- (a) Add global-mean deletion as a second delete test.
+- (b) Keep per-position means and say explicitly that the delete tests cannot see position-only information.
+- (c) Choose the deletion baseline per component from what it encodes.

@@ -2244,3 +2244,9 @@ Logs: runs/M7/{14,19n,103}.log; results: runs/M7/<m>/admissible.json. Every fina
   - MLP1 = constant is no longer accepted once L1H2 is a table: it fails delete L0H0 0.879 and qk q 0 0 wpe. The greedy order matters.
   - MLP0, soft-pointer table (Σ_v attn(v)·TABLE[tok, v]): fails only qk q 0 0 wpe (0.884; best plain/slope form fails one test at 0.891).
   - Soft + slope is not lossless (0.59), probably because a Taylor term keyed on the hard key is wrong for soft rows. Fix pending.
+
+### M7 v3 result on 103 (runs/M7/103_v3.log), 2026-12-06
+- **243/243 pass** (min 0.910, per-sequence min 0.398).
+- **Accepted:** all four layer-2 heads = hard positional partner(i) [_, 2, 1, 4, 3, 6, 5, 8, 7, 9] (consistency 0.996–1.000).
+- **No MLP table accepted.** Every MLP0/1/2 form fails only delete head 2 0 (0.63–0.81).
+- **Caveat.** M5 found that partner fails delete MLP0/MLP1, but here those tests pass at 1.0. The M7 delete uses the per-POSITION mean. MLP0/MLP1 are position tables on clean inputs, so their per-position mean equals their clean output, and the deletion removes nothing. The delete test is therefore blind to position-coded components. See reviewer question.
