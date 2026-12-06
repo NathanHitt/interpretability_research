@@ -44,10 +44,12 @@ def run(tk, rw, iv=None, donor=None, means=None, marg=None, sd_=None):
         q = torch.einsum("bphd,hde->bphe", xq, s[p + "attn.W_Q"]) + s[p + "attn.b_Q"]
         k = torch.einsum("bphd,hde->bphe", xk, s[p + "attn.W_K"]) + s[p + "attn.b_K"]
         v = torch.einsum("bpd,hde->bphe", x, s[p + "attn.W_V"]) + s[p + "attn.b_V"]
-        A = (torch.einsum("bqhe,bkhe->bhqk", q, k) / math.sqrt(cfg["d_head"])).masked_fill(~MASK, float("-inf")).softmax(-1)
+        S = (torch.einsum("bqhe,bkhe->bhqk", q, k) / math.sqrt(cfg["d_head"]))
+        A = S.masked_fill(~MASK, float("-inf")).softmax(-1)
+        rec[("S", l)] = S
         for (l_, h_), P in rw["att"].items():
             if l_ == l:
-                A[:, h_] = P
+                A[:, h_] = P(S[:, h_]) if callable(P) else P      # callable: attention as a function of the scores
         rec["A"][l] = A
         ho = torch.einsum("bqhe,hed->bqhd", torch.einsum("bhqk,bkhe->bqhe", A, v), s[p + "attn.W_O"])
         if l == 0:                                              # head variables (layer-0 heads read tokens directly)
@@ -81,7 +83,7 @@ def run(tk, rw, iv=None, donor=None, means=None, marg=None, sd_=None):
             comps[("head", l, h)] = ho[:, :, h]
         xm = x + ho.sum(2) + s[p + "attn.b_O"]
         hid = M.act(xm @ s[p + "mlp.W_in"] + s[p + "mlp.b_in"]); m = hid @ s[p + "mlp.W_out"] + s[p + "mlp.b_out"]
-        rec[("hid", l)] = hid
+        rec[("hid", l)] = hid; rec[("xin", l)] = xm
         if l in rw["mlp"]:
             m = lookup(rw["mlp"][l], var, marginalised, marg, B, xm, rec)
         if iv and iv[1] == "mlp" and iv[2] == l:
@@ -144,6 +146,27 @@ def build_table(rw, l, names):
     u, inv = key.unique(return_inverse=True)
     rows = torch.zeros(len(u), d).index_add_(0, inv, m.reshape(-1, d)) / torch.bincount(inv).float()[:, None]
     return dict(vars=list(names), keys=u, rows=rows, mean=m.reshape(-1, d).mean(0))
+
+
+def add_taylor(rw, l, tab, slope_by):
+    """table + first-order offset J (x - xbar_k): xbar_k = mean MLP-l input per key, J = MLP-l Jacobian at xbar_k
+    (from the weights, nothing fitted). slope_by: None = one slope per key, or a variable name = slopes averaged over
+    keys sharing that variable's value."""
+    _, r = run(ALL, rw)
+    x = r[("xin", l)]; d = x.shape[-1]
+    key = encode([r["var"][nm] for nm in tab["vars"]]).reshape(-1)
+    i = torch.searchsorted(tab["keys"], key); K = len(tab["keys"])
+    xbar = torch.zeros(K, d).index_add_(0, i, x.reshape(-1, d)) / torch.bincount(i, minlength=K).float()[:, None]
+    p = f"blocks.{l}."
+    f = lambda z: M.act(z @ sd[p + "mlp.W_in"] + sd[p + "mlp.b_in"]) @ sd[p + "mlp.W_out"] + sd[p + "mlp.b_out"]
+    with torch.enable_grad():
+        J = torch.stack([torch.autograd.functional.jacobian(f, xbar[k_]).T for k_ in range(K)])
+    if slope_by is not None:
+        j = tab["vars"].index(slope_by); div = 100 ** (len(tab["vars"]) - 1 - j)
+        grp = (tab["keys"] // div) % 100
+        for g in grp.unique():
+            J[grp == g] = J[grp == g].mean(0)
+    return dict(tab, taylor=(xbar, J, "all"), slope_by=slope_by)
 
 
 # ------------------------------------------------------------------------------------------------ tests
@@ -243,8 +266,11 @@ def passes(res):
 def table_edit_suite(rw, l):
     """row := other row for every pair; network side: min-norm W_out change mapping mean hidden per key to new rows"""
     tab = rw["mlp"][l]
-    if not tab["vars"] or len(tab["keys"]) > 40:
+    if not tab["vars"]:
         return None
+    pairs = [(r1, r2) for r1 in range(len(tab["keys"])) for r2 in range(len(tab["keys"])) if r1 != r2]
+    if len(pairs) > 200:
+        pairs = [pairs[j_] for j_ in torch.randperm(len(pairs), generator=torch.Generator().manual_seed(1))[:200].tolist()]
     _, rn = run(ALL, NET); _, rt = run(ALL, rw)
     key_n = encode([rn["var"][n_] for n_ in tab["vars"]]).reshape(-1)
     hid = rn[("hid", l)].reshape(len(key_n), -1)
@@ -252,10 +278,7 @@ def table_edit_suite(rw, l):
     Hm = torch.zeros(len(tab["keys"]), hid.shape[-1]).index_add_(0, i[ok], hid[ok]) / torch.bincount(i[ok], minlength=len(tab["keys"])).float().clamp(min=1)[:, None]
     Hp = torch.linalg.pinv(Hm); p = f"blocks.{l}."
     base_t = run(X, rw)[0]; res = []
-    for r1 in range(len(tab["keys"])):
-        for r2 in range(len(tab["keys"])):
-            if r1 == r2:
-                continue
+    for r1, r2 in pairs:
             rows = tab["rows"].clone(); rows[r1] = tab["rows"][r2]
             rw2 = dict(att=rw["att"], mlp=dict(rw["mlp"])); rw2["mlp"][l] = dict(tab, rows=rows)
             R = rows - (Hm @ sd[p + "mlp.W_out"] + sd[p + "mlp.b_out"]); s2 = dict(sd); s2[p + "mlp.W_out"] = sd[p + "mlp.W_out"] + Hp @ R
@@ -294,25 +317,37 @@ for l in range(L):
     for nk, st in mlp_candidates(l, rw):
         if tried >= a.max_try:
             break
-        rw2 = dict(att=dict(rw["att"]), mlp=dict(rw["mlp"])); rw2["mlp"][l] = build_table(rw, l, st)
+        tab0 = build_table(rw, l, st)
+        rw2 = dict(att=dict(rw["att"]), mlp=dict(rw["mlp"])); rw2["mlp"][l] = tab0
         ca = clean_agree(rw2)
         if ca[0] < 0.999:
             continue
         tried += 1
-        entry = dict(component=f"MLP{l}", rewrite=f"table[{', '.join(st) or 'constant'}] ({nk} rows)", clean=[round(ca[0], 5), round(ca[1], 5)])
-        res = evaluate(rw2); fails = {k_: [round(v_[0], 3), round(v_[1], 3)] for k_, v_ in res.items() if v_[0] < TOL}
-        entry["failing"] = fails
-        if not fails:
-            ed = table_edit_suite(rw2, l); entry["edit_suite"] = ed
-            if ed and ed.get("edits_with_effect", 0) and ed["pooled"] < TOL:
-                entry["verdict"] = "rejected: edit suite"
+        forms = [("plain", None)] + ([(f"+ slope per {v_}", v_) for v_ in st] + [("+ slope per row", "ROW")] if st else [])
+        accepted = False
+        for fname, sb in forms:
+            tab = tab0 if fname == "plain" else add_taylor(rw, l, tab0, None if sb == "ROW" else sb)
+            rw2 = dict(att=dict(rw["att"]), mlp=dict(rw["mlp"])); rw2["mlp"][l] = tab
+            ca = clean_agree(rw2)
+            entry = dict(component=f"MLP{l}", rewrite=f"table[{', '.join(st) or 'constant'}] ({nk} rows) {fname}", clean=[round(ca[0], 5), round(ca[1], 5)])
+            if ca[0] < 0.999:
+                entry["verdict"] = "rejected: not lossless"; entry["failing"] = {}
             else:
-                entry["verdict"] = "ACCEPTED"; rw = rw2
-        else:
-            entry["verdict"] = f"rejected: {len(fails)} tests fail"
-        log.append(entry); print(entry["component"], "|", entry["rewrite"], "|", entry["verdict"], "| clean", entry["clean"],
-                                 "|", list(entry["failing"].items())[:4], entry.get("edit_suite", ""), flush=True)
-        if entry["verdict"] == "ACCEPTED":
+                res = evaluate(rw2); fails = {k_: [round(v_[0], 3), round(v_[1], 3)] for k_, v_ in res.items() if v_[0] < TOL}
+                entry["failing"] = fails
+                if not fails:
+                    ed = table_edit_suite(rw2, l); entry["edit_suite"] = ed
+                    if ed and ed.get("edits_with_effect", 0) and ed["pooled"] < TOL:
+                        entry["verdict"] = "rejected: edit suite"
+                    else:
+                        entry["verdict"] = "ACCEPTED"; rw = rw2; accepted = True
+                else:
+                    entry["verdict"] = f"rejected: {len(fails)} tests fail"
+            log.append(entry); print(entry["component"], "|", entry["rewrite"], "|", entry["verdict"], "| clean", entry["clean"],
+                                     "|", list(entry["failing"].items())[:4], entry.get("edit_suite", ""), flush=True)
+            if accepted:
+                break
+        if accepted:
             break
 
 final = evaluate(rw)

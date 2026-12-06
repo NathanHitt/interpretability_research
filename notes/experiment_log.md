@@ -2091,3 +2091,29 @@ First-order check on clean inputs: table alone residual 0.33%, table + Taylor 0.
 105/105 (q-pos 0.959, k-token 0.954). One shared slope: 103/105 (0.638 / 0.533). One slope for non-BOS: 102/105.
 => readable robust form: MLP0 = TABLE[pos, count] + J_count (x - xbar_{pos,count}); the slope must depend on the count
 (MLP0's steepness differs per count, i.e. per decision boundary).
+
+### M7 v2 (plan) — 2026-12-05
+Standard MLP candidates now: for each lossless key set (smallest first, up to 6): plain table; table + first-order
+offset with one slope per value of each key variable; table + one slope per row. First form passing all tests (and the
+table-row edit suite, now sampled to <= 200 edits for big tables) is accepted. Rerun on 14, 19n, 103.
+(M7 v1 19n, runs/M7/19n_v1.log: accepted only MLP1 := constant; MLP0 table[tok, ptr0] failed qk q/k L0H0 wpe 0.796/0.835.)
+
+### M7-14b: L0H0 attention as positional pattern + first-order token offset (plan) — 2026-12-05
+A = P0 + P0 * (dS - sum_j P0 dS), P0 = softmax(S0), S0 = mean score per (query pos, key pos) over inputs, dS = S - S0
+(the input's score deviation, computed from the head's q / k as in the network, so q/k tests act on it).
+Variants: P0 only (positional pattern), first-order offset, second-order (exp expansion to 2nd order, renormalised).
+All with MLP0 = TABLE[pos, count] + SLOPE[count] (x - xbar) (M7-14 V6). Full 105-test suite.
+
+### M7-14b result — 2026-12-05 (scripts/m7_att_14.py, runs/M7/14/att_variants.json)
+With MLP0 = count table + per-count slope:
+| L0H0 attention := | attention TV vs network (clean) | clean | passing | qk q L0H0 wpe | qk k L0H0 wte |
+|---|---|---|---|---|---|
+| positional pattern P0 only | 0.026 | 0.817 | 16/105 | 0.889 | 0.672 |
+| P0 + first-order token offset | 0.0005 | 1.0 | 103/105 | 0.784 | 0.842 |
+| P0 + second-order offset | 0.00002 | 1.0 | 103/105 | 0.784 | 0.849 |
+| exact softmax of the score tables (= network q/k, M7-14 V6) | 0 | 1.0 | 105/105 | 0.959 | 0.954 |
+Why: score deviations from the mean are small on real inputs (|dS| mean 0.07, max 0.37) but large under the two hard
+tests (max 5.0 / 4.3); there the expansion's attention error (TV 0.003-0.010) is enough to tip the steep MLP0.
+=> an expansion of the softmax is not admissible; the exact softmax over the head's score tables is. Readable form of the
+tables (scaled, centred per query row): real keys are near-equal; key 'a' gets +0.03-0.06 over b/c, BOS is down-weighted
+for real queries (-0.26..-0.31). So: "attend ~uniformly to real tokens, slight preference for a, BOS suppressed".
