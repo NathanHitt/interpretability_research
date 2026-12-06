@@ -2365,3 +2365,57 @@ Aligned variables (decoder ≥ 0.99):
   - Accepted: L1H0 output, L1H3 output and MLP1 all constant.
   - **L1H2 = TABLE[tok, prev] (accepted in v4) is now rejected:** gdelete mlp 0 0.472. Removing MLP0's position information changes what L1H2 does, and a table keyed on tok/prev cannot see that.
 - **Takeaway.** Global-mean deletion is the strictest test so far. It removes several v4 readable forms, and it is exactly the off-distribution regime the M11 transcoder is trained for.
+
+## M11-S plan: transcoder mini-sweep on 103 MLP2 + L2H0 diagnosis (2026-12-06)
+**Correction.** The single test every replacement fails on 103 is `delete head 2 0` = **L2H0** (fetch head of the swap
+task), not L0H0 (reported wrongly in chat).
+**Harness** (`scripts/m11_sweep.py`). MLP2 is the last layer and only it is replaced, so the twin's answer under any
+intervention set is argmax((x + f(x)) W_U + b_U), x = network MLP2 input under that set. Cache x + network answers once
+(train: 150 inputs; eval: 300 inputs; groups train singles/pairs, held gdelete singles, held pairs, 40 random sets per
+k = 3..15, extra random pool for coverage), then score any f in seconds. Fixes vs M11: regression target = true mlp(x)
+(M11 used the overwritten component for MLP2-ablation sets); CE only where the answer depends on mlp(x).
+**Questions / configs.** (1) CE weight lam 0 / 0.1 / 1 / 10, hinge-margin loss. (2) Sparsity frontier n x k.
+(3) Training coverage: clean only / current / + extra random sets / oracle (includes held-out types: upper bound).
+(4) Skip term on/off, BatchTopK, AuxK, 4x steps. (5) Neuron-basis top-k of the real MLP (readability baseline) and
+exact MLP (harness sanity check = 1.0 everywhere).
+**L2H0 diagnosis.** Under delete L2H0: network accuracy, logit-margin distribution of the network answers, and whether
+the exact-MLP readout is near the decision boundary (margin effect) vs a systematic shift.
+Expectation: delete-L2H0 failure is a margin effect (broken network, near-tied logits); CE/margin weight helps it,
+coverage helps held-out types, sparsity costs little down to k=2.
+
+## M11-S results (2026-12-06) — `runs/M11/103/sw_*.json`, logs `runs/M11/sw_*.log`
+Harness check: exact MLP = 1.000 everywhere (min 0.998, fp16 cache); fixed baseline reproduces the full M11 run.
+**L2H0 diagnosis** (`delete head 2 0` = L2H0, the swap task's fetch head: q pos 1->2, 2->1, 3->4, ... at mass 1.0).
+Deleting it breaks the network (agrees with its clean answer on 47%); its remaining answers are near-ties: logit margin
+median 1.8 (clean 29), 32% < 1; MLP2 decides the answer on ~60% of rows. L0H0 = near-self head, deletion harmless
+(margins >= 16). **Every failing set in the sweep contains an L2H0 deletion** (42/472 held pairs = exactly the failures
+of all non-oversampled configs); all other pairs pass for every transcoder. Worst case `delete L2H0 + swap MLP2`: MLP2
+sees a clean donor input that every transcoder fits (fvu 0.03) and still flips 23% — a pure precision demand (needs
+logit error below ~0.3 on nearly all rows).
+
+| config | clean fvu | L0 | singles tr/held | held pairs pass / CP99 / min | random k3-15 pooled pass / CP99 |
+|---|---|---|---|---|---|
+| baseline (ybar + J dx) | 0.440 | - | 0.996 / 0.933 | 0.898 / 0.861 / 0.60 | 0.738 / 0.691 |
+| real MLP, top-16 of 96 neurons | 0.277 | 16 | 0.996 / 0.933 | 0.896 / 0.859 / 0.52 | 0.702 / 0.653 |
+| n32 k2 (ref) | 0.035 | 2 | 0.996 / 0.933 | 0.909 / 0.873 / 0.78 | 0.812 / 0.768 |
+| n32 k1 | 0.050 | 1 | 0.996 / 0.933 | 0.909 / 0.873 / 0.78 | 0.806 / 0.762 |
+| n64 k8 | 0.020 | 8 | 0.996 / 0.933 | 0.924 / 0.891 / 0.86 | 0.871 / 0.833 |
+| n256 k4 | 0.021 | 4 | 1.000 / 1.000 | 0.922 / 0.888 / 0.82 | 0.862 / 0.823 |
+| n32 k2 clean-only training | 0.030 | 2 | 0.996 / 0.933 | 0.905 / 0.869 / 0.61 | 0.787 / 0.742 |
+| n32 k2 no skip | 0.070 | 2 | 0.996 / 0.933 | 0.907 / 0.871 / 0.65 | 0.756 / 0.709 |
+| focus (L2H0 sets x10, lam 10) n256 k8 | 0.045 | 8 | 1.000 / 1.000 | 0.945 / 0.915 / 0.76 | 0.846 / 0.806 |
+| exact MLP | 0 | - | 1 / 1 | 1.000 / 0.990 / 1.00 | 1.000 / 0.991 |
+
+Little / no effect: CE weight 0-10, hinge margin loss (hurts when large), BatchTopK (worse), AuxK, 4x steps, extra random
+coverage, even oracle training on held-out types. Matters: skip term (on), intervention training vs clean-only (worst
+case 0.61 -> 0.80), active latents k and dictionary size. Oversampling the L2H0 regime passes all singles and lifts held
+pairs to 0.945, but costs clean fit and random-set accuracy (capacity spent on the broken regime).
+**Conclusions.** (1) No sparse replacement reaches the gate (pairs CP99 >= 0.95); best 0.915. (2) The binding constraint
+is one regime: predicting a broken network's near-tie guesses. (3) Sparsity is cheap away from that regime (k=1 ~ k=2);
+the margin bar pushes toward many active latents, i.e. against readability. (4) The real MLP is not sparse in its neuron
+basis. (5) Decline with k is gradual and tracks P(set contains an L2H0 deletion), not an arbitrary cliff.
+Caveats: train inputs (X[:150]) are a subset of eval inputs (X[:300]); 40 random sets per k.
+Literature (agent search): no prior work found that trains SAEs/transcoders on intervention-generated data or judges them
+on held-out intervention types; closest: e2e SAEs (Braun 2024, KL), skip transcoders (Paulo 2025), Jacobian SAEs
+(Farnik 2025), SPD (Bushnaq 2025, stochastic ablation training), InterpBench SIIT (Gupta 2024), Makelov 2024 / MIB
+(evaluation under intervention), MOLT / Mixture of Decoders (piecewise-linear MLP replacements).

@@ -1,0 +1,1780 @@
+{
+ "model": "103",
+ "layer": 2,
+ "n_lat": 64,
+ "k": 4,
+ "lam": 0.1,
+ "baseline_only": 0,
+ "clean": [
+  1.0,
+  1.0
+ ],
+ "singles": {
+  "train": {
+   "n": 243,
+   "passing": 242,
+   "min": 0.8354
+  },
+  "held-out": {
+   "n": 15,
+   "passing": 14,
+   "min": 0.8223
+  }
+ },
+ "failing": {
+  "delete head 2 0": [
+   0.835444450378418,
+   0.19300000369548798
+  ],
+  "gdelete head 2 0": [
+   0.8223333358764648,
+   0.1770000010728836
+  ]
+ },
+ "multi_heldout": {
+  "2": {
+   "n": 472,
+   "mean": 0.981,
+   "min": 0.7843,
+   "pass_share": 0.911,
+   "cp99_lower": 0.8759,
+   "worst": [
+    [
+     0.784,
+     "delete head 2 0 + gdelete head 2 2"
+    ],
+    [
+     0.795,
+     "delete head 0 2 + delete head 2 0"
+    ],
+    [
+     0.798,
+     "delete head 2 0 + delete head 2 3"
+    ],
+    [
+     0.799,
+     "gdelete head 2 0 + gdelete mlp 0"
+    ],
+    [
+     0.806,
+     "gdelete head 0 2 + delete head 2 0"
+    ]
+   ]
+  },
+  "3": {
+   "n": 200,
+   "mean": 0.9877,
+   "min": 0.7861,
+   "pass_share": 0.945,
+   "cp99_lower": 0.8954,
+   "worst": [
+    [
+     0.786,
+     "qk q 0 2 wte + swap head 2 3 + delete head 2 0"
+    ],
+    [
+     0.817,
+     "gdelete head 2 0 + qk q 1 3 head00 + gdelete head 1 0"
+    ],
+    [
+     0.819,
+     "value 0 2 9 + delete head 2 0 + qk k 0 0 wpe"
+    ],
+    [
+     0.82,
+     "gdelete head 2 0 + qk q 2 3 head12 + qk q 0 0 wpe"
+    ],
+    [
+     0.825,
+     "gdelete head 2 0 + qk q 1 1 wpe + qk k 2 0 head13"
+    ]
+   ]
+  },
+  "4": {
+   "n": 200,
+   "mean": 0.9846,
+   "min": 0.7977,
+   "pass_share": 0.93,
+   "cp99_lower": 0.8764,
+   "worst": [
+    [
+     0.798,
+     "qk k 1 3 wpe + swap head 2 2 + delete head 2 0 + value 0 2 6"
+    ],
+    [
+     0.799,
+     "gdelete head 2 2 + value 0 1 7 + qk k 0 3 wte + delete head 2 0"
+    ],
+    [
+     0.802,
+     "qk k 1 2 wpe + gdelete mlp 0 + qk q 0 3 wte + gdelete head 2 0"
+    ],
+    [
+     0.807,
+     "qk k 1 0 head03 + gdelete head 2 0 + gdelete mlp 0 + swap head 1 0"
+    ],
+    [
+     0.808,
+     "delete head 2 2 + gdelete head 2 0 + qk k 1 3 mlp0 + value 0 2 5"
+    ]
+   ]
+  },
+  "5": {
+   "n": 200,
+   "mean": 0.9796,
+   "min": 0.7792,
+   "pass_share": 0.92,
+   "cp99_lower": 0.8641,
+   "worst": [
+    [
+     0.779,
+     "value 0 3 2 + delete head 2 0 + qk q 1 2 head00 + qk q 0 3 wpe + value 0 0 10"
+    ],
+    [
+     0.791,
+     "qk k 0 1 wte + delete head 2 1 + qk q 2 0 head13 + qk q 0 3 wpe + delete head 2 0"
+    ],
+    [
+     0.807,
+     "gdelete head 2 3 + swap head 1 3 + delete head 2 0 + qk q 1 1 head02 + qk k 2 1 head02"
+    ],
+    [
+     0.808,
+     "swap head 0 0 + delete head 2 0 + qk q 2 3 mlp1 + delete head 2 3 + qk q 0 3 wte"
+    ],
+    [
+     0.812,
+     "gdelete head 2 0 + swap head 2 3 + qk k 0 3 wte + value 0 0 1 + qk q 0 1 wpe"
+    ]
+   ]
+  },
+  "6": {
+   "n": 200,
+   "mean": 0.9694,
+   "min": 0.8051,
+   "pass_share": 0.865,
+   "cp99_lower": 0.799,
+   "worst": [
+    [
+     0.805,
+     "gdelete head 0 2 + qk q 2 0 wte + value 0 1 7 + value 0 0 2 + qk k 1 0 mlp0 + gdelete head 2 0"
+    ],
+    [
+     0.805,
+     "delete head 0 2 + gdelete head 2 0 + value 0 0 1 + qk q 0 1 wpe + qk k 0 3 wte + qk q 2 1 wpe"
+    ],
+    [
+     0.809,
+     "gdelete head 2 0 + qk k 1 0 mlp0 + delete head 1 2 + qk q 1 0 head01 + qk k 1 1 mlp0 + value 0 3 2"
+    ],
+    [
+     0.81,
+     "qk k 2 1 mlp0 + delete head 2 0 + qk k 0 2 wte + gdelete mlp 0 + gdelete head 1 0 + swap head 1 2"
+    ],
+    [
+     0.811,
+     "qk q 2 1 wpe + value 0 0 0 + gdelete head 2 0 + qk k 1 2 head02 + gdelete head 2 2 + qk q 1 0 mlp0"
+    ]
+   ]
+  },
+  "7": {
+   "n": 200,
+   "mean": 0.9724,
+   "min": 0.7801,
+   "pass_share": 0.88,
+   "cp99_lower": 0.8164,
+   "worst": [
+    [
+     0.78,
+     "qk k 1 3 head03 + qk q 0 2 wpe + qk q 1 2 head02 + gdelete head 2 0 + gdelete head 2 1 + qk q 0 3 wte + qk k 0 1 wpe"
+    ],
+    [
+     0.785,
+     "qk q 0 2 wpe + delete head 2 3 + delete head 2 0 + swap head 1 0 + swap head 1 2 + gdelete head 1 3 + value 0 3 9"
+    ],
+    [
+     0.791,
+     "swap head 2 3 + qk k 0 3 wte + delete head 2 0 + delete head 0 3 + qk k 0 1 wpe + qk k 1 0 wpe + qk q 1 3 head02"
+    ],
+    [
+     0.792,
+     "delete head 2 0 + qk q 0 2 wte + swap mlp 1 + delete head 2 3 + qk k 0 1 wte + value 0 0 5 + qk q 0 1 wpe"
+    ],
+    [
+     0.799,
+     "qk k 2 1 head03 + qk k 2 0 head11 + delete mlp 0 + qk k 0 1 wpe + delete head 2 0 + qk k 2 2 head12 + gdelete head 2 3"
+    ]
+   ]
+  },
+  "8": {
+   "n": 200,
+   "mean": 0.9653,
+   "min": 0.7541,
+   "pass_share": 0.845,
+   "cp99_lower": 0.7762,
+   "worst": [
+    [
+     0.754,
+     "qk k 0 2 wpe + delete head 2 0 + gdelete mlp 0 + delete head 2 2 + value 0 2 7 + qk q 0 1 wte + qk k 1 3 head02 + qk k 2 0 head11"
+    ],
+    [
+     0.778,
+     "qk k 2 2 head03 + delete head 2 3 + qk q 2 2 head13 + delete head 0 0 + qk q 2 0 head11 + qk q 0 2 wte + delete head 2 0 + delete head 0 1"
+    ],
+    [
+     0.781,
+     "qk q 2 1 head03 + gdelete head 0 3 + qk k 2 1 mlp0 + qk q 2 2 head01 + value 0 0 0 + qk q 1 3 mlp0 + gdelete head 2 2 + gdelete head 2 0"
+    ],
+    [
+     0.783,
+     "qk q 0 0 wte + gdelete head 2 0 + qk k 0 3 wte + gdelete head 2 3 + qk k 1 3 wte + value 0 3 5 + qk k 0 0 wte + qk q 0 2 wte"
+    ],
+    [
+     0.786,
+     "qk k 0 2 wte + gdelete head 2 3 + qk k 1 1 head02 + qk q 0 0 wte + gdelete head 2 0 + swap head 2 2 + qk k 0 0 wpe + qk q 1 2 head01"
+    ]
+   ]
+  },
+  "9": {
+   "n": 200,
+   "mean": 0.9583,
+   "min": 0.7669,
+   "pass_share": 0.815,
+   "cp99_lower": 0.7425,
+   "worst": [
+    [
+     0.767,
+     "delete head 1 0 + gdelete head 2 3 + qk k 1 1 wpe + value 0 0 10 + delete head 2 0 + swap head 2 2 + qk k 0 1 wte + gdelete head 1 3 + qk k 0 2 wte"
+    ],
+    [
+     0.785,
+     "delete mlp 0 + qk q 0 2 wte + qk q 2 1 head03 + qk q 0 1 wte + gdelete head 1 0 + value 0 0 6 + qk q 0 0 wpe + delete head 2 0 + swap head 2 2"
+    ],
+    [
+     0.794,
+     "swap head 1 1 + qk k 1 0 head03 + qk k 2 3 head12 + gdelete head 2 2 + qk q 2 3 mlp0 + qk k 2 1 head00 + qk k 1 1 head03 + value 0 1 5 + delete head 2 0"
+    ],
+    [
+     0.798,
+     "swap head 1 3 + delete head 2 0 + swap head 1 0 + qk k 1 0 wte + gdelete head 1 2 + qk q 0 0 wpe + qk k 1 1 wte + swap head 2 3 + qk k 0 3 wte"
+    ],
+    [
+     0.799,
+     "qk q 2 1 head02 + qk q 0 1 wte + qk q 1 2 mlp0 + gdelete head 1 0 + swap head 2 3 + qk q 2 0 wte + value 0 1 4 + delete head 2 0 + qk k 0 1 wte"
+    ]
+   ]
+  },
+  "10": {
+   "n": 200,
+   "mean": 0.9554,
+   "min": 0.788,
+   "pass_share": 0.795,
+   "cp99_lower": 0.7205,
+   "worst": [
+    [
+     0.788,
+     "qk k 2 2 mlp1 + qk q 2 3 mlp1 + delete head 2 0 + qk k 2 0 wte + delete head 2 3 + qk q 0 0 wpe + qk k 1 2 head02 + qk k 0 3 wte + delete head 1 0 + qk k 2 3 wpe"
+    ],
+    [
+     0.792,
+     "delete head 1 0 + qk q 0 1 wpe + gdelete mlp 1 + qk k 2 1 head13 + gdelete head 1 3 + gdelete head 2 0 + gdelete head 2 3 + qk k 1 2 wpe + delete mlp 0 + value 0 1 1"
+    ],
+    [
+     0.794,
+     "delete head 2 0 + swap head 2 1 + qk k 2 0 head12 + value 0 0 1 + value 0 3 5 + qk q 2 0 wpe + qk q 0 3 wpe + swap head 1 2 + qk q 2 2 head10 + qk q 0 1 wte"
+    ],
+    [
+     0.795,
+     "swap head 1 0 + gdelete head 2 2 + delete head 2 0 + qk k 2 1 wte + qk k 0 1 wpe + qk q 0 3 wpe + qk q 1 1 head03 + gdelete mlp 0 + qk k 0 0 wpe + qk k 2 2 head00"
+    ],
+    [
+     0.799,
+     "delete head 2 0 + qk k 0 2 wte + qk q 2 0 head01 + gdelete head 2 2 + qk k 2 0 head01 + qk q 0 0 wpe + qk q 0 2 wpe + swap head 1 1 + qk q 1 1 wpe + qk k 0 3 wpe"
+    ]
+   ]
+  },
+  "11": {
+   "n": 200,
+   "mean": 0.9523,
+   "min": 0.7339,
+   "pass_share": 0.805,
+   "cp99_lower": 0.7315,
+   "worst": [
+    [
+     0.734,
+     "qk k 2 0 mlp1 + value 0 0 5 + qk k 0 3 wte + gdelete head 2 1 + qk k 0 0 wte + gdelete mlp 1 + qk k 2 1 head10 + gdelete head 2 0 + swap head 1 1 + qk q 2 1 head03 + delete head 2 3"
+    ],
+    [
+     0.751,
+     "qk k 2 1 head03 + qk q 1 0 head03 + qk q 0 2 wte + gdelete head 2 1 + swap head 0 2 + qk k 0 1 wte + value 0 1 0 + gdelete head 2 0 + gdelete head 1 1 + delete head 2 3 + gdelete head 1 0"
+    ],
+    [
+     0.775,
+     "gdelete head 1 1 + qk q 0 0 wte + qk k 0 1 wpe + qk q 1 1 wpe + qk k 0 3 wpe + value 0 0 9 + qk k 1 3 mlp0 + qk q 1 0 mlp0 + qk k 1 2 wte + delete head 2 0 + value 0 1 9"
+    ],
+    [
+     0.781,
+     "qk k 0 0 wte + qk q 1 2 wpe + qk k 0 3 wte + swap head 1 0 + delete head 2 0 + qk k 1 1 head01 + qk k 1 3 head03 + gdelete head 1 2 + gdelete head 2 2 + swap head 2 1 + qk q 2 0 head00"
+    ],
+    [
+     0.789,
+     "value 0 0 6 + qk k 1 1 head00 + gdelete head 2 1 + qk q 0 2 wpe + qk k 2 1 head13 + delete head 1 0 + qk q 0 1 wpe + delete head 2 0 + qk k 1 2 head03 + qk k 1 3 head03 + qk q 1 3 head03"
+    ]
+   ]
+  },
+  "12": {
+   "n": 200,
+   "mean": 0.9424,
+   "min": 0.7794,
+   "pass_share": 0.73,
+   "cp99_lower": 0.6503,
+   "worst": [
+    [
+     0.779,
+     "qk k 1 0 mlp0 + qk k 2 3 head13 + value 0 0 9 + swap head 2 2 + qk k 0 0 wpe + swap mlp 2 + delete head 2 0 + qk k 0 2 wpe + qk k 1 1 head02 + swap head 2 3 + gdelete head 1 3 + qk q 0 2 wte"
+    ],
+    [
+     0.784,
+     "delete head 0 1 + qk k 0 0 wpe + qk q 0 0 wpe + qk k 0 2 wte + qk k 2 3 head11 + qk q 2 0 wte + qk q 2 2 head02 + qk q 1 0 head02 + qk k 2 0 head03 + gdelete mlp 1 + qk q 2 3 head03 + gdelete mlp 0"
+    ],
+    [
+     0.79,
+     "value 0 2 6 + qk q 2 0 head02 + qk q 1 2 mlp0 + swap head 2 2 + gdelete head 1 3 + swap head 1 2 + delete head 2 0 + qk k 1 0 head02 + qk q 0 2 wpe + qk k 1 3 wte + qk q 2 2 head11 + qk k 0 2 wpe"
+    ],
+    [
+     0.794,
+     "qk k 2 0 mlp0 + gdelete head 1 1 + qk q 1 0 head00 + delete head 1 2 + qk q 0 3 wte + swap mlp 0 + qk q 0 0 wte + value 0 2 0 + delete head 2 0 + value 0 1 5 + swap head 2 1 + value 0 0 4"
+    ],
+    [
+     0.795,
+     "qk q 2 1 head00 + qk k 1 3 head03 + qk q 0 3 wte + gdelete head 1 2 + delete head 2 0 + qk q 2 3 head11 + qk k 0 2 wpe + qk k 1 2 wpe + qk q 2 0 head00 + qk k 1 1 head01 + qk k 0 0 wpe + swap head 2 3"
+    ]
+   ]
+  },
+  "13": {
+   "n": 200,
+   "mean": 0.9387,
+   "min": 0.6733,
+   "pass_share": 0.725,
+   "cp99_lower": 0.645,
+   "worst": [
+    [
+     0.673,
+     "qk q 1 1 head01 + gdelete head 0 2 + gdelete head 2 0 + qk k 1 3 head00 + value 0 3 0 + gdelete mlp 0 + qk q 2 2 mlp0 + gdelete mlp 1 + qk q 0 1 wte + swap head 1 3 + qk k 2 3 mlp1 + swap head 0 0 + qk q 2 3 wte"
+    ],
+    [
+     0.781,
+     "qk q 1 0 head03 + qk k 0 2 wte + gdelete head 2 1 + value 0 1 9 + delete mlp 1 + value 0 2 5 + gdelete head 1 2 + qk k 1 3 wte + delete head 1 3 + gdelete head 0 3 + qk k 2 0 head03 + qk k 2 3 head13 + gdelete head 2 0"
+    ],
+    [
+     0.782,
+     "qk k 2 2 mlp0 + qk k 1 1 head03 + qk k 2 1 mlp0 + qk q 0 3 wpe + gdelete head 2 0 + gdelete head 2 1 + qk q 0 2 wpe + qk q 2 1 mlp1 + qk q 1 0 wte + delete head 0 0 + qk q 2 0 head11 + qk k 0 2 wte + value 0 1 2"
+    ],
+    [
+     0.785,
+     "qk k 0 0 wte + qk k 2 2 head13 + qk k 2 0 head11 + qk q 1 1 wte + qk q 0 0 wpe + swap head 2 3 + gdelete head 2 0 + gdelete head 1 0 + qk q 1 3 wte + qk k 2 1 wte + gdelete mlp 1 + gdelete mlp 0 + qk k 1 2 wpe"
+    ],
+    [
+     0.787,
+     "delete head 1 2 + qk k 1 2 head00 + swap head 2 3 + qk k 2 0 head13 + gdelete head 2 2 + swap head 1 0 + qk k 2 1 mlp0 + delete head 2 1 + swap mlp 0 + delete head 2 0 + qk q 1 1 wte + qk k 1 0 mlp0 + qk q 2 0 head03"
+    ]
+   ]
+  },
+  "14": {
+   "n": 200,
+   "mean": 0.942,
+   "min": 0.7311,
+   "pass_share": 0.75,
+   "cp99_lower": 0.6717,
+   "worst": [
+    [
+     0.731,
+     "value 0 3 9 + qk q 0 3 wte + value 0 1 10 + qk k 1 1 head02 + delete head 2 1 + qk q 2 3 head03 + qk q 0 1 wpe + delete head 2 3 + value 0 2 1 + qk k 2 3 head02 + delete head 2 0 + delete mlp 0 + swap head 1 2 + qk q 1 1 mlp0"
+    ],
+    [
+     0.773,
+     "qk k 0 2 wte + delete head 2 2 + delete head 1 3 + gdelete head 1 0 + qk q 2 1 mlp0 + value 0 3 3 + qk q 0 0 wpe + delete head 2 3 + qk k 1 3 head02 + qk q 1 1 head01 + swap head 1 1 + delete head 2 0 + qk k 2 2 head03 + qk k 0 0 wte"
+    ],
+    [
+     0.781,
+     "qk q 1 2 mlp0 + qk k 0 3 wte + qk q 0 3 wpe + gdelete head 2 1 + delete head 2 2 + qk q 1 1 head03 + qk k 0 1 wpe + qk k 0 0 wte + value 0 3 1 + delete head 1 1 + qk k 1 0 mlp0 + gdelete head 2 0 + qk q 2 2 head13 + qk k 2 0 head03"
+    ],
+    [
+     0.781,
+     "qk q 2 3 head00 + delete mlp 0 + qk q 1 0 head02 + qk q 0 1 wte + qk q 1 1 head01 + delete head 2 0 + qk k 0 1 wpe + qk q 2 1 wpe + delete head 1 2 + qk k 1 3 wpe + qk k 2 2 head00 + delete head 0 2 + qk q 2 0 wte + qk q 0 0 wte"
+    ],
+    [
+     0.784,
+     "qk q 0 0 wpe + value 0 1 10 + delete head 2 2 + qk k 2 1 mlp0 + qk q 0 2 wpe + gdelete head 2 0 + gdelete head 2 1 + qk q 0 3 wpe + qk k 0 2 wte + qk q 1 3 wte + value 0 0 0 + swap head 1 1 + qk k 1 1 head01 + delete mlp 0"
+    ]
+   ]
+  },
+  "15": {
+   "n": 200,
+   "mean": 0.9377,
+   "min": 0.7688,
+   "pass_share": 0.73,
+   "cp99_lower": 0.6503,
+   "worst": [
+    [
+     0.769,
+     "qk q 0 3 wte + gdelete head 2 0 + qk k 2 2 mlp1 + qk k 0 1 wte + qk k 1 1 head03 + delete mlp 1 + delete head 1 3 + value 0 2 2 + value 0 0 8 + swap head 1 0 + gdelete head 2 1 + gdelete head 2 3 + value 0 1 10 + qk k 1 0 wpe + qk q 2 2 head11"
+    ],
+    [
+     0.773,
+     "qk k 1 0 head03 + value 0 0 7 + qk q 1 0 mlp0 + qk q 0 2 wte + value 0 3 8 + delete head 2 0 + qk q 1 1 mlp0 + qk q 1 2 head03 + swap head 2 3 + qk k 1 3 head00 + qk k 2 3 wte + qk k 2 2 head10 + qk k 0 3 wpe + qk q 2 3 head12 + value 0 2 7"
+    ],
+    [
+     0.775,
+     "qk q 0 3 wte + qk k 1 0 head03 + qk q 2 3 wpe + qk q 0 2 wte + delete head 2 0 + qk k 1 3 head02 + qk q 1 3 head01 + gdelete head 1 2 + qk k 2 0 head01 + qk k 0 3 wpe + value 0 1 1 + qk k 0 1 wpe + qk q 0 0 wpe + qk k 1 1 wpe + delete head 2 3"
+    ],
+    [
+     0.776,
+     "qk q 0 0 wte + value 0 0 8 + qk q 0 3 wte + qk q 1 3 head02 + value 0 2 10 + gdelete head 2 0 + qk k 1 0 head02 + qk k 1 1 head02 + qk k 2 2 head11 + qk q 0 1 wpe + qk k 2 0 wpe + gdelete head 2 1 + qk q 2 1 mlp0 + qk k 0 0 wte + qk k 1 3 head01"
+    ],
+    [
+     0.777,
+     "delete head 2 2 + qk k 0 0 wpe + qk k 0 2 wte + qk k 2 1 head03 + delete head 2 0 + delete head 2 1 + qk k 1 2 wte + qk q 2 1 head02 + value 0 1 2 + swap mlp 0 + gdelete head 1 2 + qk q 0 1 wte + value 0 2 9 + qk k 0 3 wte + swap head 1 3"
+    ]
+   ]
+  }
+ },
+ "multi_train": {
+  "2": {
+   "n": 473,
+   "mean": 0.9804,
+   "min": 0.7993,
+   "pass_share": 0.9091,
+   "cp99_lower": 0.8737,
+   "worst": [
+    [
+     0.799,
+     "delete head 2 0 + swap head 2 3"
+    ],
+    [
+     0.806,
+     "delete head 0 3 + gdelete head 2 0"
+    ],
+    [
+     0.806,
+     "gdelete head 2 0 + delete head 2 2"
+    ],
+    [
+     0.807,
+     "gdelete head 0 3 + delete head 2 0"
+    ],
+    [
+     0.809,
+     "gdelete head 0 2 + gdelete head 2 0"
+    ]
+   ]
+  }
+ },
+ "latents": [
+  {
+   "latent": 0,
+   "freq_clean": 0.154,
+   "freq_by_pos": [
+    0.156,
+    0.192,
+    0.172,
+    0.265,
+    0.314,
+    0.123,
+    0.096,
+    0.052,
+    0.17,
+    0.0
+   ],
+   "pushes": [
+    3,
+    1,
+    0
+   ]
+  },
+  {
+   "latent": 1,
+   "freq_clean": 0.0906,
+   "freq_by_pos": [
+    0.066,
+    0.1,
+    0.091,
+    0.097,
+    0.092,
+    0.095,
+    0.095,
+    0.087,
+    0.095,
+    0.089
+   ],
+   "pushes": [
+    5,
+    1,
+    9
+   ]
+  },
+  {
+   "latent": 2,
+   "freq_clean": 0.0369,
+   "freq_by_pos": [
+    0.161,
+    0.0,
+    0.005,
+    0.0,
+    0.0,
+    0.003,
+    0.055,
+    0.101,
+    0.014,
+    0.029
+   ],
+   "pushes": [
+    1,
+    5,
+    4
+   ]
+  },
+  {
+   "latent": 3,
+   "freq_clean": 0.0269,
+   "freq_by_pos": [
+    0.0,
+    0.045,
+    0.008,
+    0.013,
+    0.021,
+    0.055,
+    0.002,
+    0.005,
+    0.037,
+    0.083
+   ],
+   "pushes": [
+    2,
+    4,
+    0
+   ]
+  },
+  {
+   "latent": 4,
+   "freq_clean": 0.0031,
+   "freq_by_pos": [
+    0.016,
+    0.0,
+    0.0,
+    0.001,
+    0.0,
+    0.002,
+    0.0,
+    0.001,
+    0.0,
+    0.011
+   ],
+   "pushes": [
+    3,
+    5,
+    2
+   ]
+  },
+  {
+   "latent": 5,
+   "freq_clean": 0.0892,
+   "freq_by_pos": [
+    0.07,
+    0.087,
+    0.095,
+    0.091,
+    0.093,
+    0.09,
+    0.095,
+    0.087,
+    0.09,
+    0.095
+   ],
+   "pushes": [
+    6,
+    0,
+    7
+   ]
+  },
+  {
+   "latent": 6,
+   "freq_clean": 0.0317,
+   "freq_by_pos": [
+    0.114,
+    0.008,
+    0.009,
+    0.013,
+    0.006,
+    0.037,
+    0.004,
+    0.005,
+    0.099,
+    0.024
+   ],
+   "pushes": [
+    3,
+    5,
+    8
+   ]
+  },
+  {
+   "latent": 7,
+   "freq_clean": 0.0763,
+   "freq_by_pos": [
+    0.031,
+    0.077,
+    0.239,
+    0.099,
+    0.105,
+    0.025,
+    0.103,
+    0.044,
+    0.017,
+    0.022
+   ],
+   "pushes": [
+    8,
+    5,
+    1
+   ]
+  },
+  {
+   "latent": 8,
+   "freq_clean": 0.016,
+   "freq_by_pos": [
+    0.079,
+    0.002,
+    0.003,
+    0.0,
+    0.001,
+    0.009,
+    0.021,
+    0.009,
+    0.034,
+    0.001
+   ],
+   "pushes": [
+    1,
+    9,
+    5
+   ]
+  },
+  {
+   "latent": 9,
+   "freq_clean": 0.1405,
+   "freq_by_pos": [
+    0.008,
+    0.026,
+    0.095,
+    0.347,
+    0.244,
+    0.146,
+    0.184,
+    0.21,
+    0.057,
+    0.087
+   ],
+   "pushes": [
+    2,
+    4,
+    10
+   ]
+  },
+  {
+   "latent": 10,
+   "freq_clean": 0.0473,
+   "freq_by_pos": [
+    0.022,
+    0.049,
+    0.048,
+    0.02,
+    0.0,
+    0.083,
+    0.041,
+    0.075,
+    0.042,
+    0.093
+   ],
+   "pushes": [
+    10,
+    2,
+    6
+   ]
+  },
+  {
+   "latent": 11,
+   "freq_clean": 0.045,
+   "freq_by_pos": [
+    0.368,
+    0.0,
+    0.0,
+    0.025,
+    0.017,
+    0.008,
+    0.007,
+    0.021,
+    0.002,
+    0.0
+   ],
+   "pushes": [
+    5,
+    3,
+    4
+   ]
+  },
+  {
+   "latent": 12,
+   "freq_clean": 0.0471,
+   "freq_by_pos": [
+    0.017,
+    0.142,
+    0.163,
+    0.04,
+    0.01,
+    0.007,
+    0.038,
+    0.036,
+    0.0,
+    0.016
+   ],
+   "pushes": [
+    8,
+    3,
+    6
+   ]
+  },
+  {
+   "latent": 13,
+   "freq_clean": 0.0111,
+   "freq_by_pos": [
+    0.0,
+    0.014,
+    0.002,
+    0.014,
+    0.023,
+    0.02,
+    0.012,
+    0.02,
+    0.006,
+    0.0
+   ],
+   "pushes": [
+    10,
+    4,
+    9
+   ]
+  },
+  {
+   "latent": 14,
+   "freq_clean": 0.1859,
+   "freq_by_pos": [
+    0.035,
+    0.155,
+    0.158,
+    0.219,
+    0.188,
+    0.213,
+    0.213,
+    0.247,
+    0.188,
+    0.243
+   ],
+   "pushes": [
+    4,
+    6,
+    9
+   ]
+  },
+  {
+   "latent": 15,
+   "freq_clean": 0.1298,
+   "freq_by_pos": [
+    0.184,
+    0.062,
+    0.02,
+    0.1,
+    0.185,
+    0.116,
+    0.233,
+    0.08,
+    0.229,
+    0.088
+   ],
+   "pushes": [
+    5,
+    1,
+    3
+   ]
+  },
+  {
+   "latent": 16,
+   "freq_clean": 0.0851,
+   "freq_by_pos": [
+    0.001,
+    0.0,
+    0.064,
+    0.116,
+    0.082,
+    0.046,
+    0.167,
+    0.218,
+    0.032,
+    0.126
+   ],
+   "pushes": [
+    2,
+    6,
+    4
+   ]
+  },
+  {
+   "latent": 17,
+   "freq_clean": 0.03,
+   "freq_by_pos": [
+    0.005,
+    0.003,
+    0.0,
+    0.03,
+    0.002,
+    0.208,
+    0.0,
+    0.009,
+    0.034,
+    0.008
+   ],
+   "pushes": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "latent": 18,
+   "freq_clean": 0.001,
+   "freq_by_pos": [
+    0.0,
+    0.0,
+    0.0,
+    0.001,
+    0.0,
+    0.0,
+    0.002,
+    0.005,
+    0.0,
+    0.0
+   ],
+   "pushes": [
+    1,
+    9,
+    5
+   ]
+  },
+  {
+   "latent": 19,
+   "freq_clean": 0.2769,
+   "freq_by_pos": [
+    0.316,
+    0.164,
+    0.258,
+    0.134,
+    0.009,
+    0.337,
+    0.319,
+    0.374,
+    0.305,
+    0.554
+   ],
+   "pushes": [
+    7,
+    2,
+    0
+   ]
+  },
+  {
+   "latent": 20,
+   "freq_clean": 0.0116,
+   "freq_by_pos": [
+    0.0,
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.001,
+    0.001,
+    0.001,
+    0.006,
+    0.106
+   ],
+   "pushes": [
+    9,
+    10,
+    4
+   ]
+  },
+  {
+   "latent": 21,
+   "freq_clean": 0.1075,
+   "freq_by_pos": [
+    0.039,
+    0.431,
+    0.422,
+    0.102,
+    0.04,
+    0.011,
+    0.013,
+    0.017,
+    0.0,
+    0.0
+   ],
+   "pushes": [
+    9,
+    5,
+    3
+   ]
+  },
+  {
+   "latent": 22,
+   "freq_clean": 0.0391,
+   "freq_by_pos": [
+    0.026,
+    0.006,
+    0.005,
+    0.036,
+    0.023,
+    0.089,
+    0.042,
+    0.035,
+    0.124,
+    0.006
+   ],
+   "pushes": [
+    10,
+    3,
+    5
+   ]
+  },
+  {
+   "latent": 23,
+   "freq_clean": 0.0904,
+   "freq_by_pos": [
+    0.086,
+    0.086,
+    0.087,
+    0.086,
+    0.09,
+    0.081,
+    0.1,
+    0.108,
+    0.093,
+    0.087
+   ],
+   "pushes": [
+    6,
+    10,
+    3
+   ]
+  },
+  {
+   "latent": 24,
+   "freq_clean": 0.0135,
+   "freq_by_pos": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.009,
+    0.007,
+    0.007,
+    0.012,
+    0.099
+   ],
+   "pushes": [
+    4,
+    9,
+    10
+   ]
+  },
+  {
+   "latent": 25,
+   "freq_clean": 0.0941,
+   "freq_by_pos": [
+    0.056,
+    0.094,
+    0.1,
+    0.091,
+    0.088,
+    0.094,
+    0.093,
+    0.098,
+    0.095,
+    0.132
+   ],
+   "pushes": [
+    5,
+    1,
+    8
+   ]
+  },
+  {
+   "latent": 26,
+   "freq_clean": 0.0033,
+   "freq_by_pos": [
+    0.001,
+    0.003,
+    0.001,
+    0.001,
+    0.001,
+    0.005,
+    0.005,
+    0.002,
+    0.014,
+    0.0
+   ],
+   "pushes": [
+    3,
+    0,
+    5
+   ]
+  },
+  {
+   "latent": 27,
+   "freq_clean": 0.0834,
+   "freq_by_pos": [
+    0.034,
+    0.084,
+    0.092,
+    0.08,
+    0.082,
+    0.098,
+    0.091,
+    0.084,
+    0.093,
+    0.096
+   ],
+   "pushes": [
+    5,
+    9,
+    1
+   ]
+  },
+  {
+   "latent": 28,
+   "freq_clean": 0.0955,
+   "freq_by_pos": [
+    0.119,
+    0.104,
+    0.096,
+    0.094,
+    0.091,
+    0.098,
+    0.087,
+    0.088,
+    0.087,
+    0.09
+   ],
+   "pushes": [
+    6,
+    2,
+    4
+   ]
+  },
+  {
+   "latent": 29,
+   "freq_clean": 0.003,
+   "freq_by_pos": [
+    0.003,
+    0.0,
+    0.006,
+    0.002,
+    0.002,
+    0.0,
+    0.008,
+    0.008,
+    0.0,
+    0.0
+   ],
+   "pushes": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "latent": 30,
+   "freq_clean": 0.1149,
+   "freq_by_pos": [
+    0.178,
+    0.117,
+    0.03,
+    0.096,
+    0.13,
+    0.121,
+    0.082,
+    0.083,
+    0.191,
+    0.122
+   ],
+   "pushes": [
+    5,
+    3,
+    8
+   ]
+  },
+  {
+   "latent": 31,
+   "freq_clean": 0.098,
+   "freq_by_pos": [
+    0.298,
+    0.011,
+    0.0,
+    0.021,
+    0.018,
+    0.315,
+    0.006,
+    0.025,
+    0.28,
+    0.007
+   ],
+   "pushes": [
+    0,
+    8,
+    2
+   ]
+  },
+  {
+   "latent": 33,
+   "freq_clean": 0.1213,
+   "freq_by_pos": [
+    0.009,
+    0.417,
+    0.308,
+    0.143,
+    0.154,
+    0.051,
+    0.085,
+    0.021,
+    0.025,
+    0.0
+   ],
+   "pushes": [
+    0,
+    6,
+    2
+   ]
+  },
+  {
+   "latent": 34,
+   "freq_clean": 0.0302,
+   "freq_by_pos": [
+    0.007,
+    0.0,
+    0.0,
+    0.0,
+    0.002,
+    0.079,
+    0.0,
+    0.0,
+    0.211,
+    0.003
+   ],
+   "pushes": [
+    0,
+    3,
+    5
+   ]
+  },
+  {
+   "latent": 35,
+   "freq_clean": 0.0166,
+   "freq_by_pos": [
+    0.0,
+    0.019,
+    0.046,
+    0.073,
+    0.029,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pushes": [
+    3,
+    0,
+    5
+   ]
+  },
+  {
+   "latent": 36,
+   "freq_clean": 0.1059,
+   "freq_by_pos": [
+    0.0,
+    0.033,
+    0.006,
+    0.218,
+    0.575,
+    0.007,
+    0.048,
+    0.002,
+    0.17,
+    0.0
+   ],
+   "pushes": [
+    5,
+    3,
+    0
+   ]
+  },
+  {
+   "latent": 37,
+   "freq_clean": 0.0949,
+   "freq_by_pos": [
+    0.095,
+    0.091,
+    0.09,
+    0.091,
+    0.098,
+    0.096,
+    0.098,
+    0.095,
+    0.092,
+    0.103
+   ],
+   "pushes": [
+    10,
+    6,
+    0
+   ]
+  },
+  {
+   "latent": 39,
+   "freq_clean": 0.0546,
+   "freq_by_pos": [
+    0.09,
+    0.009,
+    0.0,
+    0.007,
+    0.015,
+    0.137,
+    0.023,
+    0.022,
+    0.122,
+    0.12
+   ],
+   "pushes": [
+    9,
+    5,
+    10
+   ]
+  },
+  {
+   "latent": 40,
+   "freq_clean": 0.0169,
+   "freq_by_pos": [
+    0.0,
+    0.0,
+    0.005,
+    0.001,
+    0.0,
+    0.0,
+    0.068,
+    0.094,
+    0.0,
+    0.0
+   ],
+   "pushes": [
+    10,
+    7,
+    5
+   ]
+  },
+  {
+   "latent": 41,
+   "freq_clean": 0.0085,
+   "freq_by_pos": [
+    0.012,
+    0.01,
+    0.008,
+    0.037,
+    0.017,
+    0.002,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pushes": [
+    5,
+    8,
+    3
+   ]
+  },
+  {
+   "latent": 42,
+   "freq_clean": 0.0016,
+   "freq_by_pos": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.009,
+    0.0,
+    0.005,
+    0.001,
+    0.001,
+    0.0
+   ],
+   "pushes": [
+    3,
+    5,
+    0
+   ]
+  },
+  {
+   "latent": 43,
+   "freq_clean": 0.0155,
+   "freq_by_pos": [
+    0.004,
+    0.01,
+    0.008,
+    0.0,
+    0.0,
+    0.019,
+    0.006,
+    0.007,
+    0.011,
+    0.09
+   ],
+   "pushes": [
+    1,
+    9,
+    10
+   ]
+  },
+  {
+   "latent": 44,
+   "freq_clean": 0.0449,
+   "freq_by_pos": [
+    0.036,
+    0.001,
+    0.0,
+    0.0,
+    0.001,
+    0.107,
+    0.03,
+    0.065,
+    0.103,
+    0.106
+   ],
+   "pushes": [
+    3,
+    5,
+    8
+   ]
+  },
+  {
+   "latent": 45,
+   "freq_clean": 0.0026,
+   "freq_by_pos": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.015,
+    0.0,
+    0.006,
+    0.003,
+    0.0,
+    0.001
+   ],
+   "pushes": [
+    5,
+    3,
+    8
+   ]
+  },
+  {
+   "latent": 46,
+   "freq_clean": 0.0385,
+   "freq_by_pos": [
+    0.0,
+    0.353,
+    0.021,
+    0.0,
+    0.001,
+    0.006,
+    0.0,
+    0.0,
+    0.001,
+    0.003
+   ],
+   "pushes": [
+    3,
+    0,
+    2
+   ]
+  },
+  {
+   "latent": 47,
+   "freq_clean": 0.0001,
+   "freq_by_pos": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pushes": [
+    5,
+    1,
+    3
+   ]
+  },
+  {
+   "latent": 48,
+   "freq_clean": 0.0215,
+   "freq_by_pos": [
+    0.002,
+    0.0,
+    0.027,
+    0.006,
+    0.0,
+    0.013,
+    0.021,
+    0.051,
+    0.009,
+    0.087
+   ],
+   "pushes": [
+    9,
+    1,
+    5
+   ]
+  },
+  {
+   "latent": 49,
+   "freq_clean": 0.0619,
+   "freq_by_pos": [
+    0.017,
+    0.093,
+    0.092,
+    0.087,
+    0.1,
+    0.068,
+    0.063,
+    0.059,
+    0.032,
+    0.009
+   ],
+   "pushes": [
+    8,
+    5,
+    1
+   ]
+  },
+  {
+   "latent": 50,
+   "freq_clean": 0.0934,
+   "freq_by_pos": [
+    0.108,
+    0.092,
+    0.088,
+    0.092,
+    0.093,
+    0.096,
+    0.091,
+    0.1,
+    0.084,
+    0.09
+   ],
+   "pushes": [
+    0,
+    7,
+    5
+   ]
+  },
+  {
+   "latent": 51,
+   "freq_clean": 0.119,
+   "freq_by_pos": [
+    0.381,
+    0.022,
+    0.031,
+    0.074,
+    0.036,
+    0.159,
+    0.064,
+    0.191,
+    0.084,
+    0.148
+   ],
+   "pushes": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "latent": 52,
+   "freq_clean": 0.3087,
+   "freq_by_pos": [
+    0.121,
+    0.389,
+    0.454,
+    0.503,
+    0.464,
+    0.232,
+    0.331,
+    0.339,
+    0.15,
+    0.105
+   ],
+   "pushes": [
+    2,
+    4,
+    8
+   ]
+  },
+  {
+   "latent": 53,
+   "freq_clean": 0.0976,
+   "freq_by_pos": [
+    0.16,
+    0.081,
+    0.092,
+    0.099,
+    0.093,
+    0.087,
+    0.087,
+    0.088,
+    0.096,
+    0.092
+   ],
+   "pushes": [
+    2,
+    10,
+    6
+   ]
+  },
+  {
+   "latent": 54,
+   "freq_clean": 0.0054,
+   "freq_by_pos": [
+    0.004,
+    0.004,
+    0.01,
+    0.0,
+    0.0,
+    0.006,
+    0.011,
+    0.002,
+    0.005,
+    0.011
+   ],
+   "pushes": [
+    3,
+    1,
+    10
+   ]
+  },
+  {
+   "latent": 55,
+   "freq_clean": 0.0116,
+   "freq_by_pos": [
+    0.0,
+    0.002,
+    0.0,
+    0.0,
+    0.0,
+    0.002,
+    0.001,
+    0.0,
+    0.001,
+    0.111
+   ],
+   "pushes": [
+    1,
+    9,
+    4
+   ]
+  },
+  {
+   "latent": 56,
+   "freq_clean": 0.0195,
+   "freq_by_pos": [
+    0.009,
+    0.001,
+    0.008,
+    0.018,
+    0.03,
+    0.007,
+    0.031,
+    0.021,
+    0.035,
+    0.034
+   ],
+   "pushes": [
+    5,
+    9,
+    8
+   ]
+  },
+  {
+   "latent": 57,
+   "freq_clean": 0.1135,
+   "freq_by_pos": [
+    0.243,
+    0.0,
+    0.013,
+    0.0,
+    0.006,
+    0.0,
+    0.401,
+    0.317,
+    0.008,
+    0.147
+   ],
+   "pushes": [
+    8,
+    5,
+    4
+   ]
+  },
+  {
+   "latent": 58,
+   "freq_clean": 0.0127,
+   "freq_by_pos": [
+    0.008,
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.001,
+    0.003,
+    0.005,
+    0.0,
+    0.109
+   ],
+   "pushes": [
+    10,
+    1,
+    3
+   ]
+  },
+  {
+   "latent": 59,
+   "freq_clean": 0.0186,
+   "freq_by_pos": [
+    0.0,
+    0.033,
+    0.133,
+    0.02,
+    0.001,
+    0.0,
+    0.001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pushes": [
+    2,
+    10,
+    4
+   ]
+  },
+  {
+   "latent": 60,
+   "freq_clean": 0.0955,
+   "freq_by_pos": [
+    0.124,
+    0.092,
+    0.097,
+    0.09,
+    0.095,
+    0.091,
+    0.087,
+    0.091,
+    0.094,
+    0.093
+   ],
+   "pushes": [
+    4,
+    9,
+    10
+   ]
+  },
+  {
+   "latent": 61,
+   "freq_clean": 0.0912,
+   "freq_by_pos": [
+    0.078,
+    0.086,
+    0.087,
+    0.099,
+    0.088,
+    0.09,
+    0.095,
+    0.097,
+    0.09,
+    0.102
+   ],
+   "pushes": [
+    7,
+    6,
+    2
+   ]
+  },
+  {
+   "latent": 62,
+   "freq_clean": 0.0158,
+   "freq_by_pos": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.015,
+    0.004,
+    0.007,
+    0.012,
+    0.118
+   ],
+   "pushes": [
+    9,
+    5,
+    1
+   ]
+  },
+  {
+   "latent": 63,
+   "freq_clean": 0.0832,
+   "freq_by_pos": [
+    0.0,
+    0.097,
+    0.102,
+    0.108,
+    0.122,
+    0.082,
+    0.12,
+    0.078,
+    0.121,
+    0.002
+   ],
+   "pushes": [
+    4,
+    1,
+    2
+   ]
+  }
+ ],
+ "active_under_interventions": 63,
+ "mean_active_per_position_interv": 4.0,
+ "seconds": 2094
+}

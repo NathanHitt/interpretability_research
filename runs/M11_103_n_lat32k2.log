@@ -1,0 +1,61 @@
+WARNING:absl:Creating a SequenceMap with both inputs being the same SOp is discouraged. You should use a Map instead.
+103 tests 258 seconds 87
+layer-0 head kinds {0: 'ptr', 1: 'cnt', 2: 'cnt', 3: 'cnt'}
+data: 1074000 rows from 716 interventions x 150 inputs x T
+  step 0 loss 0.6043
+  step 1000 loss 0.1802
+  step 2000 loss 0.1933
+  step 3000 loss 0.1855
+  step 3999 loss 0.2010
+{
+ "model": "103",
+ "layer": 2,
+ "n_lat": 32,
+ "k": 2,
+ "lam": 0.1,
+ "baseline_only": 0,
+ "clean": [
+  1.0,
+  1.0
+ ],
+ "singles": {
+  "train": {
+   "n": 243,
+   "passing": 242,
+   "min": 0.8083
+  },
+  "held-out": {
+   "n": 15,
+   "passing": 14,
+   "min": 0.7959
+  }
+ },
+ "failing": {
+  "delete head 2 0": [
+   0.8083333373069763,
+   0.1420000046491623
+  ],
+  "gdelete head 2 0": [
+   0.7958889007568359,
+   0.12600000202655792
+  ]
+ }
+}
+held-out pairs and random sets:
+  multi k=2: n=472 mean 0.9781 min 0.7739 pass 427/472 CP99-lower 0.8687
+  multi k=3: n=200 mean 0.9854 min 0.7624 pass 188/200 CP99-lower 0.889
+  multi k=4: n=200 mean 0.9824 min 0.7722 pass 186/200 CP99-lower 0.8764
+  multi k=5: n=200 mean 0.9761 min 0.7792 pass 182/200 CP99-lower 0.8519
+  multi k=6: n=200 mean 0.964 min 0.775 pass 169/200 CP99-lower 0.7762
+  multi k=7: n=200 mean 0.9682 min 0.7493 pass 174/200 CP99-lower 0.8048
+  multi k=8: n=200 mean 0.9601 min 0.7537 pass 167/200 CP99-lower 0.7649
+  multi k=9: n=200 mean 0.9518 min 0.7649 pass 161/200 CP99-lower 0.7315
+  multi k=10: n=200 mean 0.9483 min 0.7598 pass 155/200 CP99-lower 0.6987
+  multi k=11: n=200 mean 0.9442 min 0.6999 pass 156/200 CP99-lower 0.7041
+  multi k=12: n=200 mean 0.9325 min 0.7408 pass 135/200 CP99-lower 0.5925
+  multi k=13: n=200 mean 0.9272 min 0.6321 pass 139/200 CP99-lower 0.6134
+  multi k=14: n=200 mean 0.9323 min 0.7122 pass 140/200 CP99-lower 0.6186
+  multi k=15: n=200 mean 0.9269 min 0.7001 pass 138/200 CP99-lower 0.6082
+train pairs:
+  multi k=2: n=473 mean 0.977 min 0.7679 pass 430/473 CP99-lower 0.8737
+saved /Users/nathanhittesdorf/Desktop/interpretability_research/runs/M11/103

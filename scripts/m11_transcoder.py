@@ -144,5 +144,5 @@ if not A.baseline_only:
     summ["mean_active_per_position_interv"] = round((za > 0).float().sum(-1).mean().item(), 3)
 summ["seconds"] = round(time.perf_counter() - t0)
 out = ROOT / "runs/M11" / A.model; out.mkdir(parents=True, exist_ok=True)
-json.dump(summ, open(out / f"tc_L{l}_n{A.n_lat}_k{A.k}{A.tag}.json", "w"), indent=1, default=str)
+json.dump(summ, open(out / f"tc_L{l}_n{A.n_lat}_k{A.k}{'_baseline' if A.baseline_only else ''}{A.tag}.json", "w"), indent=1, default=str)
 print("saved", out, flush=True)

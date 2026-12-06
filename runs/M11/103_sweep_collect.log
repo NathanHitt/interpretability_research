@@ -1,0 +1,40 @@
+WARNING:absl:Creating a SequenceMap with both inputs being the same SOp is discouraged. You should use a Map instead.
+103 tests 258 seconds 20
+layer-0 head kinds {0: 'ptr', 1: 'cnt', 2: 'cnt', 3: 'cnt'}
+tr train_single 242 10
+tr held_single 15 11
+tr train_pair 473 28
+tr held_pair 472 45
+tr rand3 40 46
+tr rand4 40 47
+tr rand5 40 48
+tr rand6 40 50
+tr rand7 40 52
+tr rand8 40 53
+tr rand9 40 55
+tr rand10 40 56
+tr rand11 40 57
+tr rand12 40 58
+tr rand13 40 60
+tr rand14 40 62
+tr rand15 40 64
+tr extra_rand 360 77
+ev train_single 242 90
+ev held_single 15 90
+ev train_pair 473 115
+ev held_pair 472 139
+ev rand3 40 142
+ev rand4 40 144
+ev rand5 40 146
+ev rand6 40 148
+ev rand7 40 150
+ev rand8 40 152
+ev rand9 40 154
+ev rand10 40 156
+ev rand11 40 158
+ev rand12 40 160
+ev rand13 40 163
+ev rand14 40 165
+ev rand15 40 167
+ev extra_rand 360 185
+saved /Users/nathanhittesdorf/Desktop/interpretability_research/runs/M11/103/sweep_cache_L2.pt 188

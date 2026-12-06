@@ -1,0 +1,757 @@
+{
+ "focus_n256k8": {
+  "clean_agree": 1.0,
+  "clean_fvu": 0.04468,
+  "train_single": {
+   "n": 242,
+   "mean": 0.9996,
+   "min": 0.9333,
+   "pass_share": 1.0,
+   "cp99": 0.9812,
+   "worst": [
+    [
+     0.933,
+     "delete head 2 0"
+    ],
+    [
+     0.992,
+     "value 0 0 4"
+    ],
+    [
+     0.995,
+     "qk q 2 0 mlp1"
+    ]
+   ]
+  },
+  "held_single": {
+   "n": 15,
+   "mean": 0.9932,
+   "min": 0.9344,
+   "pass_share": 1.0,
+   "cp99": 0.7356,
+   "worst": [
+    [
+     0.934,
+     "gdelete head 2 0"
+    ],
+    [
+     0.981,
+     "gdelete mlp 1"
+    ],
+    [
+     0.982,
+     "gdelete mlp 0"
+    ]
+   ]
+  },
+  "train_pair": {
+   "n": 473,
+   "mean": 0.9889,
+   "min": 0.8819,
+   "pass_share": 0.9831,
+   "cp99": 0.9636,
+   "worst": [
+    [
+     0.882,
+     "delete head 2 0 + swap head 2 3"
+    ],
+    [
+     0.887,
+     "swap mlp 0 + swap mlp 1"
+    ],
+    [
+     0.89,
+     "gdelete mlp 0 + gdelete mlp 1"
+    ]
+   ]
+  },
+  "held_pair": {
+   "n": 472,
+   "mean": 0.9865,
+   "min": 0.7607,
+   "pass_share": 0.9449,
+   "cp99": 0.9154,
+   "worst": [
+    [
+     0.761,
+     "delete head 2 0 + swap mlp 2"
+    ],
+    [
+     0.803,
+     "gdelete head 2 0 + swap mlp 2"
+    ],
+    [
+     0.814,
+     "gdelete head 2 0 + gdelete mlp 0"
+    ]
+   ]
+  },
+  "rand3": {
+   "n": 40,
+   "mean": 0.9861,
+   "min": 0.753,
+   "pass_share": 0.95,
+   "cp99": 0.806,
+   "worst": [
+    [
+     0.753,
+     "swap mlp 2 + delete head 2 0 + delete head 1 2"
+    ],
+    [
+     0.852,
+     "qk q 0 2 wte + swap head 2 3 + delete head 2 0"
+    ],
+    [
+     0.93,
+     "gdelete head 2 0 + qk q 2 3 head12 + qk q 0 0 wpe"
+    ]
+   ]
+  },
+  "rand4": {
+   "n": 40,
+   "mean": 0.9901,
+   "min": 0.8407,
+   "pass_share": 0.95,
+   "cp99": 0.806,
+   "worst": [
+    [
+     0.841,
+     "qk k 1 3 wpe + swap head 2 2 + delete head 2 0 + value 0 2 6"
+    ],
+    [
+     0.9,
+     "delete head 2 0 + qk k 2 2 mlp0 + qk q 1 0 head01 + value 0 2 10"
+    ],
+    [
+     0.952,
+     "qk q 0 3 wte + qk k 2 1 head03 + delete mlp 0 + swap mlp 1"
+    ]
+   ]
+  },
+  "rand5": {
+   "n": 40,
+   "mean": 0.9864,
+   "min": 0.7889,
+   "pass_share": 0.95,
+   "cp99": 0.806,
+   "worst": [
+    [
+     0.789,
+     "qk q 0 0 wte + swap mlp 2 + qk q 1 2 head03 + qk q 2 1 mlp1 + gdelete head 2 0"
+    ],
+    [
+     0.873,
+     "gdelete head 2 0 + swap head 2 3 + qk k 0 3 wte + value 0 0 1 + qk q 0 1 wpe"
+    ],
+    [
+     0.941,
+     "qk q 0 0 wte + qk k 0 2 wpe + value 0 0 8 + swap head 0 3 + qk k 1 3 head03"
+    ]
+   ]
+  },
+  "rand6": {
+   "n": 40,
+   "mean": 0.9757,
+   "min": 0.8411,
+   "pass_share": 0.875,
+   "cp99": 0.7043,
+   "worst": [
+    [
+     0.841,
+     "qk k 1 2 head01 + qk q 2 3 head12 + delete head 2 0 + value 0 0 2 + qk k 1 0 mlp0 + gdelete head 2 2"
+    ],
+    [
+     0.863,
+     "gdelete head 1 2 + delete mlp 1 + qk k 0 1 wte + gdelete head 0 1 + delete head 2 0 + swap head 1 1"
+    ],
+    [
+     0.879,
+     "qk k 0 2 wpe + qk q 1 2 wte + qk k 0 3 wpe + gdelete head 2 0 + value 0 3 3 + delete head 2 1"
+    ]
+   ]
+  },
+  "rand7": {
+   "n": 40,
+   "mean": 0.9817,
+   "min": 0.8281,
+   "pass_share": 0.925,
+   "cp99": 0.7701,
+   "worst": [
+    [
+     0.828,
+     "qk k 2 1 head03 + qk k 2 0 head11 + delete mlp 0 + qk k 0 1 wpe + delete head 2 0 + qk k 2 2 head12 + gdelete head 2 3"
+    ],
+    [
+     0.856,
+     "swap head 0 2 + qk q 1 1 head01 + qk k 2 1 head02 + qk k 0 2 wpe + delete head 2 0 + qk k 1 0 wpe + qk k 0 1 wpe"
+    ],
+    [
+     0.891,
+     "qk k 0 3 wpe + value 0 3 8 + qk q 0 2 wte + delete head 1 2 + gdelete head 2 0 + value 0 2 2 + qk k 0 2 wpe"
+    ]
+   ]
+  },
+  "rand8": {
+   "n": 40,
+   "mean": 0.967,
+   "min": 0.7989,
+   "pass_share": 0.875,
+   "cp99": 0.7043,
+   "worst": [
+    [
+     0.799,
+     "gdelete mlp 0 + qk k 1 2 wte + qk q 1 3 head01 + qk q 1 0 head01 + gdelete head 2 0 + qk q 2 0 mlp0 + qk k 1 3 wpe + qk k 1 0 wte"
+    ],
+    [
+     0.818,
+     "qk k 0 2 wte + gdelete head 2 3 + qk k 1 1 head02 + qk q 0 0 wte + gdelete head 2 0 + swap head 2 2 + qk k 0 0 wpe + qk q 1 2 head01"
+    ],
+    [
+     0.844,
+     "qk q 1 1 mlp0 + swap mlp 1 + gdelete head 2 2 + gdelete head 2 0 + qk q 2 0 head03 + value 0 1 0 + delete head 1 1 + qk q 0 0 wte"
+    ]
+   ]
+  },
+  "rand9": {
+   "n": 40,
+   "mean": 0.9576,
+   "min": 0.7489,
+   "pass_share": 0.825,
+   "cp99": 0.6435,
+   "worst": [
+    [
+     0.749,
+     "swap mlp 2 + qk q 1 2 head02 + qk q 0 0 wte + qk k 1 0 head02 + qk q 1 0 mlp0 + qk k 1 1 wte + qk q 2 2 head11 + gdelete head 1 3 + delete head 2 0"
+    ],
+    [
+     0.804,
+     "qk k 1 1 head00 + swap head 1 2 + qk k 1 0 wte + qk k 0 2 wte + qk q 1 1 mlp0 + swap head 2 2 + gdelete head 2 3 + delete head 2 0 + qk q 2 0 head00"
+    ],
+    [
+     0.817,
+     "gdelete head 2 3 + qk q 0 1 wpe + qk q 1 2 mlp0 + value 0 1 9 + qk k 0 3 wpe + gdelete head 2 0 + gdelete mlp 0 + qk k 0 1 wpe + qk q 1 1 head03"
+    ]
+   ]
+  },
+  "rand10": {
+   "n": 40,
+   "mean": 0.9619,
+   "min": 0.8381,
+   "pass_share": 0.875,
+   "cp99": 0.7043,
+   "worst": [
+    [
+     0.838,
+     "delete head 2 0 + swap head 2 1 + qk k 2 0 head12 + value 0 0 1 + value 0 3 5 + qk q 2 0 wpe + qk q 0 3 wpe + swap head 1 2 + qk q 2 2 head10 + qk q 0 1 wte"
+    ],
+    [
+     0.847,
+     "qk k 0 2 wte + qk k 2 1 mlp1 + qk k 2 0 wte + qk q 2 0 head11 + value 0 3 2 + gdelete head 0 2 + qk q 0 0 wte + delete head 2 0 + qk q 2 2 wte + qk k 1 1 mlp0"
+    ],
+    [
+     0.85,
+     "gdelete mlp 1 + gdelete head 1 1 + qk q 1 2 head00 + qk k 1 3 head01 + qk q 2 0 head10 + swap head 1 3 + qk q 0 2 wpe + qk q 2 3 wte + gdelete head 2 0 + qk k 1 0 head03"
+    ]
+   ]
+  },
+  "rand11": {
+   "n": 40,
+   "mean": 0.9559,
+   "min": 0.7726,
+   "pass_share": 0.775,
+   "cp99": 0.5863,
+   "worst": [
+    [
+     0.773,
+     "qk k 2 3 head00 + qk q 2 3 wpe + gdelete mlp 0 + gdelete mlp 1 + gdelete head 1 3 + qk k 2 2 head03 + qk q 2 0 mlp0 + gdelete head 2 3 + qk k 0 0 wte + qk k 1 3 head03 + qk k 1 2 mlp0"
+    ],
+    [
+     0.831,
+     "delete head 1 2 + gdelete head 2 1 + qk k 2 0 mlp0 + qk k 2 2 wte + qk k 2 1 mlp0 + gdelete head 1 0 + qk q 0 2 wte + delete head 1 1 + gdelete head 2 0 + gdelete head 0 2 + qk q 1 1 head02"
+    ],
+    [
+     0.84,
+     "qk k 1 2 head03 + value 0 1 7 + swap head 2 2 + gdelete mlp 1 + delete head 2 0 + swap head 2 3 + qk k 2 1 head11 + gdelete head 1 3 + value 0 3 8 + qk k 1 3 wte + qk k 1 1 mlp0"
+    ]
+   ]
+  },
+  "rand12": {
+   "n": 40,
+   "mean": 0.9378,
+   "min": 0.79,
+   "pass_share": 0.75,
+   "cp99": 0.5588,
+   "worst": [
+    [
+     0.79,
+     "qk k 2 0 mlp0 + gdelete head 1 1 + qk q 1 0 head00 + delete head 1 2 + qk q 0 3 wte + swap mlp 0 + qk q 0 0 wte + value 0 2 0 + delete head 2 0 + value 0 1 5 + swap head 2 1 + value 0 0 4"
+    ],
+    [
+     0.828,
+     "delete head 2 2 + qk q 0 2 wte + qk k 0 3 wpe + qk q 2 2 head10 + delete head 2 0 + qk k 0 1 wpe + swap head 1 0 + value 0 0 3 + qk k 2 3 mlp1 + qk k 2 2 wpe + qk q 2 3 head01 + qk k 2 1 wpe"
+    ],
+    [
+     0.831,
+     "gdelete mlp 0 + swap mlp 1 + gdelete head 1 0 + qk k 1 2 head01 + delete head 0 0 + delete head 2 0 + qk q 2 3 wpe + qk k 0 0 wte + qk k 2 0 head11 + delete head 0 1 + qk q 0 3 wpe + qk q 0 0 wpe"
+    ]
+   ]
+  },
+  "rand13": {
+   "n": 40,
+   "mean": 0.9472,
+   "min": 0.7915,
+   "pass_share": 0.8,
+   "cp99": 0.6146,
+   "worst": [
+    [
+     0.791,
+     "delete head 1 3 + qk k 1 0 head02 + qk q 1 0 mlp0 + qk q 0 2 wpe + gdelete head 2 1 + qk q 0 0 wpe + gdelete head 1 1 + delete head 2 2 + qk q 1 2 wte + qk k 1 2 head02 + swap mlp 0 + qk q 2 2 wpe + delete head 2 0"
+    ],
+    [
+     0.816,
+     "value 0 0 2 + value 0 1 7 + qk q 1 0 head02 + gdelete head 1 2 + qk k 0 3 wte + swap head 1 0 + gdelete mlp 0 + qk q 2 0 mlp1 + qk k 2 1 head11 + gdelete head 2 3 + qk k 0 1 wpe + qk q 0 0 wpe + gdelete head 2 0"
+    ],
+    [
+     0.826,
+     "qk q 1 0 head03 + qk k 0 2 wte + gdelete head 2 1 + value 0 1 9 + delete mlp 1 + value 0 2 5 + gdelete head 1 2 + qk k 1 3 wte + delete head 1 3 + gdelete head 0 3 + qk k 2 0 head03 + qk k 2 3 head13 + gdelete head 2 0"
+    ]
+   ]
+  },
+  "rand14": {
+   "n": 40,
+   "mean": 0.9456,
+   "min": 0.7607,
+   "pass_share": 0.75,
+   "cp99": 0.5588,
+   "worst": [
+    [
+     0.761,
+     "delete head 2 0 + qk k 0 3 wte + qk k 2 1 head13 + qk q 1 1 head00 + qk k 1 2 head00 + value 0 2 0 + value 0 0 0 + delete head 1 0 + gdelete mlp 0 + delete head 0 1 + qk k 0 1 wte + qk q 0 2 wpe + qk k 0 2 wte + qk q 1 0 mlp0"
+    ],
+    [
+     0.786,
+     "value 0 3 9 + qk q 0 3 wte + value 0 1 10 + qk k 1 1 head02 + delete head 2 1 + qk q 2 3 head03 + qk q 0 1 wpe + delete head 2 3 + value 0 2 1 + qk k 2 3 head02 + delete head 2 0 + delete mlp 0 + swap head 1 2 + qk q 1 1 mlp0"
+    ],
+    [
+     0.805,
+     "qk k 0 2 wte + delete head 2 2 + delete head 1 3 + gdelete head 1 0 + qk q 2 1 mlp0 + value 0 3 3 + qk q 0 0 wpe + delete head 2 3 + qk k 1 3 head02 + qk q 1 1 head01 + swap head 1 1 + delete head 2 0 + qk k 2 2 head03 + qk k 0 0 wte"
+    ]
+   ]
+  },
+  "rand15": {
+   "n": 40,
+   "mean": 0.9372,
+   "min": 0.7307,
+   "pass_share": 0.7,
+   "cp99": 0.5055,
+   "worst": [
+    [
+     0.731,
+     "gdelete head 1 1 + qk k 0 0 wte + qk k 1 1 wte + qk k 1 0 head00 + qk q 0 2 wpe + qk q 0 0 wte + qk q 1 0 head00 + swap mlp 0 + qk k 2 1 head03 + delete head 2 2 + swap mlp 2 + qk k 2 2 wpe + value 0 2 8 + qk q 0 3 wte + delete head 2 0"
+    ],
+    [
+     0.758,
+     "value 0 3 3 + swap mlp 1 + qk k 2 3 head03 + value 0 1 0 + gdelete head 2 3 + qk k 0 1 wpe + qk k 1 3 head02 + qk k 2 0 head13 + swap mlp 2 + qk q 1 2 wte + delete head 2 1 + gdelete mlp 0 + qk q 2 3 head12 + swap head 1 3 + qk k 0 3 wpe"
+    ],
+    [
+     0.807,
+     "qk q 0 3 wte + gdelete head 2 0 + qk k 2 2 mlp1 + qk k 0 1 wte + qk k 1 1 head03 + delete mlp 1 + delete head 1 3 + value 0 2 2 + value 0 0 8 + swap head 1 0 + gdelete head 2 1 + gdelete head 2 3 + value 0 1 10 + qk k 1 0 wpe + qk q 2 2 head11"
+    ]
+   ]
+  },
+  "alive_clean": 253,
+  "l0_clean": 8.0,
+  "cfg": {
+   "n": 256,
+   "k": 8,
+   "lam": 10.0,
+   "oversample": [
+    "delete head 2 0",
+    "gdelete head 2 0"
+   ],
+   "factor": 10,
+   "steps": 12000
+  },
+  "seconds": 448
+ },
+ "focus_cover_n128k4": {
+  "clean_agree": 1.0,
+  "clean_fvu": 0.07313,
+  "train_single": {
+   "n": 242,
+   "mean": 0.9996,
+   "min": 0.91,
+   "pass_share": 1.0,
+   "cp99": 0.9812,
+   "worst": [
+    [
+     0.91,
+     "delete head 2 0"
+    ],
+    [
+     0.994,
+     "value 0 0 4"
+    ],
+    [
+     0.996,
+     "swap head 0 0"
+    ]
+   ]
+  },
+  "held_single": {
+   "n": 15,
+   "mean": 0.9929,
+   "min": 0.9267,
+   "pass_share": 1.0,
+   "cp99": 0.7356,
+   "worst": [
+    [
+     0.927,
+     "gdelete head 2 0"
+    ],
+    [
+     0.982,
+     "gdelete mlp 0"
+    ],
+    [
+     0.984,
+     "gdelete mlp 1"
+    ]
+   ]
+  },
+  "train_pair": {
+   "n": 473,
+   "mean": 0.9874,
+   "min": 0.8585,
+   "pass_share": 0.9514,
+   "cp99": 0.9233,
+   "worst": [
+    [
+     0.859,
+     "gdelete mlp 0 + gdelete mlp 1"
+    ],
+    [
+     0.863,
+     "delete head 2 0 + delete mlp 2"
+    ],
+    [
+     0.868,
+     "delete head 2 0 + swap head 2 1"
+    ]
+   ]
+  },
+  "held_pair": {
+   "n": 472,
+   "mean": 0.9866,
+   "min": 0.7141,
+   "pass_share": 0.9364,
+   "cp99": 0.9054,
+   "worst": [
+    [
+     0.714,
+     "delete head 2 0 + swap mlp 2"
+    ],
+    [
+     0.756,
+     "gdelete head 2 0 + swap mlp 2"
+    ],
+    [
+     0.854,
+     "delete head 0 2 + delete head 2 0"
+    ]
+   ]
+  },
+  "rand3": {
+   "n": 40,
+   "mean": 0.9847,
+   "min": 0.7178,
+   "pass_share": 0.95,
+   "cp99": 0.806,
+   "worst": [
+    [
+     0.718,
+     "swap mlp 2 + delete head 2 0 + delete head 1 2"
+    ],
+    [
+     0.839,
+     "qk q 0 2 wte + swap head 2 3 + delete head 2 0"
+    ],
+    [
+     0.923,
+     "gdelete head 2 0 + qk q 2 3 head12 + qk q 0 0 wpe"
+    ]
+   ]
+  },
+  "rand4": {
+   "n": 40,
+   "mean": 0.9907,
+   "min": 0.8678,
+   "pass_share": 0.95,
+   "cp99": 0.806,
+   "worst": [
+    [
+     0.868,
+     "qk k 1 3 wpe + swap head 2 2 + delete head 2 0 + value 0 2 6"
+    ],
+    [
+     0.896,
+     "delete head 2 0 + qk k 2 2 mlp0 + qk q 1 0 head01 + value 0 2 10"
+    ],
+    [
+     0.947,
+     "qk q 0 3 wte + qk k 2 1 head03 + delete mlp 0 + swap mlp 1"
+    ]
+   ]
+  },
+  "rand5": {
+   "n": 40,
+   "mean": 0.9865,
+   "min": 0.7589,
+   "pass_share": 0.95,
+   "cp99": 0.806,
+   "worst": [
+    [
+     0.759,
+     "qk q 0 0 wte + swap mlp 2 + qk q 1 2 head03 + qk q 2 1 mlp1 + gdelete head 2 0"
+    ],
+    [
+     0.883,
+     "gdelete head 2 0 + swap head 2 3 + qk k 0 3 wte + value 0 0 1 + qk q 0 1 wpe"
+    ],
+    [
+     0.948,
+     "gdelete head 1 1 + qk q 1 1 head02 + gdelete mlp 1 + value 0 0 9 + qk q 0 3 wte"
+    ]
+   ]
+  },
+  "rand6": {
+   "n": 40,
+   "mean": 0.9749,
+   "min": 0.8433,
+   "pass_share": 0.85,
+   "cp99": 0.6734,
+   "worst": [
+    [
+     0.843,
+     "qk k 2 3 head12 + delete mlp 2 + qk k 1 0 head02 + qk k 2 1 head13 + delete head 0 0 + delete head 2 0"
+    ],
+    [
+     0.861,
+     "qk k 1 2 head01 + qk q 2 3 head12 + delete head 2 0 + value 0 0 2 + qk k 1 0 mlp0 + gdelete head 2 2"
+    ],
+    [
+     0.869,
+     "gdelete head 1 2 + delete mlp 1 + qk k 0 1 wte + gdelete head 0 1 + delete head 2 0 + swap head 1 1"
+    ]
+   ]
+  },
+  "rand7": {
+   "n": 40,
+   "mean": 0.983,
+   "min": 0.8567,
+   "pass_share": 0.925,
+   "cp99": 0.7701,
+   "worst": [
+    [
+     0.857,
+     "qk k 2 1 head03 + qk k 2 0 head11 + delete mlp 0 + qk k 0 1 wpe + delete head 2 0 + qk k 2 2 head12 + gdelete head 2 3"
+    ],
+    [
+     0.872,
+     "swap head 0 2 + qk q 1 1 head01 + qk k 2 1 head02 + qk k 0 2 wpe + delete head 2 0 + qk k 1 0 wpe + qk k 0 1 wpe"
+    ],
+    [
+     0.896,
+     "qk k 0 3 wpe + value 0 3 8 + qk q 0 2 wte + delete head 1 2 + gdelete head 2 0 + value 0 2 2 + qk k 0 2 wpe"
+    ]
+   ]
+  },
+  "rand8": {
+   "n": 40,
+   "mean": 0.9692,
+   "min": 0.8352,
+   "pass_share": 0.85,
+   "cp99": 0.6734,
+   "worst": [
+    [
+     0.835,
+     "qk k 0 2 wte + gdelete head 2 3 + qk k 1 1 head02 + qk q 0 0 wte + gdelete head 2 0 + swap head 2 2 + qk k 0 0 wpe + qk q 1 2 head01"
+    ],
+    [
+     0.854,
+     "qk q 1 1 mlp0 + swap mlp 1 + gdelete head 2 2 + gdelete head 2 0 + qk q 2 0 head03 + value 0 1 0 + delete head 1 1 + qk q 0 0 wte"
+    ],
+    [
+     0.858,
+     "gdelete mlp 0 + qk k 1 2 wte + qk q 1 3 head01 + qk q 1 0 head01 + gdelete head 2 0 + qk q 2 0 mlp0 + qk k 1 3 wpe + qk k 1 0 wte"
+    ]
+   ]
+  },
+  "rand9": {
+   "n": 40,
+   "mean": 0.9585,
+   "min": 0.7196,
+   "pass_share": 0.8,
+   "cp99": 0.6146,
+   "worst": [
+    [
+     0.72,
+     "swap mlp 2 + qk q 1 2 head02 + qk q 0 0 wte + qk k 1 0 head02 + qk q 1 0 mlp0 + qk k 1 1 wte + qk q 2 2 head11 + gdelete head 1 3 + delete head 2 0"
+    ],
+    [
+     0.837,
+     "gdelete head 2 3 + qk q 0 1 wpe + qk q 1 2 mlp0 + value 0 1 9 + qk k 0 3 wpe + gdelete head 2 0 + gdelete mlp 0 + qk k 0 1 wpe + qk q 1 1 head03"
+    ],
+    [
+     0.843,
+     "qk k 1 1 head00 + swap head 1 2 + qk k 1 0 wte + qk k 0 2 wte + qk q 1 1 mlp0 + swap head 2 2 + gdelete head 2 3 + delete head 2 0 + qk q 2 0 head00"
+    ]
+   ]
+  },
+  "rand10": {
+   "n": 40,
+   "mean": 0.9635,
+   "min": 0.8437,
+   "pass_share": 0.85,
+   "cp99": 0.6734,
+   "worst": [
+    [
+     0.844,
+     "gdelete mlp 1 + gdelete head 1 1 + qk q 1 2 head00 + qk k 1 3 head01 + qk q 2 0 head10 + swap head 1 3 + qk q 0 2 wpe + qk q 2 3 wte + gdelete head 2 0 + qk k 1 0 head03"
+    ],
+    [
+     0.862,
+     "qk q 2 0 wpe + swap mlp 0 + qk q 2 2 head12 + gdelete head 2 0 + gdelete head 0 2 + qk k 0 3 wpe + gdelete head 1 1 + delete mlp 2 + value 0 3 2 + qk q 0 3 wpe"
+    ],
+    [
+     0.862,
+     "delete head 2 0 + swap head 2 1 + qk k 2 0 head12 + value 0 0 1 + value 0 3 5 + qk q 2 0 wpe + qk q 0 3 wpe + swap head 1 2 + qk q 2 2 head10 + qk q 0 1 wte"
+    ]
+   ]
+  },
+  "rand11": {
+   "n": 40,
+   "mean": 0.9535,
+   "min": 0.7163,
+   "pass_share": 0.75,
+   "cp99": 0.5588,
+   "worst": [
+    [
+     0.716,
+     "qk k 2 3 head00 + qk q 2 3 wpe + gdelete mlp 0 + gdelete mlp 1 + gdelete head 1 3 + qk k 2 2 head03 + qk q 2 0 mlp0 + gdelete head 2 3 + qk k 0 0 wte + qk k 1 3 head03 + qk k 1 2 mlp0"
+    ],
+    [
+     0.848,
+     "qk k 0 0 wpe + swap head 2 1 + qk k 0 3 wpe + gdelete mlp 0 + qk k 2 1 head00 + value 0 1 8 + qk q 0 3 wte + qk q 0 1 wte + value 0 0 3 + delete mlp 2 + qk k 1 3 head02"
+    ],
+    [
+     0.852,
+     "delete head 1 2 + gdelete head 2 1 + qk k 2 0 mlp0 + qk k 2 2 wte + qk k 2 1 mlp0 + gdelete head 1 0 + qk q 0 2 wte + delete head 1 1 + gdelete head 2 0 + gdelete head 0 2 + qk q 1 1 head02"
+    ]
+   ]
+  },
+  "rand12": {
+   "n": 40,
+   "mean": 0.9318,
+   "min": 0.813,
+   "pass_share": 0.65,
+   "cp99": 0.4544,
+   "worst": [
+    [
+     0.813,
+     "qk q 2 1 head01 + qk q 1 2 wpe + swap head 1 2 + value 0 3 3 + qk q 1 1 head02 + delete head 2 0 + qk q 2 2 wpe + gdelete mlp 2 + delete mlp 1 + qk k 0 3 wpe + qk q 0 1 wte + value 0 0 5"
+    ],
+    [
+     0.826,
+     "qk k 2 0 mlp0 + gdelete head 1 1 + qk q 1 0 head00 + delete head 1 2 + qk q 0 3 wte + swap mlp 0 + qk q 0 0 wte + value 0 2 0 + delete head 2 0 + value 0 1 5 + swap head 2 1 + value 0 0 4"
+    ],
+    [
+     0.846,
+     "qk q 1 3 head02 + gdelete head 2 2 + delete head 1 1 + gdelete mlp 0 + qk q 2 3 head01 + qk k 1 2 wpe + swap head 2 3 + value 0 1 6 + qk q 0 0 wte + delete mlp 1 + delete head 2 0 + qk k 2 1 head12"
+    ]
+   ]
+  },
+  "rand13": {
+   "n": 40,
+   "mean": 0.9452,
+   "min": 0.8244,
+   "pass_share": 0.8,
+   "cp99": 0.6146,
+   "worst": [
+    [
+     0.824,
+     "delete head 1 3 + qk k 1 0 head02 + qk q 1 0 mlp0 + qk q 0 2 wpe + gdelete head 2 1 + qk q 0 0 wpe + gdelete head 1 1 + delete head 2 2 + qk q 1 2 wte + qk k 1 2 head02 + swap mlp 0 + qk q 2 2 wpe + delete head 2 0"
+    ],
+    [
+     0.835,
+     "gdelete head 2 2 + qk k 1 0 head01 + qk k 1 1 head02 + value 0 2 8 + qk k 0 1 wte + delete head 2 0 + qk k 1 3 head00 + qk q 1 1 head00 + swap head 2 1 + qk q 2 2 wpe + qk q 0 1 wte + qk q 1 0 wpe + gdelete head 1 1"
+    ],
+    [
+     0.837,
+     "value 0 0 2 + value 0 1 7 + qk q 1 0 head02 + gdelete head 1 2 + qk k 0 3 wte + swap head 1 0 + gdelete mlp 0 + qk q 2 0 mlp1 + qk k 2 1 head11 + gdelete head 2 3 + qk k 0 1 wpe + qk q 0 0 wpe + gdelete head 2 0"
+    ]
+   ]
+  },
+  "rand14": {
+   "n": 40,
+   "mean": 0.9373,
+   "min": 0.7485,
+   "pass_share": 0.675,
+   "cp99": 0.4797,
+   "worst": [
+    [
+     0.749,
+     "qk q 0 1 wpe + qk q 1 0 head02 + qk k 0 2 wte + swap mlp 2 + swap head 0 2 + swap mlp 0 + qk q 1 1 head02 + delete head 2 2 + qk k 0 1 wpe + value 0 1 9 + swap mlp 1 + qk k 0 0 wte + delete head 1 0 + qk k 1 3 head01"
+    ],
+    [
+     0.812,
+     "qk k 1 3 mlp0 + gdelete mlp 1 + qk q 2 1 head00 + gdelete head 2 0 + value 0 0 0 + qk q 1 3 head00 + delete head 1 2 + value 0 2 1 + qk k 0 3 wpe + delete mlp 2 + qk k 2 0 head02 + qk q 0 3 wpe + qk q 0 0 wte + value 0 3 3"
+    ],
+    [
+     0.814,
+     "value 0 3 9 + qk q 0 3 wte + value 0 1 10 + qk k 1 1 head02 + delete head 2 1 + qk q 2 3 head03 + qk q 0 1 wpe + delete head 2 3 + value 0 2 1 + qk k 2 3 head02 + delete head 2 0 + delete mlp 0 + swap head 1 2 + qk q 1 1 mlp0"
+    ]
+   ]
+  },
+  "rand15": {
+   "n": 40,
+   "mean": 0.9304,
+   "min": 0.6911,
+   "pass_share": 0.7,
+   "cp99": 0.5055,
+   "worst": [
+    [
+     0.691,
+     "gdelete head 1 1 + qk k 0 0 wte + qk k 1 1 wte + qk k 1 0 head00 + qk q 0 2 wpe + qk q 0 0 wte + qk q 1 0 head00 + swap mlp 0 + qk k 2 1 head03 + delete head 2 2 + swap mlp 2 + qk k 2 2 wpe + value 0 2 8 + qk q 0 3 wte + delete head 2 0"
+    ],
+    [
+     0.74,
+     "value 0 3 3 + swap mlp 1 + qk k 2 3 head03 + value 0 1 0 + gdelete head 2 3 + qk k 0 1 wpe + qk k 1 3 head02 + qk k 2 0 head13 + swap mlp 2 + qk q 1 2 wte + delete head 2 1 + gdelete mlp 0 + qk q 2 3 head12 + swap head 1 3 + qk k 0 3 wpe"
+    ],
+    [
+     0.81,
+     "qk k 2 1 head00 + value 0 0 0 + qk q 2 1 head13 + qk k 2 0 head11 + swap mlp 2 + qk k 0 0 wpe + qk q 0 1 wte + swap head 1 3 + qk k 1 0 mlp0 + gdelete mlp 1 + qk k 1 3 head03 + qk k 0 2 wte + qk q 1 3 head03 + qk q 2 0 head02 + value 0 3 2"
+    ]
+   ]
+  },
+  "alive_clean": 128,
+  "l0_clean": 4.0,
+  "cfg": {
+   "n": 128,
+   "k": 4,
+   "lam": 10.0,
+   "oversample": [
+    "delete head 2 0",
+    "gdelete head 2 0"
+   ],
+   "factor": 10,
+   "steps": 8000
+  },
+  "seconds": 180,
+  "train_groups": [
+   "train_single",
+   "train_pair",
+   "extra_rand"
+  ]
+ }
+}

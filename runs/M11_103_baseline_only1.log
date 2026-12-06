@@ -1,0 +1,56 @@
+WARNING:absl:Creating a SequenceMap with both inputs being the same SOp is discouraged. You should use a Map instead.
+103 tests 258 seconds 89
+layer-0 head kinds {0: 'ptr', 1: 'cnt', 2: 'cnt', 3: 'cnt'}
+data: 1074000 rows from 716 interventions x 150 inputs x T
+{
+ "model": "103",
+ "layer": 2,
+ "n_lat": 32,
+ "k": 2,
+ "lam": 0.1,
+ "baseline_only": 1,
+ "clean": [
+  1.0,
+  1.0
+ ],
+ "singles": {
+  "train": {
+   "n": 243,
+   "passing": 242,
+   "min": 0.6621
+  },
+  "held-out": {
+   "n": 15,
+   "passing": 14,
+   "min": 0.6709
+  }
+ },
+ "failing": {
+  "delete head 2 0": [
+   0.6621111035346985,
+   0.03200000151991844
+  ],
+  "gdelete head 2 0": [
+   0.6708889007568359,
+   0.027000000700354576
+  ]
+ }
+}
+held-out pairs and random sets:
+  multi k=2: n=472 mean 0.9611 min 0.6107 pass 425/472 CP99-lower 0.8638
+  multi k=3: n=200 mean 0.9746 min 0.6124 pass 185/200 CP99-lower 0.8702
+  multi k=4: n=200 mean 0.9685 min 0.6261 pass 183/200 CP99-lower 0.858
+  multi k=5: n=200 mean 0.9585 min 0.6119 pass 175/200 CP99-lower 0.8105
+  multi k=6: n=200 mean 0.9403 min 0.6197 pass 162/200 CP99-lower 0.737
+  multi k=7: n=200 mean 0.944 min 0.5932 pass 170/200 CP99-lower 0.7818
+  multi k=8: n=200 mean 0.9288 min 0.5389 pass 158/200 CP99-lower 0.715
+  multi k=9: n=200 mean 0.9162 min 0.5583 pass 150/200 CP99-lower 0.6717
+  multi k=10: n=200 mean 0.909 min 0.5771 pass 140/200 CP99-lower 0.6186
+  multi k=11: n=200 mean 0.9022 min 0.5287 pass 132/200 CP99-lower 0.577
+  multi k=12: n=200 mean 0.88 min 0.4717 pass 118/200 CP99-lower 0.5054
+  multi k=13: n=200 mean 0.8727 min 0.4778 pass 118/200 CP99-lower 0.5054
+  multi k=14: n=200 mean 0.8816 min 0.5402 pass 120/200 CP99-lower 0.5156
+  multi k=15: n=200 mean 0.8744 min 0.5234 pass 113/200 CP99-lower 0.4803
+train pairs:
+  multi k=2: n=473 mean 0.9602 min 0.6192 pass 422/473 CP99-lower 0.8546
+saved /Users/nathanhittesdorf/Desktop/interpretability_research/runs/M11/103
