@@ -1,0 +1,2119 @@
+{
+ "summary": {
+  "model": "103",
+  "n_tests": 243,
+  "accepted": [],
+  "final_passing": 243,
+  "final_min": 1.0,
+  "final_seq_min": 1.0,
+  "seconds": 9416
+ },
+ "log": [
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos] (10 rows) plain",
+   "clean": [
+    0.99999,
+    0.9999
+   ],
+   "failing": {
+    "swap head 0 0": [
+     0.837,
+     0.204
+    ],
+    "swap mlp 1": [
+     0.73,
+     0.054
+    ],
+    "delete head 2 0": [
+     0.602,
+     0.012
+    ],
+    "value 0 0 2": [
+     0.855,
+     0.264
+    ],
+    "value 0 0 4": [
+     0.775,
+     0.096
+    ],
+    "value 0 0 5": [
+     0.789,
+     0.107
+    ]
+   },
+   "verdict": "rejected: 6 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos] (10 rows) + slope per pos",
+   "clean": [
+    0.99421,
+    0.94895
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos] (10 rows) + slope per row",
+   "clean": [
+    0.99421,
+    0.94895
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_8] (79 rows) plain",
+   "clean": [
+    0.99999,
+    0.9999
+   ],
+   "failing": {
+    "swap head 0 0": [
+     0.844,
+     0.223
+    ],
+    "swap mlp 1": [
+     0.742,
+     0.06
+    ],
+    "delete head 2 0": [
+     0.609,
+     0.015
+    ],
+    "value 0 0 2": [
+     0.859,
+     0.268
+    ],
+    "value 0 0 4": [
+     0.8,
+     0.124
+    ],
+    "value 0 0 5": [
+     0.791,
+     0.116
+    ],
+    "value 0 1 8": [
+     0.409,
+     0.0
+    ]
+   },
+   "verdict": "rejected: 7 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_8] (79 rows) + slope per pos",
+   "clean": [
+    0.99859,
+    0.9874
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_8] (79 rows) + slope per cnt1_8",
+   "clean": [
+    0.99892,
+    0.99045
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_8] (79 rows) + slope per row",
+   "clean": [
+    0.99343,
+    0.94345
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_9] (80 rows) plain",
+   "clean": [
+    0.99999,
+    0.9999
+   ],
+   "failing": {
+    "swap head 0 0": [
+     0.837,
+     0.2
+    ],
+    "swap mlp 1": [
+     0.745,
+     0.071
+    ],
+    "delete head 2 0": [
+     0.606,
+     0.014
+    ],
+    "value 0 0 2": [
+     0.853,
+     0.259
+    ],
+    "value 0 0 4": [
+     0.769,
+     0.09
+    ],
+    "value 0 0 5": [
+     0.79,
+     0.107
+    ],
+    "value 0 1 9": [
+     0.415,
+     0.0
+    ]
+   },
+   "verdict": "rejected: 7 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_9] (80 rows) + slope per pos",
+   "clean": [
+    0.99658,
+    0.9696
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_9] (80 rows) + slope per cnt1_9",
+   "clean": [
+    0.99879,
+    0.98935
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_9] (80 rows) + slope per row",
+   "clean": [
+    0.9941,
+    0.94885
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt3_10] (81 rows) plain",
+   "clean": [
+    0.99999,
+    0.9999
+   ],
+   "failing": {
+    "swap head 0 0": [
+     0.84,
+     0.21
+    ],
+    "swap mlp 1": [
+     0.74,
+     0.068
+    ],
+    "delete head 2 0": [
+     0.605,
+     0.014
+    ],
+    "value 0 0 2": [
+     0.852,
+     0.253
+    ],
+    "value 0 0 4": [
+     0.776,
+     0.1
+    ],
+    "value 0 0 5": [
+     0.797,
+     0.121
+    ],
+    "value 0 3 10": [
+     0.523,
+     0.001
+    ]
+   },
+   "verdict": "rejected: 7 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt3_10] (81 rows) + slope per pos",
+   "clean": [
+    0.99926,
+    0.99335
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.738,
+     0.065
+    ],
+    "value 0 3 10": [
+     0.538,
+     0.002
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt3_10] (81 rows) + slope per cnt3_10",
+   "clean": [
+    0.99794,
+    0.98175
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt3_10] (81 rows) + slope per row",
+   "clean": [
+    0.99263,
+    0.9362
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_2] (83 rows) plain",
+   "clean": [
+    0.99999,
+    0.9999
+   ],
+   "failing": {
+    "swap head 0 0": [
+     0.839,
+     0.209
+    ],
+    "swap mlp 1": [
+     0.74,
+     0.063
+    ],
+    "delete head 2 0": [
+     0.609,
+     0.014
+    ],
+    "value 0 0 2": [
+     0.852,
+     0.255
+    ],
+    "value 0 0 4": [
+     0.782,
+     0.1
+    ],
+    "value 0 0 5": [
+     0.791,
+     0.101
+    ],
+    "value 0 1 2": [
+     0.405,
+     0.0
+    ]
+   },
+   "verdict": "rejected: 7 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_2] (83 rows) + slope per pos",
+   "clean": [
+    0.99241,
+    0.93415
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_2] (83 rows) + slope per cnt1_2",
+   "clean": [
+    0.99896,
+    0.9907
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_2] (83 rows) + slope per row",
+   "clean": [
+    0.99601,
+    0.9645
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_3] (83 rows) plain",
+   "clean": [
+    0.99999,
+    0.9999
+   ],
+   "failing": {
+    "swap head 0 0": [
+     0.838,
+     0.202
+    ],
+    "swap mlp 1": [
+     0.767,
+     0.084
+    ],
+    "delete head 2 0": [
+     0.624,
+     0.016
+    ],
+    "value 0 0 2": [
+     0.86,
+     0.266
+    ],
+    "value 0 0 4": [
+     0.789,
+     0.122
+    ],
+    "value 0 0 5": [
+     0.802,
+     0.114
+    ],
+    "value 0 1 3": [
+     0.41,
+     0.0
+    ]
+   },
+   "verdict": "rejected: 7 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_3] (83 rows) + slope per pos",
+   "clean": [
+    0.99956,
+    0.99605
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.708,
+     0.048
+    ],
+    "value 0 1 3": [
+     0.41,
+     0.0
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_3] (83 rows) + slope per cnt1_3",
+   "clean": [
+    0.99965,
+    0.99685
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.711,
+     0.048
+    ],
+    "value 0 1 3": [
+     0.41,
+     0.0
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP0",
+   "rewrite": "table[pos, cnt1_3] (83 rows) + slope per row",
+   "clean": [
+    0.99603,
+    0.96465
+   ],
+   "verdict": "rejected: not lossless",
+   "failing": {}
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos] (10 rows) plain",
+   "clean": [
+    0.99999,
+    0.9999
+   ],
+   "failing": {
+    "swap mlp 0": [
+     0.75,
+     0.077
+    ],
+    "delete head 2 0": [
+     0.586,
+     0.01
+    ],
+    "value 0 0 5": [
+     0.895,
+     0.324
+    ]
+   },
+   "verdict": "rejected: 3 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos] (10 rows) + slope per pos",
+   "clean": [
+    0.99982,
+    0.9984
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.81,
+     0.152
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos] (10 rows) + slope per row",
+   "clean": [
+    0.99982,
+    0.9984
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.81,
+     0.152
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_8] (79 rows) plain",
+   "clean": [
+    0.99999,
+    0.9999
+   ],
+   "failing": {
+    "swap mlp 0": [
+     0.754,
+     0.079
+    ],
+    "delete head 2 0": [
+     0.596,
+     0.012
+    ],
+    "value 0 0 5": [
+     0.894,
+     0.324
+    ],
+    "value 0 1 8": [
+     0.752,
+     0.066
+    ]
+   },
+   "verdict": "rejected: 4 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_8] (79 rows) + slope per pos",
+   "clean": [
+    0.99957,
+    0.9961
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.826,
+     0.188
+    ],
+    "value 0 1 8": [
+     0.752,
+     0.066
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_8] (79 rows) + slope per cnt1_8",
+   "clean": [
+    0.99996,
+    0.99965
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.811,
+     0.151
+    ],
+    "value 0 1 8": [
+     0.752,
+     0.066
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_8] (79 rows) + slope per row",
+   "clean": [
+    0.99983,
+    0.99845
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.825,
+     0.181
+    ],
+    "value 0 1 8": [
+     0.752,
+     0.066
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_9] (80 rows) plain",
+   "clean": [
+    0.99999,
+    0.9999
+   ],
+   "failing": {
+    "swap mlp 0": [
+     0.754,
+     0.081
+    ],
+    "delete head 2 0": [
+     0.595,
+     0.011
+    ],
+    "value 0 0 5": [
+     0.893,
+     0.334
+    ],
+    "value 0 1 9": [
+     0.751,
+     0.065
+    ]
+   },
+   "verdict": "rejected: 4 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_9] (80 rows) + slope per pos",
+   "clean": [
+    0.99992,
+    0.9993
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.822,
+     0.168
+    ],
+    "value 0 1 9": [
+     0.751,
+     0.065
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_9] (80 rows) + slope per cnt1_9",
+   "clean": [
+    0.99996,
+    0.99965
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.805,
+     0.136
+    ],
+    "value 0 1 9": [
+     0.751,
+     0.065
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_9] (80 rows) + slope per row",
+   "clean": [
+    0.99982,
+    0.9984
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.815,
+     0.159
+    ],
+    "value 0 1 9": [
+     0.751,
+     0.065
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt3_10] (81 rows) plain",
+   "clean": [
+    0.99999,
+    0.9999
+   ],
+   "failing": {
+    "swap mlp 0": [
+     0.751,
+     0.075
+    ],
+    "delete head 2 0": [
+     0.589,
+     0.008
+    ],
+    "value 0 0 5": [
+     0.895,
+     0.329
+    ],
+    "value 0 3 10": [
+     0.637,
+     0.004
+    ]
+   },
+   "verdict": "rejected: 4 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt3_10] (81 rows) + slope per pos",
+   "clean": [
+    0.99929,
+    0.9936
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.814,
+     0.159
+    ],
+    "value 0 3 10": [
+     0.62,
+     0.002
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt3_10] (81 rows) + slope per cnt3_10",
+   "clean": [
+    0.99994,
+    0.9995
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.811,
+     0.149
+    ],
+    "value 0 3 10": [
+     0.586,
+     0.001
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt3_10] (81 rows) + slope per row",
+   "clean": [
+    0.9997,
+    0.9973
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.813,
+     0.158
+    ],
+    "value 0 3 10": [
+     0.564,
+     0.0
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_2] (83 rows) plain",
+   "clean": [
+    0.99999,
+    0.9999
+   ],
+   "failing": {
+    "swap mlp 0": [
+     0.755,
+     0.079
+    ],
+    "delete head 2 0": [
+     0.596,
+     0.013
+    ],
+    "value 0 1 2": [
+     0.757,
+     0.072
+    ]
+   },
+   "verdict": "rejected: 3 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_2] (83 rows) + slope per pos",
+   "clean": [
+    0.99963,
+    0.99665
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.819,
+     0.169
+    ],
+    "value 0 1 2": [
+     0.757,
+     0.072
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_2] (83 rows) + slope per cnt1_2",
+   "clean": [
+    0.99997,
+    0.99975
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.813,
+     0.154
+    ],
+    "value 0 1 2": [
+     0.757,
+     0.072
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_2] (83 rows) + slope per row",
+   "clean": [
+    0.99983,
+    0.99845
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.82,
+     0.167
+    ],
+    "value 0 1 2": [
+     0.757,
+     0.072
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_3] (83 rows) plain",
+   "clean": [
+    0.99999,
+    0.9999
+   ],
+   "failing": {
+    "swap mlp 0": [
+     0.753,
+     0.08
+    ],
+    "delete head 2 0": [
+     0.605,
+     0.015
+    ],
+    "value 0 1 3": [
+     0.758,
+     0.075
+    ]
+   },
+   "verdict": "rejected: 3 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_3] (83 rows) + slope per pos",
+   "clean": [
+    0.99904,
+    0.99155
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.797,
+     0.132
+    ],
+    "value 0 1 3": [
+     0.758,
+     0.075
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_3] (83 rows) + slope per cnt1_3",
+   "clean": [
+    0.99998,
+    0.9998
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.819,
+     0.161
+    ],
+    "value 0 1 3": [
+     0.758,
+     0.075
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP1",
+   "rewrite": "table[pos, cnt1_3] (83 rows) + slope per row",
+   "clean": [
+    0.99976,
+    0.99785
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.82,
+     0.166
+    ],
+    "value 0 1 3": [
+     0.758,
+     0.075
+    ]
+   },
+   "verdict": "rejected: 2 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[constant] (1 rows) plain",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.644,
+     0.019
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[cnt1_2] (9 rows) plain",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.636,
+     0.017
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[cnt1_2] (9 rows) + slope per cnt1_2",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.653,
+     0.027
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[cnt1_2] (9 rows) + slope per row",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.653,
+     0.027
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[cnt1_3] (9 rows) plain",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.649,
+     0.019
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[cnt1_3] (9 rows) + slope per cnt1_3",
+   "clean": [
+    0.99996,
+    0.99965
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.645,
+     0.024
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[cnt1_3] (9 rows) + slope per row",
+   "clean": [
+    0.99996,
+    0.99965
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.645,
+     0.024
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[cnt1_5] (9 rows) plain",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.655,
+     0.019
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[cnt1_5] (9 rows) + slope per cnt1_5",
+   "clean": [
+    0.99984,
+    0.9988
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.663,
+     0.029
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[cnt1_5] (9 rows) + slope per row",
+   "clean": [
+    0.99984,
+    0.9988
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.663,
+     0.029
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[cnt1_7] (9 rows) plain",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.65,
+     0.019
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[cnt1_7] (9 rows) + slope per cnt1_7",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.653,
+     0.019
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[cnt1_7] (9 rows) + slope per row",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.653,
+     0.019
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[cnt1_8] (9 rows) plain",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.64,
+     0.019
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[cnt1_8] (9 rows) + slope per cnt1_8",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.664,
+     0.026
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  },
+  {
+   "component": "MLP2",
+   "rewrite": "table[cnt1_8] (9 rows) + slope per row",
+   "clean": [
+    1.0,
+    1.0
+   ],
+   "failing": {
+    "delete head 2 0": [
+     0.664,
+     0.026
+    ]
+   },
+   "verdict": "rejected: 1 tests fail"
+  }
+ ],
+ "final": {
+  "clean": [
+   1.0,
+   1.0
+  ],
+  "swap head 0 0": [
+   1.0,
+   1.0
+  ],
+  "swap head 0 1": [
+   1.0,
+   1.0
+  ],
+  "swap head 0 2": [
+   1.0,
+   1.0
+  ],
+  "swap head 0 3": [
+   1.0,
+   1.0
+  ],
+  "swap head 1 0": [
+   1.0,
+   1.0
+  ],
+  "swap head 1 1": [
+   1.0,
+   1.0
+  ],
+  "swap head 1 2": [
+   1.0,
+   1.0
+  ],
+  "swap head 1 3": [
+   1.0,
+   1.0
+  ],
+  "swap head 2 0": [
+   1.0,
+   1.0
+  ],
+  "swap head 2 1": [
+   1.0,
+   1.0
+  ],
+  "swap head 2 2": [
+   1.0,
+   1.0
+  ],
+  "swap head 2 3": [
+   1.0,
+   1.0
+  ],
+  "swap mlp 0": [
+   1.0,
+   1.0
+  ],
+  "swap mlp 1": [
+   1.0,
+   1.0
+  ],
+  "swap mlp 2": [
+   1.0,
+   1.0
+  ],
+  "delete head 0 0": [
+   1.0,
+   1.0
+  ],
+  "delete head 0 1": [
+   1.0,
+   1.0
+  ],
+  "delete head 0 2": [
+   1.0,
+   1.0
+  ],
+  "delete head 0 3": [
+   1.0,
+   1.0
+  ],
+  "delete head 1 0": [
+   1.0,
+   1.0
+  ],
+  "delete head 1 1": [
+   1.0,
+   1.0
+  ],
+  "delete head 1 2": [
+   1.0,
+   1.0
+  ],
+  "delete head 1 3": [
+   1.0,
+   1.0
+  ],
+  "delete head 2 0": [
+   1.0,
+   1.0
+  ],
+  "delete head 2 1": [
+   1.0,
+   1.0
+  ],
+  "delete head 2 2": [
+   1.0,
+   1.0
+  ],
+  "delete head 2 3": [
+   1.0,
+   1.0
+  ],
+  "delete mlp 0": [
+   1.0,
+   1.0
+  ],
+  "delete mlp 1": [
+   1.0,
+   1.0
+  ],
+  "delete mlp 2": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 0": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 1": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 2": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 3": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 4": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 5": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 6": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 7": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 8": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 9": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 10": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 0": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 1": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 2": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 3": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 4": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 5": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 6": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 7": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 8": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 9": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 10": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 0": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 1": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 2": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 3": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 4": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 5": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 6": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 7": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 8": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 9": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 10": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 0": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 1": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 2": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 3": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 4": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 5": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 6": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 7": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 8": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 9": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 10": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 0 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 0 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 0 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 0 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 1 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 1 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 1 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 1 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 2 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 2 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 2 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 2 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 3 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 3 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 3 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 3 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 0 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 0 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 0 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 0 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 0 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 0 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 0 head10": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 0 head11": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 0 head12": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 0 head13": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 0 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 0 mlp1": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 0 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 0 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 0 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 0 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 0 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 0 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 0 head10": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 0 head11": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 0 head12": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 0 head13": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 0 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 0 mlp1": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 1 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 1 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 1 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 1 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 1 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 1 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 1 head10": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 1 head11": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 1 head12": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 1 head13": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 1 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 1 mlp1": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 1 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 1 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 1 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 1 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 1 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 1 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 1 head10": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 1 head11": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 1 head12": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 1 head13": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 1 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 1 mlp1": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 2 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 2 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 2 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 2 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 2 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 2 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 2 head10": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 2 head11": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 2 head12": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 2 head13": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 2 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 2 mlp1": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 2 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 2 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 2 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 2 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 2 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 2 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 2 head10": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 2 head11": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 2 head12": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 2 head13": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 2 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 2 mlp1": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 3 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 3 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 3 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 3 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 3 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 3 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 3 head10": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 3 head11": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 3 head12": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 3 head13": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 3 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk q 2 3 mlp1": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 3 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 3 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 3 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 3 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 3 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 3 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 3 head10": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 3 head11": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 3 head12": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 3 head13": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 3 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk k 2 3 mlp1": [
+   1.0,
+   1.0
+  ]
+ }
+}

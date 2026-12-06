@@ -2141,3 +2141,17 @@ Count-3 inputs sit between count 2 and 4 along MLP0's input direction; a non-mon
 gradient fitting from these inits does not find. Needed: (1) score edits only when realised at the edited component
 (reach >= 0.9), report unrealised separately; (2) a constructive compiler (Tracr-like bump units along the count
 direction) for table edits.
+
+### M7 v2 result: table + slope as a standard candidate, all three models (2026-12-05)
+Logs: runs/M7/{14,19n,103}.log; results: runs/M7/<m>/admissible.json. Every final program passes all of its intervention tests (14: 105/105, 19n: 105/105, 103: 243/243), but only because almost nothing was rewritten.
+- **14.** MLP0 = table[pos, cnt0_2] + slope per count passes all 105 tests with clean agreement 1.0. The edit gate then rejects it: pooled 0.082, 11/175 edits pass. M7-14c showed this is a compiler-realization failure, not a program failure. No other candidate survives the intervention tests:
+  - L0H0 uniform attention is not lossless (0.78);
+  - table[pos, cnt] without a slope fails the q/k L0H0 tests;
+  - the best MLP1 tables fail 'value 0 0 2' (0.0) and 'qk k 1 3 mlp0' (0.68).
+  **Accepted: none.**
+- **19n.** Accepted: MLP1 = constant. MLP0 table[tok, ptr0] + slope per tok fails only 'qk k 0 0 wpe' (0.891).
+- **103.** Accepted: none. Every MLP0/1/2 table form that is lossless fails 'delete head 2 0' (0.59–0.83), as in M5. No attention candidate was proposed: partner(i) is not a fixed-offset pattern, so the generator never offers it.
+- **Takeaways:**
+  1. The edit gate must score only realized edits, otherwise it vetoes 14's correct form.
+  2. The attention candidate generator should include partner(i) (lossless from M5).
+  3. 103's 'delete head 2 0' is the common blocker for all MLP rewrites there.
