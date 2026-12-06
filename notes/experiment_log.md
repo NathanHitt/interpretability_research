@@ -2279,3 +2279,9 @@ Logs: runs/M7/{14,19n,103}.log; results: runs/M7/<m>/admissible.json. Every fina
   - M7 twin of 14 (v4 rewrites): singles 114/115. **gdelete head 0 0 = 0.0**: marginalising the deleted count over its clean distribution is not what MLP0 does with the global-mean L0H0 output. Pairs 384/405.
   - Self-contained 14 program: singles 109/115, pairs 358/405 (mean 0.886).
 - **Full runs** (n_random 200, 1000 inputs) start after the v5 runs and M8-R finish.
+
+**M9 gate (user decision, 2026-12-06).**
+- **Sizes 1 and 2:** CP99 lower bound ≥ 0.95.
+- **Sizes ≥ 3:** no fixed bar. The pass share must not drop arbitrarily or steeply as k grows.
+  - Operational check: the pass share at k must not fall more than 0.05 below the share at k−1.
+  - Any drop must be explained by the worst sets (e.g. a specific component combination), not be spread across sets.

@@ -476,3 +476,17 @@ The finite input domains help here: equalities can be checked exhaustively.
 - (a) Add global-mean deletion as a second delete test.
 - (b) Keep per-position means and say explicitly that the delete tests cannot see position-only information.
 - (c) Choose the deletion baseline per component from what it encodes.
+
+**Q (2026-12-06). Is the twin a causal abstraction (Geiger et al.) of the network?**
+- **The candidate high-level model is the self-contained program (M8), not the M7 twin.** The M7 twin contains the network.
+- **Our tests are interventions on aligned low-level variables, compared at the output:**
+  - swaps = interchange interventions;
+  - value settings = hard interventions, including unrealisable values;
+  - deletions = constant interventions;
+  - q/k tests = interventions on edges.
+- **This is approximate causal abstraction (IIA-style)**, tested on sampled interventions with a per-position threshold, by size.
+- **Missing for a formal claim:**
+  - (1) An explicit alignment map τ (program variable → network components / paths / subspaces).
+  - (2) A translation ω of each low-level intervention into a high-level one. For mean deletion this is ambiguous (M9 smoke test: marginalise vs plug in the mean value).
+  - (3) Agreement on intermediate variables, not only outputs (cf. E016-C).
+  - (4) Low-level interventions on components outside the alignment must be stated as a stronger requirement ("these do not matter"), not as part of the abstraction definition.
