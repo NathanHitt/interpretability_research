@@ -8,7 +8,7 @@ from pathlib import Path
 
 ap = argparse.ArgumentParser(); ap.add_argument("model"); ap.add_argument("structure")
 ap.add_argument("--table", action="append", default=[]); ap.add_argument("--add", action="append", default=[])
-ap.add_argument("--rounds", type=int, default=6); ap.add_argument("--jobs", type=int, default=4); ap.add_argument("--n", type=int, default=1500)
+ap.add_argument("--rounds", type=int, default=6); ap.add_argument("--jobs", type=int, default=4); ap.add_argument("--n", type=int, default=1500); ap.add_argument("--top", type=int, default=12)
 a = ap.parse_args()
 ROOT = Path(__file__).resolve().parents[1]; PY = str(ROOT / ".venv/bin/python")
 OUT = ROOT / "runs/M8" / a.model / "repair"; OUT.mkdir(parents=True, exist_ok=True)
@@ -67,8 +67,30 @@ for rnd in range(a.rounds):
         key = (npass(s), sum(s.values()) / len(s))
         if best is None or key > best[0]:
             best = (key, c, s)
+    json.dump({c: s for c, s in results}, open(OUT / f"round{rnd}_singles.json", "w"), indent=0)
     if best is None or best[0][0] <= npass(cur):
-        log.append(dict(step="stop: no single addition raises the pass count", tried=len(todo))); print(json.dumps(log[-1]), flush=True); break
+        # pairs among the singles that raise the failing tests most (sum of gains on currently failing tests)
+        failing = [t for t in cur if cur[t] < TOL]
+        gain = sorted(((sum(s[t] - cur[t] for t in failing), c) for c, s in results if s is not None), reverse=True)[:a.top]
+        print("top singles by gain on failing tests:", [(round(g, 3), c) for g, c in gain], flush=True)
+        prs = [(gain[i][1], gain[j][1]) for i in range(len(gain)) for j in range(i + 1, len(gain))]
+        with ThreadPoolExecutor(a.jobs) as ex:
+            pres = list(ex.map(lambda ic: (ic[1], score(adds + list(ic[1]), f"{rnd}_p{ic[0]}")), enumerate(prs)))
+        json.dump({" + ".join(c): s for c, s in pres}, open(OUT / f"round{rnd}_pairs.json", "w"), indent=0)
+        best = None
+        for c, s in pres:
+            if s is None or any(cur[t] >= TOL and s[t] < TOL for t in cur):
+                continue
+            key = (npass(s), sum(s.values()) / len(s))
+            if best is None or key > best[0]:
+                best = (key, c, s)
+        if best is None or best[0][0] <= npass(cur):
+            log.append(dict(step="stop: no single addition or pair among the top singles raises the pass count", tried=len(todo), pairs=len(prs),
+                            top=[(round(g, 3), c) for g, c in gain]))
+            print(json.dumps(log[-1]), flush=True); break
+        _, c, s = best; adds.extend(c)
+        log.append(dict(step=f"add pair {c}", passing=npass(s), fixed=[t for t in s if s[t] >= TOL > cur[t]], failing={k: v for k, v in s.items() if v < TOL}))
+        cur = s; print(json.dumps(log[-1]), flush=True); continue
     _, c, s = best; adds.append(c)
     log.append(dict(step=f"add {c}", passing=npass(s), fixed=[t for t in s if s[t] >= TOL > cur[t]], failing={k: v for k, v in s.items() if v < TOL}))
     cur = s; print(json.dumps(log[-1]), flush=True)

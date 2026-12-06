@@ -8,6 +8,9 @@ from pathlib import Path
 import torch
 ap = argparse.ArgumentParser(); ap.add_argument("model"); ap.add_argument("--n", type=int, default=3000)
 ap.add_argument("--tol", type=float, default=0.9); ap.add_argument("--max_try", type=int, default=6)
+ap.add_argument("--multi", type=int, default=0, help="1 = run the multi-intervention suite on the final twin")
+ap.add_argument("--replay", default="", help="admissible.json: rebuild its accepted rewrites, skip the greedy search")
+ap.add_argument("--n_random", type=int, default=200); ap.add_argument("--n_multi_in", type=int, default=1000)
 ap.add_argument("--head_tables", type=int, default=1); ap.add_argument("--soft", type=int, default=1); ap.add_argument("--tag", default="")
 a = ap.parse_args()
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "src"))
@@ -33,16 +36,18 @@ def run(tk, rw, iv=None, donor=None, means=None, marg=None, sd_=None):
     donor / means: records from other runs. marg: clean marginals of variables. Returns answers, record."""
     s = sd_ or sd
     B = tk.shape[0]
+    ivs = list(iv[1]) if iv and iv[0] == "multi" else ([iv] if iv else [])     # ('multi', [iv, ...]) = applied together
     comps = {"wte": s["embed.W_E"][tk], "wpe": s["pos_embed.W_pos"][:T].expand(B, T, -1)}
     x = comps["wte"] + comps["wpe"]
     var = {"tok": tk, "pos": POS.expand(B, T)}; marginalised = set(); rec = dict(comps=comps, var=var, A={})
     for l in range(L):
         p = f"blocks.{l}."
         xq = x.unsqueeze(2).expand(B, T, H, -1).clone(); xk = xq.clone()
-        if iv and iv[0] == "qk" and iv[2] == l:
-            side, h, src = iv[1], iv[3], iv[4]
-            tgt = xq if side == "q" else xk
-            tgt[:, :, h] = x - comps[src] + means["gmean"][src]
+        for iv in ivs:
+            if iv[0] == "qk" and iv[2] == l:
+                side, h, src = iv[1], iv[3], iv[4]
+                tgt = xq if side == "q" else xk
+                tgt[:, :, h] = x - comps[src] + means["gmean"][src]
         q = torch.einsum("bphd,hde->bphe", xq, s[p + "attn.W_Q"]) + s[p + "attn.b_Q"]
         k = torch.einsum("bphd,hde->bphe", xk, s[p + "attn.W_K"]) + s[p + "attn.b_K"]
         v = torch.einsum("bpd,hde->bphe", x, s[p + "attn.W_V"]) + s[p + "attn.b_V"]
@@ -62,7 +67,9 @@ def run(tk, rw, iv=None, donor=None, means=None, marg=None, sd_=None):
                 for t in TOKS:
                     cf = (w * (tk[:, None, 1:] == t).float()).sum(-1).mul(T - 1)
                     var[f"cntf{h}_{t}"] = cf; var[f"cnt{h}_{t}"] = cf.round().long()
-        if iv and iv[0] == "value" and iv[1] == l:
+        for iv in ivs:
+            if not (iv[0] == "value" and iv[1] == l):
+                continue
             h, cc = iv[2], iv[3]
             u = lambda t_: (s["embed.W_E"][t_] @ s[p + "attn.W_V"][h]) @ s[p + "attn.W_O"][h]
             cur = A[:, h] @ ((s["embed.W_E"][tk] @ s[p + "attn.W_V"][h]) @ s[p + "attn.W_O"][h])
@@ -72,19 +79,22 @@ def run(tk, rw, iv=None, donor=None, means=None, marg=None, sd_=None):
                 w_ = torch.zeros(B, T, NV); w_[..., BOS] = wb[..., 0]; w_[..., cc] += 1 - wb[..., 0]; var[f"ptrw{h}"] = w_
                 for t in TOKS:
                     var[f"cnt{h}_{t}"] = torch.full_like(tk, (T - 1) if t == cc else 0); var[f"cntf{h}_{t}"] = var[f"cnt{h}_{t}"].float()
-        if iv and iv[1] == "head" and iv[2] == l:
+        for iv in ivs:
+            if not (iv[0] in ("swap", "delete", "gdelete") and iv[1] == "head" and iv[2] == l):
+                continue
             h = iv[3]
             if iv[0] == "swap":
                 ho[:, :, h] = donor["comps"][("head", l, h)]
                 if l == 0:
                     for nm in [f"ptr{h}", f"ptrw{h}"] + [f"cnt{h}_{t}" for t in TOKS] + [f"cntf{h}_{t}" for t in TOKS]:
                         var[nm] = donor["var"][nm]
-            else:
-                ho[:, :, h] = means["pmean"][("head", l, h)]
+            else:                                                  # delete: per-position mean; gdelete: global mean
+                ho[:, :, h] = means["pmean" if iv[0] == "delete" else "gdm"][("head", l, h)]
                 if l == 0:
                     marginalised |= {f"ptr{h}"} | {f"cnt{h}_{t}" for t in TOKS} | {f"cntf{h}_{t}" for t in TOKS}
+        hit_heads = {iv[3] for iv in ivs if iv[0] in ("swap", "delete", "gdelete") and iv[1] == "head" and iv[2] == l}
         for (l_, h_), tab_ in rw.get("head", {}).items():
-            if l_ == l and not (iv and iv[1] == "head" and iv[2] == l and iv[3] == h_):
+            if l_ == l and h_ not in hit_heads:
                 ho[:, :, h_] = lookup(tab_, var, marginalised, marg, B)
         for h in range(H):
             comps[("head", l, h)] = ho[:, :, h]
@@ -93,10 +103,11 @@ def run(tk, rw, iv=None, donor=None, means=None, marg=None, sd_=None):
         rec[("hid", l)] = hid; rec[("xin", l)] = xm
         if l in rw["mlp"]:
             m = lookup(rw["mlp"][l], var, marginalised, marg, B, xm, rec)
-        if iv and iv[0] == "edit_mlp" and iv[1] == l:                  # program edit applied as an activation intervention
-            m = iv[2](m, xm, var)
-        if iv and iv[1] == "mlp" and iv[2] == l:
-            m = donor["comps"][("mlp", l)] if iv[0] == "swap" else means["pmean"][("mlp", l)].expand_as(m)
+        for iv in ivs:
+            if iv[0] == "edit_mlp" and iv[1] == l:                  # program edit applied as an activation intervention
+                m = iv[2](m, xm, var)
+            if iv[0] in ("swap", "delete", "gdelete") and iv[1] == "mlp" and iv[2] == l:
+                m = donor["comps"][("mlp", l)] if iv[0] == "swap" else means["pmean" if iv[0] == "delete" else "gdm"][("mlp", l)].expand_as(m)
         comps[("mlp", l)] = m
         x = xm + m
     return (x @ s["unembed.W_U"] + s["unembed.b_U"])[:, 1:].argmax(-1), rec
@@ -227,17 +238,19 @@ GMEAN = {k_: v_.mean((0, 1)) for k_, v_ in rclean["comps"].items()}
 def means_for(rw):
     _, r = run(ALL[:5000], rw)
     pm = {k_: v_.mean(0) for k_, v_ in r["comps"].items() if isinstance(k_, tuple)}
+    gdm = {k_: v_.mean((0, 1)) for k_, v_ in r["comps"].items() if isinstance(k_, tuple)}
     marg = {}
     for nm, v_ in r["var"].items():
         if nm in ("tok", "pos"):
             continue
         vals, cnt = v_.reshape(-1).unique(return_counts=True); marg[nm] = (vals.tolist(), (cnt.float() / cnt.sum()).tolist())
-    return dict(pmean=pm, gmean=GMEAN), marg
+    return dict(pmean=pm, gmean=GMEAN, gdm=gdm), marg
 
 
 comps_all = [("head", l, h) for l in range(L) for h in range(H)] + [("mlp", l) for l in range(L)]
 TESTS = [("clean",)]
 TESTS += [("swap",) + c for c in comps_all] + [("delete",) + c for c in comps_all]
+TESTS += [("gdelete",) + c for c in comps_all]                # global-mean deletion (2026-12-06, reviewer Q)
 TESTS += [("value", 0, h, t) for h in range(H) for t in TOKS]
 for l in range(L):
     srcs = ["wte", "wpe"] + [("head", l2, h2) for l2 in range(l) for h2 in range(H)] + [("mlp", l2) for l2 in range(l)]
@@ -394,6 +407,109 @@ def table_edit_suite_opt(rw, l, n_edits=40, steps=300):
     return dict(gate(res), mapping="optimise MLP weights")
 
 
+# ------------------------------------------------------------------------------------------------ multi-intervention suite
+def multi_sets(seed=0, n_random=200):
+    """Interventions applied TOGETHER. Atoms: swap / delete / gdelete of every component, value settings of layer-0
+    heads, q / k source replacements. At most one atom per target (component output, or one head's q / k side).
+    Size 1 = the single tests; size 2 = all pairs of swap / delete / gdelete atoms on distinct components;
+    size k >= 3 = n_random random sets (targets drawn without replacement, one random atom each), k up to #targets."""
+    g = torch.Generator().manual_seed(seed)
+    atoms = {}
+    for c in comps_all:
+        atoms.setdefault(c, []).extend([("swap",) + c, ("delete",) + c, ("gdelete",) + c])
+    for h in range(H):
+        atoms[("head", 0, h)].extend([("value", 0, h, t) for t in TOKS])
+    for iv in TESTS:
+        if iv[0] == "qk":
+            atoms.setdefault(("qk", iv[2], iv[3], iv[1]), []).append(iv)
+    targets = list(atoms)
+    sdg = [a_ for c in comps_all for a_ in atoms[c] if a_[0] in ("swap", "delete", "gdelete")]
+    tgt_of = lambda a_: a_[1:] if a_[0] in ("swap", "delete", "gdelete") else (("head", 0, a_[2]) if a_[0] == "value" else ("qk", a_[2], a_[3], a_[1]))
+    out = {2: [[a1, a2] for i, a1 in enumerate(sdg) for a2 in sdg[i + 1:] if tgt_of(a1) != tgt_of(a2)]}
+    for k in range(3, len(comps_all) + 1):
+        sets = []
+        for _ in range(n_random):
+            ts = [targets[j] for j in torch.randperm(len(targets), generator=g)[:k].tolist()]
+            sets.append([atoms[t][torch.randint(len(atoms[t]), (1,), generator=g).item()] for t in ts])
+        out[k] = sets
+    return out
+
+
+def cp_lower(x, n, alpha=0.01):
+    from scipy.stats import beta
+    return 0.0 if x == 0 else float(beta.ppf(alpha, x, n - x + 1))
+
+
+def multi_suite(ans_prog, ans_net, sets_by_k):
+    """ans_prog / ans_net: callable(list of atoms) -> answers [N, T-1]. Per size k: mean / min per-position agreement,
+    share of sets >= TOL with a 99% Clopper-Pearson lower bound, worst sets."""
+    rep_ = {}
+    for k, sets in sorted(sets_by_k.items()):
+        ags = []
+        for st_ in sets:
+            a_, n_ = ans_prog(st_), ans_net(st_)
+            ags.append(((a_ == n_).float().mean().item(), st_))
+        x = sum(ag >= TOL for ag, _ in ags); n = len(ags)
+        rep_[k] = dict(n=n, mean=round(sum(ag for ag, _ in ags) / n, 4), min=round(min(ag for ag, _ in ags), 4),
+                       pass_share=round(x / n, 4), cp99_lower=round(cp_lower(x, n), 4),
+                       worst=[(round(ag, 3), " + ".join(tname(a_) for a_ in st_)) for ag, st_ in sorted(ags, key=lambda z: z[0])[:5]])
+        print(f"  multi k={k}: n={n} mean {rep_[k]['mean']} min {rep_[k]['min']} pass {x}/{n} CP99-lower {rep_[k]['cp99_lower']}", flush=True)
+    return rep_
+
+
+def multi_for_twin(rw, n_in=1000, n_random=200):
+    Xm, Dm = X[:n_in], DON[:n_in]
+    mns, marg = means_for(rw); _, don = run(Dm, rw); _, ndon = run(Dm, NET)
+    sets = multi_sets(0, n_random)
+    single = {1: [[iv] for iv in TESTS if iv[0] != "clean"]}
+    return multi_suite(lambda st_: run(Xm, rw, ("multi", st_), don, mns, marg)[0],
+                       lambda st_: run(Xm, NET, ("multi", st_), ndon, net_means, net_marg)[0], {**single, **sets})
+
+
+def replay(path):
+    """rebuild the accepted rewrites of an admissible.json in order (forms: hard positional attention, head-output
+    tables, MLP tables plain / + slope per var / + slope per row / soft)"""
+    import re
+    rw_ = dict(att={}, mlp={}, head={})
+    for e_ in json.load(open(path))["summary"]["accepted"]:
+        comp_, desc = e_["component"], e_["rewrite"]
+        if comp_.endswith("attention"):
+            l_, h_ = map(int, re.match(r"L(\d+)H(\d+)", comp_).groups())
+            if desc.startswith("hard positional"):
+                mode = json.loads(re.search(r"\[[^\]]*\]", desc).group(0)); P = torch.zeros(T, T); P[POS, torch.tensor(mode)] = 1
+                rw_["att"][(l_, h_)] = P
+            else:
+                raise ValueError("replay: unsupported attention rewrite " + desc)
+            continue
+        vars_ = [v_.strip() for v_ in re.search(r"table\[([^\]]*)\]", desc).group(1).split(",")]
+        vars_ = [] if vars_ == ["constant"] else vars_
+        if comp_.endswith("output"):
+            l_, h_ = map(int, re.match(r"L(\d+)H(\d+)", comp_).groups()); rw_["head"][(l_, h_)] = build_head_table(rw_, l_, h_, vars_)
+            continue
+        l_ = int(comp_[3:])
+        if "soft" in desc:
+            sv = re.search(r"soft (\w+)", desc).group(1); tab_ = build_soft_table(rw_, l_, vars_, sv)
+            if "slope" in desc:
+                tab_ = add_taylor(rw_, l_, tab_, None)
+        else:
+            tab_ = build_table(rw_, l_, vars_)
+            m_ = re.search(r"slope per (\w+)", desc)
+            if m_:
+                tab_ = add_taylor(rw_, l_, tab_, None if m_.group(1) == "row" else m_.group(1))
+        rw_["mlp"][l_] = tab_
+    return rw_
+
+
+if a.replay:
+    rw = replay(a.replay); res_ = evaluate(rw)
+    print("REPLAY", a.replay, "single tests passing", sum(v_[0] >= TOL for v_ in res_.values()), "/", len(res_),
+          "failing", {k_: v_ for k_, v_ in res_.items() if v_[0] < TOL}, flush=True)
+    mres = multi_for_twin(rw, a.n_multi_in, a.n_random)
+    out = ROOT / "runs/M7" / (a.model + a.tag); out.mkdir(parents=True, exist_ok=True)
+    json.dump(dict(replay=a.replay, single={k_: list(v_) for k_, v_ in res_.items()}, multi=mres), open(out / "multi.json", "w"), indent=1, default=str)
+    sys.exit(0)
+
+
 # ------------------------------------------------------------------------------------------------ greedy construction
 if __name__ != "__main__":
     raise ImportError("m7 imported as a library: stop before the greedy construction")
@@ -489,7 +605,9 @@ final = evaluate(rw)
 summary = dict(model=a.model, n_tests=len(TESTS), accepted=[e_ for e_ in log if e_["verdict"].startswith("ACCEPTED")],
                final_passing=sum(v_[0] >= TOL for v_ in final.values()), final_min=round(min(v_[0] for v_ in final.values()), 4),
                final_seq_min=round(min(v_[1] for v_ in final.values()), 4), seconds=round(time.perf_counter() - t0))
-print("SUMMARY", json.dumps({k_: v_ for k_, v_ in summary.items() if k_ != "accepted"}), flush=True)
+if a.multi:
+    summary["multi"] = multi_for_twin(rw, a.n_multi_in, a.n_random)
+print("SUMMARY", json.dumps({k_: v_ for k_, v_ in summary.items() if k_ not in ("accepted", "multi")}), flush=True)
 for e_ in summary["accepted"]:
     print("  ACCEPTED", e_["component"], e_["rewrite"], e_.get("edit_suite", ""), flush=True)
 out = ROOT / "runs/M7" / (a.model + a.tag); out.mkdir(parents=True, exist_ok=True)

@@ -18,6 +18,7 @@ ap.add_argument("--add", action="append", default=[], help="consumer:path, consu
 ap.add_argument("--tag", default=""); ap.add_argument("--n", type=int, default=3000)
 ap.add_argument("--edits", default="", help="l:var = table-row edits at MLP-l between keys that differ only in var")
 ap.add_argument("--n_edits", type=int, default=60)
+ap.add_argument("--multi", type=int, default=0); ap.add_argument("--n_random", type=int, default=200); ap.add_argument("--n_multi_in", type=int, default=1000)
 A_ = ap.parse_args()
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "src"))
 from ibdecomp.path_relevance import PAT  # noqa: E402
@@ -67,6 +68,7 @@ src_name = lambda s: s if isinstance(s, str) else (f"attn_output-{s[1]}-{s[2]}" 
 
 # ------------------------------------------------------------------------------------------------ path algebra
 def comp(path, ctx, iv=None):
+    ivs = iv if isinstance(iv, list) else (list(iv[1]) if iv and iv[0] == "multi" else ([iv] if iv else []))
     nodes = PAT.findall(path); first = nodes[0]
     if len(nodes) == 1:
         if first == "wte":
@@ -75,15 +77,16 @@ def comp(path, ctx, iv=None):
             return sd["pos_embed.W_pos"][:T].expand(ctx["toks"].shape[0], -1, -1)
         return ctx["mlp"][int(first[4:])]
     _, l_, h_ = first.split("-"); l_, h_ = int(l_), int(h_); rest = "-".join(nodes[1:])
-    if iv and iv[0] == "swap" and iv[1] == "head" and (iv[2], iv[3]) == (l_, h_):
-        return comp(path, ctx["donor"], None)
-    if iv and iv[0] == "delete" and iv[1] == "head" and (iv[2], iv[3]) == (l_, h_):
-        return ctx["pm"][path]
-    if iv and iv[0] == "value" and (iv[1], iv[2]) == (l_, h_) and rest == "wte":
-        p = f"blocks.{l_}."; u = lambda t_: (sd["embed.W_E"][t_] @ sd[p + "attn.W_V"][h_]) @ sd[p + "attn.W_O"][h_]
-        wb = ctx["A"][l_][:, h_, :, 0:1]; return wb * u(BOS) + (1 - wb) * u(iv[3])
+    for iv in ivs:
+        if iv[0] == "swap" and iv[1] == "head" and (iv[2], iv[3]) == (l_, h_):
+            return comp(path, ctx["donor"], None)
+        if iv[0] in ("delete", "gdelete") and iv[1] == "head" and (iv[2], iv[3]) == (l_, h_):
+            return (ctx["pm"][path] if iv[0] == "delete" else ctx["gpm"][path]).expand(ctx["toks"].shape[0], T, -1)
+        if iv[0] == "value" and (iv[1], iv[2]) == (l_, h_) and rest == "wte":
+            p = f"blocks.{l_}."; u = lambda t_: (sd["embed.W_E"][t_] @ sd[p + "attn.W_V"][h_]) @ sd[p + "attn.W_O"][h_]
+            wb = ctx["A"][l_][:, h_, :, 0:1]; return wb * u(BOS) + (1 - wb) * u(iv[3])
     p = f"blocks.{l_}."
-    return ctx["A"][l_][:, h_] @ (comp(rest, ctx, iv) @ sd[p + "attn.W_V"][h_]) @ sd[p + "attn.W_O"][h_]
+    return ctx["A"][l_][:, h_] @ (comp(rest, ctx, ivs) @ sd[p + "attn.W_V"][h_]) @ sd[p + "attn.W_O"][h_]
 
 
 # network clean context: full consumer inputs and path components with the network's own attention / MLP outputs
@@ -112,7 +115,8 @@ def mlp_fn(l, z):
 def prun(tk, tabs, iv=None, donor=None, pm=None, gmn=None, marg=None):
     """program forward. tabs = {l: table dict (m7 format)}. Returns answers, ctx (A, mlp, var, xin, paths)."""
     B = tk.shape[0]
-    ctx = dict(toks=tk, A={}, mlp={}, donor=donor, pm=pm, xin={}); var = {"tok": tk, "pos": m7.POS.expand(B, T)}; marg_set = set()
+    ivs = list(iv[1]) if iv and iv[0] == "multi" else ([iv] if iv else [])
+    ctx = dict(toks=tk, A={}, mlp={}, donor=donor, pm=pm, gpm=gmn, xin={}); var = {"tok": tk, "pos": m7.POS.expand(B, T)}; marg_set = set()
     ctx["var"] = var
     for l in range(L):
         A_l = torch.zeros(B, H, T, T)
@@ -123,10 +127,10 @@ def prun(tk, tabs, iv=None, donor=None, pm=None, gmn=None, marg=None):
             for s in "qk":
                 z = STAND[(s, l, h)]
                 for p in cfg[l][s][h]:
-                    if iv and iv[0] == "qk" and (iv[1], iv[2], iv[3]) == (s, l, h) and PAT.findall(p)[0] == src_name(iv[4]):
+                    if any(v_[0] == "qk" and (v_[1], v_[2], v_[3]) == (s, l, h) and PAT.findall(p)[0] == src_name(v_[4]) for v_ in ivs):
                         z = z + gmn[p]
                     else:
-                        z = z + comp(p, ctx, iv)
+                        z = z + comp(p, ctx, ivs)
                 ins[s] = z
             pf = f"blocks.{l}."
             q = ins["q"] @ sd[pf + "attn.W_Q"][h] + sd[pf + "attn.b_Q"][h]; k = ins["k"] @ sd[pf + "attn.W_K"][h] + sd[pf + "attn.b_K"][h]
@@ -140,26 +144,29 @@ def prun(tk, tabs, iv=None, donor=None, pm=None, gmn=None, marg=None):
                 w = A[:, :, 1:] / A[:, :, 1:].sum(-1, keepdim=True).clamp(min=1e-9)
                 for t in TOKS:
                     cf = (w * (tk[:, None, 1:] == t).float()).sum(-1).mul(T - 1); var[f"cntf{h}_{t}"] = cf; var[f"cnt{h}_{t}"] = cf.round().long()
-            if iv and iv[0] == "value":
-                h, cc = iv[2], iv[3]; var[f"ptr{h}"] = torch.full_like(tk, cc)
-                for t in TOKS:
-                    var[f"cnt{h}_{t}"] = torch.full_like(tk, (T - 1) if t == cc else 0); var[f"cntf{h}_{t}"] = var[f"cnt{h}_{t}"].float()
-            if iv and iv[1] == "head" and iv[2] == 0:
-                h = iv[3]; names = [f"ptr{h}"] + [f"cnt{h}_{t}" for t in TOKS] + [f"cntf{h}_{t}" for t in TOKS]
-                if iv[0] == "swap":
-                    for nm in names:
-                        var[nm] = donor["var"][nm]
-                else:
-                    marg_set |= set(names)
-        if iv and iv[1] == "mlp" and iv[2] == l:
-            ctx["mlp"][l] = donor["mlp"][l] if iv[0] == "swap" else pm[f"mlp-{l}"].expand(B, T, -1)
+            for iv in ivs:
+                if iv[0] == "value":
+                    h, cc = iv[2], iv[3]; var[f"ptr{h}"] = torch.full_like(tk, cc)
+                    for t in TOKS:
+                        var[f"cnt{h}_{t}"] = torch.full_like(tk, (T - 1) if t == cc else 0); var[f"cntf{h}_{t}"] = var[f"cnt{h}_{t}"].float()
+                if iv[0] in ("swap", "delete", "gdelete") and iv[1] == "head" and iv[2] == 0:
+                    h = iv[3]; names = [f"ptr{h}"] + [f"cnt{h}_{t}" for t in TOKS] + [f"cntf{h}_{t}" for t in TOKS]
+                    if iv[0] == "swap":
+                        for nm in names:
+                            var[nm] = donor["var"][nm]
+                    else:
+                        marg_set |= set(names)
+        hit = [v_ for v_ in ivs if v_[0] in ("swap", "delete", "gdelete") and v_[1] == "mlp" and v_[2] == l]
+        if hit:
+            iv_ = hit[0]
+            ctx["mlp"][l] = donor["mlp"][l] if iv_[0] == "swap" else (pm if iv_[0] == "delete" else gmn)[f"mlp-{l}"].expand(B, T, -1)
             continue
         if cfg[l]["mlp"]:
-            z = STAND[("mlp", l)] + sum((comp(p, ctx, iv) for p in cfg[l]["mlp"]), torch.zeros(1)); ctx["xin"][l] = z
+            z = STAND[("mlp", l)] + sum((comp(p, ctx, ivs) for p in cfg[l]["mlp"]), torch.zeros(1)); ctx["xin"][l] = z
             ctx["mlp"][l] = m7.lookup(tabs[l], var, marg_set, marg, B, z, None) if l in tabs else mlp_fn(l, z)
         else:
             ctx["mlp"][l] = MLP_CONST[l].expand(B, T, -1)
-    fin = STAND[("lm_head",)] + sum((comp(p, ctx, iv) for p in cfg["lm_head"]), torch.zeros(1))
+    fin = STAND[("lm_head",)] + sum((comp(p, ctx, ivs) for p in cfg["lm_head"]), torch.zeros(1))
     return (fin @ sd["unembed.W_U"] + sd["unembed.b_U"])[:, 1:].argmax(-1), ctx
 
 
@@ -173,6 +180,7 @@ def stats(tabs):
     pm = {p: comp(p, c).mean(0, keepdim=True) for p in all_paths}
     pm.update({f"mlp-{l}": c["mlp"][l].mean(0, keepdim=True) for l in range(L)})
     gmn = {p: gm(comp(p, c)) for p in all_paths}
+    gmn.update({f"mlp-{l}": gm(c["mlp"][l]) for l in range(L)})
     marg = {}
     for nm, v_ in c["var"].items():
         if nm in ("tok", "pos"):
@@ -291,3 +299,13 @@ if A_.edits:
         if e["changed_prog"] and e["agree_changed"] < m7.TOL:
             print("  FAIL", e, flush=True)
     json.dump(dict(summ, tests=res, config={str(k_): v_ for k_, v_ in cfg.items()}), open(out / f"selfcontained{A_.tag}.json", "w"), indent=1)
+
+
+# ------------------------------------------------------------------------------------------------ multi-intervention suite
+if A_.multi:
+    Xm, Dm = X[:A_.n_multi_in], DON[:A_.n_multi_in]
+    _, dctx_m = prun(Dm, tabs); _, ndon = m7.run(Dm, m7.NET)
+    sets = m7.multi_sets(0, A_.n_random); sets[1] = [[iv] for iv in m7.TESTS if iv[0] != "clean"]
+    summ["multi"] = m7.multi_suite(lambda st_: prun(Xm, tabs, ("multi", st_), dctx_m, pm, gmn, marg)[0],
+                                   lambda st_: m7.run(Xm, m7.NET, ("multi", st_), ndon, m7.net_means, m7.net_marg)[0], sets)
+    json.dump(dict(summ, tests=res, config={str(k_): v_ for k_, v_ in cfg.items()}), open(out / f"selfcontained{A_.tag}.json", "w"), indent=1, default=str)

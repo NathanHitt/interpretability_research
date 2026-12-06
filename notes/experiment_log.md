@@ -2250,3 +2250,32 @@ Logs: runs/M7/{14,19n,103}.log; results: runs/M7/<m>/admissible.json. Every fina
 - **Accepted:** all four layer-2 heads = hard positional partner(i) [_, 2, 1, 4, 3, 6, 5, 8, 7, 9] (consistency 0.996–1.000).
 - **No MLP table accepted.** Every MLP0/1/2 form fails only delete head 2 0 (0.63–0.81).
 - **Caveat.** M5 found that partner fails delete MLP0/MLP1, but here those tests pass at 1.0. The M7 delete uses the per-POSITION mean. MLP0/MLP1 are position tables on clean inputs, so their per-position mean equals their clean output, and the deletion removes nothing. The delete test is therefore blind to position-coded components. See reviewer question.
+
+### M7 v5 / M8 plan: global-mean deletion added to the suite (user decision 2026-12-06, option (a) of the reviewer question)
+- **New test type:** gdelete <component>. The component's output is replaced by its mean over inputs AND positions; deleted layer-0 variables are marginalised as before. Per-position `delete` stays. Test counts: 14 and 19n 115 (from 105), 103 258 (from 243).
+- **In M8** (self-contained), the paths through a deleted head take their global path means, and a deleted MLP its global mean output.
+- **Predictions:**
+  - 103: partner(i) as a pure function of position fails gdelete mlp 0 / mlp 1. M5 saw answer changes of 58.8% / 25.3% when the position code is removed.
+  - 14 / 19n: little change. Their MLPs are not position-only.
+- **Reruns:** M7 on all three (tag _v5), then the M8 repair on 14 (singles + pairs).
+
+### M9: multi-intervention suite (plan, 2026-12-06): interventions applied together, reported by size with Clopper-Pearson bounds
+- **Why.** Since M7, every test has been a single intervention. The standing instruction asks for results grouped by intervention size with Clopper-Pearson bounds, which E016-A/A2 did for the older head-level programs. That has not been carried over.
+- **Atoms:**
+  - swap / delete / gdelete of every component;
+  - value settings of layer-0 heads;
+  - q/k source replacements.
+- **Sets.** At most one atom per target (a component's output, or one side of one head's q/k).
+  - Size 1 = all single tests.
+  - Size 2 = all pairs of swap/delete/gdelete atoms on distinct components (405 for 14 and 19n).
+  - Size k = 3..#components: 200 random sets each (targets without replacement, one random atom each).
+- **Reported per k:** mean and minimum per-position agreement, the share of sets ≥ 0.9 with a 99% Clopper-Pearson lower bound, and the 5 worst sets.
+- **Proposed gate:** every size k has a CP99 lower bound ≥ 0.95. With 200 sets this needs at least 197/200 passing; with all 200 passing the bound is 0.977.
+- **Code:**
+  - m7 `run` and m8 `prun` / `comp` accept ('multi', [atoms]); single interventions behave as before.
+  - `m7.multi_sets` and `multi_suite`; `m7 --replay admissible.json` rebuilds accepted rewrites without the greedy search; `--multi 1` on m7 and m8.
+- **Fixed bug.** In m8, a gdelete'd head's global path mean ([1,1,d]) did not broadcast inside later heads. The first M8-R relaunch crashed on its first evaluation; it has been restarted.
+- **Smoke tests** (n_random = 5, 200 inputs):
+  - M7 twin of 14 (v4 rewrites): singles 114/115. **gdelete head 0 0 = 0.0**: marginalising the deleted count over its clean distribution is not what MLP0 does with the global-mean L0H0 output. Pairs 384/405.
+  - Self-contained 14 program: singles 109/115, pairs 358/405 (mean 0.886).
+- **Full runs** (n_random 200, 1000 inputs) start after the v5 runs and M8-R finish.
