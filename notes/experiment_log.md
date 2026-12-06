@@ -2180,3 +2180,37 @@ Logs: runs/M7/{14,19n,103}.log; results: runs/M7/<m>/admissible.json. Every fina
 - **Prediction for 14 confirmed. 103 is still running.**
 
 **Decision (user, 2026-12-05): margin effects are in scope for now.** A twin must reproduce answer flips caused by narrow clean margins (e.g. 14's query-position test). As a result, table + slope forms are needed wherever a plain table cannot reproduce the margins.
+
+### M7 v4 plan: soft-pointer tables (19n) and layer-1 head/MLP tables (14), 2026-12-05
+- **19n: soft pointer.** The new form reads the pointer variable through the head's attention instead of its argmax:
+  MLP0 = Σ_v massL0H0(v) · TABLE[tok, v], with rows solved per tok by least squares. There is also a + slope-per-row variant.
+  - Under interventions the variable follows the head:
+    - value: mass wb on BOS and 1−wb on the set token;
+    - swap: the donor's masses;
+    - delete: the clean marginal.
+  - Target: the qk L0H0 wpe tests (best so far 0.891). These tests change L0H0's soft spread, which an argmax variable cannot see.
+- **14: layer 1.**
+  - New candidates: head-output tables for layer-1 heads whose attention is not rewritten (L1H2 = TABLE[...]).
+  - max_try is raised to 14, so that MLP1 table[cnt0_2] (count of a, 10 rows) gets a turn. Earlier it was never tried.
+  - Prediction: the MLP1 tables failed 'value 0 0 a' because they were not keyed on L0H0's count, so keying on cnt0_2 should fix that test.
+- Margins are in scope, so slope forms stay.
+
+### M8: self-contained program under the M7 test suite (plan, 2026-12-05)
+- **Why.** The M7 twin is the network with some components replaced. Everything else (L0H0 q/k, layer-1 heads, MLP1, the readout, and all dropped paths) still runs on the full network residual stream, so 105/105 shows that the rewrites are safe but not that the program is sufficient. The slope term in particular reads the network's full MLP0 input.
+- **What scripts/m8_selfcontained.py does.** It runs ONLY the structure's paths. Each consumer sees its listed paths plus one constant stand-in (the global clean mean of the rest). MLPs are either the network MLP applied to the program's input, or a table + slope built from the program's own clean runs; the slope is the Jacobian at the per-key mean *program* input. The M7 tests are translated into program terms (see the script docstring) and compared with the network's answers. The duplicate lm_head term is dropped on load.
+- **Runs on 14 (runs/M4/14_20/structure.json):**
+  - (a) MLPs as functions;
+  - (b) MLP0 = table[pos, cnt0_2] + slope per count;
+  - (c) as (b), with wpe added to MLP0's inputs. A table keyed on pos while MLP0 does not read wpe is structurally dishonest.
+- **Prediction.** (a) fails the margin test and some q/k tests. Whether (b) or (c) passes tells us whether the dropped paths matter at the margins.
+
+### M8 result on 14, runs (a), (b), (c) (runs/M8/14/selfcontained_{a,b,c}.json)
+- **Score.** All three runs give 101/105 with clean agreement 0.99995. Swap 10/10, delete 10/10, value 11/12, qk 69/72.
+- **Failing tests** (the same four in every run):
+  - value 0 0 a: 0.0
+  - qk q 0 0 wpe: 0.68
+  - qk k 0 0 wte: 0.64
+  - qk k 1 3 mlp0: 0.036
+- **MLP0 is not the limit.** With the program's own input, table + slope reproduces exactly what the MLP-as-function version does.
+- **A missing path.** The program gives L1H3 no q/k inputs (a constant), but in the network L1H3's key reads MLP0. When the count moves (value L0H0 := a, or the margin tests), MLP0 moves, and with it the network's L1H3 attention. The M7 twin passed these tests only because L1H3 there read the full network residual.
+- **Next.** Runs (d)–(f) add mlp-0 → L1H3 k (and q).

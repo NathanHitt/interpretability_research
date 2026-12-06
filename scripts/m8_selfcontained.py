@@ -1,0 +1,226 @@
+"""M8: self-contained program under the M7 test suite (experiment_log M8).
+The program runs ONLY its own paths (structure.json): every consumer (head q / k / v, MLP input, readout) sees the sum of
+its listed paths plus ONE constant stand-in (global clean mean of everything it does not list). Nothing else of the
+network is present. MLPs are either the network's MLP function of the program's input, or a rewrite (table on named
+variables + Taylor slope at the per-key mean input). The 105 / 243 M7 tests are applied in program terms:
+  swap head / mlp: paths through the component take the donor run's value; delete: the program's clean per-position mean;
+  value 0 h c: the head's wte path := wb u(BOS) + (1-wb) u(c); qk side l h src: q / k paths that start at src := their
+  clean global mean (nothing to do if the program does not list src there).
+Answers are compared with the NETWORK's answers under the same test (from m7).
+usage: python scripts/m8_selfcontained.py <model> <structure.json> [--mlp_table "0:pos,cnt0_2:cnt0_2"] [--add "mlp0:wpe"] [--tag x]"""
+import argparse, copy, importlib.util, json, sys, time
+from pathlib import Path
+import torch
+
+ap = argparse.ArgumentParser(); ap.add_argument("model"); ap.add_argument("structure")
+ap.add_argument("--mlp_table", action="append", default=[], help="l:var1,var2:slope_by ('' = plain, ROW = per row)")
+ap.add_argument("--add", action="append", default=[], help="consumer:path, consumer = mlp<l> | lm_head | q<l>.<h> | k<l>.<h>")
+ap.add_argument("--tag", default=""); ap.add_argument("--n", type=int, default=3000)
+A_ = ap.parse_args()
+ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "src"))
+from ibdecomp.path_relevance import PAT  # noqa: E402
+sys.argv = ["m7", A_.model, "--n", str(A_.n)]
+spec = importlib.util.spec_from_file_location("m7", ROOT / "scripts" / "m7_admissible.py"); m7 = importlib.util.module_from_spec(spec)
+try:
+    spec.loader.exec_module(m7)
+except ImportError:
+    pass
+torch.set_grad_enabled(False); t0 = time.perf_counter()
+sd, T, L, H, ALL, X, DON, TOKS, BOS, M = m7.sd, m7.T, m7.L, m7.H, m7.ALL, m7.X, m7.DON, m7.TOKS, m7.BOS, m7.M
+
+# ------------------------------------------------------------------------------------------------ structure
+st = json.load(open(A_.structure))["config"]
+cfg = {}
+for k_, v_ in st.items():
+    if k_ == "lm_head":
+        cfg["lm_head"] = list(dict.fromkeys(v_))                      # drop duplicated terms
+    else:
+        cfg[int(k_)] = {s: ({int(h): list(dict.fromkeys(p)) for h, p in v_[s].items()} if s != "mlp" else list(dict.fromkeys(v_[s])))
+                        for s in ("q", "k", "v", "mlp")}
+for ad in A_.add:
+    con, p = ad.split(":")
+    if con == "lm_head":
+        lst = cfg["lm_head"]
+    elif con.startswith("mlp"):
+        lst = cfg[int(con[3:])]["mlp"]
+    else:
+        l_, h_ = map(int, con[1:].split(".")); lst = cfg[l_][con[0]][h_]
+    if p not in lst:
+        lst.append(p)
+# value lists = tails of every used path through a head (as m2.consistent)
+for l in range(L):
+    for h in range(H):
+        cfg[l]["v"][h] = []
+todo = list(cfg["lm_head"]) + [p for l in range(L) for p in cfg[l]["mlp"]] + [p for l in range(L) for s in "qk" for ps in cfg[l][s].values() for p in ps]
+while todo:
+    p = todo.pop(); nodes = PAT.findall(p)
+    if len(nodes) < 2:
+        continue
+    _, l_, h_ = nodes[0].split("-"); tail = "-".join(nodes[1:])
+    if tail not in cfg[int(l_)]["v"][int(h_)]:
+        cfg[int(l_)]["v"][int(h_)].append(tail); todo.append(tail)
+active = {(l, h) for l in range(L) for h in range(H) if cfg[l]["v"][h]}
+src_name = lambda s: s if isinstance(s, str) else (f"attn_output-{s[1]}-{s[2]}" if s[0] == "head" else f"mlp-{s[1]}")
+
+
+# ------------------------------------------------------------------------------------------------ path algebra
+def comp(path, ctx, iv=None):
+    nodes = PAT.findall(path); first = nodes[0]
+    if len(nodes) == 1:
+        if first == "wte":
+            return sd["embed.W_E"][ctx["toks"]]
+        if first == "wpe":
+            return sd["pos_embed.W_pos"][:T].expand(ctx["toks"].shape[0], -1, -1)
+        return ctx["mlp"][int(first[4:])]
+    _, l_, h_ = first.split("-"); l_, h_ = int(l_), int(h_); rest = "-".join(nodes[1:])
+    if iv and iv[0] == "swap" and iv[1] == "head" and (iv[2], iv[3]) == (l_, h_):
+        return comp(path, ctx["donor"], None)
+    if iv and iv[0] == "delete" and iv[1] == "head" and (iv[2], iv[3]) == (l_, h_):
+        return ctx["pm"][path]
+    if iv and iv[0] == "value" and (iv[1], iv[2]) == (l_, h_) and rest == "wte":
+        p = f"blocks.{l_}."; u = lambda t_: (sd["embed.W_E"][t_] @ sd[p + "attn.W_V"][h_]) @ sd[p + "attn.W_O"][h_]
+        wb = ctx["A"][l_][:, h_, :, 0:1]; return wb * u(BOS) + (1 - wb) * u(iv[3])
+    p = f"blocks.{l_}."
+    return ctx["A"][l_][:, h_] @ (comp(rest, ctx, iv) @ sd[p + "attn.W_V"][h_]) @ sd[p + "attn.W_O"][h_]
+
+
+# network clean context: full consumer inputs and path components with the network's own attention / MLP outputs
+_, rn = m7.run(ALL, m7.NET)
+net_ctx = dict(toks=ALL, A=rn["A"], mlp={l: rn["comps"][("mlp", l)] for l in range(L)})
+xpre = {0: rn["comps"]["wte"] + rn["comps"]["wpe"]}
+for l in range(1, L):
+    xpre[l] = rn[("xin", l - 1)] + rn["comps"][("mlp", l - 1)]
+final = rn[("xin", L - 1)] + rn["comps"][("mlp", L - 1)]
+gm = lambda z: z.mean((0, 1), keepdim=True)
+STAND = {}
+for l in range(L):
+    for h in range(H):
+        for s in "qk":
+            STAND[(s, l, h)] = gm(xpre[l] - sum((comp(p, net_ctx) for p in cfg[l][s][h]), torch.zeros(1)))
+    STAND[("mlp", l)] = gm(rn[("xin", l)] - sum((comp(p, net_ctx) for p in cfg[l]["mlp"]), torch.zeros(1)))
+STAND[("lm_head",)] = gm(final - sum((comp(p, net_ctx) for p in cfg["lm_head"]), torch.zeros(1)))
+MLP_CONST = {l: gm(rn["comps"][("mlp", l)]) for l in range(L)}
+
+
+def mlp_fn(l, z):
+    p = f"blocks.{l}."
+    return M.act(z @ sd[p + "mlp.W_in"] + sd[p + "mlp.b_in"]) @ sd[p + "mlp.W_out"] + sd[p + "mlp.b_out"]
+
+
+def prun(tk, tabs, iv=None, donor=None, pm=None, gmn=None, marg=None):
+    """program forward. tabs = {l: table dict (m7 format)}. Returns answers, ctx (A, mlp, var, xin, paths)."""
+    B = tk.shape[0]
+    ctx = dict(toks=tk, A={}, mlp={}, donor=donor, pm=pm, xin={}); var = {"tok": tk, "pos": m7.POS.expand(B, T)}; marg_set = set()
+    ctx["var"] = var
+    for l in range(L):
+        A_l = torch.zeros(B, H, T, T)
+        for h in range(H):
+            if (l, h) not in active:
+                continue
+            ins = {}
+            for s in "qk":
+                z = STAND[(s, l, h)]
+                for p in cfg[l][s][h]:
+                    if iv and iv[0] == "qk" and (iv[1], iv[2], iv[3]) == (s, l, h) and PAT.findall(p)[0] == src_name(iv[4]):
+                        z = z + gmn[p]
+                    else:
+                        z = z + comp(p, ctx, iv)
+                ins[s] = z
+            pf = f"blocks.{l}."
+            q = ins["q"] @ sd[pf + "attn.W_Q"][h] + sd[pf + "attn.b_Q"][h]; k = ins["k"] @ sd[pf + "attn.W_K"][h] + sd[pf + "attn.b_K"][h]
+            S = (q @ k.transpose(-1, -2)) / (m7.cfg["d_head"] ** 0.5)
+            A_l[:, h] = S.masked_fill(~m7.MASK, float("-inf")).softmax(-1)
+        ctx["A"][l] = A_l
+        if l == 0:                                                 # named layer-0 variables, as in m7
+            for h in range(H):
+                A = A_l[:, h]
+                var[f"ptr{h}"] = tk.gather(1, A.argmax(-1))
+                w = A[:, :, 1:] / A[:, :, 1:].sum(-1, keepdim=True).clamp(min=1e-9)
+                for t in TOKS:
+                    cf = (w * (tk[:, None, 1:] == t).float()).sum(-1).mul(T - 1); var[f"cntf{h}_{t}"] = cf; var[f"cnt{h}_{t}"] = cf.round().long()
+            if iv and iv[0] == "value":
+                h, cc = iv[2], iv[3]; var[f"ptr{h}"] = torch.full_like(tk, cc)
+                for t in TOKS:
+                    var[f"cnt{h}_{t}"] = torch.full_like(tk, (T - 1) if t == cc else 0); var[f"cntf{h}_{t}"] = var[f"cnt{h}_{t}"].float()
+            if iv and iv[1] == "head" and iv[2] == 0:
+                h = iv[3]; names = [f"ptr{h}"] + [f"cnt{h}_{t}" for t in TOKS] + [f"cntf{h}_{t}" for t in TOKS]
+                if iv[0] == "swap":
+                    for nm in names:
+                        var[nm] = donor["var"][nm]
+                else:
+                    marg_set |= set(names)
+        if iv and iv[1] == "mlp" and iv[2] == l:
+            ctx["mlp"][l] = donor["mlp"][l] if iv[0] == "swap" else pm[f"mlp-{l}"].expand(B, T, -1)
+            continue
+        if cfg[l]["mlp"]:
+            z = STAND[("mlp", l)] + sum((comp(p, ctx, iv) for p in cfg[l]["mlp"]), torch.zeros(1)); ctx["xin"][l] = z
+            ctx["mlp"][l] = m7.lookup(tabs[l], var, marg_set, marg, B, z, None) if l in tabs else mlp_fn(l, z)
+        else:
+            ctx["mlp"][l] = MLP_CONST[l].expand(B, T, -1)
+    fin = STAND[("lm_head",)] + sum((comp(p, ctx, iv) for p in cfg["lm_head"]), torch.zeros(1))
+    return (fin @ sd["unembed.W_U"] + sd["unembed.b_U"])[:, 1:].argmax(-1), ctx
+
+
+all_paths = sorted({p for l in range(L) for s in "qk" for h in range(H) for p in cfg[l][s][h]} | set(cfg["lm_head"])
+                   | {p for l in range(L) for p in cfg[l]["mlp"]}
+                   | {f"attn_output-{l}-{h}-{t}" for (l, h) in active for t in cfg[l]["v"][h]})
+
+
+def stats(tabs):
+    _, c = prun(ALL[:5000], tabs)
+    pm = {p: comp(p, c).mean(0, keepdim=True) for p in all_paths}
+    pm.update({f"mlp-{l}": c["mlp"][l].mean(0, keepdim=True) for l in range(L)})
+    gmn = {p: gm(comp(p, c)) for p in all_paths}
+    marg = {}
+    for nm, v_ in c["var"].items():
+        if nm in ("tok", "pos"):
+            continue
+        vals, cnt = v_.reshape(-1).unique(return_counts=True); marg[nm] = (vals.tolist(), (cnt.float() / cnt.sum()).tolist())
+    return pm, gmn, marg
+
+
+def build_tab(tabs, l, names, slope_by):
+    """rows = mean program MLP-l output per key (program clean run, all inputs); slope = network MLP Jacobian at the
+    per-key mean PROGRAM input (shared over keys with the same value of slope_by; 'ROW' = per key; '' = none)"""
+    _, c = prun(ALL, {k_: v_ for k_, v_ in tabs.items() if k_ != l})
+    m = c["mlp"][l]; z = c["xin"][l]; d = m.shape[-1]
+    key = m7.encode([c["var"][nm] for nm in names]).reshape(-1); u, inv = key.unique(return_inverse=True); K = len(u)
+    cnt = torch.bincount(inv, minlength=K).float()[:, None]
+    rows = torch.zeros(K, d).index_add_(0, inv, m.reshape(-1, d)) / cnt
+    tab = dict(vars=list(names), keys=u, rows=rows, mean=m.reshape(-1, d).mean(0))
+    if slope_by:
+        dz = z.shape[-1]; xbar = torch.zeros(K, dz).index_add_(0, inv, z.reshape(-1, dz)) / cnt
+        with torch.enable_grad():
+            J = torch.stack([torch.autograd.functional.jacobian(lambda y: mlp_fn(l, y), xbar[k_]).T for k_ in range(K)])
+        if slope_by != "ROW":
+            j = names.index(slope_by); grp = (u // 100 ** (len(names) - 1 - j)) % 100
+            for g in grp.unique():
+                J[grp == g] = J[grp == g].mean(0)
+        tab["taylor"] = (xbar, J, "all")
+    return tab
+
+
+tabs = {}
+for spec_ in A_.mlp_table:
+    l_, names, sb = spec_.split(":"); tabs[int(l_)] = build_tab(tabs, int(l_), names.split(","), sb)
+
+# ------------------------------------------------------------------------------------------------ evaluate
+pm, gmn, marg = stats(tabs)
+_, dctx = prun(DON, tabs)
+ans_clean, _ = prun(ALL, tabs); net_clean, _ = m7.run(ALL, m7.NET)
+clean = ((ans_clean == net_clean).float().mean().item(), (ans_clean == net_clean).all(1).float().mean().item())
+res = {}
+for iv in m7.TESTS:
+    a_ = prun(X, tabs, None if iv[0] == "clean" else iv, dctx, pm, gmn, marg)[0]; n_ = m7.NET_ANS[m7.tname(iv)]
+    res[m7.tname(iv)] = [round((a_ == n_).float().mean().item(), 4), round((a_ == n_).all(1).float().mean().item(), 4)]
+fails = {k_: v_ for k_, v_ in res.items() if v_[0] < m7.TOL}
+groups = {}
+for k_, v_ in res.items():
+    g = k_.split()[0]; groups.setdefault(g, []).append(v_[0])
+summ = dict(model=A_.model, structure=A_.structure, tables=A_.mlp_table, added=A_.add, clean=[round(clean[0], 5), round(clean[1], 5)],
+            passing=len(res) - len(fails), n_tests=len(res), min=min(v_[0] for v_ in res.values()),
+            by_type={g: dict(n=len(v_), passing=sum(x_ >= m7.TOL for x_ in v_), min=min(v_)) for g, v_ in groups.items()},
+            failing=fails, seconds=round(time.perf_counter() - t0))
+print(json.dumps(summ, indent=1), flush=True)
+out = ROOT / "runs/M8" / A_.model; out.mkdir(parents=True, exist_ok=True)
+json.dump(dict(summ, tests=res, config={str(k_): v_ for k_, v_ in cfg.items()}), open(out / f"selfcontained{A_.tag}.json", "w"), indent=1)

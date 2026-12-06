@@ -8,6 +8,7 @@ from pathlib import Path
 import torch
 ap = argparse.ArgumentParser(); ap.add_argument("model"); ap.add_argument("--n", type=int, default=3000)
 ap.add_argument("--tol", type=float, default=0.9); ap.add_argument("--max_try", type=int, default=6)
+ap.add_argument("--head_tables", type=int, default=1); ap.add_argument("--soft", type=int, default=1); ap.add_argument("--tag", default="")
 a = ap.parse_args()
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "src"))
 import importlib.util  # noqa: E402
@@ -22,6 +23,7 @@ TOKS = sorted(set(ALL[:, 1:].flatten().tolist())); BOS = int(ALL[0, 0])
 MASK = torch.tril(torch.ones(T, T, dtype=torch.bool)) if M.causal else torch.ones(T, T, dtype=torch.bool)
 TOL = a.tol
 POS = torch.arange(T)
+NV = int(ALL.max()) + 1; OH = torch.eye(NV)
 
 
 # ------------------------------------------------------------------------------------------------ forward with rewrites
@@ -55,6 +57,7 @@ def run(tk, rw, iv=None, donor=None, means=None, marg=None, sd_=None):
         if l == 0:                                              # head variables (layer-0 heads read tokens directly)
             for h in range(H):
                 var[f"ptr{h}"] = tk.gather(1, A[:, h].argmax(-1))
+                var[f"ptrw{h}"] = torch.einsum("bqk,bkv->bqv", A[:, h], OH[tk])    # attention mass per token value
                 w = A[:, h, :, 1:] / A[:, h, :, 1:].sum(-1, keepdim=True).clamp(min=1e-9)
                 for t in TOKS:
                     cf = (w * (tk[:, None, 1:] == t).float()).sum(-1).mul(T - 1)
@@ -66,6 +69,7 @@ def run(tk, rw, iv=None, donor=None, means=None, marg=None, sd_=None):
             wb = A[:, h, :, 0:1]; ho[:, :, h] += wb * u(BOS) + (1 - wb) * u(cc) - cur
             if l == 0:
                 var[f"ptr{h}"] = torch.full_like(tk, cc)
+                w_ = torch.zeros(B, T, NV); w_[..., BOS] = wb[..., 0]; w_[..., cc] += 1 - wb[..., 0]; var[f"ptrw{h}"] = w_
                 for t in TOKS:
                     var[f"cnt{h}_{t}"] = torch.full_like(tk, (T - 1) if t == cc else 0); var[f"cntf{h}_{t}"] = var[f"cnt{h}_{t}"].float()
         if iv and iv[1] == "head" and iv[2] == l:
@@ -73,12 +77,15 @@ def run(tk, rw, iv=None, donor=None, means=None, marg=None, sd_=None):
             if iv[0] == "swap":
                 ho[:, :, h] = donor["comps"][("head", l, h)]
                 if l == 0:
-                    for nm in [f"ptr{h}"] + [f"cnt{h}_{t}" for t in TOKS] + [f"cntf{h}_{t}" for t in TOKS]:
+                    for nm in [f"ptr{h}", f"ptrw{h}"] + [f"cnt{h}_{t}" for t in TOKS] + [f"cntf{h}_{t}" for t in TOKS]:
                         var[nm] = donor["var"][nm]
             else:
                 ho[:, :, h] = means["pmean"][("head", l, h)]
                 if l == 0:
                     marginalised |= {f"ptr{h}"} | {f"cnt{h}_{t}" for t in TOKS} | {f"cntf{h}_{t}" for t in TOKS}
+        for (l_, h_), tab_ in rw.get("head", {}).items():
+            if l_ == l and not (iv and iv[1] == "head" and iv[2] == l and iv[3] == h_):
+                ho[:, :, h_] = lookup(tab_, var, marginalised, marg, B)
         for h in range(H):
             comps[("head", l, h)] = ho[:, :, h]
         xm = x + ho.sum(2) + s[p + "attn.b_O"]
@@ -118,13 +125,19 @@ def lookup(tab, var, marginalised, marg, B, xm=None, rec=None):
         return tab["rows"][0].expand(B, T, -1)
     choices = []
     for nm in names:
+        if tab.get("soft") == nm and nm not in marginalised:
+            j = names.index(nm); div = 100 ** (len(names) - 1 - j); vals = ((tab["keys"] // div) % 100).unique().tolist()
+            W = var["ptrw" + nm[3:]]
+            choices.append([(torch.full((B, T), int(vv)), W[..., int(vv)]) for vv in vals]); continue
         if nm in marginalised:
             vals, pr = marg[nm]; choices.append([(torch.full((B, T), int(vv)), float(pp)) for vv, pp in zip(vals, pr)])
         else:
             choices.append([(var[nm], 1.0)])
     out = 0.0
     for combo in itertools.product(*choices):
-        key = encode([cv for cv, _ in combo]); w = math.prod(pw for _, pw in combo)
+        key = encode([cv for cv, _ in combo]); w = 1.0
+        for _, pw in combo:
+            w = w * (pw[..., None] if torch.is_tensor(pw) else pw)
         i = torch.searchsorted(tab["keys"], key).clamp(max=len(tab["keys"]) - 1)
         hit = tab["keys"][i] == key
         row = torch.where(hit[..., None], tab["rows"][i], tab["mean"])
@@ -146,6 +159,40 @@ def build_table(rw, l, names):
     u, inv = key.unique(return_inverse=True)
     rows = torch.zeros(len(u), d).index_add_(0, inv, m.reshape(-1, d)) / torch.bincount(inv).float()[:, None]
     return dict(vars=list(names), keys=u, rows=rows, mean=m.reshape(-1, d).mean(0))
+
+
+def build_head_table(rw, l, h, names):
+    """rows = mean clean output of head (l,h) per key"""
+    _, r = run(ALL, rw)
+    m = r["comps"][("head", l, h)]; d = m.shape[-1]
+    if not names:
+        mu = m.reshape(-1, d).mean(0); return dict(vars=[], keys=torch.zeros(1, dtype=torch.long), rows=mu[None], mean=mu)
+    key = encode([r["var"][nm] for nm in names]).reshape(-1)
+    u, inv = key.unique(return_inverse=True)
+    rows = torch.zeros(len(u), d).index_add_(0, inv, m.reshape(-1, d)) / torch.bincount(inv).float()[:, None]
+    return dict(vars=list(names), keys=u, rows=rows, mean=m.reshape(-1, d).mean(0))
+
+
+def build_soft_table(rw, l, names, soft):
+    """MLP-l output = sum_v attn_mass(v) * TABLE[other vars, v]: rows solved by least squares per value of the other
+    variables (the pointer variable is read through the head's attention, not its argmax)"""
+    _, r = run(ALL, rw)
+    m = r["comps"][("mlp", l)]; d = m.shape[-1]; W = r["var"]["ptrw" + soft[3:]].reshape(-1, NV); m = m.reshape(-1, d)
+    others = [n_ for n_ in names if n_ != soft]
+    ok_ = encode([r["var"][n_] for n_ in others]).reshape(-1) if others else torch.zeros(len(m), dtype=torch.long)
+    vals = sorted(r["var"][soft].unique().tolist()); keys, rows = [], []
+    for g in ok_.unique():
+        sel = ok_ == g; Wg = W[sel][:, vals]
+        R = torch.linalg.lstsq(Wg, m[sel], driver="gelsd").solution      # [len(vals), d]
+        for j_, vv in enumerate(vals):
+            parts = []; rest = int(g)
+            # key = encode(names in order) with soft value inserted
+            kv = {soft: vv}
+            for n_ in reversed(others):
+                kv[n_] = rest % 100; rest //= 100
+            keys.append(encode([torch.tensor(kv[n_]) for n_ in names]).item()); rows.append(R[j_])
+    order = torch.tensor(keys).argsort()
+    return dict(vars=list(names), keys=torch.tensor(keys)[order], rows=torch.stack(rows)[order], mean=m.mean(0), soft=soft)
 
 
 def add_taylor(rw, l, tab, slope_by):
@@ -306,7 +353,7 @@ def table_edit_suite(rw, l):
     base_t = run(X, rw)[0]; res = []
     for r1, r2 in pairs:
             rows = tab["rows"].clone(); rows[r1] = tab["rows"][r2]
-            rw2 = dict(att=rw["att"], mlp=dict(rw["mlp"])); rw2["mlp"][l] = dict(tab, rows=rows)
+            rw2 = dict(att=rw["att"], mlp=dict(rw["mlp"]), head=rw.get("head", {})); rw2["mlp"][l] = dict(tab, rows=rows)
             R = rows - (Hm @ sd[p + "mlp.W_out"] + sd[p + "mlp.b_out"]); s2 = dict(sd); s2[p + "mlp.W_out"] = sd[p + "mlp.W_out"] + Hp @ R
             prog = run(X, rw2)[0]; net = run(X, NET, sd_=s2)[0]; ch = prog != base_t
             if ch.any():
@@ -326,7 +373,7 @@ def table_edit_suite_opt(rw, l, n_edits=40, steps=300):
     res = []
     for r1, r2 in pairs:
         rows = tab["rows"].clone(); rows[r1] = tab["rows"][r2]
-        rw2 = dict(att=rw["att"], mlp=dict(rw["mlp"])); rw2["mlp"][l] = dict(tab, rows=rows)
+        rw2 = dict(att=rw["att"], mlp=dict(rw["mlp"]), head=rw.get("head", {})); rw2["mlp"][l] = dict(tab, rows=rows)
         prog = run(X, rw2)[0]; ch = prog != base_t
         if not ch.any():
             continue
@@ -348,12 +395,12 @@ def table_edit_suite_opt(rw, l, n_edits=40, steps=300):
 # ------------------------------------------------------------------------------------------------ greedy construction
 if __name__ != "__main__":
     raise ImportError("m7 imported as a library: stop before the greedy construction")
-rw = dict(att={}, mlp={}); log = []
+rw = dict(att={}, mlp={}, head={}); log = []
 base_res = evaluate(rw); assert passes(base_res), "network vs itself must pass everything"
 for l in range(L):
     for h in range(H):
         for desc, P in att_candidates(l, h, rw):
-            rw2 = dict(att=dict(rw["att"]), mlp=dict(rw["mlp"])); rw2["att"][(l, h)] = P
+            rw2 = dict(att=dict(rw["att"]), mlp=dict(rw["mlp"]), head=dict(rw["head"])); rw2["att"][(l, h)] = P
             ca = clean_agree(rw2); entry = dict(component=f"L{l}H{h} attention", rewrite=desc, clean=[round(ca[0], 5), round(ca[1], 5)])
             if ca[0] < 0.999:
                 entry["verdict"] = "rejected: not lossless"
@@ -367,21 +414,51 @@ for l in range(L):
                                      "|", list(entry.get("failing", {}).items())[:4], flush=True)
             if entry["verdict"].startswith("ACCEPTED"):
                 break
+    if l >= 1 and a.head_tables:
+        for h in range(H):
+            if (l, h) in rw["att"]:
+                continue
+            tried_h = 0
+            for nk, st in mlp_candidates(l, rw):
+                if tried_h >= a.max_try:
+                    break
+                tab = build_head_table(rw, l, h, st)
+                rw2 = dict(att=dict(rw["att"]), mlp=dict(rw["mlp"]), head=dict(rw["head"])); rw2["head"][(l, h)] = tab
+                ca = clean_agree(rw2)
+                if ca[0] < 0.999:
+                    continue
+                tried_h += 1
+                res = evaluate(rw2); fails = {k_: [round(v_[0], 3), round(v_[1], 3)] for k_, v_ in res.items() if v_[0] < TOL}
+                entry = dict(component=f"L{l}H{h} output", rewrite=f"table[{', '.join(st) or 'constant'}] ({nk} rows)",
+                             clean=[round(ca[0], 5), round(ca[1], 5)], failing=fails,
+                             verdict="ACCEPTED" if not fails else f"rejected: {len(fails)} tests fail")
+                log.append(entry); print(entry["component"], "|", entry["rewrite"], "|", entry["verdict"], "| clean", entry["clean"],
+                                         "|", list(fails.items())[:4], flush=True)
+                if not fails:
+                    rw = rw2; break
     tried = 0
     for nk, st in mlp_candidates(l, rw):
         if tried >= a.max_try:
             break
         tab0 = build_table(rw, l, st)
-        rw2 = dict(att=dict(rw["att"]), mlp=dict(rw["mlp"])); rw2["mlp"][l] = tab0
+        rw2 = dict(att=dict(rw["att"]), mlp=dict(rw["mlp"]), head=dict(rw["head"])); rw2["mlp"][l] = tab0
         ca = clean_agree(rw2)
         if ca[0] < 0.999:
             continue
         tried += 1
         forms = [("plain", None)] + ([(f"+ slope per {v_}", v_) for v_ in st] + [("+ slope per row", "ROW")] if st else [])
+        if a.soft and l == 0:
+            forms += [(f"soft {v_}", ("SOFT", v_)) for v_ in st if v_.startswith("ptr")]
+            forms += [(f"soft {v_} + slope per row", ("SOFTSLOPE", v_)) for v_ in st if v_.startswith("ptr")]
         accepted = False
         for fname, sb in forms:
-            tab = tab0 if fname == "plain" else add_taylor(rw, l, tab0, None if sb == "ROW" else sb)
-            rw2 = dict(att=dict(rw["att"]), mlp=dict(rw["mlp"])); rw2["mlp"][l] = tab
+            if isinstance(sb, tuple):
+                tab = build_soft_table(rw, l, st, sb[1])
+                if sb[0] == "SOFTSLOPE":
+                    tab = add_taylor(rw, l, tab, None)
+            else:
+                tab = tab0 if fname == "plain" else add_taylor(rw, l, tab0, None if sb == "ROW" else sb)
+            rw2 = dict(att=dict(rw["att"]), mlp=dict(rw["mlp"]), head=dict(rw["head"])); rw2["mlp"][l] = tab
             ca = clean_agree(rw2)
             entry = dict(component=f"MLP{l}", rewrite=f"table[{', '.join(st) or 'constant'}] ({nk} rows) {fname}", clean=[round(ca[0], 5), round(ca[1], 5)])
             if ca[0] < 0.999:
@@ -413,6 +490,6 @@ summary = dict(model=a.model, n_tests=len(TESTS), accepted=[e_ for e_ in log if 
 print("SUMMARY", json.dumps({k_: v_ for k_, v_ in summary.items() if k_ != "accepted"}), flush=True)
 for e_ in summary["accepted"]:
     print("  ACCEPTED", e_["component"], e_["rewrite"], e_.get("edit_suite", ""), flush=True)
-out = ROOT / "runs/M7" / a.model; out.mkdir(parents=True, exist_ok=True)
+out = ROOT / "runs/M7" / (a.model + a.tag); out.mkdir(parents=True, exist_ok=True)
 json.dump(dict(summary=summary, log=log, final={k_: [round(v_[0], 4), round(v_[1], 4)] for k_, v_ in final.items()}),
           open(out / "admissible.json", "w"), indent=1, default=str)
