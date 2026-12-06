@@ -2046,3 +2046,44 @@ L2H0's score function on (m0, m1), MLPs kept as functions.
 Five fits (LP, CE, CE+MLP0, logit, logit+MLP0) all give 0.771-0.773 = exactly the non-count-2/8 positions. The program
 never tips count 2 -> 1 / 8 -> 9. Status: query-position test = known limit (margin effect). Best 14 program: Glogit
 (20 paths, S_MAX=2) 26/28: fails only query-position (margin) and value L0H0:=a (impossible state).
+
+### M7: admissible rewrites by construction (plan) — 2026-12-05
+Goal: the decompiler only emits a readable rewrite (closed-form attention, MLP table on named variables, constant) if it
+is lossless on clean inputs AND passes the full intervention suite; otherwise the component stays a function.
+scripts/m7_admissible.py <model>:
+1. Tests (network vs twin, 3000 inputs, TOL 0.9 per position, per-seq reported): clean; swap + delete (global mean) of
+   every head and MLP; value (layer-0 head token line := c, BOS share kept) for every input token; q / k: every source
+   component (wte, wpe, earlier heads, earlier MLPs) of every head's q or k input := its global mean.
+2. Variables (program side): tok, pos, and per layer-0 head h: ptr_h (token at its attention argmax; pointer heads,
+   clean max mass >= 0.5) or cnt_h (token counts it aggregates, rounded; spread heads). Under interventions they follow
+   the head: swap -> donor's, value -> c, q/k -> from the intervened attention, delete -> MARGINALISED (the table is
+   averaged over the variable's clean distribution) = the program's own deletion semantics.
+3. Candidates: attention := hard positional pattern (if argmax is input-independent >= 99% and mass >= 0.95) or uniform
+   over real tokens; MLP := table on key sets of size <= 2 from the variables (incl. constant), smallest table first.
+4. Greedy, layer order: a candidate is accepted iff clean agreement >= 0.999 per position and every test still passes
+   with all previously accepted rewrites. Report accepted / rejected with the failing tests.
+5. Edit gate for accepted tables: every table-row edit (row := other row), mapped by min-norm MLP W_out on key means;
+   pass if pooled agreement on changed positions >= 0.9.
+
+### M7-14: MLP0 of 14 as count + offset (plan) — 2026-12-05
+Twin = network with MLP0 replaced; full M7 suite (105 tests). Key = (pos, count of a gathered by L0H0).
+V1 table, count rounded (as in M7); V2 table, count read continuously (linear interpolation between rows);
+V3 table + first-order Taylor offset J_k (x - xbar_k), x = MLP0 input, xbar_k its mean for key k, J_k = MLP0's Jacobian
+at xbar_k (computed from weights, nothing fitted); V4 same with the offset from L0H0's output only; V5 = V2 + V3.
+Watch: qk q L0H0 wpe (margin), qk k L0H0 wte, value L0H0 := a.
+
+### M7-14 result — 2026-12-05 (scripts/m7_mlp0_14.py, runs/M7/14/mlp0_variants.json)
+First-order check on clean inputs: table alone residual 0.33%, table + Taylor 0.01%.
+| MLP0 := | clean | passing | qk q L0H0 wpe | qk k L0H0 wte | value L0H0:=a |
+|---|---|---|---|---|---|
+| V1 table[pos, count], rounded | 1.0 | 103/105 | 0.784 | 0.533 | 1.0 |
+| V2 continuous count (interp.) | 0.999 | 102/105 | 0.784 | 0.533 | 1.0 (+ qk k L1H3 mlp0 0.498) |
+| **V3 table + Taylor, MLP0 input** | **1.0** | **105/105** | **1.0** | **0.999** | **1.0** |
+| V4 table + Taylor, L0H0 output only | 1.0 | 105/105 | 0.984 | 0.900 | 1.0 |
+| V5 V2 + V3 | 0.999 | 105/105 | 1.0 | 0.999 | 1.0 |
+- Rounding was NOT the problem (V2 no better). The first-order offset J_k (x - xbar_k) carries the small shifts that tip
+  the narrow-margin counts: both hard L0H0 tests pass.
+- 'value L0H0 := a' passes for every table twin (count 9 -> row 9): the fitted program's failure (answers 8) was a fit
+  artefact (count 9 = 1 in 19683 inputs), not the algorithm. Earlier label 'impossible state' was too strong: L0H0's
+  part equals the input 'aaaaaaaaa'; only its combination with the other components is unrealisable.
+- Twin here = network with MLP0 replaced (other components network functions). Cost: one d x d slope per table row (99).

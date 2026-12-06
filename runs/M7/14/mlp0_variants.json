@@ -1,0 +1,134 @@
+{
+ "V1 table, rounded count": {
+  "clean": [
+   1.0,
+   1.0
+  ],
+  "passing": "103/105",
+  "failing": {
+   "qk q 0 0 wpe": [
+    0.784,
+    0.784
+   ],
+   "qk k 0 0 wte": [
+    0.533,
+    0.461
+   ]
+  },
+  "watch": {
+   "qk q 0 0 wpe": [
+    0.784,
+    0.784
+   ],
+   "qk k 0 0 wte": [
+    0.533,
+    0.461
+   ],
+   "value 0 0 2": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "V2 table, continuous count": {
+  "clean": [
+   0.99909,
+   0.99909
+  ],
+  "passing": "102/105",
+  "failing": {
+   "qk q 0 0 wpe": [
+    0.784,
+    0.784
+   ],
+   "qk k 0 0 wte": [
+    0.533,
+    0.461
+   ],
+   "qk k 1 3 mlp0": [
+    0.498,
+    0.485
+   ]
+  },
+  "watch": {
+   "qk q 0 0 wpe": [
+    0.784,
+    0.784
+   ],
+   "qk k 0 0 wte": [
+    0.533,
+    0.461
+   ],
+   "value 0 0 2": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "V3 table + Taylor (MLP0 input)": {
+  "clean": [
+   1.0,
+   1.0
+  ],
+  "passing": "105/105",
+  "failing": {},
+  "watch": {
+   "qk q 0 0 wpe": [
+    1.0,
+    1.0
+   ],
+   "qk k 0 0 wte": [
+    0.999,
+    0.998
+   ],
+   "value 0 0 2": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "V4 table + Taylor (L0H0 output only)": {
+  "clean": [
+   1.0,
+   1.0
+  ],
+  "passing": "105/105",
+  "failing": {},
+  "watch": {
+   "qk q 0 0 wpe": [
+    0.984,
+    0.968
+   ],
+   "qk k 0 0 wte": [
+    0.9,
+    0.797
+   ],
+   "value 0 0 2": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "V5 continuous count + Taylor (MLP0 input)": {
+  "clean": [
+   0.99909,
+   0.99909
+  ],
+  "passing": "105/105",
+  "failing": {},
+  "watch": {
+   "qk q 0 0 wpe": [
+    1.0,
+    1.0
+   ],
+   "qk k 0 0 wte": [
+    0.999,
+    0.998
+   ],
+   "value 0 0 2": [
+    1.0,
+    1.0
+   ]
+  }
+ }
+}
