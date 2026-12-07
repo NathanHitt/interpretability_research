@@ -1,0 +1,198 @@
+WARNING:absl:Creating a SequenceMap with both inputs being the same SOp is discouraged. You should use a Map instead.
+103 tests 258 seconds 62 | near-tie eps 2.91 | fragile tests {'delete head 2 0': (0.6798, 0.289), 'gdelete head 2 0': (0.6187, 0.377), 'gdelete mlp 0': (0.1056, 2.756), 'gdelete mlp 1': (0.0608, 4.745)}
+layer-0 head kinds {0: 'ptr', 1: 'cnt', 2: 'cnt', 3: 'cnt'}
+{
+ "model": "103",
+ "structure": "/Users/nathanhittesdorf/Desktop/interpretability_research/runs/M4/103/structure.json",
+ "tables": [],
+ "added": [],
+ "clean": [
+  0.99999,
+  0.9999
+ ],
+ "passing": 240,
+ "n_tests": 258,
+ "min": 0.2224,
+ "by_type": {
+  "clean": {
+   "n": 1,
+   "passing": 1,
+   "min": 1.0
+  },
+  "swap": {
+   "n": 15,
+   "passing": 12,
+   "min": 0.4758
+  },
+  "delete": {
+   "n": 15,
+   "passing": 14,
+   "min": 0.2224
+  },
+  "gdelete": {
+   "n": 15,
+   "passing": 12,
+   "min": 0.2769
+  },
+  "value": {
+   "n": 44,
+   "passing": 34,
+   "min": 0.703
+  },
+  "qk": {
+   "n": 168,
+   "passing": 167,
+   "min": 0.8475
+  }
+ },
+ "failing": {
+  "swap head 0 0": [
+   0.774,
+   0.101,
+   "structural",
+   0.7784,
+   0.0099
+  ],
+  "swap mlp 0": [
+   0.738,
+   0.053,
+   "structural",
+   0.7379,
+   0.0005
+  ],
+  "swap mlp 1": [
+   0.476,
+   0.001,
+   "structural",
+   0.4758,
+   0.0004
+  ],
+  "delete head 2 0": [
+   0.222,
+   0.0,
+   "structural",
+   0.266,
+   0.6798
+  ],
+  "gdelete head 2 0": [
+   0.277,
+   0.0,
+   "structural",
+   0.3423,
+   0.6187
+  ],
+  "gdelete mlp 0": [
+   0.544,
+   0.009,
+   "structural",
+   0.5735,
+   0.1056
+  ],
+  "gdelete mlp 1": [
+   0.451,
+   0.001,
+   "structural",
+   0.4639,
+   0.0608
+  ],
+  "value 0 0 0": [
+   0.887,
+   0.322,
+   "structural",
+   0.8871,
+   0.0
+  ],
+  "value 0 0 2": [
+   0.883,
+   0.32,
+   "structural",
+   0.8827,
+   0.0012
+  ],
+  "value 0 0 3": [
+   0.852,
+   0.222,
+   "structural",
+   0.8523,
+   0.0
+  ],
+  "value 0 0 4": [
+   0.728,
+   0.057,
+   "structural",
+   0.7407,
+   0.0303
+  ],
+  "value 0 0 5": [
+   0.703,
+   0.031,
+   "structural",
+   0.7043,
+   0.0021
+  ],
+  "value 0 0 6": [
+   0.816,
+   0.141,
+   "structural",
+   0.8161,
+   0.0
+  ],
+  "value 0 0 7": [
+   0.898,
+   0.351,
+   "structural",
+   0.9033,
+   0.0062
+  ],
+  "value 0 0 8": [
+   0.75,
+   0.06,
+   "structural",
+   0.7525,
+   0.009
+  ],
+  "value 0 0 9": [
+   0.818,
+   0.14,
+   "structural",
+   0.8182,
+   0.0002
+  ],
+  "value 0 0 10": [
+   0.854,
+   0.242,
+   "structural",
+   0.8538,
+   0.0
+  ],
+  "qk q 2 0 mlp1": [
+   0.848,
+   0.172,
+   "structural",
+   0.8515,
+   0.0078
+  ]
+ },
+ "fragile_tests": [
+  "delete head 2 0",
+  "gdelete head 2 0",
+  "gdelete mlp 0",
+  "gdelete mlp 1"
+ ],
+ "seconds": 54
+}
+  multi k=1: n=257 mean 0.9776 min 0.2229 pass 240/257 CP99-lower 0.8887 | robust 240/253 CP99 0.9067 | fragile 0/4 | fails: 17 structural, 0 precision
+  multi k=2: n=945 mean 0.842 min 0.1399 pass 669/945 CP99-lower 0.6722 | robust 669/764 CP99 0.8453 | fragile 0/181 | fails: 276 structural, 0 precision
+  multi k=3: n=200 mean 0.89 min 0.167 pass 159/200 CP99-lower 0.7205 | robust 159/170 CP99 0.8775 | fragile 0/30 | fails: 41 structural, 0 precision
+  multi k=4: n=200 mean 0.8619 min 0.1161 pass 146/200 CP99-lower 0.6503 | robust 146/167 CP99 0.8025 | fragile 0/33 | fails: 54 structural, 0 precision
+  multi k=5: n=200 mean 0.8215 min 0.1492 pass 129/200 CP99-lower 0.5615 | robust 129/154 CP99 0.7567 | fragile 0/46 | fails: 71 structural, 0 precision
+  multi k=6: n=200 mean 0.7788 min 0.1852 pass 116/200 CP99-lower 0.4954 | robust 115/139 CP99 0.7401 | fragile 1/61 | fails: 84 structural, 0 precision
+  multi k=7: n=200 mean 0.8097 min 0.167 pass 130/200 CP99-lower 0.5666 | robust 130/147 CP99 0.809 | fragile 0/53 | fails: 70 structural, 0 precision
+  multi k=8: n=200 mean 0.7662 min 0.1206 pass 106/200 CP99-lower 0.4455 | robust 103/129 CP99 0.7037 | fragile 3/71 | fails: 94 structural, 0 precision
+  multi k=9: n=200 mean 0.7125 min 0.1659 pass 88/200 CP99-lower 0.3578 | robust 88/116 CP99 0.6539 | fragile 0/84 | fails: 112 structural, 0 precision
+  multi k=10: n=200 mean 0.7161 min 0.162 pass 88/200 CP99-lower 0.3578 | robust 87/108 CP99 0.7017 | fragile 1/92 | fails: 112 structural, 0 precision
+  multi k=11: n=200 mean 0.7034 min 0.1364 pass 88/200 CP99-lower 0.3578 | robust 86/99 CP99 0.7698 | fragile 2/101 | fails: 112 structural, 0 precision
+  multi k=12: n=200 mean 0.6419 min 0.1292 pass 74/200 CP99-lower 0.2914 | robust 73/86 CP99 0.7374 | fragile 1/114 | fails: 126 structural, 0 precision
+  multi k=13: n=200 mean 0.6251 min 0.1508 pass 57/200 CP99-lower 0.2132 | robust 56/68 CP99 0.6908 | fragile 1/132 | fails: 143 structural, 0 precision
+  multi k=14: n=200 mean 0.644 min 0.1468 pass 69/200 CP99-lower 0.2681 | robust 65/74 CP99 0.7627 | fragile 4/126 | fails: 131 structural, 0 precision
+  multi k=15: n=200 mean 0.5965 min 0.1563 pass 54/200 CP99-lower 0.1997 | robust 53/61 CP99 0.7363 | fragile 1/139 | fails: 146 structural, 0 precision

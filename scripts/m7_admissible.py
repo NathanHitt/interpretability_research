@@ -7,6 +7,8 @@ import argparse, itertools, json, math, sys, time
 from pathlib import Path
 import torch
 ap = argparse.ArgumentParser(); ap.add_argument("model"); ap.add_argument("--n", type=int, default=3000)
+ap.add_argument("--frag_rel", type=float, default=0.1); ap.add_argument("--frag_share", type=float, default=0.05)
+ap.add_argument("--robust_min", type=float, default=0.98)
 ap.add_argument("--tol", type=float, default=0.9); ap.add_argument("--max_try", type=int, default=6)
 ap.add_argument("--multi", type=int, default=0, help="1 = run the multi-intervention suite on the final twin")
 ap.add_argument("--replay", default="", help="admissible.json: rebuild its accepted rewrites, skip the greedy search")
@@ -257,12 +259,59 @@ for l in range(L):
     TESTS += [("qk", sd_, l, h, src) for h in range(H) for sd_ in "qk" for src in srcs]
 tname = lambda iv: " ".join(str(x_) if not isinstance(x_, tuple) else "".join(map(str, x_)) for x_ in iv)
 
+# ------------------------------------------------------------------------------------------------ fragility (M12, wired in)
+def margin_of(rec):
+    """network logit margin (top-1 minus top-2) at every answer position, from a run record"""
+    xf = rec[("xin", L - 1)] + rec["comps"][("mlp", L - 1)]
+    t2 = ((xf @ sd["unembed.W_U"] + sd["unembed.b_U"])[:, 1:]).topk(2, -1).values
+    return t2[..., 0] - t2[..., 1]
+
+
 net_means, net_marg = means_for(NET)
 _, net_don = run(DON, NET)
-NET_ANS = {}
+NET_ANS, NET_MARGIN = {}, {}
 for iv in TESTS:
-    NET_ANS[tname(iv)] = run(X, NET, None if iv[0] == "clean" else iv, net_don, net_means, net_marg)[0]
-print(a.model, "tests", len(TESTS), "seconds", round(time.perf_counter() - t0), flush=True)
+    NET_ANS[tname(iv)], r_ = run(X, NET, None if iv[0] == "clean" else iv, net_don, net_means, net_marg)
+    NET_MARGIN[tname(iv)] = margin_of(r_)
+EPS = a.frag_rel * NET_MARGIN["clean"].median().item()            # near-tie threshold (absolute logits)
+FRAG = {}
+for nm_, mg_ in NET_MARGIN.items():
+    f_ = mg_.flatten()
+    FRAG[nm_] = dict(near_tie=round((f_ < EPS).float().mean().item(), 4), fragile=bool((f_ < EPS).float().mean().item() >= a.frag_share),
+                     budget=round(torch.quantile(f_, 1 - TOL).item(), 3))
+print(a.model, "tests", len(TESTS), "seconds", round(time.perf_counter() - t0), "| near-tie eps %.2f" % EPS,
+      "| fragile tests", {k_: (v_["near_tie"], v_["budget"]) for k_, v_ in FRAG.items() if v_["fragile"]}, flush=True)
+
+
+def classify(ans, net_ans, net_margin):
+    """split agreement into rows where the network answer is a near-tie (margin < EPS) and robust rows"""
+    tie = net_margin < EPS; ok = ans == net_ans
+    return dict(robust_agree=round(ok[~tie].float().mean().item(), 4) if (~tie).any() else 1.0,
+                tie_agree=round(ok[tie].float().mean().item(), 4) if tie.any() else 1.0,
+                tie_share=round(tie.float().mean().item(), 4))
+
+
+def fail_class(d):
+    """precision failure: robust rows agree (>= robust_min), disagreement sits in near-ties. structural: otherwise"""
+    return "precision" if d["robust_agree"] >= a.robust_min else "structural"
+
+
+DIAG = {}                                                           # test -> classify() of the last evaluate()
+
+
+def fails_of(res):
+    """failing tests: [agreement, all-positions agreement, class, robust-row agreement, near-tie share]"""
+    return {k_: [round(v_[0], 3), round(v_[1], 3), fail_class(DIAG[k_]), DIAG[k_]["robust_agree"], DIAG[k_]["tie_share"]]
+            for k_, v_ in res.items() if v_[0] < TOL}
+
+
+def verdict_of(fails):
+    ns = sum(v_[2] == "structural" for v_ in fails.values())
+    return f"rejected: {len(fails)} tests fail ({ns} structural, {len(fails) - ns} precision)"
+
+
+def net_ans_margin(tk, st_, ndon):
+    a_, r_ = run(tk, NET, ("multi", st_), ndon, net_means, net_marg); return a_, margin_of(r_)
 
 
 def evaluate(rw, stop_below=None):
@@ -271,6 +320,7 @@ def evaluate(rw, stop_below=None):
     for iv in TESTS:
         ans = run(X, rw, None if iv[0] == "clean" else iv, don, mns, marg)[0]; n = NET_ANS[tname(iv)]
         res[tname(iv)] = ((ans == n).float().mean().item(), (ans == n).all(1).float().mean().item())
+        DIAG[tname(iv)] = classify(ans, n, NET_MARGIN[tname(iv)])
         if stop_below is not None and res[tname(iv)][0] < stop_below and iv[0] != "clean":
             pass
     return res
@@ -445,15 +495,29 @@ def multi_suite(ans_prog, ans_net, sets_by_k):
     share of sets >= TOL with a 99% Clopper-Pearson lower bound, worst sets."""
     rep_ = {}
     for k, sets in sorted(sets_by_k.items()):
-        ags = []
+        ags, cls = [], []
         for st_ in sets:
-            a_, n_ = ans_prog(st_), ans_net(st_)
-            ags.append(((a_ == n_).float().mean().item(), st_))
+            a_, r_ = ans_prog(st_), ans_net(st_)
+            n_, mg_ = r_ if isinstance(r_, tuple) else (r_, None)
+            ag = (a_ == n_).float().mean().item(); ags.append((ag, st_))
+            if mg_ is not None:
+                d_ = classify(a_, n_, mg_); cls.append((d_["tie_share"] >= a.frag_share, None if ag >= TOL else fail_class(d_)))
         x = sum(ag >= TOL for ag, _ in ags); n = len(ags)
         rep_[k] = dict(n=n, mean=round(sum(ag for ag, _ in ags) / n, 4), min=round(min(ag for ag, _ in ags), 4),
                        pass_share=round(x / n, 4), cp99_lower=round(cp_lower(x, n), 4),
                        worst=[(round(ag, 3), " + ".join(tname(a_) for a_ in st_)) for ag, st_ in sorted(ags, key=lambda z: z[0])[:5]])
-        print(f"  multi k={k}: n={n} mean {rep_[k]['mean']} min {rep_[k]['min']} pass {x}/{n} CP99-lower {rep_[k]['cp99_lower']}", flush=True)
+        line = ""
+        if cls:
+            for lab, sel in (("robust", lambda c: not c[0]), ("fragile", lambda c: c[0])):
+                sub = [(ag, c) for (ag, _), c in zip(ags, cls) if sel(c)]
+                xs = sum(ag >= TOL for ag, _ in sub)
+                rep_[k][lab] = dict(n=len(sub), passing=xs, cp99_lower=round(cp_lower(xs, len(sub)), 4) if sub else None)
+            nst = sum(c[1] == "structural" for c in cls); npr = sum(c[1] == "precision" for c in cls)
+            rep_[k]["fail_classes"] = dict(structural=nst, precision=npr)
+            rep_[k]["no_structural_fail"] = dict(share=round((n - nst) / n, 4), cp99_lower=round(cp_lower(n - nst, n), 4))
+            line = (f" | robust {rep_[k]['robust']['passing']}/{rep_[k]['robust']['n']} CP99 {rep_[k]['robust']['cp99_lower']}"
+                    f" | fragile {rep_[k]['fragile']['passing']}/{rep_[k]['fragile']['n']} | fails: {nst} structural, {npr} precision")
+        print(f"  multi k={k}: n={n} mean {rep_[k]['mean']} min {rep_[k]['min']} pass {x}/{n} CP99-lower {rep_[k]['cp99_lower']}{line}", flush=True)
     return rep_
 
 
@@ -463,7 +527,7 @@ def multi_for_twin(rw, n_in=1000, n_random=200):
     sets = multi_sets(0, n_random)
     single = {1: [[iv] for iv in TESTS if iv[0] != "clean"]}
     return multi_suite(lambda st_: run(Xm, rw, ("multi", st_), don, mns, marg)[0],
-                       lambda st_: run(Xm, NET, ("multi", st_), ndon, net_means, net_marg)[0], {**single, **sets})
+                       lambda st_: net_ans_margin(Xm, st_, ndon), {**single, **sets})
 
 
 def replay(path):
@@ -503,10 +567,10 @@ def replay(path):
 if a.replay:
     rw = replay(a.replay); res_ = evaluate(rw)
     print("REPLAY", a.replay, "single tests passing", sum(v_[0] >= TOL for v_ in res_.values()), "/", len(res_),
-          "failing", {k_: v_ for k_, v_ in res_.items() if v_[0] < TOL}, flush=True)
+          "failing", fails_of(res_), flush=True)
     mres = multi_for_twin(rw, a.n_multi_in, a.n_random)
     out = ROOT / "runs/M7" / (a.model + a.tag); out.mkdir(parents=True, exist_ok=True)
-    json.dump(dict(replay=a.replay, single={k_: list(v_) for k_, v_ in res_.items()}, multi=mres), open(out / "multi.json", "w"), indent=1, default=str)
+    json.dump(dict(replay=a.replay, single={k_: list(v_) for k_, v_ in res_.items()}, failing=fails_of(res_), fragility=FRAG, multi=mres), open(out / "multi.json", "w"), indent=1, default=str)
     sys.exit(0)
 
 
@@ -523,9 +587,9 @@ for l in range(L):
             if ca[0] < 0.999:
                 entry["verdict"] = "rejected: not lossless"
             else:
-                res = evaluate(rw2); fails = {k_: [round(v_[0], 3), round(v_[1], 3)] for k_, v_ in res.items() if v_[0] < TOL}
+                res = evaluate(rw2); fails = fails_of(res)
                 entry["failing"] = fails
-                entry["verdict"] = "ACCEPTED" if not fails else f"rejected: {len(fails)} tests fail"
+                entry["verdict"] = "ACCEPTED" if not fails else verdict_of(fails)
                 if not fails:
                     rw = rw2
             log.append(entry); print(entry["component"], "|", entry["rewrite"][:60], "|", entry["verdict"], "| clean", entry["clean"],
@@ -546,10 +610,10 @@ for l in range(L):
                 if ca[0] < 0.999:
                     continue
                 tried_h += 1
-                res = evaluate(rw2); fails = {k_: [round(v_[0], 3), round(v_[1], 3)] for k_, v_ in res.items() if v_[0] < TOL}
+                res = evaluate(rw2); fails = fails_of(res)
                 entry = dict(component=f"L{l}H{h} output", rewrite=f"table[{', '.join(st) or 'constant'}] ({nk} rows)",
                              clean=[round(ca[0], 5), round(ca[1], 5)], failing=fails,
-                             verdict="ACCEPTED" if not fails else f"rejected: {len(fails)} tests fail")
+                             verdict="ACCEPTED" if not fails else verdict_of(fails))
                 log.append(entry); print(entry["component"], "|", entry["rewrite"], "|", entry["verdict"], "| clean", entry["clean"],
                                          "|", list(fails.items())[:4], flush=True)
                 if not fails:
@@ -582,7 +646,7 @@ for l in range(L):
             if ca[0] < 0.999:
                 entry["verdict"] = "rejected: not lossless"; entry["failing"] = {}
             else:
-                res = evaluate(rw2); fails = {k_: [round(v_[0], 3), round(v_[1], 3)] for k_, v_ in res.items() if v_[0] < TOL}
+                res = evaluate(rw2); fails = fails_of(res)
                 entry["failing"] = fails
                 if not fails:
                     ed = table_edit_suite(rw2, l) if len(tab["keys"]) <= sd[f"blocks.{l}.mlp.W_in"].shape[1] // 2 else table_edit_suite_opt(rw2, l)
@@ -593,7 +657,7 @@ for l in range(L):
                         note = "" if not ed or ed.get("realised", 0) else " (edit check inconclusive: no edit realised by the compiler)"
                         entry["verdict"] = "ACCEPTED" + note; rw = rw2; accepted = True
                 else:
-                    entry["verdict"] = f"rejected: {len(fails)} tests fail"
+                    entry["verdict"] = verdict_of(fails)
             log.append(entry); print(entry["component"], "|", entry["rewrite"], "|", entry["verdict"], "| clean", entry["clean"],
                                      "|", list(entry["failing"].items())[:4], entry.get("edit_suite", ""), flush=True)
             if accepted:
@@ -611,5 +675,6 @@ print("SUMMARY", json.dumps({k_: v_ for k_, v_ in summary.items() if k_ not in (
 for e_ in summary["accepted"]:
     print("  ACCEPTED", e_["component"], e_["rewrite"], e_.get("edit_suite", ""), flush=True)
 out = ROOT / "runs/M7" / (a.model + a.tag); out.mkdir(parents=True, exist_ok=True)
-json.dump(dict(summary=summary, log=log, final={k_: [round(v_[0], 4), round(v_[1], 4)] for k_, v_ in final.items()}),
+summary["final_failing"] = fails_of(final)
+json.dump(dict(summary=summary, log=log, fragility=FRAG, final={k_: [round(v_[0], 4), round(v_[1], 4)] for k_, v_ in final.items()}),
           open(out / "admissible.json", "w"), indent=1, default=str)

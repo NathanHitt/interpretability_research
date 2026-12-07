@@ -2449,3 +2449,56 @@ reports failures in two classes; for fragile ones it measures the candidate's lo
 fragile rows (precise reason, and cheaper). (3) Policy: a rewrite that fails only fragile tests is a precision problem
 -> keep the readable form for the robust regime and use the intervention-trained transcoder (M11-S, kept as the backup)
 or the exact component there; a rewrite that fails robust tests is wrong -> reject. Gate unchanged (margins required).
+
+## M12-W: fragility wired into the checker + full repass (2026-12-06)
+**Correction.** The 103 v5 run had not died: it finished at 20:14 (258/258, min 0.942; accepts only hard positional
+attention for L2H1 and L2H2, every MLP table rejected). The process check missed it (grep "python" vs "Python"); the
+restart was a duplicate and was stopped.
+**Wiring** (`m7_admissible.py`, shared by `m8_selfcontained.py`). Acceptance rule UNCHANGED (all tests >= TOL, margins
+required). Added: network margins for every test at start-up (NET_MARGIN), near-tie eps = 0.1 x clean median margin,
+FRAG per test (near-tie share, budget = (1 - TOL) margin quantile, fragile if share >= 5%). Every failure is labelled:
+precision = robust (non-tie) rows agree >= 0.98, disagreement in near-ties; structural = otherwise. Verdicts read
+"rejected: n tests fail (s structural, p precision)". Multi suite per size k: robust sets / fragile sets
+(n, pass, CP99), failure classes, and share of sets with no structural failure (CP99).
+**Repass** (n_random 200, 1000 multi inputs): M7 twins (replay) 14_v5, 19n_v5, 103_v5; M8 self-contained 14
+(14_20 structure, no tables/adds = 109/115 start of repair) and 103 (M4 structure, first M8 run on 103). 19n has no M4
+structure -> twin only. Expectation: most failures of 14/19n twins are structural at pairs; 103's are precision (L2H0).
+
+## M13 plan: localise / diagnose / repair structural failures (2026-12-06)
+`scripts/m13_repair.py <model> <admissible.json>` on M7 twins (M8 path-divergence localisation = next step).
+Collect structural failures (singles + all swap/delete/gdelete pairs, 500 inputs for pairs); localise by reverting one
+rewrite at a time (pairs of rewrites if no single reversion fixes = coupled errors); diagnose the main culprit on its
+failing sets: off-range (NN distance of its input to clean inputs > 3x clean NN distance), missing input (a variable
+not in the key explains >= 50% of the within-key residual), attention moves (network mass on the rule's positions drops
+> 0.1 vs clean), linearisation (dropping the slope term raises agreement > 0.05). Repair candidates by diagnosis:
+interpolated count read, plain table, other slope variants, key + missing variable, revert (exact component). Accept the
+most readable candidate that keeps all singles passing, does not lower pair passes, and fixes >= 1 target. Bar unchanged.
+Taxonomy of other failure forms to add later (chat 2026-12-06): constant stand-in that should vary, discretisation
+(integer count / argmax pointer vs continuous), missing interaction, coupled compensating errors, greedy lock-in,
+alignment failure (variable not carried where mapped), wrong intervention translation (omega bug), sampling at TOL.
+First case: 14 v5 twin (MLP0 table[pos, cnt0_2] + slope per row; L1H0/L1H1 -> BOS).
+
+## M12-W results: full repass with fragility labels (2026-12-06)
+`runs/M7/<m>_v5frag/multi.json`, `runs/M8/<m>/selfcontained_frag.json`, logs `runs/M7/*_v5frag.log`, `runs/M8/*_frag.log`.
+
+| model | singles | pairs pass / CP99 | pair fails struct / prec | robust sets CP99, k=3..max | notes |
+|---|---|---|---|---|---|
+| 14 twin (v5) | 115/115 | 388/405 / 0.929 | 14 / 3 | 0.927-0.963 | fails = gdelete L0H0 + another head |
+| 19n twin (v5) | 115/115 | 358/405 / 0.842 | 45 / 2 | 0.80-0.95 | |
+| 103 twin (v5) | 258/258 | 936/945 / **0.980** | 8 / 1 | 0.926-0.973 | attention-only twin: passes gate |
+| 14 self-contained | 109/115 | 358/405 / 0.842 | 45 / 2 | 0.63-0.81 | 6 single fails all structural |
+| 103 self-contained | 240/258 | 669/945 / 0.672 | 276 / 0 | 0.65-0.88 | dropped L0H0 length head, MLP0/1, L2H0 delete (0.22) |
+
+**Main finding: failures are overwhelmingly structural, not margin effects.** The network-only profile flagged 14's
+qk L0H0 tests as near-tie regimes, but the self-contained program also fails their robust rows (0.955 / 0.67) ->
+structural; the per-row label is what separates them. Fragile sets are passed well by the 103 twin (171/180 pairs).
+
+## M13 results, 14 v5 twin (`runs/M13/14/repair.json`, 75 s)
+Start: singles 114/115 (gdelete L0H0 at 0.894, borderline at TOL on this sample), pairs 387/405, CP99 0.926, 15
+structural + 3 precision. Localisation: all 16 structural sets -> MLP0 table[pos, cnt0_2] + slope per row; none coupled.
+Diagnosis: **off-range** (MLP0 input under gdelete L0H0 is ~550x the clean NN distance from any clean input; error
+~3e4 x clean). "missing input tok" was an artefact of the huge off-range error -> diagnosis now reports missing input
+only when in range. Repair: no readable form passes (interp count read, plain, slope per cnt, key + tok all fix 0/16;
+slope per pos fixes 14/16 and pairs 400/405 but breaks one single). REVERT (exact MLP0): singles 115/115, pairs
+402/405, **CP99 0.975 -> passes the gate**, at the cost of MLP0 readability. Open: a readable form for MLP0 that is
+right off-range (MLP0's response to the average L0H0 output is not any count's row nor linear around one).

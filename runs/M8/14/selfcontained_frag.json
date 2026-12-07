@@ -1,0 +1,1103 @@
+{
+ "model": "14",
+ "structure": "/Users/nathanhittesdorf/Desktop/interpretability_research/runs/M4/14_20/structure.json",
+ "tables": [],
+ "added": [],
+ "clean": [
+  0.99995,
+  0.99995
+ ],
+ "passing": 109,
+ "n_tests": 115,
+ "min": 0.0,
+ "by_type": {
+  "clean": {
+   "n": 1,
+   "passing": 1,
+   "min": 0.9993
+  },
+  "swap": {
+   "n": 10,
+   "passing": 10,
+   "min": 0.9972
+  },
+  "delete": {
+   "n": 10,
+   "passing": 10,
+   "min": 0.9993
+  },
+  "gdelete": {
+   "n": 10,
+   "passing": 8,
+   "min": 0.0
+  },
+  "value": {
+   "n": 12,
+   "passing": 11,
+   "min": 0.0
+  },
+  "qk": {
+   "n": 72,
+   "passing": 69,
+   "min": 0.0375
+  }
+ },
+ "failing": {
+  "gdelete head 0 0": [
+   0.0,
+   0.0,
+   "structural",
+   0.0,
+   0.0
+  ],
+  "gdelete mlp 0": [
+   0.0,
+   0.0,
+   "structural",
+   0.0,
+   0.0
+  ],
+  "value 0 0 2": [
+   0.0,
+   0.0,
+   "structural",
+   0.0,
+   0.0
+  ],
+  "qk q 0 0 wpe": [
+   0.679,
+   0.679,
+   "structural",
+   0.955,
+   0.2893
+  ],
+  "qk k 0 0 wte": [
+   0.644,
+   0.567,
+   "structural",
+   0.6718,
+   0.3135
+  ],
+  "qk k 1 3 mlp0": [
+   0.037,
+   0.027,
+   "structural",
+   0.0375,
+   0.0008
+  ]
+ },
+ "fragile_tests": [
+  "qk q 0 0 wte",
+  "qk q 0 0 wpe",
+  "qk k 0 0 wte",
+  "qk k 0 0 wpe"
+ ],
+ "seconds": 7,
+ "multi": {
+  "1": {
+   "n": 114,
+   "mean": 0.9583,
+   "min": 0.0,
+   "pass_share": 0.9474,
+   "cp99_lower": 0.8769,
+   "worst": [
+    [
+     0.0,
+     "gdelete head 0 0"
+    ],
+    [
+     0.0,
+     "gdelete mlp 0"
+    ],
+    [
+     0.0,
+     "value 0 0 2"
+    ],
+    [
+     0.04,
+     "qk k 1 3 mlp0"
+    ],
+    [
+     0.643,
+     "qk k 0 0 wte"
+    ]
+   ],
+   "robust": {
+    "n": 110,
+    "passing": 106,
+    "cp99_lower": 0.8981
+   },
+   "fragile": {
+    "n": 4,
+    "passing": 2,
+    "cp99_lower": 0.042
+   },
+   "fail_classes": {
+    "structural": 6,
+    "precision": 0
+   },
+   "no_structural_fail": {
+    "share": 0.9474,
+    "cp99_lower": 0.8769
+   }
+  },
+  "2": {
+   "n": 405,
+   "mean": 0.8869,
+   "min": 0.0,
+   "pass_share": 0.884,
+   "cp99_lower": 0.8419,
+   "worst": [
+    [
+     0.0,
+     "swap head 0 0 + gdelete mlp 0"
+    ],
+    [
+     0.0,
+     "delete head 0 0 + gdelete mlp 0"
+    ],
+    [
+     0.0,
+     "gdelete head 0 0 + swap head 0 1"
+    ],
+    [
+     0.0,
+     "gdelete head 0 0 + delete head 0 1"
+    ],
+    [
+     0.0,
+     "gdelete head 0 0 + gdelete head 0 1"
+    ]
+   ],
+   "robust": {
+    "n": 398,
+    "passing": 358,
+    "cp99_lower": 0.8591
+   },
+   "fragile": {
+    "n": 7,
+    "passing": 0,
+    "cp99_lower": 0.0
+   },
+   "fail_classes": {
+    "structural": 45,
+    "precision": 2
+   },
+   "no_structural_fail": {
+    "share": 0.8889,
+    "cp99_lower": 0.8474
+   }
+  },
+  "3": {
+   "n": 200,
+   "mean": 0.8718,
+   "min": 0.0,
+   "pass_share": 0.81,
+   "cp99_lower": 0.737,
+   "worst": [
+    [
+     0.0,
+     "delete head 0 3 + gdelete head 1 2 + gdelete head 0 0"
+    ],
+    [
+     0.0,
+     "qk k 1 3 head03 + value 0 0 2 + qk k 0 2 wte"
+    ],
+    [
+     0.0,
+     "value 0 0 2 + delete head 1 2 + qk q 0 2 wpe"
+    ],
+    [
+     0.0,
+     "gdelete head 0 0 + qk q 1 0 wpe + qk q 1 3 mlp0"
+    ],
+    [
+     0.0,
+     "qk k 1 2 head02 + qk q 1 0 mlp0 + gdelete head 0 0"
+    ]
+   ],
+   "robust": {
+    "n": 176,
+    "passing": 155,
+    "cp99_lower": 0.8122
+   },
+   "fragile": {
+    "n": 24,
+    "passing": 7,
+    "cp99_lower": 0.1056
+   },
+   "fail_classes": {
+    "structural": 36,
+    "precision": 2
+   },
+   "no_structural_fail": {
+    "share": 0.82,
+    "cp99_lower": 0.7481
+   }
+  },
+  "4": {
+   "n": 200,
+   "mean": 0.867,
+   "min": 0.0,
+   "pass_share": 0.805,
+   "cp99_lower": 0.7315,
+   "worst": [
+    [
+     0.0,
+     "swap head 0 2 + gdelete mlp 0 + qk q 0 2 wpe + qk k 0 3 wpe"
+    ],
+    [
+     0.0,
+     "qk q 0 3 wpe + qk k 0 3 wte + value 0 0 2 + gdelete head 1 2"
+    ],
+    [
+     0.0,
+     "delete mlp 0 + qk k 1 3 mlp0 + value 0 1 2 + qk q 0 2 wpe"
+    ],
+    [
+     0.0,
+     "value 0 0 2 + qk q 1 0 wte + delete head 0 3 + qk k 1 0 head01"
+    ],
+    [
+     0.0,
+     "qk k 1 0 head02 + value 0 0 2 + value 0 1 2 + qk k 0 2 wpe"
+    ]
+   ],
+   "robust": {
+    "n": 176,
+    "passing": 154,
+    "cp99_lower": 0.8056
+   },
+   "fragile": {
+    "n": 24,
+    "passing": 7,
+    "cp99_lower": 0.1056
+   },
+   "fail_classes": {
+    "structural": 36,
+    "precision": 3
+   },
+   "no_structural_fail": {
+    "share": 0.82,
+    "cp99_lower": 0.7481
+   }
+  },
+  "5": {
+   "n": 200,
+   "mean": 0.8097,
+   "min": 0.0,
+   "pass_share": 0.705,
+   "cp99_lower": 0.6239,
+   "worst": [
+    [
+     0.0,
+     "qk q 0 0 wte + qk q 1 1 head03 + gdelete head 0 0 + qk q 0 1 wpe + swap head 1 0"
+    ],
+    [
+     0.0,
+     "gdelete mlp 0 + qk q 1 0 mlp0 + delete head 1 1 + qk k 0 2 wpe + delete head 1 0"
+    ],
+    [
+     0.0,
+     "value 0 0 2 + qk k 1 3 head00 + swap head 1 1 + qk q 1 3 wte + qk k 0 3 wte"
+    ],
+    [
+     0.0,
+     "qk q 0 3 wpe + value 0 0 2 + qk k 1 2 wpe + qk k 0 2 wte + qk q 0 1 wpe"
+    ],
+    [
+     0.0,
+     "qk k 1 2 head01 + qk q 1 2 head00 + qk k 1 3 head01 + qk q 0 2 wte + value 0 0 2"
+    ]
+   ],
+   "robust": {
+    "n": 159,
+    "passing": 130,
+    "cp99_lower": 0.7355
+   },
+   "fragile": {
+    "n": 41,
+    "passing": 11,
+    "cp99_lower": 0.1248
+   },
+   "fail_classes": {
+    "structural": 53,
+    "precision": 6
+   },
+   "no_structural_fail": {
+    "share": 0.735,
+    "cp99_lower": 0.6556
+   }
+  },
+  "6": {
+   "n": 200,
+   "mean": 0.8439,
+   "min": 0.0,
+   "pass_share": 0.745,
+   "cp99_lower": 0.6663,
+   "worst": [
+    [
+     0.0,
+     "qk q 0 3 wte + swap head 1 0 + gdelete head 0 0 + qk k 0 0 wpe + qk k 1 0 head02 + gdelete mlp 0"
+    ],
+    [
+     0.0,
+     "gdelete mlp 0 + swap head 1 1 + qk q 0 0 wte + qk q 1 2 mlp0 + qk q 0 3 wte + gdelete head 1 2"
+    ],
+    [
+     0.0,
+     "gdelete mlp 0 + qk k 1 3 wte + swap head 0 2 + delete head 0 0 + qk q 1 3 wte + qk q 1 0 head00"
+    ],
+    [
+     0.0,
+     "gdelete mlp 0 + qk k 0 1 wte + value 0 1 3 + delete head 0 0 + qk q 0 2 wpe + delete head 1 0"
+    ],
+    [
+     0.0,
+     "value 0 0 2 + qk k 1 0 mlp0 + qk k 1 1 head01 + qk q 1 2 head00 + delete head 1 3 + swap head 0 1"
+    ]
+   ],
+   "robust": {
+    "n": 158,
+    "passing": 132,
+    "cp99_lower": 0.7554
+   },
+   "fragile": {
+    "n": 42,
+    "passing": 17,
+    "cp99_lower": 0.2334
+   },
+   "fail_classes": {
+    "structural": 47,
+    "precision": 4
+   },
+   "no_structural_fail": {
+    "share": 0.765,
+    "cp99_lower": 0.6878
+   }
+  },
+  "7": {
+   "n": 200,
+   "mean": 0.8028,
+   "min": 0.0,
+   "pass_share": 0.72,
+   "cp99_lower": 0.6397,
+   "worst": [
+    [
+     0.0,
+     "swap mlp 1 + qk k 1 2 mlp0 + delete head 1 2 + qk k 0 3 wte + gdelete mlp 0 + value 0 3 3 + delete head 1 0"
+    ],
+    [
+     0.0,
+     "qk k 1 2 mlp0 + qk q 0 0 wpe + gdelete mlp 0 + qk q 0 1 wte + delete head 1 1 + value 0 0 4 + value 0 3 2"
+    ],
+    [
+     0.0,
+     "swap head 1 2 + qk q 0 2 wte + qk q 1 2 wpe + qk q 0 0 wpe + qk k 0 1 wpe + value 0 1 3 + gdelete mlp 0"
+    ],
+    [
+     0.0,
+     "qk k 0 1 wte + swap head 1 2 + qk k 1 1 wte + qk q 0 0 wte + gdelete mlp 0 + delete head 1 0 + qk k 0 3 wte"
+    ],
+    [
+     0.0,
+     "gdelete head 0 0 + gdelete head 0 1 + qk q 0 1 wpe + qk k 1 2 head02 + qk q 0 3 wte + qk k 0 1 wte + qk q 0 2 wte"
+    ]
+   ],
+   "robust": {
+    "n": 170,
+    "passing": 137,
+    "cp99_lower": 0.7255
+   },
+   "fragile": {
+    "n": 30,
+    "passing": 7,
+    "cp99_lower": 0.083
+   },
+   "fail_classes": {
+    "structural": 53,
+    "precision": 3
+   },
+   "no_structural_fail": {
+    "share": 0.735,
+    "cp99_lower": 0.6556
+   }
+  },
+  "8": {
+   "n": 200,
+   "mean": 0.7639,
+   "min": 0.0,
+   "pass_share": 0.69,
+   "cp99_lower": 0.6082,
+   "worst": [
+    [
+     0.0,
+     "qk k 0 0 wte + qk q 1 0 head03 + qk q 0 3 wpe + qk k 1 1 head02 + value 0 1 2 + value 0 0 2 + gdelete head 1 0 + qk q 1 2 head02"
+    ],
+    [
+     0.0,
+     "qk q 0 1 wpe + value 0 0 2 + qk q 1 1 wpe + qk q 1 2 head00 + qk k 1 1 head02 + qk q 1 0 head01 + qk k 0 2 wpe + qk q 0 3 wpe"
+    ],
+    [
+     0.0,
+     "delete head 0 1 + qk k 1 1 wte + gdelete head 1 2 + value 0 0 2 + qk q 0 2 wpe + qk q 0 1 wte + qk q 1 0 wpe + qk k 1 3 wpe"
+    ],
+    [
+     0.0,
+     "qk q 0 3 wte + delete head 1 3 + qk q 0 2 wte + qk q 0 0 wpe + qk k 0 1 wte + qk k 0 3 wpe + gdelete mlp 1 + gdelete mlp 0"
+    ],
+    [
+     0.0,
+     "qk k 0 0 wpe + qk q 1 0 head02 + swap head 0 3 + delete head 0 1 + value 0 0 2 + qk q 0 1 wpe + value 0 2 4 + qk k 0 1 wpe"
+    ]
+   ],
+   "robust": {
+    "n": 172,
+    "passing": 130,
+    "cp99_lower": 0.6713
+   },
+   "fragile": {
+    "n": 28,
+    "passing": 8,
+    "cp99_lower": 0.1125
+   },
+   "fail_classes": {
+    "structural": 59,
+    "precision": 3
+   },
+   "no_structural_fail": {
+    "share": 0.705,
+    "cp99_lower": 0.6239
+   }
+  },
+  "9": {
+   "n": 200,
+   "mean": 0.8197,
+   "min": 0.0,
+   "pass_share": 0.72,
+   "cp99_lower": 0.6397,
+   "worst": [
+    [
+     0.0,
+     "qk k 1 2 mlp0 + delete head 0 2 + delete head 1 1 + gdelete mlp 0 + qk k 0 0 wte + delete head 1 3 + qk k 1 0 head00 + qk k 0 2 wte + value 0 3 3"
+    ],
+    [
+     0.0,
+     "qk q 1 3 head00 + qk q 1 1 head02 + qk q 0 0 wte + gdelete mlp 0 + qk q 0 2 wte + qk k 0 3 wte + qk k 0 2 wte + delete head 1 3 + qk q 1 0 wte"
+    ],
+    [
+     0.0,
+     "qk q 0 0 wte + qk q 0 2 wte + gdelete mlp 0 + qk q 1 1 wpe + qk q 0 3 wpe + qk q 1 0 head01 + value 0 3 3 + qk k 1 3 head01 + qk k 0 0 wpe"
+    ],
+    [
+     0.0,
+     "qk k 0 1 wte + swap head 1 3 + qk q 0 1 wte + swap head 1 0 + qk k 1 0 mlp0 + qk q 1 3 head01 + delete head 1 1 + qk k 0 0 wte + gdelete mlp 0"
+    ],
+    [
+     0.0,
+     "value 0 3 4 + gdelete mlp 0 + delete head 1 1 + qk q 1 1 mlp0 + swap head 1 3 + value 0 1 4 + delete mlp 1 + qk q 0 3 wpe + qk k 0 0 wte"
+    ]
+   ],
+   "robust": {
+    "n": 173,
+    "passing": 138,
+    "cp99_lower": 0.7172
+   },
+   "fragile": {
+    "n": 27,
+    "passing": 6,
+    "cp99_lower": 0.0705
+   },
+   "fail_classes": {
+    "structural": 53,
+    "precision": 3
+   },
+   "no_structural_fail": {
+    "share": 0.735,
+    "cp99_lower": 0.6556
+   }
+  },
+  "10": {
+   "n": 200,
+   "mean": 0.7378,
+   "min": 0.0,
+   "pass_share": 0.665,
+   "cp99_lower": 0.5821,
+   "worst": [
+    [
+     0.0,
+     "gdelete head 1 3 + gdelete head 0 3 + qk q 1 2 head02 + value 0 0 3 + qk k 0 0 wte + qk k 0 3 wte + qk k 0 2 wte + gdelete mlp 0 + qk k 1 3 mlp0 + qk k 1 1 head02"
+    ],
+    [
+     0.0,
+     "qk q 1 1 head01 + qk k 0 2 wte + qk k 0 0 wte + qk k 1 3 wte + qk q 0 1 wte + qk q 1 2 head03 + gdelete mlp 0 + value 0 2 4 + qk k 0 1 wte + qk k 1 0 wpe"
+    ],
+    [
+     0.0,
+     "qk q 0 1 wte + qk q 1 0 mlp0 + gdelete mlp 0 + qk k 0 1 wpe + qk k 1 0 head03 + qk k 1 2 head00 + qk q 1 3 wpe + qk k 0 2 wpe + qk k 1 1 head02 + qk k 1 3 head00"
+    ],
+    [
+     0.0,
+     "gdelete head 1 3 + gdelete head 0 2 + qk k 1 1 wpe + qk q 0 0 wpe + delete head 1 1 + qk k 0 3 wpe + qk q 0 1 wte + qk q 1 2 wte + qk q 1 3 head03 + gdelete mlp 0"
+    ],
+    [
+     0.0,
+     "qk k 1 2 mlp0 + qk k 0 3 wte + gdelete mlp 0 + qk q 1 3 head02 + qk q 1 2 mlp0 + gdelete head 0 1 + qk k 1 1 mlp0 + qk q 0 1 wpe + swap head 0 3 + value 0 0 4"
+    ]
+   ],
+   "robust": {
+    "n": 170,
+    "passing": 122,
+    "cp99_lower": 0.6299
+   },
+   "fragile": {
+    "n": 30,
+    "passing": 11,
+    "cp99_lower": 0.1755
+   },
+   "fail_classes": {
+    "structural": 63,
+    "precision": 4
+   },
+   "no_structural_fail": {
+    "share": 0.685,
+    "cp99_lower": 0.6029
+   }
+  }
+ },
+ "tests": {
+  "clean": [
+   0.9993,
+   0.9993
+  ],
+  "swap head 0 0": [
+   1.0,
+   1.0
+  ],
+  "swap head 0 1": [
+   0.9993,
+   0.9993
+  ],
+  "swap head 0 2": [
+   0.9993,
+   0.9993
+  ],
+  "swap head 0 3": [
+   0.9993,
+   0.9993
+  ],
+  "swap head 1 0": [
+   0.9993,
+   0.9993
+  ],
+  "swap head 1 1": [
+   0.9993,
+   0.9993
+  ],
+  "swap head 1 2": [
+   0.9993,
+   0.9993
+  ],
+  "swap head 1 3": [
+   1.0,
+   1.0
+  ],
+  "swap mlp 0": [
+   1.0,
+   1.0
+  ],
+  "swap mlp 1": [
+   0.9972,
+   0.996
+  ],
+  "delete head 0 0": [
+   1.0,
+   1.0
+  ],
+  "delete head 0 1": [
+   0.9993,
+   0.9993
+  ],
+  "delete head 0 2": [
+   0.9993,
+   0.9993
+  ],
+  "delete head 0 3": [
+   0.9993,
+   0.9993
+  ],
+  "delete head 1 0": [
+   0.9993,
+   0.9993
+  ],
+  "delete head 1 1": [
+   0.9993,
+   0.9993
+  ],
+  "delete head 1 2": [
+   0.9993,
+   0.9993
+  ],
+  "delete head 1 3": [
+   1.0,
+   1.0
+  ],
+  "delete mlp 0": [
+   1.0,
+   1.0
+  ],
+  "delete mlp 1": [
+   1.0,
+   1.0
+  ],
+  "gdelete head 0 0": [
+   0.0,
+   0.0
+  ],
+  "gdelete head 0 1": [
+   0.9993,
+   0.9993
+  ],
+  "gdelete head 0 2": [
+   0.9993,
+   0.9993
+  ],
+  "gdelete head 0 3": [
+   0.9993,
+   0.9993
+  ],
+  "gdelete head 1 0": [
+   0.9993,
+   0.9993
+  ],
+  "gdelete head 1 1": [
+   0.9993,
+   0.9993
+  ],
+  "gdelete head 1 2": [
+   0.9993,
+   0.9993
+  ],
+  "gdelete head 1 3": [
+   1.0,
+   1.0
+  ],
+  "gdelete mlp 0": [
+   0.0,
+   0.0
+  ],
+  "gdelete mlp 1": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 2": [
+   0.0,
+   0.0
+  ],
+  "value 0 0 3": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 4": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 2": [
+   0.9993,
+   0.9993
+  ],
+  "value 0 1 3": [
+   0.9993,
+   0.9993
+  ],
+  "value 0 1 4": [
+   0.9993,
+   0.9993
+  ],
+  "value 0 2 2": [
+   0.9993,
+   0.9993
+  ],
+  "value 0 2 3": [
+   0.9993,
+   0.9993
+  ],
+  "value 0 2 4": [
+   0.9993,
+   0.9993
+  ],
+  "value 0 3 2": [
+   0.998,
+   0.998
+  ],
+  "value 0 3 3": [
+   0.9993,
+   0.9993
+  ],
+  "value 0 3 4": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 0 0 wte": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 0 0 wpe": [
+   0.6787,
+   0.6787
+  ],
+  "qk k 0 0 wte": [
+   0.6437,
+   0.5673
+  ],
+  "qk k 0 0 wpe": [
+   0.998,
+   0.998
+  ],
+  "qk q 0 1 wte": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 0 1 wpe": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 0 1 wte": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 0 1 wpe": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 0 2 wte": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 0 2 wpe": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 0 2 wte": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 0 2 wpe": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 0 3 wte": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 0 3 wpe": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 0 3 wte": [
+   0.998,
+   0.998
+  ],
+  "qk k 0 3 wpe": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 0 wte": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 0 wpe": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 0 head00": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 0 head01": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 0 head02": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 0 head03": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 0 mlp0": [
+   0.998,
+   0.998
+  ],
+  "qk k 1 0 wte": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 0 wpe": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 0 head00": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 0 head01": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 0 head02": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 0 head03": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 0 mlp0": [
+   0.9959,
+   0.992
+  ],
+  "qk q 1 1 wte": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 1 wpe": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 1 head00": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 1 head01": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 1 head02": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 1 head03": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 1 mlp0": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 1 wte": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 1 wpe": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 1 head00": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 1 head01": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 1 head02": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 1 head03": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 1 mlp0": [
+   0.9893,
+   0.9893
+  ],
+  "qk q 1 2 wte": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 2 wpe": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 2 head00": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 2 head01": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 2 head02": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 2 head03": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 2 mlp0": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 2 wte": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 2 wpe": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 2 head00": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 2 head01": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 2 head02": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 2 head03": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 2 mlp0": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 3 wte": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 3 wpe": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 3 head00": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 3 head01": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 3 head02": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 3 head03": [
+   0.9993,
+   0.9993
+  ],
+  "qk q 1 3 mlp0": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 3 wte": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 3 wpe": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 3 head00": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 3 head01": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 3 head02": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 3 head03": [
+   0.9993,
+   0.9993
+  ],
+  "qk k 1 3 mlp0": [
+   0.0375,
+   0.0273
+  ]
+ },
+ "config": {
+  "0": {
+   "q": {
+    "0": [
+     "wpe",
+     "wte"
+    ],
+    "1": [],
+    "2": [],
+    "3": []
+   },
+   "k": {
+    "0": [
+     "wpe",
+     "wte"
+    ],
+    "1": [],
+    "2": [],
+    "3": []
+   },
+   "v": {
+    "0": [
+     "wte",
+     "wpe"
+    ],
+    "1": [],
+    "2": [
+     "wte"
+    ],
+    "3": []
+   },
+   "mlp": [
+    "attn_output-0-0-wpe",
+    "attn_output-0-0-wte",
+    "wte"
+   ]
+  },
+  "1": {
+   "q": {
+    "0": [],
+    "1": [],
+    "2": [],
+    "3": []
+   },
+   "k": {
+    "0": [],
+    "1": [],
+    "2": [
+     "wpe",
+     "wte"
+    ],
+    "3": []
+   },
+   "v": {
+    "0": [],
+    "1": [],
+    "2": [
+     "mlp-0",
+     "attn_output-0-2-wte"
+    ],
+    "3": [
+     "attn_output-0-2-wte"
+    ]
+   },
+   "mlp": []
+  },
+  "lm_head": [
+   "attn_output-1-2-attn_output-0-2-wte",
+   "attn_output-1-2-mlp-0",
+   "mlp-0",
+   "attn_output-1-3-attn_output-0-2-wte"
+  ]
+ }
+}

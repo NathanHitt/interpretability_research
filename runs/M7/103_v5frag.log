@@ -1,0 +1,19 @@
+WARNING:absl:Creating a SequenceMap with both inputs being the same SOp is discouraged. You should use a Map instead.
+103 tests 258 seconds 103 | near-tie eps 2.91 | fragile tests {'delete head 2 0': (0.6751, 0.289), 'gdelete head 2 0': (0.6192, 0.372), 'gdelete mlp 0': (0.1056, 2.765), 'gdelete mlp 1': (0.0594, 4.952)}
+layer-0 head kinds {0: 'ptr', 1: 'cnt', 2: 'cnt', 3: 'cnt'}
+REPLAY /Users/nathanhittesdorf/Desktop/interpretability_research/runs/M7/103_v5/admissible.json single tests passing 258 / 258 failing {}
+  multi k=1: n=257 mean 0.9996 min 0.939 pass 257/257 CP99-lower 0.9822 | robust 253/253 CP99 0.982 | fragile 4/4 | fails: 0 structural, 0 precision
+  multi k=2: n=945 mean 0.9934 min 0.4724 pass 936/945 CP99-lower 0.9802 | robust 765/765 CP99 0.994 | fragile 171/180 | fails: 8 structural, 1 precision
+  multi k=3: n=200 mean 0.9956 min 0.882 pass 199/200 CP99-lower 0.9673 | robust 169/169 CP99 0.9731 | fragile 30/31 | fails: 0 structural, 1 precision
+  multi k=4: n=200 mean 0.9902 min 0.4976 pass 197/200 CP99-lower 0.9507 | robust 167/167 CP99 0.9728 | fragile 30/33 | fails: 3 structural, 0 precision
+  multi k=5: n=200 mean 0.9901 min 0.6803 pass 196/200 CP99-lower 0.9431 | robust 154/154 CP99 0.9705 | fragile 42/46 | fails: 4 structural, 0 precision
+  multi k=6: n=200 mean 0.993 min 0.5949 pass 196/200 CP99-lower 0.9431 | robust 137/137 CP99 0.9669 | fragile 59/63 | fails: 4 structural, 0 precision
+  multi k=7: n=200 mean 0.9917 min 0.6271 pass 197/200 CP99-lower 0.9507 | robust 147/147 CP99 0.9692 | fragile 50/53 | fails: 3 structural, 0 precision
+  multi k=8: n=200 mean 0.9839 min 0.477 pass 192/200 CP99-lower 0.915 | robust 128/128 CP99 0.9647 | fragile 64/72 | fails: 8 structural, 0 precision
+  multi k=9: n=200 mean 0.9828 min 0.4331 pass 189/200 CP99-lower 0.8954 | robust 117/117 CP99 0.9614 | fragile 72/83 | fails: 7 structural, 4 precision
+  multi k=10: n=200 mean 0.9855 min 0.6671 pass 190/200 CP99-lower 0.9018 | robust 107/107 CP99 0.9579 | fragile 83/93 | fails: 9 structural, 1 precision
+  multi k=11: n=200 mean 0.9844 min 0.7272 pass 189/200 CP99-lower 0.8954 | robust 99/99 CP99 0.9545 | fragile 90/101 | fails: 11 structural, 0 precision
+  multi k=12: n=200 mean 0.9796 min 0.6929 pass 185/200 CP99-lower 0.8702 | robust 85/85 CP99 0.9473 | fragile 100/115 | fails: 15 structural, 0 precision
+  multi k=13: n=200 mean 0.9738 min 0.4858 pass 186/200 CP99-lower 0.8764 | robust 67/67 CP99 0.9336 | fragile 119/133 | fails: 10 structural, 4 precision
+  multi k=14: n=200 mean 0.9786 min 0.6454 pass 186/200 CP99-lower 0.8764 | robust 74/74 CP99 0.9397 | fragile 112/126 | fails: 12 structural, 2 precision
+  multi k=15: n=200 mean 0.9767 min 0.5919 pass 186/200 CP99-lower 0.8764 | robust 60/60 CP99 0.9261 | fragile 126/140 | fails: 12 structural, 2 precision

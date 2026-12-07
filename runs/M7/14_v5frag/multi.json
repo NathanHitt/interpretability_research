@@ -1,0 +1,1515 @@
+{
+ "replay": "/Users/nathanhittesdorf/Desktop/interpretability_research/runs/M7/14_v5/admissible.json",
+ "single": {
+  "clean": [
+   1.0,
+   1.0
+  ],
+  "swap head 0 0": [
+   1.0,
+   1.0
+  ],
+  "swap head 0 1": [
+   1.0,
+   1.0
+  ],
+  "swap head 0 2": [
+   1.0,
+   1.0
+  ],
+  "swap head 0 3": [
+   1.0,
+   1.0
+  ],
+  "swap head 1 0": [
+   1.0,
+   1.0
+  ],
+  "swap head 1 1": [
+   1.0,
+   1.0
+  ],
+  "swap head 1 2": [
+   1.0,
+   1.0
+  ],
+  "swap head 1 3": [
+   1.0,
+   1.0
+  ],
+  "swap mlp 0": [
+   1.0,
+   1.0
+  ],
+  "swap mlp 1": [
+   1.0,
+   1.0
+  ],
+  "delete head 0 0": [
+   1.0,
+   1.0
+  ],
+  "delete head 0 1": [
+   1.0,
+   1.0
+  ],
+  "delete head 0 2": [
+   1.0,
+   1.0
+  ],
+  "delete head 0 3": [
+   1.0,
+   1.0
+  ],
+  "delete head 1 0": [
+   1.0,
+   1.0
+  ],
+  "delete head 1 1": [
+   1.0,
+   1.0
+  ],
+  "delete head 1 2": [
+   1.0,
+   1.0
+  ],
+  "delete head 1 3": [
+   1.0,
+   1.0
+  ],
+  "delete mlp 0": [
+   1.0,
+   1.0
+  ],
+  "delete mlp 1": [
+   1.0,
+   1.0
+  ],
+  "gdelete head 0 0": [
+   0.9004444479942322,
+   0.3686666786670685
+  ],
+  "gdelete head 0 1": [
+   1.0,
+   1.0
+  ],
+  "gdelete head 0 2": [
+   1.0,
+   1.0
+  ],
+  "gdelete head 0 3": [
+   1.0,
+   1.0
+  ],
+  "gdelete head 1 0": [
+   1.0,
+   1.0
+  ],
+  "gdelete head 1 1": [
+   1.0,
+   1.0
+  ],
+  "gdelete head 1 2": [
+   1.0,
+   1.0
+  ],
+  "gdelete head 1 3": [
+   1.0,
+   1.0
+  ],
+  "gdelete mlp 0": [
+   1.0,
+   1.0
+  ],
+  "gdelete mlp 1": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 2": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 3": [
+   1.0,
+   1.0
+  ],
+  "value 0 0 4": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 2": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 3": [
+   1.0,
+   1.0
+  ],
+  "value 0 1 4": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 2": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 3": [
+   1.0,
+   1.0
+  ],
+  "value 0 2 4": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 2": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 3": [
+   1.0,
+   1.0
+  ],
+  "value 0 3 4": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 0 wte": [
+   0.9993333220481873,
+   0.9993333220481873
+  ],
+  "qk q 0 0 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 0 wte": [
+   0.9899259209632874,
+   0.9893333315849304
+  ],
+  "qk k 0 0 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 1 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 1 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 1 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 1 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 2 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 2 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 2 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 2 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 3 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 0 3 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 0 3 wte": [
+   0.9987407326698303,
+   0.9943333268165588
+  ],
+  "qk k 0 3 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 0 mlp0": [
+   0.9990000128746033,
+   0.9990000128746033
+  ],
+  "qk k 1 0 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 0 mlp0": [
+   0.9968147873878479,
+   0.9919999837875366
+  ],
+  "qk q 1 1 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 1 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 1 mlp0": [
+   0.9900000095367432,
+   0.9900000095367432
+  ],
+  "qk q 1 2 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 2 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 2 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 wte": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 head00": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 head01": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 head02": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 head03": [
+   1.0,
+   1.0
+  ],
+  "qk q 1 3 mlp0": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 wte": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 wpe": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 head00": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 head01": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 head02": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 head03": [
+   1.0,
+   1.0
+  ],
+  "qk k 1 3 mlp0": [
+   0.999666690826416,
+   0.9976666569709778
+  ]
+ },
+ "failing": {},
+ "fragility": {
+  "clean": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "swap head 0 0": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 27.073
+  },
+  "swap head 0 1": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 25.036
+  },
+  "swap head 0 2": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 29.27
+  },
+  "swap head 0 3": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.732
+  },
+  "swap head 1 0": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.913
+  },
+  "swap head 1 1": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 26.199
+  },
+  "swap head 1 2": {
+   "near_tie": 0.0009,
+   "fragile": false,
+   "budget": 26.601
+  },
+  "swap head 1 3": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 34.359
+  },
+  "swap mlp 0": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 35.024
+  },
+  "swap mlp 1": {
+   "near_tie": 0.0004,
+   "fragile": false,
+   "budget": 35.357
+  },
+  "delete head 0 0": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 66.801
+  },
+  "delete head 0 1": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.953
+  },
+  "delete head 0 2": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.858
+  },
+  "delete head 0 3": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.688
+  },
+  "delete head 1 0": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.765
+  },
+  "delete head 1 1": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 25.191
+  },
+  "delete head 1 2": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 34.077
+  },
+  "delete head 1 3": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.927
+  },
+  "delete mlp 0": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 58.345
+  },
+  "delete mlp 1": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 54.162
+  },
+  "gdelete head 0 0": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 177.749
+  },
+  "gdelete head 0 1": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.962
+  },
+  "gdelete head 0 2": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.726
+  },
+  "gdelete head 0 3": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 25.173
+  },
+  "gdelete head 1 0": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.952
+  },
+  "gdelete head 1 1": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 25.235
+  },
+  "gdelete head 1 2": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 31.959
+  },
+  "gdelete head 1 3": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.926
+  },
+  "gdelete mlp 0": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 181.77
+  },
+  "gdelete mlp 1": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 51.196
+  },
+  "value 0 0 2": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 2063.517
+  },
+  "value 0 0 3": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 457.35
+  },
+  "value 0 0 4": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 459.705
+  },
+  "value 0 1 2": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 26.026
+  },
+  "value 0 1 3": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 23.707
+  },
+  "value 0 1 4": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 23.74
+  },
+  "value 0 2 2": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.382
+  },
+  "value 0 2 3": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 31.037
+  },
+  "value 0 2 4": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 31.074
+  },
+  "value 0 3 2": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 42.446
+  },
+  "value 0 3 3": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.73
+  },
+  "value 0 3 4": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.673
+  },
+  "qk q 0 0 wte": {
+   "near_tie": 0.0743,
+   "fragile": true,
+   "budget": 10.019
+  },
+  "qk q 0 0 wpe": {
+   "near_tie": 0.2853,
+   "fragile": true,
+   "budget": 3.072
+  },
+  "qk k 0 0 wte": {
+   "near_tie": 0.3262,
+   "fragile": true,
+   "budget": 1.845
+  },
+  "qk k 0 0 wpe": {
+   "near_tie": 0.0797,
+   "fragile": true,
+   "budget": 9.802
+  },
+  "qk q 0 1 wte": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 25.162
+  },
+  "qk q 0 1 wpe": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.711
+  },
+  "qk k 0 1 wte": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.891
+  },
+  "qk k 0 1 wpe": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.656
+  },
+  "qk q 0 2 wte": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.352
+  },
+  "qk q 0 2 wpe": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.347
+  },
+  "qk k 0 2 wte": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 27.813
+  },
+  "qk k 0 2 wpe": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.757
+  },
+  "qk q 0 3 wte": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.994
+  },
+  "qk q 0 3 wpe": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 25.005
+  },
+  "qk k 0 3 wte": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 34.061
+  },
+  "qk k 0 3 wpe": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.571
+  },
+  "qk q 1 0 wte": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 0 wpe": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 0 head00": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 0 head01": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 0 head02": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 0 head03": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 0 mlp0": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 0 wte": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 0 wpe": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 0 head00": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 0 head01": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 0 head02": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 0 head03": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 0 mlp0": {
+   "near_tie": 0.0093,
+   "fragile": false,
+   "budget": 24.026
+  },
+  "qk q 1 1 wte": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 1 wpe": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 1 head00": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 1 head01": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 1 head02": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 1 head03": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 1 mlp0": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 1 wte": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 1 wpe": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 1 head00": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 1 head01": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 1 head02": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 1 head03": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 1 mlp0": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 46.082
+  },
+  "qk q 1 2 wte": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 2 wpe": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 2 head00": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 2 head01": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 2 head02": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 2 head03": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 2 mlp0": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 2 wte": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 2 wpe": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 2 head00": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 2 head01": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 2 head02": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 2 head03": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 2 mlp0": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 3 wte": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 3 wpe": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 3 head00": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 3 head01": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 3 head02": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 3 head03": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk q 1 3 mlp0": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 3 wte": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 3 wpe": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 3 head00": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 3 head01": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 3 head02": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 3 head03": {
+   "near_tie": 0.0,
+   "fragile": false,
+   "budget": 24.665
+  },
+  "qk k 1 3 mlp0": {
+   "near_tie": 0.0008,
+   "fragile": false,
+   "budget": 25.727
+  }
+ },
+ "multi": {
+  "1": {
+   "n": 114,
+   "mean": 0.9989,
+   "min": 0.897,
+   "pass_share": 0.9912,
+   "cp99_lower": 0.9432,
+   "worst": [
+    [
+     0.897,
+     "gdelete head 0 0"
+    ],
+    [
+     0.992,
+     "qk k 0 0 wte"
+    ],
+    [
+     0.992,
+     "qk k 1 1 mlp0"
+    ],
+    [
+     0.996,
+     "qk k 1 0 mlp0"
+    ],
+    [
+     0.998,
+     "qk q 1 0 mlp0"
+    ]
+   ],
+   "robust": {
+    "n": 110,
+    "passing": 109,
+    "cp99_lower": 0.9412
+   },
+   "fragile": {
+    "n": 4,
+    "passing": 4,
+    "cp99_lower": 0.3162
+   },
+   "fail_classes": {
+    "structural": 1,
+    "precision": 0
+   },
+   "no_structural_fail": {
+    "share": 0.9912,
+    "cp99_lower": 0.9432
+   }
+  },
+  "2": {
+   "n": 405,
+   "mean": 0.9838,
+   "min": 0.001,
+   "pass_share": 0.958,
+   "cp99_lower": 0.9287,
+   "worst": [
+    [
+     0.001,
+     "gdelete head 0 0 + gdelete head 1 2"
+    ],
+    [
+     0.009,
+     "gdelete head 0 0 + delete head 1 2"
+    ],
+    [
+     0.203,
+     "gdelete head 0 0 + swap head 1 2"
+    ],
+    [
+     0.434,
+     "gdelete head 0 0 + swap head 1 0"
+    ],
+    [
+     0.434,
+     "gdelete head 0 0 + delete head 1 0"
+    ]
+   ],
+   "robust": {
+    "n": 398,
+    "passing": 385,
+    "cp99_lower": 0.9402
+   },
+   "fragile": {
+    "n": 7,
+    "passing": 3,
+    "cp99_lower": 0.0708
+   },
+   "fail_classes": {
+    "structural": 14,
+    "precision": 3
+   },
+   "no_structural_fail": {
+    "share": 0.9654,
+    "cp99_lower": 0.9381
+   }
+  },
+  "3": {
+   "n": 200,
+   "mean": 0.9904,
+   "min": 0.0,
+   "pass_share": 0.975,
+   "cp99_lower": 0.9358,
+   "worst": [
+    [
+     0.0,
+     "delete head 0 3 + gdelete head 1 2 + gdelete head 0 0"
+    ],
+    [
+     0.651,
+     "qk k 1 2 wpe + qk q 0 2 wpe + gdelete head 0 0"
+    ],
+    [
+     0.781,
+     "value 0 2 2 + swap head 1 1 + gdelete head 0 0"
+    ],
+    [
+     0.897,
+     "gdelete head 0 0 + qk q 1 0 wpe + qk q 1 3 mlp0"
+    ],
+    [
+     0.897,
+     "qk k 1 2 head02 + qk q 1 0 mlp0 + gdelete head 0 0"
+    ]
+   ],
+   "robust": {
+    "n": 176,
+    "passing": 171,
+    "cp99_lower": 0.9272
+   },
+   "fragile": {
+    "n": 24,
+    "passing": 24,
+    "cp99_lower": 0.8254
+   },
+   "fail_classes": {
+    "structural": 5,
+    "precision": 0
+   },
+   "no_structural_fail": {
+    "share": 0.975,
+    "cp99_lower": 0.9358
+   }
+  },
+  "4": {
+   "n": 200,
+   "mean": 0.9966,
+   "min": 0.607,
+   "pass_share": 0.99,
+   "cp99_lower": 0.9586,
+   "worst": [
+    [
+     0.607,
+     "qk q 0 2 wpe + gdelete head 0 0 + qk k 1 0 head02 + qk q 0 1 wpe"
+    ],
+    [
+     0.859,
+     "qk q 0 1 wpe + gdelete head 1 3 + qk q 1 1 head02 + gdelete mlp 0"
+    ],
+    [
+     0.955,
+     "qk q 1 1 head03 + qk k 1 2 head03 + qk k 0 0 wpe + qk q 0 0 wpe"
+    ],
+    [
+     0.973,
+     "qk q 1 0 head03 + qk k 1 1 mlp0 + qk q 0 3 wte + qk q 0 0 wpe"
+    ],
+    [
+     0.992,
+     "qk k 1 0 head03 + qk k 0 0 wte + qk k 1 2 head00 + gdelete head 1 1"
+    ]
+   ],
+   "robust": {
+    "n": 175,
+    "passing": 174,
+    "cp99_lower": 0.9627
+   },
+   "fragile": {
+    "n": 25,
+    "passing": 24,
+    "cp99_lower": 0.7625
+   },
+   "fail_classes": {
+    "structural": 1,
+    "precision": 1
+   },
+   "no_structural_fail": {
+    "share": 0.995,
+    "cp99_lower": 0.9673
+   }
+  },
+  "5": {
+   "n": 200,
+   "mean": 0.9839,
+   "min": 0.1093,
+   "pass_share": 0.965,
+   "cp99_lower": 0.9218,
+   "worst": [
+    [
+     0.109,
+     "gdelete head 0 0 + qk q 0 2 wpe + value 0 3 2 + qk q 1 2 head03 + qk k 0 0 wte"
+    ],
+    [
+     0.114,
+     "delete head 1 0 + value 0 1 3 + qk q 0 3 wte + qk q 0 2 wpe + gdelete head 0 0"
+    ],
+    [
+     0.413,
+     "qk q 0 0 wte + qk q 1 1 head03 + gdelete head 0 0 + qk q 0 1 wpe + swap head 1 0"
+    ],
+    [
+     0.816,
+     "value 0 1 3 + qk k 0 3 wpe + qk q 1 1 mlp0 + gdelete head 0 0 + qk q 0 1 wte"
+    ],
+    [
+     0.857,
+     "qk k 1 1 mlp0 + qk k 1 2 head01 + qk k 1 0 head01 + qk q 1 2 head01 + qk k 0 0 wte"
+    ]
+   ],
+   "robust": {
+    "n": 159,
+    "passing": 155,
+    "cp99_lower": 0.9287
+   },
+   "fragile": {
+    "n": 41,
+    "passing": 38,
+    "cp99_lower": 0.7752
+   },
+   "fail_classes": {
+    "structural": 4,
+    "precision": 3
+   },
+   "no_structural_fail": {
+    "share": 0.98,
+    "cp99_lower": 0.9431
+   }
+  },
+  "6": {
+   "n": 200,
+   "mean": 0.9868,
+   "min": 0.0,
+   "pass_share": 0.985,
+   "cp99_lower": 0.9507,
+   "worst": [
+    [
+     0.0,
+     "value 0 0 2 + qk k 1 0 mlp0 + qk k 1 1 head01 + qk q 1 2 head00 + delete head 1 3 + swap head 0 1"
+    ],
+    [
+     0.126,
+     "swap head 1 1 + qk q 1 3 head02 + qk k 0 2 wpe + qk k 0 3 wpe + gdelete head 0 0 + gdelete head 1 0"
+    ],
+    [
+     0.783,
+     "value 0 3 2 + qk k 1 1 mlp0 + qk q 0 3 wte + qk k 1 2 head01 + qk k 1 0 head00 + swap mlp 1"
+    ],
+    [
+     0.904,
+     "swap head 1 3 + qk k 0 0 wte + qk k 1 1 mlp0 + qk q 1 3 head02 + qk k 0 2 wte + qk q 0 3 wte"
+    ],
+    [
+     0.938,
+     "delete head 1 2 + qk k 1 1 mlp0 + qk q 1 2 head03 + qk k 0 0 wte + qk q 1 0 head01 + qk q 0 0 wpe"
+    ]
+   ],
+   "robust": {
+    "n": 160,
+    "passing": 158,
+    "cp99_lower": 0.9485
+   },
+   "fragile": {
+    "n": 40,
+    "passing": 39,
+    "cp99_lower": 0.8453
+   },
+   "fail_classes": {
+    "structural": 3,
+    "precision": 0
+   },
+   "no_structural_fail": {
+    "share": 0.985,
+    "cp99_lower": 0.9507
+   }
+  },
+  "7": {
+   "n": 200,
+   "mean": 0.9891,
+   "min": 0.0071,
+   "pass_share": 0.975,
+   "cp99_lower": 0.9358,
+   "worst": [
+    [
+     0.007,
+     "qk q 1 3 head01 + qk q 0 2 wpe + qk q 0 1 wpe + gdelete head 0 0 + delete head 0 2 + qk q 0 3 wte + delete head 1 2"
+    ],
+    [
+     0.448,
+     "gdelete head 0 0 + gdelete head 0 1 + qk q 0 1 wpe + qk k 1 2 head02 + qk q 0 3 wte + qk k 0 1 wte + qk q 0 2 wte"
+    ],
+    [
+     0.865,
+     "gdelete head 0 1 + qk q 0 2 wte + qk k 1 3 head03 + qk q 1 0 head00 + gdelete mlp 0 + qk k 1 1 wte + swap head 1 3"
+    ],
+    [
+     0.866,
+     "qk q 1 2 head03 + swap head 1 3 + qk k 0 3 wpe + gdelete head 0 3 + gdelete mlp 0 + qk k 0 2 wpe + qk q 1 0 head01"
+    ],
+    [
+     0.895,
+     "swap head 1 0 + qk k 0 2 wte + delete head 1 2 + qk q 0 2 wte + qk k 1 2 head01 + swap head 1 3 + gdelete mlp 0"
+    ]
+   ],
+   "robust": {
+    "n": 170,
+    "passing": 169,
+    "cp99_lower": 0.9616
+   },
+   "fragile": {
+    "n": 30,
+    "passing": 26,
+    "cp99_lower": 0.6597
+   },
+   "fail_classes": {
+    "structural": 2,
+    "precision": 3
+   },
+   "no_structural_fail": {
+    "share": 0.99,
+    "cp99_lower": 0.9586
+   }
+  },
+  "8": {
+   "n": 200,
+   "mean": 0.986,
+   "min": 0.0,
+   "pass_share": 0.97,
+   "cp99_lower": 0.9287,
+   "worst": [
+    [
+     0.0,
+     "qk k 0 1 wpe + gdelete head 1 2 + qk k 1 1 mlp0 + qk k 0 2 wte + qk q 1 1 head03 + qk q 0 3 wpe + value 0 0 2 + qk k 0 0 wpe"
+    ],
+    [
+     0.36,
+     "qk q 1 3 head00 + gdelete head 0 0 + qk q 0 3 wte + qk k 1 3 wpe + swap head 1 0 + swap head 0 3 + qk k 0 2 wte + qk k 0 0 wte"
+    ],
+    [
+     0.657,
+     "qk k 1 2 wpe + swap head 0 3 + gdelete head 0 0 + qk q 0 2 wte + qk k 1 1 head02 + qk k 1 3 wpe + qk k 1 0 head02 + qk q 1 2 head01"
+    ],
+    [
+     0.831,
+     "qk k 1 2 head03 + qk k 1 0 head02 + value 0 3 4 + qk k 1 1 mlp0 + qk k 0 0 wte + swap head 1 2 + swap head 1 0 + qk k 0 1 wte"
+    ],
+    [
+     0.859,
+     "gdelete head 1 3 + value 0 1 4 + qk q 1 2 head02 + qk k 0 3 wte + gdelete mlp 0 + qk q 1 1 head02 + qk k 1 2 wpe + qk q 0 0 wte"
+    ]
+   ],
+   "robust": {
+    "n": 172,
+    "passing": 169,
+    "cp99_lower": 0.9428
+   },
+   "fragile": {
+    "n": 28,
+    "passing": 25,
+    "cp99_lower": 0.6838
+   },
+   "fail_classes": {
+    "structural": 3,
+    "precision": 3
+   },
+   "no_structural_fail": {
+    "share": 0.985,
+    "cp99_lower": 0.9507
+   }
+  },
+  "9": {
+   "n": 200,
+   "mean": 0.9878,
+   "min": 0.0,
+   "pass_share": 0.985,
+   "cp99_lower": 0.9507,
+   "worst": [
+    [
+     0.0,
+     "value 0 0 2 + value 0 2 2 + swap head 1 3 + qk q 0 0 wte + gdelete head 1 2 + qk q 1 3 head02 + qk q 1 2 head01 + qk k 1 1 mlp0 + qk k 1 2 head01"
+    ],
+    [
+     0.001,
+     "gdelete head 1 0 + gdelete head 0 0 + delete head 1 2 + qk q 0 3 wte + gdelete head 1 3 + qk q 0 0 wte + delete head 1 1 + qk q 1 0 head00 + qk k 0 3 wpe"
+    ],
+    [
+     0.859,
+     "qk q 1 3 head00 + qk q 1 1 head02 + qk q 0 0 wte + gdelete mlp 0 + qk q 0 2 wte + qk k 0 3 wte + qk k 0 2 wte + delete head 1 3 + qk q 1 0 wte"
+    ],
+    [
+     0.954,
+     "qk q 0 0 wpe + qk q 1 0 head01 + qk q 0 1 wte + qk k 1 3 wpe + qk k 1 2 head03 + qk k 0 2 wpe + qk q 1 2 wpe + qk k 0 0 wte + swap head 1 2"
+    ],
+    [
+     0.955,
+     "qk q 1 1 head03 + qk k 1 3 head00 + delete head 1 0 + swap head 1 1 + qk k 0 0 wte + gdelete head 1 2 + qk q 0 3 wte + qk q 0 0 wpe + gdelete mlp 1"
+    ]
+   ],
+   "robust": {
+    "n": 174,
+    "passing": 173,
+    "cp99_lower": 0.9625
+   },
+   "fragile": {
+    "n": 26,
+    "passing": 24,
+    "cp99_lower": 0.7141
+   },
+   "fail_classes": {
+    "structural": 2,
+    "precision": 1
+   },
+   "no_structural_fail": {
+    "share": 0.99,
+    "cp99_lower": 0.9586
+   }
+  },
+  "10": {
+   "n": 200,
+   "mean": 0.9699,
+   "min": 0.0,
+   "pass_share": 0.97,
+   "cp99_lower": 0.9287,
+   "worst": [
+    [
+     0.0,
+     "value 0 0 2 + qk k 0 1 wte + qk q 0 0 wpe + qk k 1 2 wte + delete head 1 2 + qk k 1 1 head01 + qk k 0 3 wte + value 0 1 2 + qk k 1 0 mlp0 + qk q 1 2 head03"
+    ],
+    [
+     0.0,
+     "value 0 0 2 + gdelete head 0 2 + qk k 0 3 wte + qk q 0 2 wte + qk k 1 3 head00 + qk q 0 1 wpe + qk q 1 2 wte + qk k 0 0 wpe + qk q 1 1 mlp0 + swap head 1 3"
+    ],
+    [
+     0.0,
+     "qk q 0 1 wpe + swap mlp 1 + value 0 3 4 + qk k 1 2 mlp0 + qk k 1 1 mlp0 + qk q 0 2 wte + qk k 0 2 wpe + qk q 1 0 head03 + value 0 0 2 + swap head 0 2"
+    ],
+    [
+     0.006,
+     "qk q 1 3 head00 + qk k 0 0 wte + delete head 1 2 + gdelete head 0 0 + qk k 1 1 mlp0 + qk q 0 0 wte + qk q 1 0 head03 + delete head 0 1 + qk q 1 2 head01 + qk k 1 2 wte"
+    ],
+    [
+     0.052,
+     "swap head 1 3 + gdelete head 0 0 + qk q 1 3 head00 + qk k 1 3 mlp0 + qk q 1 1 wte + value 0 1 4 + qk k 1 1 wpe + qk k 1 0 head03 + qk k 1 2 mlp0 + delete head 1 1"
+    ]
+   ],
+   "robust": {
+    "n": 170,
+    "passing": 166,
+    "cp99_lower": 0.9332
+   },
+   "fragile": {
+    "n": 30,
+    "passing": 28,
+    "cp99_lower": 0.7481
+   },
+   "fail_classes": {
+    "structural": 6,
+    "precision": 0
+   },
+   "no_structural_fail": {
+    "share": 0.97,
+    "cp99_lower": 0.9287
+   }
+  }
+ }
+}

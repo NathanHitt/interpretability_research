@@ -223,7 +223,8 @@ res = {}
 for iv in m7.TESTS:
     a_ = prun(X, tabs, None if iv[0] == "clean" else iv, dctx, pm, gmn, marg)[0]; n_ = m7.NET_ANS[m7.tname(iv)]
     res[m7.tname(iv)] = [round((a_ == n_).float().mean().item(), 4), round((a_ == n_).all(1).float().mean().item(), 4)]
-fails = {k_: v_ for k_, v_ in res.items() if v_[0] < m7.TOL}
+    m7.DIAG[m7.tname(iv)] = m7.classify(a_, n_, m7.NET_MARGIN[m7.tname(iv)])
+fails = m7.fails_of(res)
 import os
 if os.environ.get("DIAG"):
     for iv in m7.TESTS:
@@ -244,7 +245,7 @@ for k_, v_ in res.items():
 summ = dict(model=A_.model, structure=A_.structure, tables=A_.mlp_table, added=A_.add, clean=[round(clean[0], 5), round(clean[1], 5)],
             passing=len(res) - len(fails), n_tests=len(res), min=min(v_[0] for v_ in res.values()),
             by_type={g: dict(n=len(v_), passing=sum(x_ >= m7.TOL for x_ in v_), min=min(v_)) for g, v_ in groups.items()},
-            failing=fails, seconds=round(time.perf_counter() - t0))
+            failing=fails, fragile_tests=[k_ for k_, v_ in m7.FRAG.items() if v_["fragile"]], seconds=round(time.perf_counter() - t0))
 if A_.edits:
     summ["edit_suite"] = None  # filled below
 print(json.dumps(summ, indent=1), flush=True)
@@ -307,5 +308,5 @@ if A_.multi:
     _, dctx_m = prun(Dm, tabs); _, ndon = m7.run(Dm, m7.NET)
     sets = m7.multi_sets(0, A_.n_random); sets[1] = [[iv] for iv in m7.TESTS if iv[0] != "clean"]
     summ["multi"] = m7.multi_suite(lambda st_: prun(Xm, tabs, ("multi", st_), dctx_m, pm, gmn, marg)[0],
-                                   lambda st_: m7.run(Xm, m7.NET, ("multi", st_), ndon, m7.net_means, m7.net_marg)[0], sets)
+                                   lambda st_: m7.net_ans_margin(Xm, st_, ndon), sets)
     json.dump(dict(summ, tests=res, config={str(k_): v_ for k_, v_ in cfg.items()}), open(out / f"selfcontained{A_.tag}.json", "w"), indent=1, default=str)

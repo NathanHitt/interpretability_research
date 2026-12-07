@@ -1,0 +1,162 @@
+{
+ "start": {
+  "single_pass": 114,
+  "single_fail": {
+   "gdelete head 0 0": [
+    0.897,
+    0.348,
+    "structural",
+    0.897,
+    0.0
+   ]
+  },
+  "pair_pass": 387,
+  "pair_n": 405,
+  "pair_cp99": 0.9257,
+  "pair_struct": [
+   "gdelete head 0 0 + swap head 0 1",
+   "gdelete head 0 0 + delete head 0 1",
+   "gdelete head 0 0 + gdelete head 0 1",
+   "gdelete head 0 0 + swap head 0 2",
+   "gdelete head 0 0 + delete head 0 2",
+   "gdelete head 0 0 + gdelete head 0 2",
+   "gdelete head 0 0 + swap head 0 3",
+   "gdelete head 0 0 + delete head 0 3",
+   "gdelete head 0 0 + gdelete head 0 3",
+   "gdelete head 0 0 + swap head 1 0",
+   "gdelete head 0 0 + delete head 1 0",
+   "gdelete head 0 0 + gdelete head 1 0",
+   "gdelete head 0 0 + swap head 1 2",
+   "gdelete head 0 0 + delete head 1 2",
+   "gdelete head 0 0 + gdelete head 1 2"
+  ],
+  "pair_prec": 3
+ },
+ "final": {
+  "single_pass": 115,
+  "single_fail": {},
+  "pair_pass": 402,
+  "pair_n": 405,
+  "pair_cp99": 0.9754,
+  "pair_struct": [],
+  "pair_prec": 3
+ },
+ "history": [
+  {
+   "round": 0,
+   "culprit": "MLP0 = table[pos, cnt0_2] (99 rows) + slope per row",
+   "diagnosis": [
+    {
+     "err_ratio": 32982.09,
+     "nn_ratio": 554.46,
+     "explained_by": {
+      "tok": 0.981,
+      "cnt1_2": 0.981,
+      "ptr1": 0.98,
+      "cnt1_3": 0.692
+     },
+     "key_explains": 1.0,
+     "agree_without_slope": 0.0,
+     "agree_with_slope": 0.894,
+     "kind": "off-range, missing input tok"
+    },
+    {
+     "err_ratio": 32970.78,
+     "nn_ratio": 552.53,
+     "explained_by": {
+      "tok": 0.829,
+      "cnt1_2": 0.24,
+      "cnt1_4": 0.167,
+      "cnt1_3": 0.165
+     },
+     "key_explains": 0.999,
+     "agree_without_slope": 0.0,
+     "agree_with_slope": 0.863,
+     "kind": "off-range, missing input tok"
+    },
+    {
+     "err_ratio": 32906.55,
+     "nn_ratio": 546.58,
+     "explained_by": {
+      "tok": 0.993,
+      "cnt1_2": 0.993,
+      "ptr1": 0.992,
+      "cnt1_3": 0.706
+     },
+     "key_explains": 1.0,
+     "agree_without_slope": 0.0,
+     "agree_with_slope": 0.855,
+     "kind": "off-range, missing input tok"
+    },
+    {
+     "err_ratio": 32893.35,
+     "nn_ratio": 546.3,
+     "explained_by": {
+      "tok": 0.993,
+      "cnt1_2": 0.993,
+      "ptr1": 0.992,
+      "cnt1_3": 0.706
+     },
+     "key_explains": 1.0,
+     "agree_without_slope": 0.0,
+     "agree_with_slope": 0.847,
+     "kind": "off-range, missing input tok"
+    }
+   ],
+   "repaired": "REVERT (exact component)",
+   "after": {
+    "single_pass": 115,
+    "single_fail": {},
+    "pair_pass": 402,
+    "pair_n": 405,
+    "pair_cp99": 0.9754,
+    "pair_struct": [],
+    "pair_prec": 3
+   }
+  }
+ ],
+ "items": [
+  [
+   "att",
+   "(1, 0)",
+   "hard positional [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (cons 0.974, mass 0.974)"
+  ],
+  [
+   "att",
+   "(1, 1)",
+   "hard positional [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (cons 0.974, mass 0.974)"
+  ]
+ ],
+ "log": [
+  "rewrites: ['MLP0 = table[pos, cnt0_2] (99 rows) + slope per row', 'L1H0 attention = hard positional [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (cons 0.974, mass 0.974', 'L1H1 attention = hard positional [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (cons 0.974, mass 0.974']",
+  "start: singles 114/115, pairs 387/405 CP99 0.9257, structural pairs 15, precision pairs 3, structural singles ['gdelete head 0 0']",
+  "round 0: 16 structural failing sets; culprit counts {'MLP0 = table[pos, cnt0_2] (99 rows) + slope per row': 16}; not fixed by any single reversion: 0",
+  "   diagnose MLP0 = table[pos, cnt0_2] (99 rows) + slope per row | gdelete head 0 0 | {\"err_ratio\": 32982.09, \"nn_ratio\": 554.46, \"explained_by\": {\"tok\": 0.981, \"cnt1_2\": 0.981, \"ptr1\": 0.98, \"cnt1_3\": 0.692}, \"key_explains\": 1.0, \"agree_without_slope\": 0.0, \"agree_with_slope\": 0.894, \"kind\": \"off-range, missing input tok\"}",
+  "   diagnose MLP0 = table[pos, cnt0_2] (99 rows) + slope per row | gdelete head 0 0 + swap head 0 1 | {\"err_ratio\": 32970.78, \"nn_ratio\": 552.53, \"explained_by\": {\"tok\": 0.829, \"cnt1_2\": 0.24, \"cnt1_4\": 0.167, \"cnt1_3\": 0.165}, \"key_explains\": 0.999, \"agree_without_slope\": 0.0, \"agree_with_slope\": 0.863, \"kind\": \"off-range, missing input tok\"}",
+  "   diagnose MLP0 = table[pos, cnt0_2] (99 rows) + slope per row | gdelete head 0 0 + delete head 0 1 | {\"err_ratio\": 32906.55, \"nn_ratio\": 546.58, \"explained_by\": {\"tok\": 0.993, \"cnt1_2\": 0.993, \"ptr1\": 0.992, \"cnt1_3\": 0.706}, \"key_explains\": 1.0, \"agree_without_slope\": 0.0, \"agree_with_slope\": 0.855, \"kind\": \"off-range, missing input tok\"}",
+  "   diagnose MLP0 = table[pos, cnt0_2] (99 rows) + slope per row | gdelete head 0 0 + gdelete head 0 1 | {\"err_ratio\": 32893.35, \"nn_ratio\": 546.3, \"explained_by\": {\"tok\": 0.993, \"cnt1_2\": 0.993, \"ptr1\": 0.992, \"cnt1_3\": 0.706}, \"key_explains\": 1.0, \"agree_without_slope\": 0.0, \"agree_with_slope\": 0.847, \"kind\": \"off-range, missing input tok\"}",
+  "   candidate table[pos, cnt0_2] (99 rows) + slope per row interp cnt0_2 | singles 114 pairs 390/405 structural pairs 15 | targets fixed 0/16 | no",
+  "   candidate table[pos, cnt0_2] (99 rows) plain interp cnt0_2 | singles 111 pairs 381/405 structural pairs 24 | targets fixed 0/16 | no",
+  "   candidate table[pos, cnt0_2] (99 rows) plain | singles 112 pairs 381/405 structural pairs 21 | targets fixed 0/16 | no",
+  "   candidate table[pos, cnt0_2] (rows) + slope per pos | singles 113 pairs 400/405 structural pairs 2 | targets fixed 14/16 | no",
+  "   candidate table[pos, cnt0_2] (rows) + slope per cnt0_2 | singles 114 pairs 384/405 structural pairs 18 | targets fixed 0/16 | no",
+  "   candidate table[pos, cnt0_2, tok] (rows) plain | singles 109 pairs 381/405 structural pairs 21 | targets fixed 0/16 | no",
+  "   candidate table[pos, cnt0_2, tok] (rows) + slope per row | singles 111 pairs 384/405 structural pairs 18 | targets fixed 0/16 | no",
+  "   candidate REVERT (exact component) | singles 115 pairs 402/405 structural pairs 0 | targets fixed 16/16 | OK",
+  "   APPLIED REVERT (exact component) -> singles 115, pairs 402/405 CP99 0.9754, structural pairs 0",
+  "no structural failures left"
+ ],
+ "summary": {
+  "accepted": [
+   {
+    "component": "L1H0 attention",
+    "rewrite": "hard positional [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (cons 0.974, mass 0.974)"
+   },
+   {
+    "component": "L1H1 attention",
+    "rewrite": "hard positional [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (cons 0.974, mass 0.974)"
+   }
+  ]
+ },
+ "seconds": 75
+}

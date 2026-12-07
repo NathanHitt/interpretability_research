@@ -1,0 +1,20 @@
+14 tests 115 seconds 2 | near-tie eps 9.25 | fragile tests {'qk q 0 0 wte': (0.0734, 10.073), 'qk q 0 0 wpe': (0.288, 3.031), 'qk k 0 0 wte': (0.3121, 1.901), 'qk k 0 0 wpe': (0.075, 16.285)}
+layer-0 head kinds {0: 'cnt', 1: 'cnt', 2: 'ptr', 3: 'cnt'}
+rewrites: ['MLP0 = table[pos, cnt0_2] (99 rows) + slope per row', 'L1H0 attention = hard positional [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (cons 0.974, mass 0.974', 'L1H1 attention = hard positional [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (cons 0.974, mass 0.974']
+start: singles 114/115, pairs 387/405 CP99 0.9257, structural pairs 15, precision pairs 3, structural singles ['gdelete head 0 0']
+round 0: 16 structural failing sets; culprit counts {'MLP0 = table[pos, cnt0_2] (99 rows) + slope per row': 16}; not fixed by any single reversion: 0
+   diagnose MLP0 = table[pos, cnt0_2] (99 rows) + slope per row | gdelete head 0 0 | {"err_ratio": 32982.09, "nn_ratio": 554.46, "explained_by": {"tok": 0.981, "cnt1_2": 0.981, "ptr1": 0.98, "cnt1_3": 0.692}, "key_explains": 1.0, "agree_without_slope": 0.0, "agree_with_slope": 0.894, "kind": "off-range, missing input tok"}
+   diagnose MLP0 = table[pos, cnt0_2] (99 rows) + slope per row | gdelete head 0 0 + swap head 0 1 | {"err_ratio": 32970.78, "nn_ratio": 552.53, "explained_by": {"tok": 0.829, "cnt1_2": 0.24, "cnt1_4": 0.167, "cnt1_3": 0.165}, "key_explains": 0.999, "agree_without_slope": 0.0, "agree_with_slope": 0.863, "kind": "off-range, missing input tok"}
+   diagnose MLP0 = table[pos, cnt0_2] (99 rows) + slope per row | gdelete head 0 0 + delete head 0 1 | {"err_ratio": 32906.55, "nn_ratio": 546.58, "explained_by": {"tok": 0.993, "cnt1_2": 0.993, "ptr1": 0.992, "cnt1_3": 0.706}, "key_explains": 1.0, "agree_without_slope": 0.0, "agree_with_slope": 0.855, "kind": "off-range, missing input tok"}
+   diagnose MLP0 = table[pos, cnt0_2] (99 rows) + slope per row | gdelete head 0 0 + gdelete head 0 1 | {"err_ratio": 32893.35, "nn_ratio": 546.3, "explained_by": {"tok": 0.993, "cnt1_2": 0.993, "ptr1": 0.992, "cnt1_3": 0.706}, "key_explains": 1.0, "agree_without_slope": 0.0, "agree_with_slope": 0.847, "kind": "off-range, missing input tok"}
+   candidate table[pos, cnt0_2] (99 rows) + slope per row interp cnt0_2 | singles 114 pairs 390/405 structural pairs 15 | targets fixed 0/16 | no
+   candidate table[pos, cnt0_2] (99 rows) plain interp cnt0_2 | singles 111 pairs 381/405 structural pairs 24 | targets fixed 0/16 | no
+   candidate table[pos, cnt0_2] (99 rows) plain | singles 112 pairs 381/405 structural pairs 21 | targets fixed 0/16 | no
+   candidate table[pos, cnt0_2] (rows) + slope per pos | singles 113 pairs 400/405 structural pairs 2 | targets fixed 14/16 | no
+   candidate table[pos, cnt0_2] (rows) + slope per cnt0_2 | singles 114 pairs 384/405 structural pairs 18 | targets fixed 0/16 | no
+   candidate table[pos, cnt0_2, tok] (rows) plain | singles 109 pairs 381/405 structural pairs 21 | targets fixed 0/16 | no
+   candidate table[pos, cnt0_2, tok] (rows) + slope per row | singles 111 pairs 384/405 structural pairs 18 | targets fixed 0/16 | no
+   candidate REVERT (exact component) | singles 115 pairs 402/405 structural pairs 0 | targets fixed 16/16 | OK
+   APPLIED REVERT (exact component) -> singles 115, pairs 402/405 CP99 0.9754, structural pairs 0
+no structural failures left
+saved /Users/nathanhittesdorf/Desktop/interpretability_research/runs/M13/14/repair.json seconds 75
