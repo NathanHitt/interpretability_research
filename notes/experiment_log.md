@@ -2545,3 +2545,18 @@ on the first three component removals (order dependence untested); random sets k
 New sub-project `experiments/mlp_transcoder/` (user, 2026-12-06): first a full dossier of one MLP under all
 intervention types (14 MLP0), then tiny intervention-training transcoder experiments that compose into a training
 algorithm. Plan in `experiments/mlp_transcoder/PLAN.md`; not started. M14 pruning continues in parallel (103 running).
+
+## MLP-T Stage A results: dossier of 14 MLP0 (2026-12-06) — `experiments/mlp_transcoder/dossier_14_mlp0.md`
+- Clean input 1-D (99.8% variance on one direction); interventions stay on that line and inside its range; they land
+  BETWEEN clean points (gdelete L0H0 collapses all rows to one interior point). 49 affine pieces on clean; <= 3.4% of
+  intervention rows use a new piece.
+- Downstream budget: 4.6% of output rms flips 10% of answers on clean; 1.3-1.8% under qk L0H0 tests; minor output
+  directions (0.2% of variance) ~10x more sensitive than the dominant one -> plain MSE mis-weights errors.
+- Tables fail because they read the count from attention (unchanged by output deletions) and average rows.
+- **New readable form: MLP0 = g(t), t = one scalar read from the MLP input, g piecewise linear (31 pieces).** Network
+  with only MLP0 replaced: 115/115 singles, 405/405 pairs. Inside the minimal RASP program (M14): singles 113/114
+  (qk q L0H0 wpe 0.897, precision), pairs 396/405 CP99 0.9542 (exact MLP0: 114/114, 397/405). Meaning of t not pinned
+  down (R2 0.86 with continuous count + position).
+- Neurons: one ramp feature copied over 32 neurons (12 carry 90% of output).
+- m8: callable MLP replacements accepted in `tabs`. Bug fixed on the way: clean rows repeat, NN spacing = 0.
+Next: check the low-dimensional-curve picture on 14 MLP1, 103's MLPs (and Tomita 7) before Stage B1.

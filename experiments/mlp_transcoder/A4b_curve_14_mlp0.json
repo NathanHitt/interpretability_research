@@ -1,0 +1,37 @@
+{
+ "1": {
+  "clean": 1.0,
+  "singles_pass": 115,
+  "singles_fail": {},
+  "pairs_pass": 405,
+  "pairs_n": 405,
+  "pairs_cp99": 0.9887,
+  "pair_fail_structural": 0,
+  "pair_fail_precision": 0,
+  "worst": [],
+  "pieces_on_clean_range": 31,
+  "distinct_clean_t": 2235
+ },
+ "2": {
+  "clean": 1.0,
+  "singles_pass": 115,
+  "singles_fail": {},
+  "pairs_pass": 405,
+  "pairs_n": 405,
+  "pairs_cp99": 0.9887,
+  "pair_fail_structural": 0,
+  "pair_fail_precision": 0,
+  "worst": []
+ },
+ "3": {
+  "clean": 1.0,
+  "singles_pass": 115,
+  "singles_fail": {},
+  "pairs_pass": 405,
+  "pairs_n": 405,
+  "pairs_cp99": 0.9887,
+  "pair_fail_structural": 0,
+  "pair_fail_precision": 0,
+  "worst": []
+ }
+}

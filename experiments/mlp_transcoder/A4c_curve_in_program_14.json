@@ -1,0 +1,112 @@
+{
+ "exact MLP0": {
+  "clean": 1.0,
+  "singles_pass": 114,
+  "singles_fail": {},
+  "pairs_pass": 397,
+  "pairs_n": 405,
+  "pairs_cp99": 0.9575,
+  "pair_fails": [
+   [
+    0.0,
+    "gdelete head 0 0 + delete head 1 3",
+    "structural"
+   ],
+   [
+    0.0,
+    "gdelete head 0 0 + gdelete head 1 3",
+    "structural"
+   ],
+   [
+    0.0,
+    "gdelete head 0 0 + swap head 1 3",
+    "structural"
+   ],
+   [
+    0.01,
+    "delete head 1 3 + gdelete mlp 0",
+    "precision"
+   ],
+   [
+    0.01,
+    "gdelete head 1 3 + gdelete mlp 0",
+    "precision"
+   ],
+   [
+    0.012,
+    "swap head 1 3 + gdelete mlp 0",
+    "structural"
+   ],
+   [
+    0.04,
+    "gdelete head 0 0 + swap head 1 2",
+    "structural"
+   ],
+   [
+    0.04,
+    "swap head 1 2 + gdelete mlp 0",
+    "structural"
+   ]
+  ]
+ },
+ "MLP0 = curve g(t)": {
+  "clean": 1.0,
+  "singles_pass": 113,
+  "singles_fail": {
+   "qk q 0 0 wpe": [
+    0.897,
+    "precision"
+   ]
+  },
+  "pairs_pass": 396,
+  "pairs_n": 405,
+  "pairs_cp99": 0.9542,
+  "pair_fails": [
+   [
+    0.0,
+    "gdelete head 0 0 + delete head 1 3",
+    "structural"
+   ],
+   [
+    0.0,
+    "gdelete head 0 0 + gdelete head 1 3",
+    "structural"
+   ],
+   [
+    0.0,
+    "gdelete head 0 0 + swap head 1 3",
+    "structural"
+   ],
+   [
+    0.01,
+    "delete head 1 3 + gdelete mlp 0",
+    "precision"
+   ],
+   [
+    0.01,
+    "gdelete head 1 3 + gdelete mlp 0",
+    "precision"
+   ],
+   [
+    0.012,
+    "swap head 1 3 + gdelete mlp 0",
+    "structural"
+   ],
+   [
+    0.04,
+    "gdelete head 0 0 + swap head 1 2",
+    "structural"
+   ],
+   [
+    0.04,
+    "swap head 1 2 + gdelete mlp 0",
+    "structural"
+   ],
+   [
+    0.886,
+    "gdelete head 0 0 + delete head 1 2",
+    "precision"
+   ]
+  ]
+ }
+}

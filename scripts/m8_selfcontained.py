@@ -192,7 +192,7 @@ def prun(tk, tabs, iv=None, donor=None, pm=None, gmn=None, marg=None):
             continue
         if cfg[l]["mlp"]:
             z = STAND[("mlp", l)] + sum((comp(p, ctx, ivs) for p in cfg[l]["mlp"]), torch.zeros(1)); ctx["xin"][l] = z
-            ctx["mlp"][l] = m7.lookup(tabs[l], var, marg_set, marg, B, z, None) if l in tabs else mlp_fn(l, z)
+            ctx["mlp"][l] = (tabs[l](z) if callable(tabs[l]) else m7.lookup(tabs[l], var, marg_set, marg, B, z, None)) if l in tabs else mlp_fn(l, z)
         else:
             ctx["mlp"][l] = MLP_CONST[l].expand(B, T, -1)
     fin = STAND[("lm_head",)] + sum((comp(p, ctx, ivs) for p in cfg["lm_head"]), torch.zeros(1))
