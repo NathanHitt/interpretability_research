@@ -2603,3 +2603,12 @@ tok 0.72, ptr0 0.68, pos 0.55, tok+ptr0 0.928 (10 cells), tok+ptr0+pos 0.997 (12
   cells), not from program variables; tested in the network only (no pruned 19n program yet); 0.951 is at the gate.
 M14 103: one-at-a-time entry pass too slow (3/1178 in 35 min) -> `m14_prune.py --batch` (bisection), `--n_screen`,
 `--pairs_screen` (search on a sample, final check full), `--skip_components`. Restarted; no result yet.
+
+## MLP-T Stage A complete: seven MLPs (2026-12-07) — `experiments/mlp_transcoder/dossier_cross_model.md`
+Added since the last entry: 103 MLP1 (rank99 12, 9,316 patterns; curve fails up to r = 8, clean 0.87), 103 MLP2
+(rank99 14, 28,820 patterns; r = 1 already gives clean 1.0 and 256/258 singles; only `delete / gdelete head 2 0`
+fail, 0.60 at r = 1 -> 0.72 at r = 8; pairs CP99 0.87 -> 0.89, all failures contain an L2H0 deletion).
+Three kinds: (1) low-dimensional and passing: 14 MLP0/1, 19n MLP0/1 (1-6 directions); (2) high-dimensional: 103
+MLP0/1; (3) easy except in the near-tie regime: 103 MLP2. 14 MLP1 needs directions with no clean variance -> clean
+variance is the wrong criterion. Stage B targets: 103 MLP0/1 and 103 MLP2 under L2H0 deletions; 14 / 19n as controls.
+M14 103: batched run crashed on a bug in the new screening (donors not cut to the screening inputs); fixed, restarted.

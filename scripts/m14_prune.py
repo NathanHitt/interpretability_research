@@ -52,7 +52,7 @@ def check(c, full_report=False):
     """returns (ok, report). Early exit on the first failure unless full_report. The search (not full_report) may use
     fewer inputs (--n_screen) and a pair sample (--pairs_screen)."""
     X = m8.X if (full_report or not A.n_screen) else m8.X[:A.n_screen]
-    m8.set_structure(copy.deepcopy(c)); pm, gmn, marg = m8.stats({}); _, dctx = m8.prun(DON, {})
+    m8.set_structure(copy.deepcopy(c)); pm, gmn, marg = m8.stats({}); _, dctx = m8.prun(DON[:len(X)], {})
     ans = m8.prun(X, {})[0]; cl = (ans == m7.NET_ANS["clean"][:len(X)]).float().mean().item()
     rep = dict(clean=round(cl, 5), single_fail={}, pair_fail=0)
     if cl < A.clean_min and not full_report:

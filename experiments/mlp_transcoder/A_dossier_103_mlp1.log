@@ -275,3 +275,19 @@ A3 swap head 2 3 {'noise_flip': [0.0, 0.0, 0.0, 0.0007, 0.307], 'noise_budget': 
 A3 swap mlp 2 {'noise_flip': [0.0, 0.0, 0.0, 0.0037, 0.3348], 'noise_budget': 0.4258, 'dir_budget': [0.4778, 0.4034, 0.3821, 0.4718, 0.416, 0.9201, None, None]}
 A3 delete head 2 1 {'noise_flip': [0.0, 0.0, 0.0, 0.0026, 0.2956], 'noise_budget': 0.4476, 'dir_budget': [0.4985, 0.4043, 0.3793, 0.4799, 0.4244, None, None, None]}
 A3 delete head 2 2 {'noise_flip': [0.0, 0.0, 0.0, 0.0015, 0.2874], 'noise_budget': 0.4542, 'dir_budget': [0.4973, 0.4043, 0.3796, 0.4793, 0.421, None, None, None]}
+A3 delete head 2 3 {'noise_flip': [0.0, 0.0, 0.0, 0.0007, 0.2856], 'noise_budget': 0.4564, 'dir_budget': [0.5005, 0.4042, 0.3764, 0.481, 0.4233, None, None, None]}
+output direction variance shares [0.405, 0.2189, 0.0946, 0.0723, 0.0588, 0.041, 0.0375, 0.0237, 0.0149, 0.0122, 0.0066, 0.0035, 0.003, 0.0019, 0.0014, 0.001, 0.001, 0.0007, 0.0007, 0.0005, 0.0003, 0.0003, 0.0002, 0.0001] participation ratio 4.28
+A4 table[pos] plain | failing regimes: {'swap mlp 0': {'rel_err': 0.56, 'agree': 0.749}, 'value 0 0 5': {'rel_err': 0.503, 'agree': 0.896}, 'gdelete mlp 0': {'rel_err': 0.891, 'agree': 0.411}, 'delete head 2 0': {'rel_err': 0.508, 'agree': 0.586}, 'gdelete head 2 0': {'rel_err': 0.508, 'agree': 0.672}}
+A4 table[pos] + slope per row | failing regimes: {'gdelete mlp 0': {'rel_err': 0.204, 'agree': 0.226}, 'delete head 2 0': {'rel_err': 0.15, 'agree': 0.809}, 'gdelete head 2 0': {'rel_err': 0.15, 'agree': 0.843}}
+A5 top neurons:
+   {'neuron': 18, 'on_freq': 0.77, 'out_share': 0.0361, 'r2': {'tok': 0.251, 'pos': 0.688, 'cnt0_0': 0.045, 'cnt0_1': 0.033, 'cnt0_2': 0.02, 'cnt0_3': 0.087, 'cnt0_4': 0.007, 'cnt0_5': 0.013}}
+   {'neuron': 33, 'on_freq': 0.641, 'out_share': 0.0335, 'r2': {'tok': 0.259, 'pos': 0.902, 'cnt0_0': 0.032, 'cnt0_1': 0.029, 'cnt0_2': 0.033, 'cnt0_3': 0.014, 'cnt0_4': 0.02, 'cnt0_5': 0.041}}
+   {'neuron': 30, 'on_freq': 0.759, 'out_share': 0.0328, 'r2': {'tok': 0.32, 'pos': 0.691, 'cnt0_0': 0.024, 'cnt0_1': 0.036, 'cnt0_2': 0.055, 'cnt0_3': 0.03, 'cnt0_4': 0.019, 'cnt0_5': 0.043}}
+   {'neuron': 45, 'on_freq': 0.829, 'out_share': 0.0312, 'r2': {'tok': 0.899, 'pos': 0.13, 'cnt0_0': 0.166, 'cnt0_1': 0.002, 'cnt0_2': 0.097, 'cnt0_3': 0.143, 'cnt0_4': 0.302, 'cnt0_5': 0.124}}
+   {'neuron': 24, 'on_freq': 0.768, 'out_share': 0.0284, 'r2': {'tok': 0.506, 'pos': 0.686, 'cnt0_0': 0.073, 'cnt0_1': 0.029, 'cnt0_2': 0.033, 'cnt0_3': 0.063, 'cnt0_4': 0.138, 'cnt0_5': 0.06}}
+   {'neuron': 85, 'on_freq': 0.909, 'out_share': 0.0247, 'r2': {'tok': 0.868, 'pos': 0.252, 'cnt0_0': 0.192, 'cnt0_1': 0.002, 'cnt0_2': 0.029, 'cnt0_3': 0.199, 'cnt0_4': 0.378, 'cnt0_5': 0.085}}
+   {'neuron': 41, 'on_freq': 0.906, 'out_share': 0.0231, 'r2': {'tok': 0.87, 'pos': 0.104, 'cnt0_0': 0.134, 'cnt0_1': 0.056, 'cnt0_2': 0.237, 'cnt0_3': 0.025, 'cnt0_4': 0.281, 'cnt0_5': 0.261}}
+   {'neuron': 78, 'on_freq': 0.908, 'out_share': 0.0223, 'r2': {'tok': 0.642, 'pos': 0.343, 'cnt0_0': 0.007, 'cnt0_1': 0.0, 'cnt0_2': 0.283, 'cnt0_3': 0.002, 'cnt0_4': 0.033, 'cnt0_5': 0.213}}
+   {'neuron': 90, 'on_freq': 0.94, 'out_share': 0.0221, 'r2': {'tok': 0.496, 'pos': 0.435, 'cnt0_0': 0.063, 'cnt0_1': 0.017, 'cnt0_2': 0.056, 'cnt0_3': 0.022, 'cnt0_4': 0.047, 'cnt0_5': 0.02}}
+   {'neuron': 62, 'on_freq': 0.826, 'out_share': 0.0213, 'r2': {'tok': 0.789, 'pos': 0.163, 'cnt0_0': 0.053, 'cnt0_1': 0.051, 'cnt0_2': 0.195, 'cnt0_3': 0.049, 'cnt0_4': 0.095, 'cnt0_5': 0.024}}
+A5 summary {'dead': 0, 'always_on': 0, 'neurons_for_90pct_output': 66} | saved /Users/nathanhittesdorf/Desktop/interpretability_research/experiments/mlp_transcoder/A_dossier_103_mlp1.json 294 s
