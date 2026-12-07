@@ -1,0 +1,29 @@
+WARNING:absl:Creating a SequenceMap with both inputs being the same SOp is discouraged. You should use a Map instead.
+19n tests 115 seconds 10 | near-tie eps 5.83 | fragile tests {'gdelete head 0 0': (0.1041, 3.38), 'gdelete mlp 0': (0.9993, 2.803)}
+layer-0 head kinds {0: 'ptr', 1: 'cnt', 2: 'cnt', 3: 'cnt'}
+rewrites: ['L1H0 output = table[constant] (1 rows)', 'L1H3 output = table[constant] (1 rows)', 'MLP1 = table[constant] (1 rows) plain']
+start: singles 115/115, pairs 359/405 CP99 0.8446, structural pairs 44, precision pairs 2, structural singles []
+round 0: 44 structural failing sets; culprit counts {'MLP1 = table[constant] (1 rows) plain': 25, 'L1H0 output = table[constant] (1 rows)': 15, 'L1H3 output = table[constant] (1 rows)': 4}; not fixed by any single reversion: 11
+   coupled: sets fixed by reverting pairs of rewrites {'L1H0 output = table[constant] (1 rows) & L1H3 output = table[constant] (1 rows)': 3, 'L1H0 output = table[constant] (1 rows) & MLP1 = table[constant] (1 rows) plain': 8, 'L1H3 output = table[constant] (1 rows) & MLP1 = table[constant] (1 rows) plain': 7}
+   diagnose MLP1 = table[constant] (1 rows) plain | delete head 0 0 + swap head 0 1 | {"err_ratio": 0.53, "nn_ratio": 19.28, "explained_by": {"tok": 0.726, "cnt3_3": 0.252, "ptr3": 0.243, "cnt3_2": 0.18}, "key_explains": 0.0, "kind": "off-range"}
+   diagnose MLP1 = table[constant] (1 rows) plain | delete head 0 0 + delete head 0 1 | {"err_ratio": 0.51, "nn_ratio": 27.06, "explained_by": {"tok": 0.83, "cnt1_3": 0.551, "ptr1": 0.538, "cnt1_2": 0.482}, "key_explains": 0.0, "kind": "off-range"}
+   diagnose MLP1 = table[constant] (1 rows) plain | delete head 0 0 + delete head 0 3 | {"err_ratio": 0.56, "nn_ratio": 23.32, "explained_by": {"tok": 0.845, "ptr1": 0.58, "cnt1_3": 0.56, "cnt1_2": 0.492}, "key_explains": 0.0, "kind": "off-range"}
+   diagnose MLP1 = table[constant] (1 rows) plain | delete head 0 0 + delete head 1 1 | {"err_ratio": 0.64, "nn_ratio": 14.3, "explained_by": {"tok": 0.948, "cnt1_3": 0.651, "ptr1": 0.643, "cnt1_2": 0.479}, "key_explains": 0.0, "kind": "off-range"}
+   candidate REVERT (exact component) | singles 115 pairs 386/405 structural pairs 15 | targets fixed 31/44 | OK
+   APPLIED REVERT (exact component) -> singles 115, pairs 386/405 CP99 0.9226, structural pairs 15
+round 1: 15 structural failing sets; culprit counts {'L1H0 output = table[constant] (1 rows)': 10, 'L1H3 output = table[constant] (1 rows)': 5}; not fixed by any single reversion: 0
+   diagnose L1H0 output = table[constant] (1 rows) | delete head 0 0 + swap head 1 1 | {"kind": "head table (local test not implemented)"}
+   diagnose L1H0 output = table[constant] (1 rows) | delete head 0 0 + swap mlp 1 | {"kind": "head table (local test not implemented)"}
+   diagnose L1H0 output = table[constant] (1 rows) | gdelete head 0 0 + swap head 0 1 | {"kind": "head table (local test not implemented)"}
+   diagnose L1H0 output = table[constant] (1 rows) | gdelete head 0 0 + swap head 0 3 | {"kind": "head table (local test not implemented)"}
+   candidate REVERT (exact component) | singles 115 pairs 397/405 structural pairs 4 | targets fixed 11/15 | OK
+   APPLIED REVERT (exact component) -> singles 115, pairs 397/405 CP99 0.9575, structural pairs 4
+round 2: 4 structural failing sets; culprit counts {'L1H3 output = table[constant] (1 rows)': 4}; not fixed by any single reversion: 0
+   diagnose L1H3 output = table[constant] (1 rows) | gdelete head 0 0 + gdelete head 1 1 | {"kind": "head table (local test not implemented)"}
+   diagnose L1H3 output = table[constant] (1 rows) | swap head 1 0 + gdelete mlp 1 | {"kind": "head table (local test not implemented)"}
+   diagnose L1H3 output = table[constant] (1 rows) | swap head 1 3 + delete mlp 0 | {"kind": "head table (local test not implemented)"}
+   diagnose L1H3 output = table[constant] (1 rows) | swap head 1 3 + gdelete mlp 0 | {"kind": "head table (local test not implemented)"}
+   candidate REVERT (exact component) | singles 115 pairs 405/405 structural pairs 0 | targets fixed 4/4 | OK
+   APPLIED REVERT (exact component) -> singles 115, pairs 405/405 CP99 0.9887, structural pairs 0
+no structural failures left
+saved /Users/nathanhittesdorf/Desktop/interpretability_research/runs/M13/19n/repair.json seconds 198

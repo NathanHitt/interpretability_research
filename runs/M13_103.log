@@ -1,0 +1,21 @@
+WARNING:absl:Creating a SequenceMap with both inputs being the same SOp is discouraged. You should use a Map instead.
+103 tests 258 seconds 23 | near-tie eps 2.92 | fragile tests {'delete head 2 0': (0.6823, 0.291), 'gdelete head 2 0': (0.6234, 0.374), 'gdelete mlp 0': (0.1062, 2.748), 'gdelete mlp 1': (0.061, 4.664)}
+layer-0 head kinds {0: 'ptr', 1: 'cnt', 2: 'cnt', 3: 'cnt'}
+rewrites: ['L2H1 attention = hard positional [8, 2, 1, 4, 3, 6, 5, 8, 7, 9] (cons 0.997, mass 0.996', 'L2H2 attention = hard positional [9, 2, 1, 4, 3, 6, 5, 8, 7, 9] (cons 0.998, mass 0.998']
+start: singles 258/258, pairs 935/945 CP99 0.9788, structural pairs 9, precision pairs 1, structural singles []
+round 0: 9 structural failing sets; culprit counts {'L2H1 attention = hard positional [8, 2, 1, 4, 3, 6, 5, 8, 7, 9] (cons 0.997, mass 0.996': 9}; not fixed by any single reversion: 5
+   coupled: sets fixed by reverting pairs of rewrites {'L2H1 attention = hard positional [8, 2, 1, 4, 3, 6, 5, 8, 7, 9] (cons 0.997, mass 0.996 & L2H2 attention = hard positional [9, 2, 1, 4, 3, 6, 5, 8, 7, 9] (cons 0.998, mass 0.998': 5}
+   diagnose L2H1 attention = hard positional [8, 2, 1, 4, 3, 6, 5, 8, 7, 9] (cons 0.997, mass 0.996 | swap head 0 0 + gdelete mlp 0 | {"kind": "attention moves", "rule_mass": 0.373, "clean_mass": 0.958}
+   diagnose L2H1 attention = hard positional [8, 2, 1, 4, 3, 6, 5, 8, 7, 9] (cons 0.997, mass 0.996 | swap head 0 1 + gdelete mlp 0 | {"kind": "attention moves", "rule_mass": 0.33, "clean_mass": 0.958}
+   diagnose L2H1 attention = hard positional [8, 2, 1, 4, 3, 6, 5, 8, 7, 9] (cons 0.997, mass 0.996 | delete head 2 0 + gdelete mlp 0 | {"kind": "attention moves", "rule_mass": 0.337, "clean_mass": 0.958}
+   diagnose L2H1 attention = hard positional [8, 2, 1, 4, 3, 6, 5, 8, 7, 9] (cons 0.997, mass 0.996 | delete head 2 0 + gdelete mlp 1 | {"kind": "attention moves", "rule_mass": 0.456, "clean_mass": 0.958}
+   candidate REVERT (exact component) | singles 258 pairs 940/945 structural pairs 3 | targets fixed 4/9 | OK
+   APPLIED REVERT (exact component) -> singles 258, pairs 940/945 CP99 0.9862, structural pairs 3
+round 1: 3 structural failing sets; culprit counts {'L2H2 attention = hard positional [9, 2, 1, 4, 3, 6, 5, 8, 7, 9] (cons 0.998, mass 0.998': 3}; not fixed by any single reversion: 0
+   diagnose L2H2 attention = hard positional [9, 2, 1, 4, 3, 6, 5, 8, 7, 9] (cons 0.998, mass 0.998 | delete head 2 0 + gdelete mlp 0 | {"kind": "attention moves", "rule_mass": 0.254, "clean_mass": 0.948}
+   diagnose L2H2 attention = hard positional [9, 2, 1, 4, 3, 6, 5, 8, 7, 9] (cons 0.998, mass 0.998 | gdelete head 2 0 + gdelete mlp 0 | {"kind": "attention moves", "rule_mass": 0.254, "clean_mass": 0.948}
+   diagnose L2H2 attention = hard positional [9, 2, 1, 4, 3, 6, 5, 8, 7, 9] (cons 0.998, mass 0.998 | gdelete head 2 0 + gdelete mlp 1 | {"kind": "attention moves", "rule_mass": 0.487, "clean_mass": 0.948}
+   candidate REVERT (exact component) | singles 258 pairs 945/945 structural pairs 0 | targets fixed 3/3 | OK
+   APPLIED REVERT (exact component) -> singles 258, pairs 945/945 CP99 0.9951, structural pairs 0
+no structural failures left
+saved /Users/nathanhittesdorf/Desktop/interpretability_research/runs/M13/103/repair.json seconds 244

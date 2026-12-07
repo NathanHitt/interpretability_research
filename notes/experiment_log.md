@@ -2502,3 +2502,15 @@ only when in range. Repair: no readable form passes (interp count read, plain, s
 slope per pos fixes 14/16 and pairs 400/405 but breaks one single). REVERT (exact MLP0): singles 115/115, pairs
 402/405, **CP99 0.975 -> passes the gate**, at the cost of MLP0 readability. Open: a readable form for MLP0 that is
 right off-range (MLP0's response to the average L0H0 output is not any count's row nor linear around one).
+
+## M13 results, 19n and 103 twins (`runs/M13/{19n,103}/repair.json`)
+**Localisation/diagnosis worked; repair degenerated.** 19n: culprits = the three constants (MLP1 25 sets, L1H0 15,
+L1H3 4; 11 coupled = pairs of constants). MLP1 off-range (NN ratio 14-27 under L0H0 deletions). 103: culprits = the two
+hard positional rules, **attention moves**: under gdelete MLP0 L2H1's mass on its rule drops 0.96 -> 0.33 (L2H2 0.95
+-> 0.25) -> the swap pattern reads a position code written by MLP0, not raw position. Repair: the only candidate for
+constants / attention rules was REVERT, taken every round, until the twin = the network (19n pairs 0.845 -> 0.989,
+103 0.979 -> 0.995). Same as 14's MLP0. **These "repairs" are not results.**
+**Fix (next).** (1) Revert = last resort, reported as unrepaired, never chosen while a readable candidate exists, and
+counted against readability. (2) Candidates: constants -> local missing-input test for head outputs, then keyed tables;
+attention moves -> keep the rule but read its variable through the carrying component (103: partner(position code from
+MLP0)), so deleting the carrier degrades the rule as in the network.
