@@ -2540,3 +2540,8 @@ Remaining 8 pair failures: (gdelete L0H0 or gdelete MLP0) x (L1H2 / L1H3 interve
 Caveats: MLPs are still exact network MLPs (wiring minimal, MLPs not yet readable); greedy order spent the pair budget
 on the first three component removals (order dependence untested); random sets k >= 3 running (`14_min_multi.log`).
 103: first attempt too slow (1178 entries, no sub-path sharing) -> path-value cache added, restarted.
+
+## MLP-T plan pointer (2026-12-06)
+New sub-project `experiments/mlp_transcoder/` (user, 2026-12-06): first a full dossier of one MLP under all
+intervention types (14 MLP0), then tiny intervention-training transcoder experiments that compose into a training
+algorithm. Plan in `experiments/mlp_transcoder/PLAN.md`; not started. M14 pruning continues in parallel (103 running).
