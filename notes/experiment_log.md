@@ -2419,3 +2419,33 @@ Literature (agent search): no prior work found that trains SAEs/transcoders on i
 on held-out intervention types; closest: e2e SAEs (Braun 2024, KL), skip transcoders (Paulo 2025), Jacobian SAEs
 (Farnik 2025), SPD (Bushnaq 2025, stochastic ablation training), InterpBench SIIT (Gupta 2024), Makelov 2024 / MIB
 (evaluation under intervention), MOLT / Mixture of Decoders (piecewise-linear MLP replacements).
+
+## M12 plan: automatic fragility profile (2026-12-06)
+**Why.** L2H0-type failures were found by hand: the checker rejects every rewrite that fails a test but never asks
+whether the test itself is a near-tie regime that no approximation can match. That is a property of the network alone.
+**What.** `scripts/m12_fragility.py <model>`: for every single test and every swap/delete/gdelete pair, the network's
+top-1 vs top-2 logit margin per answer row; fragile = >= 5% of rows below 10% of the clean median margin. Precision
+budget = (1 - TOL) margin quantile (a replacement's logit error must stay below it). Attribution = share of each
+component's pairs that are fragile. Models 14, 19n, 103 (300 inputs).
+**Expectation.** 103: delete / gdelete L2H0 fragile, attributed to L2H0. Check whether 14's and 19n's stubborn failures
+(14: gdelete L0H0, value L0H0, qk L0H0; 19n: gdelete MLP0) are fragile regimes too.
+
+## M12 results (2026-12-06) — `runs/M12/fragility_<model>.json`, 7–46 s per model
+Fragile = >= 5% of answer rows with margin < 10% of clean median. Budget = logit error a rewrite may not exceed.
+
+| model | clean median margin | fragile singles (budget, net agrees w/ clean) | fragile pairs | top components |
+|---|---|---|---|---|
+| 14 | 92.4 | qk q L0H0 wpe (4.2, 0.73), qk k L0H0 wte (2.4, 0.53), qk q L0H0 wte, qk k L0H0 wpe | 1.7% | L1H3, L0H0, MLP0 |
+| 19n | 58.3 | gdelete MLP0 (2.8; 99.95% near-tie, 0.59), gdelete L0H0 (3.2, 0.78) | 15.6% | L0H0, MLP0 |
+| 103 | 29.1 | delete L2H0 (0.28, 0.47), gdelete L2H0 (0.41, 0.45), gdelete MLP0 (2.9), gdelete MLP1 (4.7) | 18.8% | L2H0 (67% of its pairs), MLP0, MLP1 |
+
+**It recovers every hand-found case without any rewrite:** 103 L2H0 (budget 0.28 = the hand estimate ~0.3), 103
+gdelete MLP0/MLP1 (the tests rejecting 103's MLP0/MLP1 tables in v5), 19n gdelete MLP0 (rejected the L1H2 table at
+0.472), 14's qk L0H0 failures in the self-contained program (0.68 / 0.64). It also separates them from STRUCTURAL
+failures: 14's gdelete L0H0 and value L0H0 (score 0.0) and 19n's MLP0 qk q L0H0 wpe failure are not fragile -> real
+errors in the program, to be fixed structurally.
+**Next (compiler integration).** (1) Run M12 first; tag every test fragile / robust with its budget. (2) The checker
+reports failures in two classes; for fragile ones it measures the candidate's logit error against the budget on the
+fragile rows (precise reason, and cheaper). (3) Policy: a rewrite that fails only fragile tests is a precision problem
+-> keep the readable form for the robust regime and use the intervention-trained transcoder (M11-S, kept as the backup)
+or the exact component there; a rewrite that fails robust tests is wrong -> reject. Gate unchanged (margins required).

@@ -1,0 +1,83 @@
+WARNING:absl:Creating a SequenceMap with both inputs being the same SOp is discouraged. You should use a Map instead.
+103 tests 258 seconds 12
+layer-0 head kinds {0: 'ptr', 1: 'cnt', 2: 'cnt', 3: 'cnt'}
+{
+ "model": "103",
+ "clean_median_margin": 29.12,
+ "eps_abs": 2.912,
+ "clean_budget": 24.201,
+ "fragile_singles": [
+  "delete head 2 0",
+  "gdelete head 2 0",
+  "gdelete mlp 0",
+  "gdelete mlp 1"
+ ],
+ "fragile_pair_share": 0.1884,
+ "fragility_by_component": [
+  [
+   "head 2 0",
+   0.667
+  ],
+  [
+   "mlp 0",
+   0.429
+  ],
+  [
+   "mlp 1",
+   0.421
+  ],
+  [
+   "head 0 0",
+   0.206
+  ],
+  [
+   "head 0 2",
+   0.111
+  ],
+  [
+   "head 0 3",
+   0.111
+  ],
+  [
+   "head 1 0",
+   0.103
+  ],
+  [
+   "head 2 1",
+   0.103
+  ],
+  [
+   "head 2 3",
+   0.103
+  ],
+  [
+   "head 0 1",
+   0.095
+  ],
+  [
+   "head 1 1",
+   0.095
+  ],
+  [
+   "head 1 2",
+   0.095
+  ],
+  [
+   "head 1 3",
+   0.095
+  ],
+  [
+   "head 2 2",
+   0.095
+  ],
+  [
+   "mlp 2",
+   0.095
+  ]
+ ]
+}
+   delete head 2 0 {'near_tie': 0.6937, 'lt1': 0.3196, 'budget': 0.279, 'median': 1.81, 'net_vs_clean': 0.474}
+   gdelete head 2 0 {'near_tie': 0.6252, 'lt1': 0.2481, 'budget': 0.411, 'median': 2.15, 'net_vs_clean': 0.449}
+   gdelete mlp 0 {'near_tie': 0.1004, 'lt1': 0.0304, 'budget': 2.898, 'median': 11.6, 'net_vs_clean': 0.418}
+   gdelete mlp 1 {'near_tie': 0.0633, 'lt1': 0.0222, 'budget': 4.663, 'median': 17.22, 'net_vs_clean': 0.76}
+seconds 46

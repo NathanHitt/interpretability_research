@@ -1,0 +1,38 @@
+14 tests 115 seconds 3
+layer-0 head kinds {0: 'cnt', 1: 'cnt', 2: 'ptr', 3: 'cnt'}
+{
+ "model": "14",
+ "clean_median_margin": 92.38,
+ "eps_abs": 9.238,
+ "clean_budget": 39.845,
+ "fragile_singles": [
+  "qk q 0 0 wte",
+  "qk q 0 0 wpe",
+  "qk k 0 0 wte",
+  "qk k 0 0 wpe"
+ ],
+ "fragile_pair_share": 0.0173,
+ "fragility_by_component": [
+  [
+   "head 1 3",
+   0.074
+  ],
+  [
+   "head 0 0",
+   0.049
+  ],
+  [
+   "mlp 0",
+   0.037
+  ],
+  [
+   "head 1 2",
+   0.012
+  ]
+ ]
+}
+   qk q 0 0 wte {'near_tie': 0.073, 'lt1': 0.0, 'budget': 10.188, 'median': 52.27, 'net_vs_clean': 1.0}
+   qk q 0 0 wpe {'near_tie': 0.2937, 'lt1': 0.0037, 'budget': 4.226, 'median': 25.85, 'net_vs_clean': 0.733}
+   qk k 0 0 wte {'near_tie': 0.2852, 'lt1': 0.0422, 'budget': 2.353, 'median': 18.76, 'net_vs_clean': 0.527}
+   qk k 0 0 wpe {'near_tie': 0.053, 'lt1': 0.0, 'budget': 17.615, 'median': 58.35, 'net_vs_clean': 1.0}
+seconds 7
