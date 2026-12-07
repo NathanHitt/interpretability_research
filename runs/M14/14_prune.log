@@ -1,0 +1,116 @@
+14 tests 115 seconds 3 | near-tie eps 9.25 | fragile tests {'qk q 0 0 wte': (0.0728, 10.07), 'qk q 0 0 wpe': (0.2893, 3.072), 'qk k 0 0 wte': (0.3135, 1.895), 'qk k 0 0 wpe': (0.0771, 15.97)}
+layer-0 head kinds {0: 'cnt', 1: 'cnt', 2: 'ptr', 3: 'cnt'}
+14: start /Users/nathanhittesdorf/Desktop/interpretability_research/runs/M14/14/structure_full.json; pairs 405 (max failures for CP99 >= 0.95: 10); size {'entries': 225, 'heads': ['L0H0', 'L0H1', 'L0H2', 'L0H3', 'L1H0', 'L1H1', 'L1H2', 'L1H3'], 'mlps': ['MLP0', 'MLP1']}
+start check True {"clean": 1.0, "single_fail": {}, "pair_fail": 0, "pair_cp99": 0.9887}
+pass 0 remove ('head', 1, 0): KEPT OUT {"clean": 1.0, "single_fail": {}, "pair_fail": 6, "pair_cp99": 0.9644}
+pass 0 remove ('head', 1, 1): KEPT OUT {"clean": 1.0, "single_fail": {}, "pair_fail": 8, "pair_cp99": 0.9575}
+pass 0 remove ('head', 1, 2): needed {"clean": 0.99933, "single_fail": {"gdelete head 0 0": [0.0, "structural"]}, "pair_fail": 0}
+pass 0 remove ('head', 1, 3): needed {"clean": 0.99933, "single_fail": {"gdelete head 0 0": [0.0, "structural"]}, "pair_fail": 0}
+pass 0 remove ('head', 0, 0): needed {"clean": 0.02667, "single_fail": {}, "pair_fail": 0}
+pass 0 remove ('head', 0, 1): KEPT OUT {"clean": 1.0, "single_fail": {}, "pair_fail": 10, "pair_cp99": 0.9509}
+pass 0 remove ('head', 0, 2): needed {"clean": 1.0, "single_fail": {"qk q 0 0 wpe": [0.735, "precision"]}, "pair_fail": 0}
+pass 0 remove ('head', 0, 3): needed {"clean": 1.0, "single_fail": {"qk q 0 0 wpe": [0.889, "precision"]}, "pair_fail": 0}
+pass 0 remove ('mlp', 1): needed {"clean": 0.99933, "single_fail": {"gdelete head 0 0": [0.0, "structural"]}, "pair_fail": 0}
+pass 0 remove ('mlp', 0): needed {"clean": 0.27467, "single_fail": {}, "pair_fail": 0}
+pass 0: 111 entries to try (75 s)
+  [0/111] lm_head <- attn_output-1-3-mlp-0: kept | entries 111 | 77 s
+  [2/111] lm_head <- attn_output-1-3-attn_output-0-3-wpe: removed | entries 110 | 95 s
+  [3/111] ('mlp', 1) <- attn_output-1-3-attn_output-0-3-wpe: removed | entries 109 | 111 s
+  [4/111] lm_head <- attn_output-1-2-attn_output-0-3-wpe: removed | entries 108 | 127 s
+  [5/111] ('mlp', 1) <- attn_output-1-2-attn_output-0-3-wpe: removed | entries 107 | 143 s
+  [6/111] lm_head <- attn_output-0-3-wte: removed | entries 106 | 163 s
+  [8/111] ('mlp', 1) <- attn_output-0-3-wte: removed | entries 105 | 181 s
+  [9/111] ('q', 1, 2) <- attn_output-0-3-wte: removed | entries 104 | 196 s
+  [10/111] ('q', 1, 3) <- attn_output-0-3-wte: removed | entries 103 | 210 s
+  [11/111] ('k', 1, 2) <- attn_output-0-3-wte: removed | entries 102 | 224 s
+  [12/111] ('k', 1, 3) <- attn_output-0-3-wte: removed | entries 101 | 239 s
+  [13/111] lm_head <- attn_output-1-2-attn_output-0-3-wte: removed | entries 100 | 252 s
+  [14/111] ('mlp', 1) <- attn_output-1-2-attn_output-0-3-wte: removed | entries 99 | 267 s
+  [15/111] lm_head <- attn_output-0-3-wpe: removed | entries 98 | 281 s
+  [16/111] ('mlp', 0) <- attn_output-0-3-wpe: removed | entries 97 | 295 s
+  [17/111] ('mlp', 1) <- attn_output-0-3-wpe: removed | entries 96 | 309 s
+  [18/111] ('q', 1, 2) <- attn_output-0-3-wpe: removed | entries 95 | 322 s
+  [19/111] ('q', 1, 3) <- attn_output-0-3-wpe: removed | entries 94 | 335 s
+  [20/111] ('k', 1, 2) <- attn_output-0-3-wpe: removed | entries 93 | 349 s
+  [21/111] ('k', 1, 3) <- attn_output-0-3-wpe: removed | entries 92 | 362 s
+  [22/111] lm_head <- attn_output-1-3-attn_output-0-3-wte: removed | entries 91 | 375 s
+  [23/111] ('mlp', 1) <- attn_output-1-3-attn_output-0-3-wte: removed | entries 90 | 390 s
+  [24/111] lm_head <- attn_output-1-3-attn_output-0-2-wpe: removed | entries 89 | 404 s
+  [25/111] ('mlp', 1) <- attn_output-1-3-attn_output-0-2-wpe: removed | entries 88 | 415 s
+  [27/111] lm_head <- attn_output-1-3-attn_output-0-0-wpe: removed | entries 87 | 428 s
+  [28/111] ('mlp', 1) <- attn_output-1-3-attn_output-0-0-wpe: removed | entries 86 | 439 s
+  [29/111] lm_head <- attn_output-1-3-attn_output-0-0-wte: removed | entries 85 | 450 s
+  [30/111] ('mlp', 1) <- attn_output-1-3-attn_output-0-0-wte: removed | entries 84 | 462 s
+  [31/111] lm_head <- attn_output-0-2-wpe: removed | entries 83 | 475 s
+  [32/111] ('mlp', 0) <- attn_output-0-2-wpe: removed | entries 82 | 487 s
+  [33/111] ('mlp', 1) <- attn_output-0-2-wpe: removed | entries 81 | 498 s
+  [34/111] ('q', 1, 2) <- attn_output-0-2-wpe: removed | entries 80 | 509 s
+  [35/111] ('q', 1, 3) <- attn_output-0-2-wpe: removed | entries 79 | 520 s
+  [36/111] ('k', 1, 2) <- attn_output-0-2-wpe: removed | entries 78 | 531 s
+  [37/111] ('k', 1, 3) <- attn_output-0-2-wpe: removed | entries 77 | 542 s
+  [38/111] lm_head <- attn_output-1-3-wpe: removed | entries 76 | 553 s
+  [39/111] ('mlp', 1) <- attn_output-1-3-wpe: removed | entries 75 | 565 s
+  [40/111] lm_head <- attn_output-1-3-wte: removed | entries 74 | 575 s
+  [41/111] ('mlp', 1) <- attn_output-1-3-wte: removed | entries 73 | 586 s
+  [42/111] lm_head <- attn_output-1-2-attn_output-0-2-wpe: removed | entries 72 | 596 s
+  [43/111] ('mlp', 1) <- attn_output-1-2-attn_output-0-2-wpe: removed | entries 71 | 605 s
+  [44/111] lm_head <- attn_output-1-2-wpe: removed | entries 70 | 615 s
+  [45/111] ('mlp', 1) <- attn_output-1-2-wpe: removed | entries 69 | 625 s
+  [46/111] lm_head <- attn_output-1-2-attn_output-0-0-wpe: removed | entries 68 | 634 s
+  [47/111] ('mlp', 1) <- attn_output-1-2-attn_output-0-0-wpe: removed | entries 67 | 643 s
+  [50/111] lm_head <- attn_output-1-2-attn_output-0-0-wte: removed | entries 66 | 654 s
+  [51/111] ('mlp', 1) <- attn_output-1-2-attn_output-0-0-wte: removed | entries 65 | 663 s
+  [52/111] lm_head <- attn_output-1-2-wte: removed | entries 64 | 672 s
+  [53/111] ('mlp', 1) <- attn_output-1-2-wte: removed | entries 63 | 680 s
+  [54/111] lm_head <- attn_output-0-2-wte: removed | entries 62 | 689 s
+  [56/111] ('mlp', 1) <- attn_output-0-2-wte: removed | entries 61 | 700 s
+  [57/111] ('q', 1, 2) <- attn_output-0-2-wte: removed | entries 60 | 708 s
+  [58/111] ('q', 1, 3) <- attn_output-0-2-wte: removed | entries 59 | 715 s
+  [59/111] ('k', 1, 2) <- attn_output-0-2-wte: removed | entries 58 | 723 s
+  [60/111] ('k', 1, 3) <- attn_output-0-2-wte: removed | entries 57 | 731 s
+  [64/111] ('q', 1, 3) <- mlp-0: removed | entries 56 | 743 s
+  [65/111] ('k', 1, 2) <- mlp-0: removed | entries 55 | 755 s
+  [67/111] lm_head <- attn_output-0-0-wpe: removed | entries 54 | 765 s
+  [69/111] ('mlp', 1) <- attn_output-0-0-wpe: removed | entries 53 | 773 s
+  [70/111] ('q', 1, 2) <- attn_output-0-0-wpe: removed | entries 52 | 780 s
+  [71/111] ('q', 1, 3) <- attn_output-0-0-wpe: removed | entries 51 | 788 s
+  [74/111] lm_head <- attn_output-0-0-wte: removed | entries 50 | 806 s
+  [76/111] ('mlp', 1) <- attn_output-0-0-wte: removed | entries 49 | 813 s
+  [77/111] ('q', 1, 2) <- attn_output-0-0-wte: removed | entries 48 | 820 s
+  [78/111] ('q', 1, 3) <- attn_output-0-0-wte: removed | entries 47 | 828 s
+  [79/111] ('k', 1, 2) <- attn_output-0-0-wte: removed | entries 46 | 835 s
+  [80/111] ('k', 1, 3) <- attn_output-0-0-wte: removed | entries 45 | 842 s
+  [81/111] lm_head <- wpe: removed | entries 44 | 849 s
+  [82/111] ('mlp', 0) <- wpe: removed | entries 43 | 855 s
+  [85/111] ('q', 0, 3) <- wpe: removed | entries 42 | 863 s
+  [87/111] ('k', 0, 2) <- wpe: removed | entries 41 | 871 s
+  [88/111] ('k', 0, 3) <- wpe: removed | entries 40 | 877 s
+  [89/111] ('mlp', 1) <- wpe: removed | entries 39 | 884 s
+  [90/111] ('q', 1, 2) <- wpe: removed | entries 38 | 890 s
+  [91/111] ('q', 1, 3) <- wpe: removed | entries 37 | 897 s
+  [92/111] ('k', 1, 2) <- wpe: removed | entries 36 | 903 s
+  [93/111] ('k', 1, 3) <- wpe: removed | entries 35 | 910 s
+  [94/111] lm_head <- wte: removed | entries 34 | 916 s
+  [95/111] ('mlp', 0) <- wte: removed | entries 33 | 922 s
+  [98/111] ('q', 0, 3) <- wte: removed | entries 32 | 930 s
+  [100/111] ('k', 0, 2) <- wte: kept | entries 32 | 932 s
+  [102/111] ('mlp', 1) <- wte: removed | entries 31 | 939 s
+  [103/111] ('q', 1, 2) <- wte: removed | entries 30 | 945 s
+  [104/111] ('q', 1, 3) <- wte: removed | entries 29 | 951 s
+  [105/111] ('k', 1, 2) <- wte: removed | entries 28 | 957 s
+  [106/111] ('k', 1, 3) <- wte: removed | entries 27 | 963 s
+  [107/111] lm_head <- attn_output-1-2-attn_output-0-2-wte: removed | entries 26 | 969 s
+  [108/111] ('mlp', 1) <- attn_output-1-2-attn_output-0-2-wte: removed | entries 25 | 974 s
+  [109/111] lm_head <- attn_output-1-3-attn_output-0-2-wte: removed | entries 24 | 980 s
+  [110/111] ('mlp', 1) <- attn_output-1-3-attn_output-0-2-wte: removed | entries 23 | 985 s
+pass 1 remove ('head', 1, 2): needed {"clean": 0.99933, "single_fail": {"gdelete head 0 0": [0.0, "structural"]}, "pair_fail": 0}
+pass 1 remove ('head', 1, 3): needed {"clean": 0.99933, "single_fail": {"gdelete head 0 0": [0.0, "structural"]}, "pair_fail": 0}
+pass 1 remove ('head', 0, 0): needed {"clean": 0.02667, "single_fail": {}, "pair_fail": 0}
+pass 1 remove ('head', 0, 2): needed {"clean": 1.0, "single_fail": {"qk q 0 0 wpe": [0.806, "precision"]}, "pair_fail": 0}
+pass 1 remove ('head', 0, 3): KEPT OUT {"clean": 1.0, "single_fail": {}, "pair_fail": 8, "pair_cp99": 0.9575}
+pass 1 remove ('mlp', 1): needed {"clean": 0.99933, "single_fail": {"delete head 1 2": [0.832, "structural"]}, "pair_fail": 0}
+pass 1 remove ('mlp', 0): needed {"clean": 0.27467, "single_fail": {}, "pair_fail": 0}
+pass 1: 21 entries to try (992 s)
+  [0/21] lm_head <- attn_output-1-3-mlp-0: kept | entries 21 | 992 s
+  [20/21] ('k', 0, 2) <- wte: kept | entries 21 | 1003 s
+FINAL {"model": "14", "size": {"entries": 21, "heads": ["L0H0", "L0H2", "L1H2", "L1H3"], "mlps": ["MLP0", "MLP1"]}, "final": {"clean": 1.0, "single_fail": {}, "pair_fail": 8, "pair_cp99": 0.9575, "pair_fails": [[0.04, "gdelete head 0 0 + swap head 1 2", "structural"], [0.0, "gdelete head 0 0 + swap head 1 3", "structural"], [0.0, "gdelete head 0 0 + delete head 1 3", "structural"], [0.0, "gdelete head 0 0 + gdelete head 1 3", "structural"], [0.04, "swap head 1 2 + gdelete mlp 0", "structural"], [0.012, "swap head 1 3 + gdelete mlp 0", "structural"], [0.01, "delete head 1 3 + gdelete mlp 0", "precision"], [0.01, "gdelete head 1 3 + gdelete mlp 0", "precision"]]}, "seconds": 1007, "maxf": 10, "gate": 0.95}

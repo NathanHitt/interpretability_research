@@ -2514,3 +2514,29 @@ constants / attention rules was REVERT, taken every round, until the twin = the 
 counted against readability. (2) Candidates: constants -> local missing-input test for head outputs, then keyed tables;
 attention moves -> keep the rule but read its variable through the carrying component (103: partner(position code from
 MLP0)), so deleting the carrier degrades the rule as in the network.
+
+## M14 plan: unpruned self-contained program as the upper bound (2026-12-06)
+**Direction (user, 2026-12-06).** One object only: the RASP / self-contained program. The M7 twin is retired as a
+result (diagnostic at most). Repair = add pruned program parts back; minimality = prune only while tests pass.
+**Check.** `scripts/m14_full_structure.py` writes the unpruned structure (every path into every consumer). With every
+path listed, stand-ins hold only constants, so the program equals the network. Run it through the full suite
+(`m8_selfcontained.py --multi 1`) on 14 and 103. Expectation: everything passes (clean = 1.0). Any failure = a
+program-side intervention translation bug (omega), to fix before pruning / repair. Then: prune from full under the full
+suite (singles + pairs, CP99 gate) -> minimal program; compare with the current pruned programs (14: 20 paths, 103: M4).
+
+## M14 results, 14 (2026-12-06) — `runs/M14/14/structure_min.json`, log `runs/M14/14_prune.log`
+**Unpruned program = network:** 115/115 at exactly 1.0 (clean 1.0), pairs 405/405 -> program-side interventions are
+translated correctly; every earlier failure of the self-contained programs came from pruning.
+**Pruner** (`scripts/m14_prune.py`; m8 made importable: derive / standins / set_structure, path-value cache).
+Components: L1H0, L1H1, L0H1 removable (pair failures 6 -> 8 -> 10 = the budget for CP99 >= 0.95 with 405 pairs);
+L0H0 and MLP0 needed for clean; **L1H2, L1H3, MLP1 needed: without any one, gdelete L0H0 = 0.0 (structural)** — the
+backup route the clean-relevance pruning (V1/M2) had dropped, and the cause of the old program's failures; L0H2, L0H3
+needed at component level only for qk q L0H0 wpe (precision class). Then path entries: 111 -> 21 in two passes (1007 s).
+**Minimal program (21 entries; heads L0H0, L0H2, L1H2, L1H3; MLP0, MLP1):** singles **115/115**, pairs **397/405,
+CP99 0.9575 -> first self-contained program passing the gate.** Structure: L0H0 q/k/v <- wte, wpe; L0H2 q <- wte, wpe,
+k/v <- wte; MLP0 <- L0H0(wte, wpe), L0H2(wte); L1H2 q <- mlp-0, k <- L0H0-wpe, v <- mlp-0; L1H3 k <- L0H0-wpe, mlp-0
+(q = stand-in), v <- mlp-0; MLP1 <- mlp-0, L1H2-mlp-0, L1H3-mlp-0; readout <- mlp-0, L1H2-mlp-0, L1H3-mlp-0, mlp-1.
+Remaining 8 pair failures: (gdelete L0H0 or gdelete MLP0) x (L1H2 / L1H3 intervention); 6 structural, 2 precision.
+Caveats: MLPs are still exact network MLPs (wiring minimal, MLPs not yet readable); greedy order spent the pair budget
+on the first three component removals (order dependence untested); random sets k >= 3 running (`14_min_multi.log`).
+103: first attempt too slow (1178 entries, no sub-path sharing) -> path-value cache added, restarted.

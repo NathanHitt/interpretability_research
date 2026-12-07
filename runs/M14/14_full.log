@@ -1,0 +1,55 @@
+14 tests 115 seconds 3 | near-tie eps 9.25 | fragile tests {'qk q 0 0 wte': (0.0728, 10.07), 'qk q 0 0 wpe': (0.2893, 3.072), 'qk k 0 0 wte': (0.3135, 1.895), 'qk k 0 0 wpe': (0.0771, 15.97)}
+layer-0 head kinds {0: 'cnt', 1: 'cnt', 2: 'ptr', 3: 'cnt'}
+{
+ "model": "14",
+ "structure": "/Users/nathanhittesdorf/Desktop/interpretability_research/runs/M14/14/structure_full.json",
+ "tables": [],
+ "added": [],
+ "clean": [
+  1.0,
+  1.0
+ ],
+ "passing": 115,
+ "n_tests": 115,
+ "min": 1.0,
+ "by_type": {
+  "clean": {
+   "n": 1,
+   "passing": 1,
+   "min": 1.0
+  },
+  "swap": {
+   "n": 10,
+   "passing": 10,
+   "min": 1.0
+  },
+  "delete": {
+   "n": 10,
+   "passing": 10,
+   "min": 1.0
+  },
+  "gdelete": {
+   "n": 10,
+   "passing": 10,
+   "min": 1.0
+  },
+  "value": {
+   "n": 12,
+   "passing": 12,
+   "min": 1.0
+  },
+  "qk": {
+   "n": 72,
+   "passing": 72,
+   "min": 1.0
+  }
+ },
+ "failing": {},
+ "fragile_tests": [
+  "qk q 0 0 wte",
+  "qk q 0 0 wpe",
+  "qk k 0 0 wte",
+  "qk k 0 0 wpe"
+ ],
+ "seconds": 12
+}

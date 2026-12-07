@@ -50,25 +50,39 @@ for ad in A_.add:
         l_, h_ = map(int, con[1:].split(".")); lst = cfg[l_][con[0]][h_]
     if p not in lst:
         lst.append(p)
-# value lists = tails of every used path through a head (as m2.consistent)
-for l in range(L):
-    for h in range(H):
-        cfg[l]["v"][h] = []
-todo = list(cfg["lm_head"]) + [p for l in range(L) for p in cfg[l]["mlp"]] + [p for l in range(L) for s in "qk" for ps in cfg[l][s].values() for p in ps]
-while todo:
-    p = todo.pop(); nodes = PAT.findall(p)
-    if len(nodes) < 2:
-        continue
-    _, l_, h_ = nodes[0].split("-"); tail = "-".join(nodes[1:])
-    if tail not in cfg[int(l_)]["v"][int(h_)]:
-        cfg[int(l_)]["v"][int(h_)].append(tail); todo.append(tail)
-active = {(l, h) for l in range(L) for h in range(H) if cfg[l]["v"][h]}
+def derive(c):
+    """value lists = tails of every used path through a head (as m2.consistent); returns the active heads"""
+    for l in range(L):
+        for h in range(H):
+            c[l]["v"][h] = []
+    todo = list(c["lm_head"]) + [p for l in range(L) for p in c[l]["mlp"]] + [p for l in range(L) for s in "qk" for ps in c[l][s].values() for p in ps]
+    while todo:
+        p = todo.pop(); nodes = PAT.findall(p)
+        if len(nodes) < 2:
+            continue
+        _, l_, h_ = nodes[0].split("-"); tail = "-".join(nodes[1:])
+        if tail not in c[int(l_)]["v"][int(h_)]:
+            c[int(l_)]["v"][int(h_)].append(tail); todo.append(tail)
+    return {(l, h) for l in range(L) for h in range(H) if c[l]["v"][h]}
+
+
+active = derive(cfg)
 src_name = lambda s: s if isinstance(s, str) else (f"attn_output-{s[1]}-{s[2]}" if s[0] == "head" else f"mlp-{s[1]}")
 
 
 # ------------------------------------------------------------------------------------------------ path algebra
 def comp(path, ctx, iv=None):
+    """value of a path in context ctx; memoised per (path, interventions) inside ctx (shared sub-paths computed once)"""
     ivs = iv if isinstance(iv, list) else (list(iv[1]) if iv and iv[0] == "multi" else ([iv] if iv else []))
+    if ctx["toks"].shape[0] > 5000:                                 # big contexts (all inputs): no cache, memory
+        return _comp(path, ctx, ivs)
+    key = (path, tuple(map(str, ivs))); cache = ctx.setdefault("_cache", {})
+    if key not in cache:
+        cache[key] = _comp(path, ctx, ivs)
+    return cache[key]
+
+
+def _comp(path, ctx, ivs):
     nodes = PAT.findall(path); first = nodes[0]
     if len(nodes) == 1:
         if first == "wte":
@@ -97,13 +111,28 @@ for l in range(1, L):
     xpre[l] = rn[("xin", l - 1)] + rn["comps"][("mlp", l - 1)]
 final = rn[("xin", L - 1)] + rn["comps"][("mlp", L - 1)]
 gm = lambda z: z.mean((0, 1), keepdim=True)
-STAND = {}
-for l in range(L):
-    for h in range(H):
-        for s in "qk":
-            STAND[(s, l, h)] = gm(xpre[l] - sum((comp(p, net_ctx) for p in cfg[l][s][h]), torch.zeros(1)))
-    STAND[("mlp", l)] = gm(rn[("xin", l)] - sum((comp(p, net_ctx) for p in cfg[l]["mlp"]), torch.zeros(1)))
-STAND[("lm_head",)] = gm(final - sum((comp(p, net_ctx) for p in cfg["lm_head"]), torch.zeros(1)))
+NET_PATH = {}                                                       # network clean value of each path (cache)
+
+
+def npath(p):
+    if p not in NET_PATH:
+        NET_PATH[p] = gm(comp(p, net_ctx))
+    return NET_PATH[p]
+
+
+def standins(c):
+    """stand-in = global clean mean of (network consumer input - listed paths) = mean(input) - sum of path means"""
+    S = {}
+    for l in range(L):
+        for h in range(H):
+            for s in "qk":
+                S[(s, l, h)] = gm(xpre[l]) - sum((npath(p) for p in c[l][s][h]), torch.zeros(1))
+        S[("mlp", l)] = gm(rn[("xin", l)]) - sum((npath(p) for p in c[l]["mlp"]), torch.zeros(1))
+    S[("lm_head",)] = gm(final) - sum((npath(p) for p in c["lm_head"]), torch.zeros(1))
+    return S
+
+
+STAND = standins(cfg)
 MLP_CONST = {l: gm(rn["comps"][("mlp", l)]) for l in range(L)}
 
 
@@ -170,9 +199,19 @@ def prun(tk, tabs, iv=None, donor=None, pm=None, gmn=None, marg=None):
     return (fin @ sd["unembed.W_U"] + sd["unembed.b_U"])[:, 1:].argmax(-1), ctx
 
 
-all_paths = sorted({p for l in range(L) for s in "qk" for h in range(H) for p in cfg[l][s][h]} | set(cfg["lm_head"])
-                   | {p for l in range(L) for p in cfg[l]["mlp"]}
-                   | {f"attn_output-{l}-{h}-{t}" for (l, h) in active for t in cfg[l]["v"][h]})
+def paths_of(c, act):
+    return sorted({p for l in range(L) for s in "qk" for h in range(H) for p in c[l][s][h]} | set(c["lm_head"])
+                  | {p for l in range(L) for p in c[l]["mlp"]}
+                  | {f"attn_output-{l}-{h}-{t}" for (l, h) in act for t in c[l]["v"][h]})
+
+
+all_paths = paths_of(cfg, active)
+
+
+def set_structure(c):
+    """switch the program to structure c (same format as cfg); used by the pruner (m14_prune.py)"""
+    global cfg, active, STAND, all_paths
+    cfg = c; active = derive(cfg); STAND = standins(cfg); all_paths = paths_of(cfg, active)
 
 
 def stats(tabs):
@@ -181,6 +220,7 @@ def stats(tabs):
     pm.update({f"mlp-{l}": c["mlp"][l].mean(0, keepdim=True) for l in range(L)})
     gmn = {p: gm(comp(p, c)) for p in all_paths}
     gmn.update({f"mlp-{l}": gm(c["mlp"][l]) for l in range(L)})
+    c.pop("_cache", None)
     marg = {}
     for nm, v_ in c["var"].items():
         if nm in ("tok", "pos"):
@@ -210,6 +250,8 @@ def build_tab(tabs, l, names, slope_by):
     return tab
 
 
+if __name__ != "__main__":
+    raise ImportError("m8 imported as a library: stop before the CLI evaluation")
 tabs = {}
 for spec_ in A_.mlp_table:
     l_, names, sb = spec_.split(":"); tabs[int(l_)] = build_tab(tabs, int(l_), names.split(","), sb)
