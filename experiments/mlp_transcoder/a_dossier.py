@@ -24,7 +24,6 @@ try:
     spec.loader.exec_module(m7)
 except ImportError:
     pass
-assert A.layer == 0, "input census below assumes a layer-0 MLP"
 t0 = time.perf_counter(); l = A.layer; sd, M, T, H, TOL = m7.sd, m7.M, m7.T, m7.H, m7.TOL
 p = f"blocks.{l}."; W_in, b_in, W_out, b_out = sd[p + "mlp.W_in"], sd[p + "mlp.b_in"], sd[p + "mlp.W_out"], sd[p + "mlp.b_out"]
 pre = lambda x: x @ W_in + b_in
@@ -46,7 +45,8 @@ Pc = Vh[:rank99].T @ Vh[:rank99]                                       # project
 dcc = (xc_f - mu).norm(dim=-1).pow(2).mean().sqrt().item()            # scale = rms spread of clean inputs (clean rows repeat, so NN spacing is 0)
 pc1 = Vh[0]; t_clean = (xc_f - mu) @ pc1; T_LO, T_HI = t_clean.min().item(), t_clean.max().item()
 sig_y = (yc - yc.mean((0, 1))).reshape(-1, d).norm(dim=-1).pow(2).mean().sqrt().item()   # rms size of the clean output variation
-rep["clean"] = dict(rows=len(xc_f), input_rank99=rank99, input_var_share=[round(v, 4) for v in var_share.tolist()],
+pr = lambda sv: round(((sv ** 2).sum() ** 2 / (sv ** 4).sum()).item(), 2)
+rep["clean"] = dict(rows=len(xc_f), input_rank99=rank99, input_rank999=int((var_share.cumsum(0) < 0.999).sum()) + 1, input_participation_ratio=pr(S), input_var_share=[round(v, 4) for v in var_share.tolist()],
                     patterns=len(clean_codes), nn_dist_clean=round(dcc, 4), output_rms=round(sig_y, 4))
 print("clean:", rep["clean"], flush=True)
 
@@ -62,8 +62,9 @@ def tgt(a):
     return a[1:] if a[0] in ("swap", "delete", "gdelete") else (("head", 0, a[2]) if a[0] == "value" else ("qk", a[2], a[3], a[1]))
 
 
-atoms = [iv for iv in m7.TESTS if (iv[0] in ("swap", "delete", "gdelete") and iv[1] == "head" and iv[2] == 0)
-         or iv[0] == "value" or (iv[0] == "qk" and iv[2] == 0)]
+# atoms that can change MLP-l's input: heads in layers <= l, MLPs in layers < l, value settings, q / k of heads <= l
+atoms = [iv for iv in m7.TESTS if (iv[0] in ("swap", "delete", "gdelete") and ((iv[1] == "head" and iv[2] <= l) or (iv[1] == "mlp" and iv[2] < l)))
+         or iv[0] == "value" or (iv[0] == "qk" and iv[2] <= l)]
 pairs_all = [[a, b] for i, a in enumerate(atoms) for b in atoms[i + 1:] if tgt(a) != tgt(b)]
 pairs = [pairs_all[j] for j in torch.randperm(len(pairs_all), generator=g)[:A.n_pairs].tolist()]
 by_t = {}
@@ -119,7 +120,7 @@ rep["A1_A2_summary"] = {f"{g_} / {r_}": dict(n=s["n"], nn_ratio_median=med(s["nn
 # which atom kinds push the input off-range (share of sets containing the kind that are off-range)
 kcount, koff = {}, {}
 for (gname, nm), (st, c) in A1.items():
-    for kd in {kind(a) + (f" h{a[3]}" if a[0] in ("swap", "delete", "gdelete") else (f" h{a[2]}" if a[0] == "value" else f" h{a[3]}")) for a in st}:
+    for kd in {kind(a) + " " + ("".join(map(str, a[1:])) if a[0] in ("swap", "delete", "gdelete") else (f"L0H{a[2]}" if a[0] == "value" else f"L{a[2]}H{a[3]}")) for a in st}:
         kcount[kd] = kcount.get(kd, 0) + 1; koff[kd] = koff.get(kd, 0) + (regime(c) == "off-range")
 rep["A1_offrange_by_atom"] = dict(sorted(((k, round(koff[k] / kcount[k], 3)) for k in kcount), key=lambda z: -z[1]))
 print(json.dumps(rep["A1_A2_summary"], indent=1), flush=True)
@@ -129,13 +130,17 @@ for nm_, c in rep["A1_A2_singles"].items():
 
 # ------------------------------------------------------------------------------------------------ A3 downstream budgets
 Uo, So, Vo = torch.linalg.svd((yc - yc.mean((0, 1))).reshape(-1, d), full_matrices=False)
-dirs = Vo                                                              # principal output directions (rows)
+dirs = Vo[:8]                                                          # top principal output directions (rows)
 EPS = [0.01, 0.03, 0.1, 0.3, 1.0]
 probe_sets = {"clean": []}
-for nm_, c in rep["A1_A2_singles"].items():
-    probe_sets[nm_] = [a for a in atoms if m7.tname(a) == nm_]
-later = [iv for iv in m7.TESTS if iv[0] in ("delete", "gdelete", "swap") and iv[1:] in [("head", 1, 2), ("head", 1, 3), ("mlp", 1)]]
-for iv in later:
+far = sorted(rep["A1_A2_singles"].items(), key=lambda z: -z[1]["nn_ratio_p90"])[:10]
+frag = [k for k, v in m7.FRAG.items() if v["fragile"]]
+for nm_ in [k for k, _ in far] + frag:
+    hit = [iv for iv in m7.TESTS if m7.tname(iv) == nm_]
+    if hit:
+        probe_sets[nm_] = hit[:1]
+later = [iv for iv in m7.TESTS if iv[0] in ("delete", "gdelete", "swap") and ((iv[1] == "head" and iv[2] > l) or (iv[1] == "mlp" and iv[2] >= l + 1))]
+for iv in later[:9]:
     probe_sets[m7.tname(iv)] = [iv]
 A3 = {}
 
@@ -168,22 +173,22 @@ for nm_, st in probe_sets.items():
             z = torch.randn(x.shape, generator=gn); return z / z.norm(dim=-1, keepdim=True) * e * sig_y
         noise.append(round(flips(st, dn), 4))
     per_dir = []
-    for j in range(d):
+    for j in range(len(dirs)):
         fr = [round(max(flips(st, lambda x, s=s_, e=e, j=j: (s * e * sig_y * dirs[j]).expand_as(x)) for s_ in (1.0, -1.0)), 4) for e in EPS]
         per_dir.append(budget(fr))
     A3[nm_] = dict(noise_flip=noise, noise_budget=budget(noise), dir_budget=per_dir)
     print("A3", nm_, A3[nm_], flush=True)
-print("output direction variance shares", [round(v, 4) for v in (So ** 2 / (So ** 2).sum()).tolist()], flush=True)
+print("output direction variance shares", [round(v, 4) for v in (So ** 2 / (So ** 2).sum()).tolist()], "participation ratio", pr(So), flush=True)
 rep["A3"] = dict(eps_grid_x_output_rms=EPS, output_dir_var_share=[round(v, 4) for v in (So ** 2 / (So ** 2).sum()).tolist()], regimes=A3)
 
 # ------------------------------------------------------------------------------------------------ A4 simple forms
-names = A.key.split(",")
+names = [n_ for n_ in A.key.split(",") if n_ in RC["var"]]
 empty = dict(att={}, mlp={}, head={})
 tab = m7.build_table(empty, l, names)
-forms = {"table[%s] plain" % A.key: tab, "table[%s] + slope per row" % A.key: m7.add_taylor(empty, l, tab, None)}
+forms = {"table[%s] plain" % ",".join(names): tab, "table[%s] + slope per row" % ",".join(names): m7.add_taylor(empty, l, tab, None)}
 cnt_vars = [v for v in names if v.startswith("cnt")]
 if cnt_vars:
-    forms["table[%s] plain, interpolated %s" % (A.key, cnt_vars[0])] = dict(tab, interp=cnt_vars[0])
+    forms["table[%s] plain, interpolated %s" % (",".join(names), cnt_vars[0])] = dict(tab, interp=cnt_vars[0])
 A4 = {}
 for fname, tb in forms.items():
     rw = dict(att={}, mlp={l: tb}, head={}); mns, marg = m7.means_for(rw); _, don = m7.run(m7.DON, rw)

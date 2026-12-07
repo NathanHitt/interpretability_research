@@ -1,0 +1,548 @@
+{
+ "model": "19n",
+ "layer": 0,
+ "rank": 4,
+ "variables": [
+  "cnt0_2",
+  "cnt0_3",
+  "cnt0_4",
+  "cnt1_2",
+  "cnt1_3",
+  "cnt1_4",
+  "cnt2_2",
+  "cnt2_3",
+  "cnt2_4",
+  "cnt3_2",
+  "cnt3_3",
+  "cnt3_4",
+  "pos",
+  "ptr0",
+  "ptr1",
+  "ptr2",
+  "ptr3",
+  "tok"
+ ],
+ "naming": {
+  "cnt0_2": {
+   "per_direction": [
+    0.073,
+    0.072,
+    0.115,
+    0.229
+   ],
+   "all": 0.0919,
+   "cells": 15
+  },
+  "cnt0_3": {
+   "per_direction": [
+    0.091,
+    0.25,
+    0.717,
+    0.107
+   ],
+   "all": 0.1901,
+   "cells": 15
+  },
+  "cnt0_4": {
+   "per_direction": [
+    0.333,
+    0.23,
+    0.252,
+    0.107
+   ],
+   "all": 0.2842,
+   "cells": 14
+  },
+  "cnt1_2": {
+   "per_direction": [
+    0.179,
+    0.233,
+    0.035,
+    0.383
+   ],
+   "all": 0.1923,
+   "cells": 15
+  },
+  "cnt1_3": {
+   "per_direction": [
+    0.186,
+    0.24,
+    0.42,
+    0.554
+   ],
+   "all": 0.256,
+   "cells": 15
+  },
+  "cnt1_4": {
+   "per_direction": [
+    0.328,
+    0.671,
+    0.232,
+    0.269
+   ],
+   "all": 0.376,
+   "cells": 15
+  },
+  "cnt2_2": {
+   "per_direction": [
+    0.239,
+    0.076,
+    0.046,
+    0.034
+   ],
+   "all": 0.1688,
+   "cells": 15
+  },
+  "cnt2_3": {
+   "per_direction": [
+    0.229,
+    0.292,
+    0.328,
+    0.104
+   ],
+   "all": 0.2396,
+   "cells": 15
+  },
+  "cnt2_4": {
+   "per_direction": [
+    0.311,
+    0.377,
+    0.121,
+    0.054
+   ],
+   "all": 0.2787,
+   "cells": 15
+  },
+  "cnt3_2": {
+   "per_direction": [
+    0.231,
+    0.074,
+    0.062,
+    0.14
+   ],
+   "all": 0.1747,
+   "cells": 15
+  },
+  "cnt3_3": {
+   "per_direction": [
+    0.237,
+    0.199,
+    0.428,
+    0.289
+   ],
+   "all": 0.2557,
+   "cells": 15
+  },
+  "cnt3_4": {
+   "per_direction": [
+    0.279,
+    0.224,
+    0.215,
+    0.135
+   ],
+   "all": 0.2482,
+   "cells": 15
+  },
+  "pos": {
+   "per_direction": [
+    0.805,
+    0.179,
+    0.139,
+    0.097
+   ],
+   "all": 0.5494,
+   "cells": 15
+  },
+  "ptr0": {
+   "per_direction": [
+    0.901,
+    0.245,
+    0.673,
+    0.11
+   ],
+   "all": 0.6796,
+   "cells": 4
+  },
+  "ptr1": {
+   "per_direction": [
+    0.099,
+    0.609,
+    0.196,
+    0.573
+   ],
+   "all": 0.2492,
+   "cells": 4
+  },
+  "ptr2": {
+   "per_direction": [
+    0.03,
+    0.446,
+    0.037,
+    0.09
+   ],
+   "all": 0.1141,
+   "cells": 4
+  },
+  "ptr3": {
+   "per_direction": [
+    0.041,
+    0.308,
+    0.143,
+    0.356
+   ],
+   "all": 0.1312,
+   "cells": 4
+  },
+  "tok": {
+   "per_direction": [
+    0.814,
+    0.68,
+    0.207,
+    0.764
+   ],
+   "all": 0.7185,
+   "cells": 4
+  },
+  "tok,ptr0": {
+   "per_direction": [
+    0.959,
+    0.887,
+    0.843,
+    0.905
+   ],
+   "all": 0.9278,
+   "cells": 10
+  },
+  "tok,ptr0,pos": {
+   "per_direction": [
+    0.998,
+    0.997,
+    0.987,
+    0.997
+   ],
+   "all": 0.9968,
+   "cells": 121
+  }
+ },
+ "forms": {
+  "snap[tok,ptr0]": {
+   "cells": 10,
+   "distinct_affine_pieces": 10,
+   "z_error_snap": 0.0715,
+   "own_cell_is_nearest": 0.9831,
+   "clean": 1.0,
+   "singles_pass": 114,
+   "singles_n": 115,
+   "singles_fail": {
+    "delete head 0 0": [
+     0.854,
+     0.073,
+     "structural"
+    ]
+   },
+   "pairs_pass": 372,
+   "pairs_n": 405,
+   "pairs_cp99": 0.8814,
+   "pair_fail_structural": 33,
+   "pair_fail_precision": 0,
+   "worst": [
+    [
+     0.725,
+     "delete head 0 0 + delete head 0 1",
+     "structural"
+    ],
+    [
+     0.74,
+     "delete head 0 0 + delete head 0 3",
+     "structural"
+    ],
+    [
+     0.754,
+     "delete head 0 0 + gdelete head 0 1",
+     "structural"
+    ],
+    [
+     0.79,
+     "delete head 0 0 + gdelete head 0 3",
+     "structural"
+    ],
+    [
+     0.796,
+     "delete head 0 0 + delete head 0 2",
+     "structural"
+    ],
+    [
+     0.8,
+     "delete head 0 0 + swap head 0 3",
+     "structural"
+    ]
+   ]
+  },
+  "snap+slope[tok,ptr0]": {
+   "cells": 10,
+   "distinct_affine_pieces": 10,
+   "z_error_snap": 0.0715,
+   "own_cell_is_nearest": 0.9831,
+   "clean": 1.0,
+   "singles_pass": 114,
+   "singles_n": 115,
+   "singles_fail": {
+    "delete head 0 0": [
+     0.854,
+     0.073,
+     "structural"
+    ]
+   },
+   "pairs_pass": 378,
+   "pairs_n": 405,
+   "pairs_cp99": 0.8988,
+   "pair_fail_structural": 27,
+   "pair_fail_precision": 0,
+   "worst": [
+    [
+     0.725,
+     "delete head 0 0 + delete head 0 1",
+     "structural"
+    ],
+    [
+     0.748,
+     "delete head 0 0 + delete head 0 3",
+     "structural"
+    ],
+    [
+     0.749,
+     "delete head 0 0 + gdelete head 0 1",
+     "structural"
+    ],
+    [
+     0.786,
+     "delete head 0 0 + gdelete head 0 3",
+     "structural"
+    ],
+    [
+     0.796,
+     "delete head 0 0 + delete head 0 2",
+     "structural"
+    ],
+    [
+     0.81,
+     "delete head 0 0 + swap head 0 3",
+     "structural"
+    ]
+   ]
+  },
+  "snap[tok,ptr0,pos]": {
+   "cells": 121,
+   "distinct_affine_pieces": 121,
+   "z_error_snap": 0.003,
+   "own_cell_is_nearest": 0.9455,
+   "clean": 1.0,
+   "singles_pass": 115,
+   "singles_n": 115,
+   "singles_fail": {},
+   "pairs_pass": 393,
+   "pairs_n": 405,
+   "pairs_cp99": 0.9444,
+   "pair_fail_structural": 12,
+   "pair_fail_precision": 0,
+   "worst": [
+    [
+     0.739,
+     "delete head 0 0 + delete head 0 1",
+     "structural"
+    ],
+    [
+     0.74,
+     "delete head 0 0 + gdelete head 0 1",
+     "structural"
+    ],
+    [
+     0.813,
+     "delete head 0 0 + swap head 0 1",
+     "structural"
+    ],
+    [
+     0.813,
+     "delete head 0 0 + swap head 0 3",
+     "structural"
+    ],
+    [
+     0.824,
+     "delete head 0 0 + delete head 0 3",
+     "structural"
+    ],
+    [
+     0.835,
+     "delete head 0 0 + gdelete head 0 3",
+     "structural"
+    ]
+   ]
+  },
+  "snap+slope[tok,ptr0,pos]": {
+   "cells": 121,
+   "distinct_affine_pieces": 121,
+   "z_error_snap": 0.003,
+   "own_cell_is_nearest": 0.9455,
+   "clean": 1.0,
+   "singles_pass": 115,
+   "singles_n": 115,
+   "singles_fail": {},
+   "pairs_pass": 395,
+   "pairs_n": 405,
+   "pairs_cp99": 0.9509,
+   "pair_fail_structural": 10,
+   "pair_fail_precision": 0,
+   "worst": [
+    [
+     0.764,
+     "delete head 0 0 + delete head 0 1",
+     "structural"
+    ],
+    [
+     0.796,
+     "delete head 0 0 + gdelete head 0 1",
+     "structural"
+    ],
+    [
+     0.811,
+     "delete head 0 0 + gdelete head 0 3",
+     "structural"
+    ],
+    [
+     0.823,
+     "delete head 0 0 + delete head 0 3",
+     "structural"
+    ],
+    [
+     0.857,
+     "delete head 0 0 + swap head 0 3",
+     "structural"
+    ],
+    [
+     0.86,
+     "delete head 0 0 + swap head 0 1",
+     "structural"
+    ]
+   ]
+  },
+  "snap[kmeans10]": {
+   "cells": 10,
+   "distinct_affine_pieces": 10,
+   "z_error_snap": 0.0888,
+   "clean": 0.9199,
+   "singles_pass": 111,
+   "singles_n": 115,
+   "singles_fail": {
+    "swap head 0 2": [
+     0.887,
+     0.169,
+     "structural"
+    ],
+    "delete head 0 0": [
+     0.832,
+     0.034,
+     "structural"
+    ],
+    "value 0 0 4": [
+     0.692,
+     0.004,
+     "structural"
+    ],
+    "qk q 0 0 wpe": [
+     0.897,
+     0.234,
+     "structural"
+    ]
+   },
+   "pairs_pass": 313,
+   "pairs_n": 405,
+   "pairs_cp99": 0.7206,
+   "pair_fail_structural": 92,
+   "pair_fail_precision": 0,
+   "worst": [
+    [
+     0.698,
+     "delete head 0 0 + delete head 0 1",
+     "structural"
+    ],
+    [
+     0.742,
+     "delete head 0 0 + gdelete head 0 1",
+     "structural"
+    ],
+    [
+     0.759,
+     "delete head 0 0 + delete head 0 3",
+     "structural"
+    ],
+    [
+     0.761,
+     "delete head 0 0 + swap head 0 3",
+     "structural"
+    ],
+    [
+     0.769,
+     "delete head 0 0 + swap head 0 2",
+     "structural"
+    ],
+    [
+     0.776,
+     "delete head 0 0 + gdelete head 0 3",
+     "structural"
+    ]
+   ]
+  },
+  "snap+slope[kmeans10]": {
+   "cells": 10,
+   "distinct_affine_pieces": 10,
+   "z_error_snap": 0.0888,
+   "clean": 1.0,
+   "singles_pass": 114,
+   "singles_n": 115,
+   "singles_fail": {
+    "delete head 0 0": [
+     0.832,
+     0.034,
+     "structural"
+    ]
+   },
+   "pairs_pass": 376,
+   "pairs_n": 405,
+   "pairs_cp99": 0.8929,
+   "pair_fail_structural": 29,
+   "pair_fail_precision": 0,
+   "worst": [
+    [
+     0.698,
+     "delete head 0 0 + delete head 0 1",
+     "structural"
+    ],
+    [
+     0.735,
+     "delete head 0 0 + delete head 0 3",
+     "structural"
+    ],
+    [
+     0.737,
+     "delete head 0 0 + gdelete head 0 1",
+     "structural"
+    ],
+    [
+     0.772,
+     "delete head 0 0 + gdelete head 0 3",
+     "structural"
+    ],
+    [
+     0.787,
+     "delete head 0 0 + swap head 0 2",
+     "structural"
+    ],
+    [
+     0.788,
+     "delete head 0 0 + swap head 0 3",
+     "structural"
+    ]
+   ]
+  }
+ }
+}

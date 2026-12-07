@@ -1,0 +1,303 @@
+14 tests 115 seconds 3 | near-tie eps 9.24 | fragile tests {'qk q 0 0 wte': (0.073, 10.188), 'qk q 0 0 wpe': (0.2937, 4.226), 'qk k 0 0 wte': (0.2852, 2.353), 'qk k 0 0 wpe': (0.053, 17.615)}
+layer-0 head kinds {0: 'cnt', 1: 'cnt', 2: 'ptr', 3: 'cnt'}
+clean: {'rows': 196830, 'input_rank99': 2, 'input_rank999': 2, 'input_participation_ratio': 1.06, 'input_var_share': [0.973, 0.0265, 0.0003, 0.0001, 0.0, 0.0, 0.0, 0.0], 'patterns': 8, 'nn_dist_clean': 12851.5566, 'output_rms': 10083.0039}
+census single 111 14 s
+census pair 300 56 s
+census set3plus 200 89 s
+{
+ "pair / in-range": {
+  "n": 155,
+  "nn_ratio_median": 0.0,
+  "new_pattern_share_median": 0.0,
+  "map_dist_median": 0.0,
+  "atom_kinds": {
+   "qk q wte": 26,
+   "qk q wpe": 22,
+   "qk q comp": 81,
+   "qk k wte": 16,
+   "delete": 25,
+   "qk k comp": 64,
+   "qk k wpe": 23,
+   "swap": 25,
+   "gdelete": 12,
+   "value": 16
+  }
+ },
+ "pair / near": {
+  "n": 103,
+  "nn_ratio_median": 0.039,
+  "new_pattern_share_median": 0.0,
+  "map_dist_median": 0.0,
+  "atom_kinds": {
+   "qk k wte": 25,
+   "qk k comp": 25,
+   "qk q comp": 31,
+   "swap": 11,
+   "value": 39,
+   "qk q wpe": 7,
+   "delete": 33,
+   "gdelete": 18,
+   "qk k wpe": 10,
+   "qk q wte": 7
+  }
+ },
+ "pair / off-range": {
+  "n": 42,
+  "nn_ratio_median": 0.342,
+  "new_pattern_share_median": 0.013,
+  "map_dist_median": 0.0,
+  "atom_kinds": {
+   "qk q wte": 8,
+   "qk k wpe": 8,
+   "qk q wpe": 9,
+   "gdelete": 16,
+   "value": 11,
+   "qk k comp": 14,
+   "qk q comp": 9,
+   "qk k wte": 4,
+   "delete": 2,
+   "swap": 3
+  }
+ },
+ "set3plus / in-range": {
+  "n": 46,
+  "nn_ratio_median": 0.0,
+  "new_pattern_share_median": 0.012,
+  "map_dist_median": 0.0,
+  "atom_kinds": {
+   "qk k wpe": 19,
+   "swap": 36,
+   "qk q comp": 31,
+   "qk k wte": 22,
+   "qk q wpe": 25,
+   "gdelete": 18,
+   "qk q wte": 24,
+   "qk k comp": 21,
+   "delete": 10,
+   "value": 8
+  }
+ },
+ "set3plus / near": {
+  "n": 97,
+  "nn_ratio_median": 0.051,
+  "new_pattern_share_median": 0.0,
+  "map_dist_median": 0.0,
+  "atom_kinds": {
+   "qk q wte": 52,
+   "qk k comp": 63,
+   "delete": 64,
+   "swap": 58,
+   "value": 47,
+   "qk q wpe": 44,
+   "qk q comp": 71,
+   "gdelete": 43,
+   "qk k wpe": 55,
+   "qk k wte": 61
+  }
+ },
+ "set3plus / off-range": {
+  "n": 57,
+  "nn_ratio_median": 0.754,
+  "new_pattern_share_median": 0.012,
+  "map_dist_median": 0.0,
+  "atom_kinds": {
+   "qk q wte": 28,
+   "qk q comp": 37,
+   "gdelete": 35,
+   "value": 34,
+   "swap": 21,
+   "qk k comp": 46,
+   "qk k wte": 37,
+   "qk q wpe": 48,
+   "delete": 21,
+   "qk k wpe": 29
+  }
+ },
+ "single / in-range": {
+  "n": 83,
+  "nn_ratio_median": 0.0,
+  "new_pattern_share_median": 0.0,
+  "map_dist_median": 0.0,
+  "atom_kinds": {
+   "swap": 7,
+   "delete": 5,
+   "gdelete": 5,
+   "value": 4,
+   "qk q wte": 6,
+   "qk q wpe": 6,
+   "qk k wpe": 7,
+   "qk k wte": 5,
+   "qk q comp": 20,
+   "qk k comp": 18
+  }
+ },
+ "single / near": {
+  "n": 21,
+  "nn_ratio_median": 0.039,
+  "new_pattern_share_median": 0.0,
+  "map_dist_median": 0.0,
+  "atom_kinds": {
+   "swap": 2,
+   "delete": 4,
+   "gdelete": 2,
+   "value": 7,
+   "qk k wte": 3,
+   "qk q wte": 1,
+   "qk q wpe": 1,
+   "qk k comp": 1
+  }
+ },
+ "single / off-range": {
+  "n": 7,
+  "nn_ratio_median": 0.273,
+  "new_pattern_share_median": 0.013,
+  "map_dist_median": 0.0,
+  "atom_kinds": {
+   "gdelete": 2,
+   "value": 1,
+   "qk q wte": 1,
+   "qk q wpe": 1,
+   "qk k wpe": 1,
+   "qk k comp": 1
+  }
+ }
+}
+off-range share by atom {'gdelete mlp0': 0.957, 'gdelete head00': 0.9, 'qk q wpe L0H0': 0.676, 'qk q wte L0H0': 0.6, 'qk k wpe L0H0': 0.452, 'qk q wpe L0H1': 0.407, 'value L0H0': 0.378, 'qk k comp L1H3': 0.368, 'qk k wpe L0H1': 0.348, 'gdelete head03': 0.333, 'qk k wte L0H0': 0.323, 'qk q wpe L1H2': 0.3, 'value L0H3': 0.293, 'delete head12': 0.286, 'qk k wte L0H2': 0.286, 'gdelete head10': 0.278, 'value L0H1': 0.273, 'qk q wpe L1H1': 0.273, 'qk q wpe L0H3': 0.27, 'delete head11': 0.269, 'qk k wpe L0H3': 0.261, 'qk k wte L0H3': 0.257, 'qk k wpe L1H1': 0.25, 'qk k wte L0H1': 0.242, 'delete head10': 0.24, 'qk q wpe L0H2': 0.238, 'gdelete head12': 0.231, 'qk k wpe L1H0': 0.231, 'qk k comp L1H1': 0.228, 'swap head02': 0.222, 'qk k wte L1H0': 0.222, 'qk q wpe L1H3': 0.222, 'gdelete head11': 0.211, 'qk k comp L1H0': 0.208, 'qk q wte L1H0': 0.2, 'qk q wte L1H3': 0.2, 'qk q comp L1H2': 0.193, 'swap head10': 0.19, 'swap head11': 0.176, 'qk k wte L1H3': 0.176, 'swap head12': 0.174, 'qk q wte L0H3': 0.174, 'swap head01': 0.167, 'swap head03': 0.167, 'swap head13': 0.167, 'value L0H2': 0.167, 'qk q comp L1H1': 0.164, 'qk q comp L1H0': 0.15, 'qk q comp L1H3': 0.145, 'qk q wte L0H1': 0.143, 'qk k comp L1H2': 0.143, 'gdelete head01': 0.125, 'gdelete head02': 0.125, 'delete head02': 0.118, 'qk k wte L1H2': 0.111, 'qk q wte L0H2': 0.105, 'swap mlp0': 0.094, 'delete head03': 0.091, 'qk q wte L1H2': 0.091, 'qk k wpe L1H2': 0.091, 'qk k wpe L0H2': 0.083, 'delete head13': 0.071, 'qk q wpe L1H0': 0.071, 'qk k wpe L1H3': 0.067, 'gdelete head13': 0.048, 'swap head00': 0.0, 'delete head00': 0.0, 'delete head01': 0.0, 'delete mlp0': 0.0, 'qk q wte L1H1': 0.0, 'qk k wte L1H1': 0.0}
+  single swap head 0 0 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0056, 'off_subspace': 0.0092, 'outside_clean_range_pc1': 0.033, 'patterns': 8, 'new_pattern_share': 0.0003, 'map_dist_median': 0.0, 'net_vs_clean': 0.197}
+  single swap head 0 1 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0083, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single swap head 0 2 {'regime': 'near', 'nn_ratio': 0.0056, 'nn_ratio_p90': 0.024, 'off_subspace': 0.0002, 'outside_clean_range_pc1': 0.0133, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single swap head 0 3 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0073, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single swap head 1 0 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0009, 'outside_clean_range_pc1': 0.0, 'patterns': 6, 'new_pattern_share': 0.012, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single swap head 1 1 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0008, 'outside_clean_range_pc1': 0.0, 'patterns': 5, 'new_pattern_share': 0.0003, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single swap head 1 2 {'regime': 'near', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0356, 'off_subspace': 0.0002, 'outside_clean_range_pc1': 0.0, 'patterns': 7, 'new_pattern_share': 0.0147, 'map_dist_median': 0.0, 'net_vs_clean': 0.997}
+  single swap head 1 3 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0112, 'outside_clean_range_pc1': 0.0, 'patterns': 7, 'new_pattern_share': 0.0153, 'map_dist_median': 0.0, 'net_vs_clean': 0.997}
+  single swap mlp 0 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0094, 'off_subspace': 0.0081, 'outside_clean_range_pc1': 0.0, 'patterns': 9, 'new_pattern_share': 0.036, 'map_dist_median': 0.0, 'net_vs_clean': 0.197}
+  single delete head 0 0 {'regime': 'near', 'nn_ratio': 0.0396, 'nn_ratio_p90': 0.0446, 'off_subspace': 0.0, 'outside_clean_range_pc1': 0.0, 'patterns': 2, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 0.22}
+  single delete head 0 1 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.007, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single delete head 0 2 {'regime': 'near', 'nn_ratio': 0.0025, 'nn_ratio_p90': 0.0205, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0133, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single delete head 0 3 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0035, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single delete head 1 0 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 5, 'new_pattern_share': 0.012, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single delete head 1 1 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single delete head 1 2 {'regime': 'near', 'nn_ratio': 0.1575, 'nn_ratio_p90': 0.1745, 'off_subspace': 0.0004, 'outside_clean_range_pc1': 0.0, 'patterns': 2, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single delete head 1 3 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 5, 'new_pattern_share': 0.012, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single delete mlp 0 {'regime': 'near', 'nn_ratio': 0.046, 'nn_ratio_p90': 0.049, 'off_subspace': 0.0002, 'outside_clean_range_pc1': 0.0, 'patterns': 2, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 0.22}
+  single gdelete head 0 0 {'regime': 'off-range', 'nn_ratio': 1.7744, 'nn_ratio_p90': 1.7781, 'off_subspace': 0.1285, 'outside_clean_range_pc1': 0.0, 'patterns': 2, 'new_pattern_share': 0.0133, 'map_dist_median': 0.0, 'net_vs_clean': 0.013}
+  single gdelete head 0 1 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0047, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single gdelete head 0 2 {'regime': 'near', 'nn_ratio': 0.0337, 'nn_ratio_p90': 0.056, 'off_subspace': 0.0003, 'outside_clean_range_pc1': 0.0133, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single gdelete head 0 3 {'regime': 'in-range', 'nn_ratio': 0.0086, 'nn_ratio_p90': 0.0156, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single gdelete head 1 0 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 5, 'new_pattern_share': 0.012, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single gdelete head 1 1 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single gdelete head 1 2 {'regime': 'near', 'nn_ratio': 0.1524, 'nn_ratio_p90': 0.1696, 'off_subspace': 0.0004, 'outside_clean_range_pc1': 0.0, 'patterns': 2, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single gdelete head 1 3 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 5, 'new_pattern_share': 0.012, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single gdelete mlp 0 {'regime': 'off-range', 'nn_ratio': 1.7541, 'nn_ratio_p90': 1.7605, 'off_subspace': 0.1254, 'outside_clean_range_pc1': 0.0, 'patterns': 1, 'new_pattern_share': 1.0, 'map_dist_median': 0.207, 'net_vs_clean': 0.013}
+  single value 0 0 2 {'regime': 'off-range', 'nn_ratio': 0.2732, 'nn_ratio_p90': 0.555, 'off_subspace': 0.0285, 'outside_clean_range_pc1': 0.0, 'patterns': 3, 'new_pattern_share': 0.1, 'map_dist_median': 0.001, 'net_vs_clean': 0.0}
+  single value 0 0 3 {'regime': 'in-range', 'nn_ratio': 0.0129, 'nn_ratio_p90': 0.0171, 'off_subspace': 0.0021, 'outside_clean_range_pc1': 0.3697, 'patterns': 1, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 0.013}
+  single value 0 0 4 {'regime': 'near', 'nn_ratio': 0.0421, 'nn_ratio_p90': 0.055, 'off_subspace': 0.0029, 'outside_clean_range_pc1': 0.8913, 'patterns': 1, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 0.013}
+  single value 0 1 2 {'regime': 'in-range', 'nn_ratio': 0.0025, 'nn_ratio_p90': 0.0134, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single value 0 1 3 {'regime': 'near', 'nn_ratio': 0.0349, 'nn_ratio_p90': 0.0433, 'off_subspace': 0.0004, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single value 0 1 4 {'regime': 'near', 'nn_ratio': 0.0339, 'nn_ratio_p90': 0.0423, 'off_subspace': 0.0003, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single value 0 2 2 {'regime': 'near', 'nn_ratio': 0.0248, 'nn_ratio_p90': 0.0436, 'off_subspace': 0.0002, 'outside_clean_range_pc1': 0.0133, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single value 0 2 3 {'regime': 'near', 'nn_ratio': 0.0357, 'nn_ratio_p90': 0.0542, 'off_subspace': 0.0002, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single value 0 2 4 {'regime': 'near', 'nn_ratio': 0.0361, 'nn_ratio_p90': 0.0546, 'off_subspace': 0.0002, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single value 0 3 2 {'regime': 'near', 'nn_ratio': 0.166, 'nn_ratio_p90': 0.1767, 'off_subspace': 0.0077, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.001, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single value 0 3 3 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single value 0 3 4 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 0 0 wte {'regime': 'off-range', 'nn_ratio': 0.1227, 'nn_ratio_p90': 0.2241, 'off_subspace': 0.0069, 'outside_clean_range_pc1': 0.0, 'patterns': 3, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 0 0 wpe {'regime': 'off-range', 'nn_ratio': 0.2436, 'nn_ratio_p90': 0.3825, 'off_subspace': 0.0282, 'outside_clean_range_pc1': 0.0, 'patterns': 3, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 0.733}
+  single qk k 0 0 wte {'regime': 'near', 'nn_ratio': 0.1014, 'nn_ratio_p90': 0.1824, 'off_subspace': 0.0094, 'outside_clean_range_pc1': 0.0, 'patterns': 3, 'new_pattern_share': 0.009, 'map_dist_median': 0.0, 'net_vs_clean': 0.527}
+  single qk k 0 0 wpe {'regime': 'off-range', 'nn_ratio': 0.115, 'nn_ratio_p90': 0.205, 'off_subspace': 0.006, 'outside_clean_range_pc1': 0.0, 'patterns': 3, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 0 1 wte {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 0 1 wpe {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 0 1 wte {'regime': 'near', 'nn_ratio': 0.0151, 'nn_ratio_p90': 0.0211, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 0 1 wpe {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 0 2 wte {'regime': 'near', 'nn_ratio': 0.0387, 'nn_ratio_p90': 0.0602, 'off_subspace': 0.0003, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 0 2 wpe {'regime': 'near', 'nn_ratio': 0.0387, 'nn_ratio_p90': 0.0601, 'off_subspace': 0.0003, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 0 2 wte {'regime': 'in-range', 'nn_ratio': 0.0098, 'nn_ratio_p90': 0.0161, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 0 2 wpe {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 0 3 wte {'regime': 'in-range', 'nn_ratio': 0.005, 'nn_ratio_p90': 0.009, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 0 3 wpe {'regime': 'in-range', 'nn_ratio': 0.0056, 'nn_ratio_p90': 0.0096, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 0 3 wte {'regime': 'near', 'nn_ratio': 0.0998, 'nn_ratio_p90': 0.1545, 'off_subspace': 0.0023, 'outside_clean_range_pc1': 0.0, 'patterns': 5, 'new_pattern_share': 0.001, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 0 3 wpe {'regime': 'in-range', 'nn_ratio': 0.007, 'nn_ratio_p90': 0.0114, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 0 wte {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 0 wpe {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 0 head00 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 0 head01 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 0 head02 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 0 head03 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 0 mlp0 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 0 wte {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 0 wpe {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 0 head00 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 0 head01 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 0 head02 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 0 head03 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 0 mlp0 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0023, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.009, 'map_dist_median': 0.0, 'net_vs_clean': 0.999}
+  single qk q 1 1 wte {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 1 wpe {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 1 head00 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 1 head01 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 1 head02 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 1 head03 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 1 mlp0 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 1 wte {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 1 wpe {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 1 head00 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 1 head01 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 1 head02 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 1 head03 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 1 mlp0 {'regime': 'near', 'nn_ratio': 0.1142, 'nn_ratio_p90': 0.1991, 'off_subspace': 0.0076, 'outside_clean_range_pc1': 0.0, 'patterns': 5, 'new_pattern_share': 0.0987, 'map_dist_median': 0.0, 'net_vs_clean': 0.99}
+  single qk q 1 2 wte {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 2 wpe {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 2 head00 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 2 head01 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 2 head02 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 2 head03 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 2 mlp0 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0005, 'outside_clean_range_pc1': 0.0, 'patterns': 2, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 2 wte {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 2 wpe {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 2 head00 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 2 head01 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 2 head02 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 2 head03 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 2 mlp0 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 3 wte {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 3 wpe {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 3 head00 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 3 head01 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 3 head02 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 3 head03 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk q 1 3 mlp0 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 3 wte {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 3 wpe {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 3 head00 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 3 head01 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 3 head02 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 3 head03 {'regime': 'in-range', 'nn_ratio': 0.0, 'nn_ratio_p90': 0.0, 'off_subspace': 0.0001, 'outside_clean_range_pc1': 0.0, 'patterns': 4, 'new_pattern_share': 0.0, 'map_dist_median': 0.0, 'net_vs_clean': 1.0}
+  single qk k 1 3 mlp0 {'regime': 'off-range', 'nn_ratio': 1.4019, 'nn_ratio_p90': 2.3914, 'off_subspace': 0.3321, 'outside_clean_range_pc1': 0.0, 'patterns': 16, 'new_pattern_share': 0.8667, 'map_dist_median': 0.428, 'net_vs_clean': 0.031}
+A3 clean {'noise_flip': [0.0007, 0.0159, 0.1378, 0.5841, 0.8893], 'noise_budget': 0.0688, 'dir_budget': [0.324, 0.0354, 0.1162, 0.0409, 0.0361, 0.0354, 0.3119, 0.0354]}
+A3 qk k 1 3 mlp0 {'noise_flip': [0.0207, 0.0863, 0.2011, 0.4259, 0.6363], 'noise_budget': 0.0346, 'dir_budget': [0.4856, 0.125, 0.1022, 0.01, 0.01, 0.0455, 0.044, 0.0367]}
+A3 gdelete head 0 0 {'noise_flip': [0.0, 0.0, 0.1559, 0.3993, 0.6296], 'noise_budget': 0.0649, 'dir_budget': [None, 0.3384, 0.3384, 0.0338, 0.0338, 0.1116, 0.1116, 0.1396]}
+A3 gdelete mlp 0 {'noise_flip': [0.0, 0.0, 0.1904, 0.4167, 0.6096], 'noise_budget': 0.0565, 'dir_budget': [None, 0.3384, 0.3384, 0.0338, 0.0338, 0.1116, 0.1116, 0.3018]}
+A3 value 0 0 2 {'noise_flip': [0.0, 0.0, 0.0, 0.0, 0.2719], 'noise_budget': 0.4671, 'dir_budget': [None, None, None, 0.3384, 0.3384, 0.3384, 0.3384, None]}
+A3 qk q 0 0 wpe {'noise_flip': [0.0615, 0.1344, 0.337, 0.5826, 0.8996], 'noise_budget': 0.0179, 'dir_budget': [0.324, 0.0321, 0.0381, 0.01, 0.01, 0.0348, 0.0328, 0.0125]}
+A3 qk q 0 0 wte {'noise_flip': [0.0133, 0.0763, 0.2396, 0.6048, 0.897], 'noise_budget': 0.0357, 'dir_budget': [0.3156, 0.0593, 0.1162, 0.0136, 0.0127, 0.0354, 0.1043, 0.025]}
+A3 qk k 0 0 wpe {'noise_flip': [0.0133, 0.0537, 0.2163, 0.5926, 0.8937], 'noise_budget': 0.0423, 'dir_budget': [0.3235, 0.1072, 0.1162, 0.0151, 0.0139, 0.0354, 0.1109, 0.0344]}
+A3 qk k 1 1 mlp0 {'noise_flip': [0.0, 0.0, 0.0781, 0.5311, 0.8889], 'noise_budget': 0.1055, 'dir_budget': [0.4544, 0.1461, 0.3129, 0.0409, 0.0383, 0.1025, 0.341, 0.1146]}
+A3 qk k 0 0 wte {'noise_flip': [0.07, 0.1659, 0.4085, 0.6126, 0.8907], 'noise_budget': 0.0141, 'dir_budget': [0.1129, 0.1026, 0.0418, 0.01, 0.01, 0.0142, 0.043, 0.0115]}
+A3 value 0 3 2 {'noise_flip': [0.0, 0.0085, 0.1511, 0.6078, 0.9089], 'noise_budget': 0.065, 'dir_budget': [0.1459, 0.0454, 0.1054, 0.0409, 0.0342, 0.0223, 0.3119, 0.0454]}
+output direction variance shares [0.9838, 0.0152, 0.0008, 0.0001, 0.0001, 0.0, 0.0, 0.0] participation ratio 1.03
+A4 table[pos,cnt0_2] plain | failing regimes: {'qk k 1 3 mlp0': {'rel_err': 1.902, 'agree': 0.357}, 'gdelete head 0 0': {'rel_err': 4.529, 'agree': 0.0}, 'gdelete mlp 0': {'rel_err': 5.005, 'agree': 0.0}, 'qk q 0 0 wpe': {'rel_err': 0.661, 'agree': 0.147}, 'qk q 0 0 wte': {'rel_err': 0.61, 'agree': 0.663}, 'qk k 0 0 wpe': {'rel_err': 0.609, 'agree': 0.663}, 'qk k 0 0 wte': {'rel_err': 0.614, 'agree': 0.529}, 'value 0 3 2': {'rel_err': 0.648, 'agree': 0.71}}
+A4 table[pos,cnt0_2] + slope per row | failing regimes: {'qk k 1 3 mlp0': {'rel_err': 0.362, 'agree': 0.693}}
+A4 table[pos,cnt0_2] plain, interpolated cnt0_2 | failing regimes: {'qk k 1 3 mlp0': {'rel_err': 1.777, 'agree': 0.357}, 'gdelete head 0 0': {'rel_err': 4.529, 'agree': 0.0}, 'gdelete mlp 0': {'rel_err': 4.917, 'agree': 0.0}, 'qk q 0 0 wpe': {'rel_err': 0.682, 'agree': 0.147}, 'qk q 0 0 wte': {'rel_err': 0.693, 'agree': 0.724}, 'qk k 0 0 wpe': {'rel_err': 0.734, 'agree': 0.73}, 'qk k 0 0 wte': {'rel_err': 0.611, 'agree': 0.529}, 'value 0 3 2': {'rel_err': 0.536, 'agree': 0.78}}
+A5 top neurons:
+   {'neuron': 20, 'on_freq': 1.0, 'out_share': 0.7041, 'r2': {'tok': 0.124, 'pos': 0.081, 'cnt0_2': 0.845, 'pos+cnt0_2': 0.911, 'cnt0_3': 0.122, 'cnt0_4': 0.136, 'cnt1_2': 0.157, 'cnt1_3': 0.042, 'cnt1_4': 0.042, 'cnt2_2': 0.112}, 'mean_by_cnt0_2': [150262.594, 143588.141, 138618.641, 133864.281, 129121.898, 124414.68, 70166.938, 26347.678, 1604.841, 0.0]}
+   {'neuron': 3, 'on_freq': 0.999, 'out_share': 0.0643, 'r2': {'tok': 0.068, 'pos': 0.038, 'cnt0_2': 0.839, 'pos+cnt0_2': 0.882, 'cnt0_3': 0.094, 'cnt0_4': 0.109, 'cnt1_2': 0.154, 'cnt1_3': 0.037, 'cnt1_4': 0.036, 'cnt2_2': 0.054}, 'mean_by_cnt0_2': [39724.75, 38273.492, 37449.312, 36662.852, 35876.27, 35091.461, 18394.76, 3526.926, 0.0, 0.0]}
+   {'neuron': 26, 'on_freq': 1.0, 'out_share': 0.054, 'r2': {'tok': 0.105, 'pos': 0.066, 'cnt0_2': 0.845, 'pos+cnt0_2': 0.901, 'cnt0_3': 0.114, 'cnt0_4': 0.129, 'cnt1_2': 0.162, 'cnt1_3': 0.041, 'cnt1_4': 0.041, 'cnt2_2': 0.099}, 'mean_by_cnt0_2': [22511.51, 21753.725, 21374.713, 21014.236, 20653.416, 20292.441, 15360.824, 11450.641, 9325.673, 0.0]}
+   {'neuron': 18, 'on_freq': 1.0, 'out_share': 0.0416, 'r2': {'tok': 0.097, 'pos': 0.06, 'cnt0_2': 0.842, 'pos+cnt0_2': 0.896, 'cnt0_3': 0.11, 'cnt0_4': 0.124, 'cnt1_2': 0.156, 'cnt1_3': 0.04, 'cnt1_4': 0.039, 'cnt2_2': 0.087}, 'mean_by_cnt0_2': [47177.754, 45494.816, 44535.414, 43620.484, 42705.223, 41791.734, 28190.926, 17230.168, 11115.714, 0.0]}
+   {'neuron': 14, 'on_freq': 1.0, 'out_share': 0.0411, 'r2': {'tok': 0.096, 'pos': 0.093, 'cnt0_2': 0.752, 'pos+cnt0_2': 0.855, 'cnt0_3': 0.031, 'cnt0_4': 0.041, 'cnt1_2': 0.318, 'cnt1_3': 0.01, 'cnt1_4': 0.014, 'cnt2_2': 0.11}, 'mean_by_cnt0_2': [24221.83, 24442.945, 25588.301, 26692.518, 27785.373, 28853.803, 20412.654, 10044.567, 3419.084, 0.0]}
+   {'neuron': 12, 'on_freq': 0.993, 'out_share': 0.0373, 'r2': {'tok': 0.078, 'pos': 0.046, 'cnt0_2': 0.831, 'pos+cnt0_2': 0.879, 'cnt0_3': 0.099, 'cnt0_4': 0.114, 'cnt1_2': 0.156, 'cnt1_3': 0.038, 'cnt1_4': 0.038, 'cnt2_2': 0.064}, 'mean_by_cnt0_2': [36578.941, 35082.641, 34090.43, 33142.113, 32195.291, 31253.703, 13427.201, 261.101, 0.0, 0.0]}
+   {'neuron': 21, 'on_freq': 1.0, 'out_share': 0.0366, 'r2': {'tok': 0.057, 'pos': 0.03, 'cnt0_2': 0.834, 'pos+cnt0_2': 0.874, 'cnt0_3': 0.088, 'cnt0_4': 0.103, 'cnt1_2': 0.161, 'cnt1_3': 0.036, 'cnt1_4': 0.035, 'cnt2_2': 0.048}, 'mean_by_cnt0_2': [24307.748, 23599.004, 23354.365, 23122.818, 22889.514, 22653.35, 16436.639, 11352.959, 8527.196, 0.0]}
+   {'neuron': 0, 'on_freq': 1.0, 'out_share': 0.0206, 'r2': {'tok': 0.343, 'pos': 0.269, 'cnt0_2': 0.807, 'pos+cnt0_2': 0.995, 'cnt0_3': 0.186, 'cnt0_4': 0.193, 'cnt1_2': 0.295, 'cnt1_3': 0.048, 'cnt1_4': 0.049, 'cnt2_2': 0.383}, 'mean_by_cnt0_2': [26475.787, 25315.373, 24481.994, 23686.896, 22894.85, 22109.115, 20439.357, 20418.539, 20585.615, 9979.938]}
+   {'neuron': 1, 'on_freq': 1.0, 'out_share': 0.0003, 'r2': {'tok': 0.391, 'pos': 0.327, 'cnt0_2': 0.731, 'pos+cnt0_2': 0.978, 'cnt0_3': 0.16, 'cnt0_4': 0.161, 'cnt1_2': 0.384, 'cnt1_3': 0.033, 'cnt1_4': 0.036, 'cnt2_2': 0.429}, 'mean_by_cnt0_2': [2487.906, 2295.517, 2075.956, 1865.378, 1655.861, 1448.996, 1687.453, 1806.963, 1693.86, 604.37]}
+   {'neuron': 15, 'on_freq': 0.03, 'out_share': 0.0001, 'r2': {'tok': 0.015, 'pos': 0.002, 'cnt0_2': 0.938, 'pos+cnt0_2': 0.958, 'cnt0_3': 0.053, 'cnt0_4': 0.061, 'cnt1_2': 0.1, 'cnt1_3': 0.017, 'cnt1_4': 0.017, 'cnt2_2': 0.003}, 'mean_by_cnt0_2': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1100.932, 5289.124, 9125.006, 15366.231]}
+A5 summary {'dead': 17, 'always_on': 7, 'neurons_for_90pct_output': 5} | saved /Users/nathanhittesdorf/Desktop/interpretability_research/experiments/mlp_transcoder/A_dossier_14_mlp1.json 124 s

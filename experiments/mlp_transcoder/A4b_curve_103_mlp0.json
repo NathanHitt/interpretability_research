@@ -1,0 +1,11077 @@
+{
+ "1": {
+  "clean": 0.313994437456131,
+  "singles_pass": 0,
+  "singles_fail": {
+   "clean": [
+    0.316,
+    0.0,
+    "structural",
+    0.3161,
+    0.0
+   ],
+   "swap head 0 0": [
+    0.253,
+    0.0,
+    "structural",
+    0.255,
+    0.009
+   ],
+   "swap head 0 1": [
+    0.298,
+    0.0,
+    "structural",
+    0.2983,
+    0.0
+   ],
+   "swap head 0 2": [
+    0.321,
+    0.0,
+    "structural",
+    0.3211,
+    0.0
+   ],
+   "swap head 0 3": [
+    0.319,
+    0.0,
+    "structural",
+    0.3186,
+    0.0
+   ],
+   "swap head 1 0": [
+    0.319,
+    0.0,
+    "structural",
+    0.3192,
+    0.0
+   ],
+   "swap head 1 1": [
+    0.314,
+    0.0,
+    "structural",
+    0.3139,
+    0.0
+   ],
+   "swap head 1 2": [
+    0.313,
+    0.0,
+    "structural",
+    0.313,
+    0.0
+   ],
+   "swap head 1 3": [
+    0.317,
+    0.0,
+    "structural",
+    0.3173,
+    0.0
+   ],
+   "swap head 2 0": [
+    0.305,
+    0.0,
+    "structural",
+    0.3053,
+    0.0
+   ],
+   "swap head 2 1": [
+    0.316,
+    0.0,
+    "structural",
+    0.3159,
+    0.0
+   ],
+   "swap head 2 2": [
+    0.313,
+    0.0,
+    "structural",
+    0.3133,
+    0.0
+   ],
+   "swap head 2 3": [
+    0.314,
+    0.0,
+    "structural",
+    0.3141,
+    0.0
+   ],
+   "swap mlp 0": [
+    0.318,
+    0.0,
+    "structural",
+    0.3184,
+    0.0008
+   ],
+   "swap mlp 1": [
+    0.223,
+    0.0,
+    "structural",
+    0.2227,
+    0.0003
+   ],
+   "swap mlp 2": [
+    0.312,
+    0.0,
+    "structural",
+    0.3118,
+    0.0001
+   ],
+   "delete head 0 0": [
+    0.36,
+    0.0,
+    "structural",
+    0.3598,
+    0.0
+   ],
+   "delete head 0 1": [
+    0.313,
+    0.0,
+    "structural",
+    0.3131,
+    0.0
+   ],
+   "delete head 0 2": [
+    0.337,
+    0.0,
+    "structural",
+    0.3371,
+    0.0
+   ],
+   "delete head 0 3": [
+    0.332,
+    0.0,
+    "structural",
+    0.332,
+    0.0
+   ],
+   "delete head 1 0": [
+    0.326,
+    0.0,
+    "structural",
+    0.3262,
+    0.0
+   ],
+   "delete head 1 1": [
+    0.318,
+    0.0,
+    "structural",
+    0.3183,
+    0.0
+   ],
+   "delete head 1 2": [
+    0.309,
+    0.0,
+    "structural",
+    0.3094,
+    0.0
+   ],
+   "delete head 1 3": [
+    0.321,
+    0.0,
+    "structural",
+    0.3207,
+    0.0
+   ],
+   "delete head 2 0": [
+    0.186,
+    0.0,
+    "structural",
+    0.1675,
+    0.6823
+   ],
+   "delete head 2 1": [
+    0.317,
+    0.0,
+    "structural",
+    0.3169,
+    0.0
+   ],
+   "delete head 2 2": [
+    0.314,
+    0.0,
+    "structural",
+    0.3143,
+    0.0
+   ],
+   "delete head 2 3": [
+    0.315,
+    0.0,
+    "structural",
+    0.3149,
+    0.0
+   ],
+   "delete mlp 0": [
+    0.369,
+    0.0,
+    "structural",
+    0.3692,
+    0.0
+   ],
+   "delete mlp 1": [
+    0.335,
+    0.0,
+    "structural",
+    0.3353,
+    0.0
+   ],
+   "delete mlp 2": [
+    0.319,
+    0.0,
+    "structural",
+    0.3194,
+    0.0
+   ],
+   "gdelete head 0 0": [
+    0.306,
+    0.0,
+    "structural",
+    0.3056,
+    0.0
+   ],
+   "gdelete head 0 1": [
+    0.322,
+    0.0,
+    "structural",
+    0.3224,
+    0.0
+   ],
+   "gdelete head 0 2": [
+    0.331,
+    0.0,
+    "structural",
+    0.3308,
+    0.0
+   ],
+   "gdelete head 0 3": [
+    0.325,
+    0.0,
+    "structural",
+    0.3252,
+    0.0
+   ],
+   "gdelete head 1 0": [
+    0.341,
+    0.001,
+    "structural",
+    0.3414,
+    0.0
+   ],
+   "gdelete head 1 1": [
+    0.317,
+    0.0,
+    "structural",
+    0.3166,
+    0.0
+   ],
+   "gdelete head 1 2": [
+    0.308,
+    0.0,
+    "structural",
+    0.3079,
+    0.0
+   ],
+   "gdelete head 1 3": [
+    0.315,
+    0.0,
+    "structural",
+    0.3154,
+    0.0
+   ],
+   "gdelete head 2 0": [
+    0.212,
+    0.0,
+    "structural",
+    0.2319,
+    0.6234
+   ],
+   "gdelete head 2 1": [
+    0.317,
+    0.0,
+    "structural",
+    0.317,
+    0.0
+   ],
+   "gdelete head 2 2": [
+    0.315,
+    0.0,
+    "structural",
+    0.315,
+    0.0
+   ],
+   "gdelete head 2 3": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "gdelete mlp 0": [
+    0.739,
+    0.1,
+    "structural",
+    0.7852,
+    0.1062
+   ],
+   "gdelete mlp 1": [
+    0.188,
+    0.0,
+    "structural",
+    0.1898,
+    0.061
+   ],
+   "gdelete mlp 2": [
+    0.318,
+    0.0,
+    "structural",
+    0.3181,
+    0.0
+   ],
+   "value 0 0 0": [
+    0.328,
+    0.0,
+    "structural",
+    0.3282,
+    0.0
+   ],
+   "value 0 0 1": [
+    0.344,
+    0.0,
+    "structural",
+    0.3445,
+    0.0004
+   ],
+   "value 0 0 2": [
+    0.261,
+    0.0,
+    "structural",
+    0.2615,
+    0.0018
+   ],
+   "value 0 0 3": [
+    0.286,
+    0.0,
+    "structural",
+    0.2861,
+    0.0
+   ],
+   "value 0 0 4": [
+    0.267,
+    0.0,
+    "structural",
+    0.2741,
+    0.0313
+   ],
+   "value 0 0 5": [
+    0.191,
+    0.0,
+    "structural",
+    0.1912,
+    0.0016
+   ],
+   "value 0 0 6": [
+    0.315,
+    0.0,
+    "structural",
+    0.3147,
+    0.0
+   ],
+   "value 0 0 7": [
+    0.288,
+    0.0,
+    "structural",
+    0.2893,
+    0.0063
+   ],
+   "value 0 0 8": [
+    0.219,
+    0.0,
+    "structural",
+    0.2208,
+    0.0094
+   ],
+   "value 0 0 9": [
+    0.289,
+    0.0,
+    "structural",
+    0.2891,
+    0.0003
+   ],
+   "value 0 0 10": [
+    0.312,
+    0.0,
+    "structural",
+    0.3116,
+    0.0
+   ],
+   "value 0 1 0": [
+    0.295,
+    0.0,
+    "structural",
+    0.2952,
+    0.0
+   ],
+   "value 0 1 1": [
+    0.309,
+    0.0,
+    "structural",
+    0.3091,
+    0.0
+   ],
+   "value 0 1 2": [
+    0.318,
+    0.0,
+    "structural",
+    0.318,
+    0.0
+   ],
+   "value 0 1 3": [
+    0.316,
+    0.0,
+    "structural",
+    0.3163,
+    0.0
+   ],
+   "value 0 1 4": [
+    0.323,
+    0.0,
+    "structural",
+    0.3233,
+    0.0
+   ],
+   "value 0 1 5": [
+    0.311,
+    0.0,
+    "structural",
+    0.3109,
+    0.0
+   ],
+   "value 0 1 6": [
+    0.323,
+    0.0,
+    "structural",
+    0.323,
+    0.0
+   ],
+   "value 0 1 7": [
+    0.303,
+    0.0,
+    "structural",
+    0.3031,
+    0.0
+   ],
+   "value 0 1 8": [
+    0.32,
+    0.0,
+    "structural",
+    0.32,
+    0.0
+   ],
+   "value 0 1 9": [
+    0.329,
+    0.0,
+    "structural",
+    0.3293,
+    0.0
+   ],
+   "value 0 1 10": [
+    0.305,
+    0.0,
+    "structural",
+    0.305,
+    0.0
+   ],
+   "value 0 2 0": [
+    0.315,
+    0.0,
+    "structural",
+    0.3148,
+    0.0
+   ],
+   "value 0 2 1": [
+    0.319,
+    0.0,
+    "structural",
+    0.3192,
+    0.0
+   ],
+   "value 0 2 2": [
+    0.325,
+    0.0,
+    "structural",
+    0.325,
+    0.0
+   ],
+   "value 0 2 3": [
+    0.314,
+    0.0,
+    "structural",
+    0.3139,
+    0.0
+   ],
+   "value 0 2 4": [
+    0.324,
+    0.0,
+    "structural",
+    0.3242,
+    0.0
+   ],
+   "value 0 2 5": [
+    0.317,
+    0.0,
+    "structural",
+    0.3167,
+    0.0
+   ],
+   "value 0 2 6": [
+    0.319,
+    0.0,
+    "structural",
+    0.3192,
+    0.0
+   ],
+   "value 0 2 7": [
+    0.319,
+    0.0,
+    "structural",
+    0.3186,
+    0.0
+   ],
+   "value 0 2 8": [
+    0.315,
+    0.0,
+    "structural",
+    0.315,
+    0.0
+   ],
+   "value 0 2 9": [
+    0.33,
+    0.0,
+    "structural",
+    0.3298,
+    0.0
+   ],
+   "value 0 2 10": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "value 0 3 0": [
+    0.314,
+    0.0,
+    "structural",
+    0.314,
+    0.0
+   ],
+   "value 0 3 1": [
+    0.308,
+    0.0,
+    "structural",
+    0.308,
+    0.0
+   ],
+   "value 0 3 2": [
+    0.318,
+    0.0,
+    "structural",
+    0.3179,
+    0.0
+   ],
+   "value 0 3 3": [
+    0.321,
+    0.0,
+    "structural",
+    0.3209,
+    0.0
+   ],
+   "value 0 3 4": [
+    0.323,
+    0.0,
+    "structural",
+    0.3226,
+    0.0
+   ],
+   "value 0 3 5": [
+    0.32,
+    0.0,
+    "structural",
+    0.3201,
+    0.0
+   ],
+   "value 0 3 6": [
+    0.331,
+    0.0,
+    "structural",
+    0.3313,
+    0.0
+   ],
+   "value 0 3 7": [
+    0.317,
+    0.0,
+    "structural",
+    0.3166,
+    0.0
+   ],
+   "value 0 3 8": [
+    0.318,
+    0.0,
+    "structural",
+    0.3178,
+    0.0
+   ],
+   "value 0 3 9": [
+    0.326,
+    0.0,
+    "structural",
+    0.3256,
+    0.0
+   ],
+   "value 0 3 10": [
+    0.313,
+    0.0,
+    "structural",
+    0.3133,
+    0.0
+   ],
+   "qk q 0 0 wte": [
+    0.351,
+    0.0,
+    "structural",
+    0.3514,
+    0.0001
+   ],
+   "qk q 0 0 wpe": [
+    0.306,
+    0.0,
+    "structural",
+    0.3061,
+    0.0
+   ],
+   "qk k 0 0 wte": [
+    0.354,
+    0.0,
+    "structural",
+    0.3536,
+    0.0
+   ],
+   "qk k 0 0 wpe": [
+    0.3,
+    0.0,
+    "structural",
+    0.2997,
+    0.0
+   ],
+   "qk q 0 1 wte": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk q 0 1 wpe": [
+    0.314,
+    0.0,
+    "structural",
+    0.3137,
+    0.0
+   ],
+   "qk k 0 1 wte": [
+    0.319,
+    0.0,
+    "structural",
+    0.3193,
+    0.0
+   ],
+   "qk k 0 1 wpe": [
+    0.323,
+    0.0,
+    "structural",
+    0.3229,
+    0.0
+   ],
+   "qk q 0 2 wte": [
+    0.35,
+    0.0,
+    "structural",
+    0.3496,
+    0.0
+   ],
+   "qk q 0 2 wpe": [
+    0.31,
+    0.0,
+    "structural",
+    0.3098,
+    0.0
+   ],
+   "qk k 0 2 wte": [
+    0.327,
+    0.0,
+    "structural",
+    0.3268,
+    0.0
+   ],
+   "qk k 0 2 wpe": [
+    0.326,
+    0.0,
+    "structural",
+    0.3263,
+    0.0
+   ],
+   "qk q 0 3 wte": [
+    0.32,
+    0.0,
+    "structural",
+    0.3204,
+    0.0
+   ],
+   "qk q 0 3 wpe": [
+    0.31,
+    0.0,
+    "structural",
+    0.3102,
+    0.0
+   ],
+   "qk k 0 3 wte": [
+    0.317,
+    0.0,
+    "structural",
+    0.317,
+    0.0
+   ],
+   "qk k 0 3 wpe": [
+    0.318,
+    0.0,
+    "structural",
+    0.3181,
+    0.0
+   ],
+   "qk q 1 0 wte": [
+    0.324,
+    0.001,
+    "structural",
+    0.324,
+    0.0
+   ],
+   "qk q 1 0 wpe": [
+    0.311,
+    0.0,
+    "structural",
+    0.3107,
+    0.0
+   ],
+   "qk q 1 0 head00": [
+    0.313,
+    0.0,
+    "structural",
+    0.3133,
+    0.0
+   ],
+   "qk q 1 0 head01": [
+    0.324,
+    0.0,
+    "structural",
+    0.3236,
+    0.0
+   ],
+   "qk q 1 0 head02": [
+    0.326,
+    0.0,
+    "structural",
+    0.326,
+    0.0
+   ],
+   "qk q 1 0 head03": [
+    0.317,
+    0.0,
+    "structural",
+    0.3167,
+    0.0
+   ],
+   "qk q 1 0 mlp0": [
+    0.324,
+    0.0,
+    "structural",
+    0.3239,
+    0.0
+   ],
+   "qk k 1 0 wte": [
+    0.324,
+    0.0,
+    "structural",
+    0.3239,
+    0.0
+   ],
+   "qk k 1 0 wpe": [
+    0.32,
+    0.0,
+    "structural",
+    0.3201,
+    0.0
+   ],
+   "qk k 1 0 head00": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk k 1 0 head01": [
+    0.319,
+    0.0,
+    "structural",
+    0.3192,
+    0.0
+   ],
+   "qk k 1 0 head02": [
+    0.317,
+    0.0,
+    "structural",
+    0.3168,
+    0.0
+   ],
+   "qk k 1 0 head03": [
+    0.316,
+    0.0,
+    "structural",
+    0.3159,
+    0.0
+   ],
+   "qk k 1 0 mlp0": [
+    0.321,
+    0.0,
+    "structural",
+    0.321,
+    0.0
+   ],
+   "qk q 1 1 wte": [
+    0.316,
+    0.0,
+    "structural",
+    0.3158,
+    0.0
+   ],
+   "qk q 1 1 wpe": [
+    0.314,
+    0.0,
+    "structural",
+    0.3137,
+    0.0
+   ],
+   "qk q 1 1 head00": [
+    0.315,
+    0.0,
+    "structural",
+    0.3153,
+    0.0
+   ],
+   "qk q 1 1 head01": [
+    0.317,
+    0.0,
+    "structural",
+    0.3172,
+    0.0
+   ],
+   "qk q 1 1 head02": [
+    0.316,
+    0.0,
+    "structural",
+    0.3157,
+    0.0
+   ],
+   "qk q 1 1 head03": [
+    0.318,
+    0.0,
+    "structural",
+    0.3179,
+    0.0
+   ],
+   "qk q 1 1 mlp0": [
+    0.316,
+    0.0,
+    "structural",
+    0.3157,
+    0.0
+   ],
+   "qk k 1 1 wte": [
+    0.316,
+    0.0,
+    "structural",
+    0.3156,
+    0.0
+   ],
+   "qk k 1 1 wpe": [
+    0.317,
+    0.0,
+    "structural",
+    0.3168,
+    0.0
+   ],
+   "qk k 1 1 head00": [
+    0.316,
+    0.0,
+    "structural",
+    0.3156,
+    0.0
+   ],
+   "qk k 1 1 head01": [
+    0.316,
+    0.0,
+    "structural",
+    0.3164,
+    0.0
+   ],
+   "qk k 1 1 head02": [
+    0.317,
+    0.0,
+    "structural",
+    0.3169,
+    0.0
+   ],
+   "qk k 1 1 head03": [
+    0.316,
+    0.0,
+    "structural",
+    0.3156,
+    0.0
+   ],
+   "qk k 1 1 mlp0": [
+    0.315,
+    0.0,
+    "structural",
+    0.3151,
+    0.0
+   ],
+   "qk q 1 2 wte": [
+    0.317,
+    0.0,
+    "structural",
+    0.3169,
+    0.0
+   ],
+   "qk q 1 2 wpe": [
+    0.315,
+    0.0,
+    "structural",
+    0.3148,
+    0.0
+   ],
+   "qk q 1 2 head00": [
+    0.314,
+    0.0,
+    "structural",
+    0.3141,
+    0.0
+   ],
+   "qk q 1 2 head01": [
+    0.314,
+    0.0,
+    "structural",
+    0.314,
+    0.0
+   ],
+   "qk q 1 2 head02": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk q 1 2 head03": [
+    0.316,
+    0.0,
+    "structural",
+    0.3157,
+    0.0
+   ],
+   "qk q 1 2 mlp0": [
+    0.318,
+    0.0,
+    "structural",
+    0.3182,
+    0.0
+   ],
+   "qk k 1 2 wte": [
+    0.315,
+    0.0,
+    "structural",
+    0.3146,
+    0.0
+   ],
+   "qk k 1 2 wpe": [
+    0.315,
+    0.0,
+    "structural",
+    0.3151,
+    0.0
+   ],
+   "qk k 1 2 head00": [
+    0.317,
+    0.0,
+    "structural",
+    0.3168,
+    0.0
+   ],
+   "qk k 1 2 head01": [
+    0.317,
+    0.0,
+    "structural",
+    0.3168,
+    0.0
+   ],
+   "qk k 1 2 head02": [
+    0.315,
+    0.0,
+    "structural",
+    0.3153,
+    0.0
+   ],
+   "qk k 1 2 head03": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk k 1 2 mlp0": [
+    0.315,
+    0.0,
+    "structural",
+    0.3152,
+    0.0
+   ],
+   "qk q 1 3 wte": [
+    0.318,
+    0.0,
+    "structural",
+    0.3177,
+    0.0
+   ],
+   "qk q 1 3 wpe": [
+    0.316,
+    0.0,
+    "structural",
+    0.3158,
+    0.0
+   ],
+   "qk q 1 3 head00": [
+    0.313,
+    0.0,
+    "structural",
+    0.313,
+    0.0
+   ],
+   "qk q 1 3 head01": [
+    0.317,
+    0.0,
+    "structural",
+    0.3172,
+    0.0
+   ],
+   "qk q 1 3 head02": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk q 1 3 head03": [
+    0.316,
+    0.0,
+    "structural",
+    0.3164,
+    0.0
+   ],
+   "qk q 1 3 mlp0": [
+    0.317,
+    0.0,
+    "structural",
+    0.3166,
+    0.0
+   ],
+   "qk k 1 3 wte": [
+    0.314,
+    0.0,
+    "structural",
+    0.3138,
+    0.0
+   ],
+   "qk k 1 3 wpe": [
+    0.316,
+    0.0,
+    "structural",
+    0.3163,
+    0.0
+   ],
+   "qk k 1 3 head00": [
+    0.316,
+    0.0,
+    "structural",
+    0.316,
+    0.0
+   ],
+   "qk k 1 3 head01": [
+    0.316,
+    0.0,
+    "structural",
+    0.3161,
+    0.0
+   ],
+   "qk k 1 3 head02": [
+    0.315,
+    0.0,
+    "structural",
+    0.3148,
+    0.0
+   ],
+   "qk k 1 3 head03": [
+    0.318,
+    0.0,
+    "structural",
+    0.3179,
+    0.0
+   ],
+   "qk k 1 3 mlp0": [
+    0.316,
+    0.0,
+    "structural",
+    0.3158,
+    0.0
+   ],
+   "qk q 2 0 wte": [
+    0.324,
+    0.0,
+    "structural",
+    0.3241,
+    0.0
+   ],
+   "qk q 2 0 wpe": [
+    0.286,
+    0.0,
+    "structural",
+    0.2858,
+    0.0
+   ],
+   "qk q 2 0 head00": [
+    0.322,
+    0.0,
+    "structural",
+    0.3217,
+    0.0
+   ],
+   "qk q 2 0 head01": [
+    0.316,
+    0.0,
+    "structural",
+    0.316,
+    0.0
+   ],
+   "qk q 2 0 head02": [
+    0.316,
+    0.0,
+    "structural",
+    0.3163,
+    0.0
+   ],
+   "qk q 2 0 head03": [
+    0.319,
+    0.0,
+    "structural",
+    0.319,
+    0.0
+   ],
+   "qk q 2 0 head10": [
+    0.318,
+    0.0,
+    "structural",
+    0.3176,
+    0.0
+   ],
+   "qk q 2 0 head11": [
+    0.317,
+    0.0,
+    "structural",
+    0.3166,
+    0.0
+   ],
+   "qk q 2 0 head12": [
+    0.315,
+    0.0,
+    "structural",
+    0.3149,
+    0.0
+   ],
+   "qk q 2 0 head13": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk q 2 0 mlp0": [
+    0.317,
+    0.0,
+    "structural",
+    0.3167,
+    0.0
+   ],
+   "qk q 2 0 mlp1": [
+    0.253,
+    0.0,
+    "structural",
+    0.2544,
+    0.008
+   ],
+   "qk k 2 0 wte": [
+    0.325,
+    0.0,
+    "structural",
+    0.3249,
+    0.0
+   ],
+   "qk k 2 0 wpe": [
+    0.28,
+    0.0,
+    "structural",
+    0.2802,
+    0.0
+   ],
+   "qk k 2 0 head00": [
+    0.293,
+    0.0,
+    "structural",
+    0.293,
+    0.0
+   ],
+   "qk k 2 0 head01": [
+    0.305,
+    0.0,
+    "structural",
+    0.3053,
+    0.0
+   ],
+   "qk k 2 0 head02": [
+    0.318,
+    0.0,
+    "structural",
+    0.3184,
+    0.0
+   ],
+   "qk k 2 0 head03": [
+    0.318,
+    0.0,
+    "structural",
+    0.3182,
+    0.0
+   ],
+   "qk k 2 0 head10": [
+    0.331,
+    0.0,
+    "structural",
+    0.3307,
+    0.0
+   ],
+   "qk k 2 0 head11": [
+    0.318,
+    0.0,
+    "structural",
+    0.3176,
+    0.0
+   ],
+   "qk k 2 0 head12": [
+    0.315,
+    0.0,
+    "structural",
+    0.3152,
+    0.0
+   ],
+   "qk k 2 0 head13": [
+    0.319,
+    0.0,
+    "structural",
+    0.3187,
+    0.0
+   ],
+   "qk k 2 0 mlp0": [
+    0.333,
+    0.0,
+    "structural",
+    0.3327,
+    0.0
+   ],
+   "qk k 2 0 mlp1": [
+    0.277,
+    0.0,
+    "structural",
+    0.2784,
+    0.0049
+   ],
+   "qk q 2 1 wte": [
+    0.316,
+    0.0,
+    "structural",
+    0.3163,
+    0.0
+   ],
+   "qk q 2 1 wpe": [
+    0.315,
+    0.0,
+    "structural",
+    0.3153,
+    0.0
+   ],
+   "qk q 2 1 head00": [
+    0.317,
+    0.0,
+    "structural",
+    0.3168,
+    0.0
+   ],
+   "qk q 2 1 head01": [
+    0.316,
+    0.0,
+    "structural",
+    0.3159,
+    0.0
+   ],
+   "qk q 2 1 head02": [
+    0.316,
+    0.0,
+    "structural",
+    0.316,
+    0.0
+   ],
+   "qk q 2 1 head03": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk q 2 1 head10": [
+    0.316,
+    0.0,
+    "structural",
+    0.3164,
+    0.0
+   ],
+   "qk q 2 1 head11": [
+    0.316,
+    0.0,
+    "structural",
+    0.3163,
+    0.0
+   ],
+   "qk q 2 1 head12": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk q 2 1 head13": [
+    0.316,
+    0.0,
+    "structural",
+    0.3161,
+    0.0
+   ],
+   "qk q 2 1 mlp0": [
+    0.317,
+    0.0,
+    "structural",
+    0.3171,
+    0.0
+   ],
+   "qk q 2 1 mlp1": [
+    0.316,
+    0.0,
+    "structural",
+    0.3159,
+    0.0
+   ],
+   "qk k 2 1 wte": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk k 2 1 wpe": [
+    0.315,
+    0.0,
+    "structural",
+    0.3147,
+    0.0
+   ],
+   "qk k 2 1 head00": [
+    0.317,
+    0.0,
+    "structural",
+    0.317,
+    0.0
+   ],
+   "qk k 2 1 head01": [
+    0.316,
+    0.0,
+    "structural",
+    0.316,
+    0.0
+   ],
+   "qk k 2 1 head02": [
+    0.315,
+    0.0,
+    "structural",
+    0.3152,
+    0.0
+   ],
+   "qk k 2 1 head03": [
+    0.316,
+    0.0,
+    "structural",
+    0.316,
+    0.0
+   ],
+   "qk k 2 1 head10": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk k 2 1 head11": [
+    0.316,
+    0.0,
+    "structural",
+    0.3158,
+    0.0
+   ],
+   "qk k 2 1 head12": [
+    0.316,
+    0.0,
+    "structural",
+    0.3158,
+    0.0
+   ],
+   "qk k 2 1 head13": [
+    0.316,
+    0.0,
+    "structural",
+    0.3163,
+    0.0
+   ],
+   "qk k 2 1 mlp0": [
+    0.317,
+    0.0,
+    "structural",
+    0.3167,
+    0.0
+   ],
+   "qk k 2 1 mlp1": [
+    0.317,
+    0.0,
+    "structural",
+    0.3167,
+    0.0
+   ],
+   "qk q 2 2 wte": [
+    0.316,
+    0.0,
+    "structural",
+    0.3163,
+    0.0
+   ],
+   "qk q 2 2 wpe": [
+    0.316,
+    0.0,
+    "structural",
+    0.3159,
+    0.0
+   ],
+   "qk q 2 2 head00": [
+    0.316,
+    0.0,
+    "structural",
+    0.3161,
+    0.0
+   ],
+   "qk q 2 2 head01": [
+    0.316,
+    0.0,
+    "structural",
+    0.316,
+    0.0
+   ],
+   "qk q 2 2 head02": [
+    0.316,
+    0.0,
+    "structural",
+    0.3161,
+    0.0
+   ],
+   "qk q 2 2 head03": [
+    0.316,
+    0.0,
+    "structural",
+    0.3163,
+    0.0
+   ],
+   "qk q 2 2 head10": [
+    0.316,
+    0.0,
+    "structural",
+    0.3163,
+    0.0
+   ],
+   "qk q 2 2 head11": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk q 2 2 head12": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk q 2 2 head13": [
+    0.316,
+    0.0,
+    "structural",
+    0.3163,
+    0.0
+   ],
+   "qk q 2 2 mlp0": [
+    0.315,
+    0.0,
+    "structural",
+    0.3154,
+    0.0
+   ],
+   "qk q 2 2 mlp1": [
+    0.316,
+    0.0,
+    "structural",
+    0.3159,
+    0.0
+   ],
+   "qk k 2 2 wte": [
+    0.316,
+    0.0,
+    "structural",
+    0.3164,
+    0.0
+   ],
+   "qk k 2 2 wpe": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk k 2 2 head00": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk k 2 2 head01": [
+    0.316,
+    0.0,
+    "structural",
+    0.3163,
+    0.0
+   ],
+   "qk k 2 2 head02": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk k 2 2 head03": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk k 2 2 head10": [
+    0.316,
+    0.0,
+    "structural",
+    0.316,
+    0.0
+   ],
+   "qk k 2 2 head11": [
+    0.316,
+    0.0,
+    "structural",
+    0.3163,
+    0.0
+   ],
+   "qk k 2 2 head12": [
+    0.316,
+    0.0,
+    "structural",
+    0.3161,
+    0.0
+   ],
+   "qk k 2 2 head13": [
+    0.316,
+    0.0,
+    "structural",
+    0.3161,
+    0.0
+   ],
+   "qk k 2 2 mlp0": [
+    0.316,
+    0.0,
+    "structural",
+    0.3161,
+    0.0
+   ],
+   "qk k 2 2 mlp1": [
+    0.315,
+    0.0,
+    "structural",
+    0.3152,
+    0.0
+   ],
+   "qk q 2 3 wte": [
+    0.316,
+    0.0,
+    "structural",
+    0.3164,
+    0.0
+   ],
+   "qk q 2 3 wpe": [
+    0.315,
+    0.0,
+    "structural",
+    0.315,
+    0.0
+   ],
+   "qk q 2 3 head00": [
+    0.317,
+    0.0,
+    "structural",
+    0.3168,
+    0.0
+   ],
+   "qk q 2 3 head01": [
+    0.316,
+    0.0,
+    "structural",
+    0.3161,
+    0.0
+   ],
+   "qk q 2 3 head02": [
+    0.316,
+    0.0,
+    "structural",
+    0.3163,
+    0.0
+   ],
+   "qk q 2 3 head03": [
+    0.317,
+    0.0,
+    "structural",
+    0.3168,
+    0.0
+   ],
+   "qk q 2 3 head10": [
+    0.316,
+    0.0,
+    "structural",
+    0.3161,
+    0.0
+   ],
+   "qk q 2 3 head11": [
+    0.316,
+    0.0,
+    "structural",
+    0.3159,
+    0.0
+   ],
+   "qk q 2 3 head12": [
+    0.316,
+    0.0,
+    "structural",
+    0.3163,
+    0.0
+   ],
+   "qk q 2 3 head13": [
+    0.316,
+    0.0,
+    "structural",
+    0.3161,
+    0.0
+   ],
+   "qk q 2 3 mlp0": [
+    0.316,
+    0.0,
+    "structural",
+    0.3157,
+    0.0
+   ],
+   "qk q 2 3 mlp1": [
+    0.316,
+    0.0,
+    "structural",
+    0.3156,
+    0.0
+   ],
+   "qk k 2 3 wte": [
+    0.316,
+    0.0,
+    "structural",
+    0.3164,
+    0.0
+   ],
+   "qk k 2 3 wpe": [
+    0.316,
+    0.0,
+    "structural",
+    0.316,
+    0.0
+   ],
+   "qk k 2 3 head00": [
+    0.316,
+    0.0,
+    "structural",
+    0.3157,
+    0.0
+   ],
+   "qk k 2 3 head01": [
+    0.316,
+    0.0,
+    "structural",
+    0.3163,
+    0.0
+   ],
+   "qk k 2 3 head02": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk k 2 3 head03": [
+    0.316,
+    0.0,
+    "structural",
+    0.316,
+    0.0
+   ],
+   "qk k 2 3 head10": [
+    0.316,
+    0.0,
+    "structural",
+    0.3161,
+    0.0
+   ],
+   "qk k 2 3 head11": [
+    0.316,
+    0.0,
+    "structural",
+    0.316,
+    0.0
+   ],
+   "qk k 2 3 head12": [
+    0.316,
+    0.0,
+    "structural",
+    0.3162,
+    0.0
+   ],
+   "qk k 2 3 head13": [
+    0.316,
+    0.0,
+    "structural",
+    0.3164,
+    0.0
+   ],
+   "qk k 2 3 mlp0": [
+    0.316,
+    0.0,
+    "structural",
+    0.3161,
+    0.0
+   ],
+   "qk k 2 3 mlp1": [
+    0.315,
+    0.0,
+    "structural",
+    0.3153,
+    0.0
+   ]
+  },
+  "pairs_pass": 0,
+  "pairs_n": 945,
+  "pairs_cp99": 0.0,
+  "pair_fail_structural": 945,
+  "pair_fail_precision": 0,
+  "worst": [
+   [
+    0.133,
+    "swap head 0 0 + gdelete mlp 1",
+    "structural"
+   ],
+   [
+    0.152,
+    "delete head 0 2 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.153,
+    "delete head 0 0 + swap mlp 1",
+    "structural"
+   ],
+   [
+    0.156,
+    "gdelete head 0 0 + swap mlp 1",
+    "structural"
+   ],
+   [
+    0.158,
+    "gdelete head 2 0 + delete mlp 0",
+    "structural"
+   ],
+   [
+    0.158,
+    "swap head 0 0 + swap mlp 1",
+    "structural"
+   ]
+  ],
+  "pieces_on_clean_range": 50,
+  "distinct_clean_t": 1516
+ },
+ "2": {
+  "clean": 0.3552111089229584,
+  "singles_pass": 0,
+  "singles_fail": {
+   "clean": [
+    0.356,
+    0.0,
+    "structural",
+    0.3564,
+    0.0
+   ],
+   "swap head 0 0": [
+    0.287,
+    0.0,
+    "structural",
+    0.2888,
+    0.009
+   ],
+   "swap head 0 1": [
+    0.34,
+    0.0,
+    "structural",
+    0.3399,
+    0.0
+   ],
+   "swap head 0 2": [
+    0.346,
+    0.0,
+    "structural",
+    0.3461,
+    0.0
+   ],
+   "swap head 0 3": [
+    0.352,
+    0.0,
+    "structural",
+    0.352,
+    0.0
+   ],
+   "swap head 1 0": [
+    0.353,
+    0.0,
+    "structural",
+    0.3531,
+    0.0
+   ],
+   "swap head 1 1": [
+    0.352,
+    0.0,
+    "structural",
+    0.3517,
+    0.0
+   ],
+   "swap head 1 2": [
+    0.355,
+    0.0,
+    "structural",
+    0.3547,
+    0.0
+   ],
+   "swap head 1 3": [
+    0.359,
+    0.0,
+    "structural",
+    0.3593,
+    0.0
+   ],
+   "swap head 2 0": [
+    0.354,
+    0.0,
+    "structural",
+    0.3543,
+    0.0
+   ],
+   "swap head 2 1": [
+    0.357,
+    0.0,
+    "structural",
+    0.3571,
+    0.0
+   ],
+   "swap head 2 2": [
+    0.356,
+    0.0,
+    "structural",
+    0.3564,
+    0.0
+   ],
+   "swap head 2 3": [
+    0.357,
+    0.0,
+    "structural",
+    0.3572,
+    0.0
+   ],
+   "swap mlp 0": [
+    0.332,
+    0.0,
+    "structural",
+    0.332,
+    0.0008
+   ],
+   "swap mlp 1": [
+    0.274,
+    0.0,
+    "structural",
+    0.2743,
+    0.0003
+   ],
+   "swap mlp 2": [
+    0.36,
+    0.0,
+    "structural",
+    0.3597,
+    0.0001
+   ],
+   "delete head 0 0": [
+    0.394,
+    0.0,
+    "structural",
+    0.3941,
+    0.0
+   ],
+   "delete head 0 1": [
+    0.362,
+    0.0,
+    "structural",
+    0.3622,
+    0.0
+   ],
+   "delete head 0 2": [
+    0.354,
+    0.0,
+    "structural",
+    0.3541,
+    0.0
+   ],
+   "delete head 0 3": [
+    0.361,
+    0.0,
+    "structural",
+    0.3612,
+    0.0
+   ],
+   "delete head 1 0": [
+    0.363,
+    0.0,
+    "structural",
+    0.3629,
+    0.0
+   ],
+   "delete head 1 1": [
+    0.356,
+    0.0,
+    "structural",
+    0.3561,
+    0.0
+   ],
+   "delete head 1 2": [
+    0.356,
+    0.0,
+    "structural",
+    0.3557,
+    0.0
+   ],
+   "delete head 1 3": [
+    0.362,
+    0.0,
+    "structural",
+    0.3617,
+    0.0
+   ],
+   "delete head 2 0": [
+    0.187,
+    0.0,
+    "structural",
+    0.1997,
+    0.6823
+   ],
+   "delete head 2 1": [
+    0.357,
+    0.0,
+    "structural",
+    0.3569,
+    0.0
+   ],
+   "delete head 2 2": [
+    0.357,
+    0.0,
+    "structural",
+    0.3568,
+    0.0
+   ],
+   "delete head 2 3": [
+    0.356,
+    0.0,
+    "structural",
+    0.356,
+    0.0
+   ],
+   "delete mlp 0": [
+    0.409,
+    0.0,
+    "structural",
+    0.4087,
+    0.0
+   ],
+   "delete mlp 1": [
+    0.42,
+    0.0,
+    "structural",
+    0.4198,
+    0.0
+   ],
+   "delete mlp 2": [
+    0.362,
+    0.0,
+    "structural",
+    0.3624,
+    0.0
+   ],
+   "gdelete head 0 0": [
+    0.315,
+    0.0,
+    "structural",
+    0.3154,
+    0.0
+   ],
+   "gdelete head 0 1": [
+    0.357,
+    0.0,
+    "structural",
+    0.3574,
+    0.0
+   ],
+   "gdelete head 0 2": [
+    0.343,
+    0.0,
+    "structural",
+    0.3426,
+    0.0
+   ],
+   "gdelete head 0 3": [
+    0.355,
+    0.0,
+    "structural",
+    0.3554,
+    0.0
+   ],
+   "gdelete head 1 0": [
+    0.369,
+    0.0,
+    "structural",
+    0.3694,
+    0.0
+   ],
+   "gdelete head 1 1": [
+    0.355,
+    0.0,
+    "structural",
+    0.355,
+    0.0
+   ],
+   "gdelete head 1 2": [
+    0.356,
+    0.0,
+    "structural",
+    0.3557,
+    0.0
+   ],
+   "gdelete head 1 3": [
+    0.36,
+    0.0,
+    "structural",
+    0.3602,
+    0.0
+   ],
+   "gdelete head 2 0": [
+    0.201,
+    0.0,
+    "structural",
+    0.2251,
+    0.6234
+   ],
+   "gdelete head 2 1": [
+    0.358,
+    0.0,
+    "structural",
+    0.3581,
+    0.0
+   ],
+   "gdelete head 2 2": [
+    0.357,
+    0.0,
+    "structural",
+    0.3569,
+    0.0
+   ],
+   "gdelete head 2 3": [
+    0.356,
+    0.0,
+    "structural",
+    0.356,
+    0.0
+   ],
+   "gdelete mlp 0": [
+    0.843,
+    0.229,
+    "structural",
+    0.8913,
+    0.1062
+   ],
+   "gdelete mlp 1": [
+    0.223,
+    0.0,
+    "structural",
+    0.2246,
+    0.061
+   ],
+   "gdelete mlp 2": [
+    0.359,
+    0.0,
+    "structural",
+    0.3594,
+    0.0
+   ],
+   "value 0 0 0": [
+    0.376,
+    0.0,
+    "structural",
+    0.3757,
+    0.0
+   ],
+   "value 0 0 1": [
+    0.389,
+    0.0,
+    "structural",
+    0.3888,
+    0.0004
+   ],
+   "value 0 0 2": [
+    0.27,
+    0.0,
+    "structural",
+    0.2703,
+    0.0018
+   ],
+   "value 0 0 3": [
+    0.323,
+    0.0,
+    "structural",
+    0.3232,
+    0.0
+   ],
+   "value 0 0 4": [
+    0.286,
+    0.0,
+    "structural",
+    0.2934,
+    0.0313
+   ],
+   "value 0 0 5": [
+    0.217,
+    0.0,
+    "structural",
+    0.2171,
+    0.0016
+   ],
+   "value 0 0 6": [
+    0.358,
+    0.0,
+    "structural",
+    0.358,
+    0.0
+   ],
+   "value 0 0 7": [
+    0.338,
+    0.0,
+    "structural",
+    0.3403,
+    0.0063
+   ],
+   "value 0 0 8": [
+    0.284,
+    0.0,
+    "structural",
+    0.2861,
+    0.0094
+   ],
+   "value 0 0 9": [
+    0.302,
+    0.0,
+    "structural",
+    0.3023,
+    0.0003
+   ],
+   "value 0 0 10": [
+    0.359,
+    0.0,
+    "structural",
+    0.3591,
+    0.0
+   ],
+   "value 0 1 0": [
+    0.344,
+    0.0,
+    "structural",
+    0.3437,
+    0.0
+   ],
+   "value 0 1 1": [
+    0.345,
+    0.0,
+    "structural",
+    0.345,
+    0.0
+   ],
+   "value 0 1 2": [
+    0.355,
+    0.0,
+    "structural",
+    0.3551,
+    0.0
+   ],
+   "value 0 1 3": [
+    0.358,
+    0.0,
+    "structural",
+    0.3583,
+    0.0
+   ],
+   "value 0 1 4": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "value 0 1 5": [
+    0.36,
+    0.0,
+    "structural",
+    0.3598,
+    0.0
+   ],
+   "value 0 1 6": [
+    0.36,
+    0.0,
+    "structural",
+    0.3596,
+    0.0
+   ],
+   "value 0 1 7": [
+    0.355,
+    0.0,
+    "structural",
+    0.3548,
+    0.0
+   ],
+   "value 0 1 8": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "value 0 1 9": [
+    0.36,
+    0.0,
+    "structural",
+    0.3601,
+    0.0
+   ],
+   "value 0 1 10": [
+    0.354,
+    0.0,
+    "structural",
+    0.3542,
+    0.0
+   ],
+   "value 0 2 0": [
+    0.355,
+    0.0,
+    "structural",
+    0.355,
+    0.0
+   ],
+   "value 0 2 1": [
+    0.356,
+    0.0,
+    "structural",
+    0.3563,
+    0.0
+   ],
+   "value 0 2 2": [
+    0.355,
+    0.0,
+    "structural",
+    0.3549,
+    0.0
+   ],
+   "value 0 2 3": [
+    0.361,
+    0.0,
+    "structural",
+    0.3607,
+    0.0
+   ],
+   "value 0 2 4": [
+    0.35,
+    0.0,
+    "structural",
+    0.3504,
+    0.0
+   ],
+   "value 0 2 5": [
+    0.356,
+    0.0,
+    "structural",
+    0.3556,
+    0.0
+   ],
+   "value 0 2 6": [
+    0.358,
+    0.0,
+    "structural",
+    0.3583,
+    0.0
+   ],
+   "value 0 2 7": [
+    0.355,
+    0.0,
+    "structural",
+    0.3547,
+    0.0
+   ],
+   "value 0 2 8": [
+    0.363,
+    0.0,
+    "structural",
+    0.3626,
+    0.0
+   ],
+   "value 0 2 9": [
+    0.351,
+    0.0,
+    "structural",
+    0.3506,
+    0.0
+   ],
+   "value 0 2 10": [
+    0.354,
+    0.0,
+    "structural",
+    0.3539,
+    0.0
+   ],
+   "value 0 3 0": [
+    0.358,
+    0.0,
+    "structural",
+    0.3579,
+    0.0
+   ],
+   "value 0 3 1": [
+    0.353,
+    0.0,
+    "structural",
+    0.3531,
+    0.0
+   ],
+   "value 0 3 2": [
+    0.353,
+    0.0,
+    "structural",
+    0.3534,
+    0.0
+   ],
+   "value 0 3 3": [
+    0.358,
+    0.0,
+    "structural",
+    0.3577,
+    0.0
+   ],
+   "value 0 3 4": [
+    0.362,
+    0.0,
+    "structural",
+    0.3617,
+    0.0
+   ],
+   "value 0 3 5": [
+    0.364,
+    0.0,
+    "structural",
+    0.3637,
+    0.0
+   ],
+   "value 0 3 6": [
+    0.372,
+    0.001,
+    "structural",
+    0.3719,
+    0.0
+   ],
+   "value 0 3 7": [
+    0.36,
+    0.0,
+    "structural",
+    0.3596,
+    0.0
+   ],
+   "value 0 3 8": [
+    0.362,
+    0.0,
+    "structural",
+    0.3616,
+    0.0
+   ],
+   "value 0 3 9": [
+    0.367,
+    0.0,
+    "structural",
+    0.3674,
+    0.0
+   ],
+   "value 0 3 10": [
+    0.352,
+    0.0,
+    "structural",
+    0.352,
+    0.0
+   ],
+   "qk q 0 0 wte": [
+    0.392,
+    0.0,
+    "structural",
+    0.3922,
+    0.0001
+   ],
+   "qk q 0 0 wpe": [
+    0.342,
+    0.0,
+    "structural",
+    0.3421,
+    0.0
+   ],
+   "qk k 0 0 wte": [
+    0.37,
+    0.0,
+    "structural",
+    0.3697,
+    0.0
+   ],
+   "qk k 0 0 wpe": [
+    0.341,
+    0.0,
+    "structural",
+    0.341,
+    0.0
+   ],
+   "qk q 0 1 wte": [
+    0.368,
+    0.0,
+    "structural",
+    0.3677,
+    0.0
+   ],
+   "qk q 0 1 wpe": [
+    0.348,
+    0.0,
+    "structural",
+    0.3477,
+    0.0
+   ],
+   "qk k 0 1 wte": [
+    0.362,
+    0.0,
+    "structural",
+    0.3616,
+    0.0
+   ],
+   "qk k 0 1 wpe": [
+    0.365,
+    0.0,
+    "structural",
+    0.3649,
+    0.0
+   ],
+   "qk q 0 2 wte": [
+    0.369,
+    0.0,
+    "structural",
+    0.3687,
+    0.0
+   ],
+   "qk q 0 2 wpe": [
+    0.344,
+    0.0,
+    "structural",
+    0.3442,
+    0.0
+   ],
+   "qk k 0 2 wte": [
+    0.357,
+    0.0,
+    "structural",
+    0.3567,
+    0.0
+   ],
+   "qk k 0 2 wpe": [
+    0.354,
+    0.0,
+    "structural",
+    0.3539,
+    0.0
+   ],
+   "qk q 0 3 wte": [
+    0.349,
+    0.0,
+    "structural",
+    0.349,
+    0.0
+   ],
+   "qk q 0 3 wpe": [
+    0.347,
+    0.0,
+    "structural",
+    0.3467,
+    0.0
+   ],
+   "qk k 0 3 wte": [
+    0.353,
+    0.0,
+    "structural",
+    0.3528,
+    0.0
+   ],
+   "qk k 0 3 wpe": [
+    0.353,
+    0.0,
+    "structural",
+    0.3534,
+    0.0
+   ],
+   "qk q 1 0 wte": [
+    0.36,
+    0.0,
+    "structural",
+    0.3599,
+    0.0
+   ],
+   "qk q 1 0 wpe": [
+    0.357,
+    0.0,
+    "structural",
+    0.3572,
+    0.0
+   ],
+   "qk q 1 0 head00": [
+    0.354,
+    0.0,
+    "structural",
+    0.3538,
+    0.0
+   ],
+   "qk q 1 0 head01": [
+    0.361,
+    0.0,
+    "structural",
+    0.3613,
+    0.0
+   ],
+   "qk q 1 0 head02": [
+    0.359,
+    0.0,
+    "structural",
+    0.3594,
+    0.0
+   ],
+   "qk q 1 0 head03": [
+    0.355,
+    0.0,
+    "structural",
+    0.3554,
+    0.0
+   ],
+   "qk q 1 0 mlp0": [
+    0.358,
+    0.0,
+    "structural",
+    0.3581,
+    0.0
+   ],
+   "qk k 1 0 wte": [
+    0.361,
+    0.0,
+    "structural",
+    0.361,
+    0.0
+   ],
+   "qk k 1 0 wpe": [
+    0.358,
+    0.0,
+    "structural",
+    0.3578,
+    0.0
+   ],
+   "qk k 1 0 head00": [
+    0.361,
+    0.0,
+    "structural",
+    0.3613,
+    0.0
+   ],
+   "qk k 1 0 head01": [
+    0.357,
+    0.0,
+    "structural",
+    0.3573,
+    0.0
+   ],
+   "qk k 1 0 head02": [
+    0.358,
+    0.0,
+    "structural",
+    0.3579,
+    0.0
+   ],
+   "qk k 1 0 head03": [
+    0.357,
+    0.0,
+    "structural",
+    0.3573,
+    0.0
+   ],
+   "qk k 1 0 mlp0": [
+    0.361,
+    0.0,
+    "structural",
+    0.3614,
+    0.0
+   ],
+   "qk q 1 1 wte": [
+    0.356,
+    0.0,
+    "structural",
+    0.3562,
+    0.0
+   ],
+   "qk q 1 1 wpe": [
+    0.356,
+    0.0,
+    "structural",
+    0.3557,
+    0.0
+   ],
+   "qk q 1 1 head00": [
+    0.359,
+    0.0,
+    "structural",
+    0.3591,
+    0.0
+   ],
+   "qk q 1 1 head01": [
+    0.358,
+    0.0,
+    "structural",
+    0.3576,
+    0.0
+   ],
+   "qk q 1 1 head02": [
+    0.355,
+    0.0,
+    "structural",
+    0.3552,
+    0.0
+   ],
+   "qk q 1 1 head03": [
+    0.359,
+    0.0,
+    "structural",
+    0.3591,
+    0.0
+   ],
+   "qk q 1 1 mlp0": [
+    0.355,
+    0.0,
+    "structural",
+    0.3551,
+    0.0
+   ],
+   "qk k 1 1 wte": [
+    0.358,
+    0.0,
+    "structural",
+    0.358,
+    0.0
+   ],
+   "qk k 1 1 wpe": [
+    0.357,
+    0.0,
+    "structural",
+    0.357,
+    0.0
+   ],
+   "qk k 1 1 head00": [
+    0.356,
+    0.0,
+    "structural",
+    0.3561,
+    0.0
+   ],
+   "qk k 1 1 head01": [
+    0.358,
+    0.0,
+    "structural",
+    0.3578,
+    0.0
+   ],
+   "qk k 1 1 head02": [
+    0.357,
+    0.0,
+    "structural",
+    0.3569,
+    0.0
+   ],
+   "qk k 1 1 head03": [
+    0.358,
+    0.0,
+    "structural",
+    0.3581,
+    0.0
+   ],
+   "qk k 1 1 mlp0": [
+    0.357,
+    0.0,
+    "structural",
+    0.3574,
+    0.0
+   ],
+   "qk q 1 2 wte": [
+    0.356,
+    0.0,
+    "structural",
+    0.3564,
+    0.0
+   ],
+   "qk q 1 2 wpe": [
+    0.354,
+    0.0,
+    "structural",
+    0.3543,
+    0.0
+   ],
+   "qk q 1 2 head00": [
+    0.358,
+    0.0,
+    "structural",
+    0.3579,
+    0.0
+   ],
+   "qk q 1 2 head01": [
+    0.357,
+    0.0,
+    "structural",
+    0.357,
+    0.0
+   ],
+   "qk q 1 2 head02": [
+    0.357,
+    0.0,
+    "structural",
+    0.3572,
+    0.0
+   ],
+   "qk q 1 2 head03": [
+    0.356,
+    0.0,
+    "structural",
+    0.3562,
+    0.0
+   ],
+   "qk q 1 2 mlp0": [
+    0.354,
+    0.0,
+    "structural",
+    0.3536,
+    0.0
+   ],
+   "qk k 1 2 wte": [
+    0.356,
+    0.0,
+    "structural",
+    0.356,
+    0.0
+   ],
+   "qk k 1 2 wpe": [
+    0.358,
+    0.0,
+    "structural",
+    0.3576,
+    0.0
+   ],
+   "qk k 1 2 head00": [
+    0.354,
+    0.0,
+    "structural",
+    0.3544,
+    0.0
+   ],
+   "qk k 1 2 head01": [
+    0.357,
+    0.0,
+    "structural",
+    0.3571,
+    0.0
+   ],
+   "qk k 1 2 head02": [
+    0.355,
+    0.0,
+    "structural",
+    0.3551,
+    0.0
+   ],
+   "qk k 1 2 head03": [
+    0.356,
+    0.0,
+    "structural",
+    0.3561,
+    0.0
+   ],
+   "qk k 1 2 mlp0": [
+    0.356,
+    0.0,
+    "structural",
+    0.3558,
+    0.0
+   ],
+   "qk q 1 3 wte": [
+    0.358,
+    0.0,
+    "structural",
+    0.358,
+    0.0
+   ],
+   "qk q 1 3 wpe": [
+    0.357,
+    0.0,
+    "structural",
+    0.3567,
+    0.0
+   ],
+   "qk q 1 3 head00": [
+    0.357,
+    0.0,
+    "structural",
+    0.3568,
+    0.0
+   ],
+   "qk q 1 3 head01": [
+    0.36,
+    0.0,
+    "structural",
+    0.3598,
+    0.0
+   ],
+   "qk q 1 3 head02": [
+    0.357,
+    0.0,
+    "structural",
+    0.3569,
+    0.0
+   ],
+   "qk q 1 3 head03": [
+    0.356,
+    0.0,
+    "structural",
+    0.3557,
+    0.0
+   ],
+   "qk q 1 3 mlp0": [
+    0.355,
+    0.0,
+    "structural",
+    0.3553,
+    0.0
+   ],
+   "qk k 1 3 wte": [
+    0.358,
+    0.0,
+    "structural",
+    0.3583,
+    0.0
+   ],
+   "qk k 1 3 wpe": [
+    0.357,
+    0.0,
+    "structural",
+    0.3568,
+    0.0
+   ],
+   "qk k 1 3 head00": [
+    0.356,
+    0.0,
+    "structural",
+    0.3559,
+    0.0
+   ],
+   "qk k 1 3 head01": [
+    0.356,
+    0.0,
+    "structural",
+    0.356,
+    0.0
+   ],
+   "qk k 1 3 head02": [
+    0.356,
+    0.0,
+    "structural",
+    0.3564,
+    0.0
+   ],
+   "qk k 1 3 head03": [
+    0.357,
+    0.0,
+    "structural",
+    0.357,
+    0.0
+   ],
+   "qk k 1 3 mlp0": [
+    0.358,
+    0.0,
+    "structural",
+    0.3576,
+    0.0
+   ],
+   "qk q 2 0 wte": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk q 2 0 wpe": [
+    0.32,
+    0.0,
+    "structural",
+    0.3204,
+    0.0
+   ],
+   "qk q 2 0 head00": [
+    0.345,
+    0.0,
+    "structural",
+    0.3452,
+    0.0
+   ],
+   "qk q 2 0 head01": [
+    0.359,
+    0.0,
+    "structural",
+    0.3591,
+    0.0
+   ],
+   "qk q 2 0 head02": [
+    0.357,
+    0.0,
+    "structural",
+    0.3569,
+    0.0
+   ],
+   "qk q 2 0 head03": [
+    0.347,
+    0.0,
+    "structural",
+    0.3473,
+    0.0
+   ],
+   "qk q 2 0 head10": [
+    0.357,
+    0.0,
+    "structural",
+    0.3571,
+    0.0
+   ],
+   "qk q 2 0 head11": [
+    0.357,
+    0.0,
+    "structural",
+    0.3569,
+    0.0
+   ],
+   "qk q 2 0 head12": [
+    0.353,
+    0.0,
+    "structural",
+    0.3531,
+    0.0
+   ],
+   "qk q 2 0 head13": [
+    0.358,
+    0.0,
+    "structural",
+    0.3581,
+    0.0
+   ],
+   "qk q 2 0 mlp0": [
+    0.354,
+    0.0,
+    "structural",
+    0.3544,
+    0.0
+   ],
+   "qk q 2 0 mlp1": [
+    0.25,
+    0.0,
+    "structural",
+    0.2507,
+    0.008
+   ],
+   "qk k 2 0 wte": [
+    0.36,
+    0.0,
+    "structural",
+    0.3602,
+    0.0
+   ],
+   "qk k 2 0 wpe": [
+    0.32,
+    0.0,
+    "structural",
+    0.3196,
+    0.0
+   ],
+   "qk k 2 0 head00": [
+    0.348,
+    0.0,
+    "structural",
+    0.3479,
+    0.0
+   ],
+   "qk k 2 0 head01": [
+    0.352,
+    0.0,
+    "structural",
+    0.3523,
+    0.0
+   ],
+   "qk k 2 0 head02": [
+    0.356,
+    0.0,
+    "structural",
+    0.3561,
+    0.0
+   ],
+   "qk k 2 0 head03": [
+    0.353,
+    0.0,
+    "structural",
+    0.353,
+    0.0
+   ],
+   "qk k 2 0 head10": [
+    0.364,
+    0.0,
+    "structural",
+    0.3641,
+    0.0
+   ],
+   "qk k 2 0 head11": [
+    0.359,
+    0.0,
+    "structural",
+    0.3588,
+    0.0
+   ],
+   "qk k 2 0 head12": [
+    0.358,
+    0.0,
+    "structural",
+    0.3576,
+    0.0
+   ],
+   "qk k 2 0 head13": [
+    0.359,
+    0.0,
+    "structural",
+    0.3588,
+    0.0
+   ],
+   "qk k 2 0 mlp0": [
+    0.371,
+    0.0,
+    "structural",
+    0.3706,
+    0.0
+   ],
+   "qk k 2 0 mlp1": [
+    0.276,
+    0.0,
+    "structural",
+    0.2768,
+    0.0049
+   ],
+   "qk q 2 1 wte": [
+    0.357,
+    0.0,
+    "structural",
+    0.3569,
+    0.0
+   ],
+   "qk q 2 1 wpe": [
+    0.356,
+    0.0,
+    "structural",
+    0.3562,
+    0.0
+   ],
+   "qk q 2 1 head00": [
+    0.356,
+    0.0,
+    "structural",
+    0.3562,
+    0.0
+   ],
+   "qk q 2 1 head01": [
+    0.356,
+    0.0,
+    "structural",
+    0.3564,
+    0.0
+   ],
+   "qk q 2 1 head02": [
+    0.356,
+    0.0,
+    "structural",
+    0.3563,
+    0.0
+   ],
+   "qk q 2 1 head03": [
+    0.356,
+    0.0,
+    "structural",
+    0.3564,
+    0.0
+   ],
+   "qk q 2 1 head10": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk q 2 1 head11": [
+    0.357,
+    0.0,
+    "structural",
+    0.3568,
+    0.0
+   ],
+   "qk q 2 1 head12": [
+    0.357,
+    0.0,
+    "structural",
+    0.3567,
+    0.0
+   ],
+   "qk q 2 1 head13": [
+    0.357,
+    0.0,
+    "structural",
+    0.3568,
+    0.0
+   ],
+   "qk q 2 1 mlp0": [
+    0.356,
+    0.0,
+    "structural",
+    0.3562,
+    0.0
+   ],
+   "qk q 2 1 mlp1": [
+    0.357,
+    0.0,
+    "structural",
+    0.3569,
+    0.0
+   ],
+   "qk k 2 1 wte": [
+    0.357,
+    0.0,
+    "structural",
+    0.3572,
+    0.0
+   ],
+   "qk k 2 1 wpe": [
+    0.356,
+    0.0,
+    "structural",
+    0.3557,
+    0.0
+   ],
+   "qk k 2 1 head00": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk k 2 1 head01": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk k 2 1 head02": [
+    0.356,
+    0.0,
+    "structural",
+    0.356,
+    0.0
+   ],
+   "qk k 2 1 head03": [
+    0.357,
+    0.0,
+    "structural",
+    0.357,
+    0.0
+   ],
+   "qk k 2 1 head10": [
+    0.357,
+    0.0,
+    "structural",
+    0.3571,
+    0.0
+   ],
+   "qk k 2 1 head11": [
+    0.357,
+    0.0,
+    "structural",
+    0.3568,
+    0.0
+   ],
+   "qk k 2 1 head12": [
+    0.357,
+    0.0,
+    "structural",
+    0.3567,
+    0.0
+   ],
+   "qk k 2 1 head13": [
+    0.357,
+    0.0,
+    "structural",
+    0.3568,
+    0.0
+   ],
+   "qk k 2 1 mlp0": [
+    0.357,
+    0.0,
+    "structural",
+    0.3571,
+    0.0
+   ],
+   "qk k 2 1 mlp1": [
+    0.357,
+    0.0,
+    "structural",
+    0.3568,
+    0.0
+   ],
+   "qk q 2 2 wte": [
+    0.357,
+    0.0,
+    "structural",
+    0.3568,
+    0.0
+   ],
+   "qk q 2 2 wpe": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk q 2 2 head00": [
+    0.357,
+    0.0,
+    "structural",
+    0.3569,
+    0.0
+   ],
+   "qk q 2 2 head01": [
+    0.357,
+    0.0,
+    "structural",
+    0.3567,
+    0.0
+   ],
+   "qk q 2 2 head02": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk q 2 2 head03": [
+    0.357,
+    0.0,
+    "structural",
+    0.3567,
+    0.0
+   ],
+   "qk q 2 2 head10": [
+    0.357,
+    0.0,
+    "structural",
+    0.3567,
+    0.0
+   ],
+   "qk q 2 2 head11": [
+    0.357,
+    0.0,
+    "structural",
+    0.3567,
+    0.0
+   ],
+   "qk q 2 2 head12": [
+    0.356,
+    0.0,
+    "structural",
+    0.3564,
+    0.0
+   ],
+   "qk q 2 2 head13": [
+    0.357,
+    0.0,
+    "structural",
+    0.3567,
+    0.0
+   ],
+   "qk q 2 2 mlp0": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk q 2 2 mlp1": [
+    0.357,
+    0.0,
+    "structural",
+    0.3568,
+    0.0
+   ],
+   "qk k 2 2 wte": [
+    0.357,
+    0.0,
+    "structural",
+    0.3569,
+    0.0
+   ],
+   "qk k 2 2 wpe": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk k 2 2 head00": [
+    0.357,
+    0.0,
+    "structural",
+    0.3569,
+    0.0
+   ],
+   "qk k 2 2 head01": [
+    0.357,
+    0.0,
+    "structural",
+    0.3567,
+    0.0
+   ],
+   "qk k 2 2 head02": [
+    0.357,
+    0.0,
+    "structural",
+    0.3567,
+    0.0
+   ],
+   "qk k 2 2 head03": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk k 2 2 head10": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk k 2 2 head11": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk k 2 2 head12": [
+    0.356,
+    0.0,
+    "structural",
+    0.3564,
+    0.0
+   ],
+   "qk k 2 2 head13": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk k 2 2 mlp0": [
+    0.356,
+    0.0,
+    "structural",
+    0.3564,
+    0.0
+   ],
+   "qk k 2 2 mlp1": [
+    0.358,
+    0.0,
+    "structural",
+    0.3577,
+    0.0
+   ],
+   "qk q 2 3 wte": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk q 2 3 wpe": [
+    0.356,
+    0.0,
+    "structural",
+    0.3562,
+    0.0
+   ],
+   "qk q 2 3 head00": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk q 2 3 head01": [
+    0.357,
+    0.0,
+    "structural",
+    0.3568,
+    0.0
+   ],
+   "qk q 2 3 head02": [
+    0.356,
+    0.0,
+    "structural",
+    0.3562,
+    0.0
+   ],
+   "qk q 2 3 head03": [
+    0.356,
+    0.0,
+    "structural",
+    0.3564,
+    0.0
+   ],
+   "qk q 2 3 head10": [
+    0.356,
+    0.0,
+    "structural",
+    0.3564,
+    0.0
+   ],
+   "qk q 2 3 head11": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk q 2 3 head12": [
+    0.357,
+    0.0,
+    "structural",
+    0.3567,
+    0.0
+   ],
+   "qk q 2 3 head13": [
+    0.357,
+    0.0,
+    "structural",
+    0.3568,
+    0.0
+   ],
+   "qk q 2 3 mlp0": [
+    0.357,
+    0.0,
+    "structural",
+    0.3567,
+    0.0
+   ],
+   "qk q 2 3 mlp1": [
+    0.357,
+    0.0,
+    "structural",
+    0.3568,
+    0.0
+   ],
+   "qk k 2 3 wte": [
+    0.357,
+    0.0,
+    "structural",
+    0.357,
+    0.0
+   ],
+   "qk k 2 3 wpe": [
+    0.356,
+    0.0,
+    "structural",
+    0.3563,
+    0.0
+   ],
+   "qk k 2 3 head00": [
+    0.356,
+    0.0,
+    "structural",
+    0.3562,
+    0.0
+   ],
+   "qk k 2 3 head01": [
+    0.357,
+    0.0,
+    "structural",
+    0.3568,
+    0.0
+   ],
+   "qk k 2 3 head02": [
+    0.356,
+    0.0,
+    "structural",
+    0.3563,
+    0.0
+   ],
+   "qk k 2 3 head03": [
+    0.357,
+    0.0,
+    "structural",
+    0.3568,
+    0.0
+   ],
+   "qk k 2 3 head10": [
+    0.356,
+    0.0,
+    "structural",
+    0.356,
+    0.0
+   ],
+   "qk k 2 3 head11": [
+    0.357,
+    0.0,
+    "structural",
+    0.3567,
+    0.0
+   ],
+   "qk k 2 3 head12": [
+    0.356,
+    0.0,
+    "structural",
+    0.3563,
+    0.0
+   ],
+   "qk k 2 3 head13": [
+    0.357,
+    0.0,
+    "structural",
+    0.3566,
+    0.0
+   ],
+   "qk k 2 3 mlp0": [
+    0.356,
+    0.0,
+    "structural",
+    0.3564,
+    0.0
+   ],
+   "qk k 2 3 mlp1": [
+    0.358,
+    0.0,
+    "structural",
+    0.3581,
+    0.0
+   ]
+  },
+  "pairs_pass": 0,
+  "pairs_n": 945,
+  "pairs_cp99": 0.0,
+  "pair_fail_structural": 945,
+  "pair_fail_precision": 0,
+  "worst": [
+   [
+    0.16,
+    "gdelete head 2 0 + delete mlp 0",
+    "structural"
+   ],
+   [
+    0.164,
+    "delete head 0 2 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.164,
+    "delete head 1 1 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.165,
+    "swap head 0 2 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.166,
+    "gdelete head 0 1 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.167,
+    "delete head 0 1 + delete head 2 0",
+    "structural"
+   ]
+  ]
+ },
+ "3": {
+  "clean": 0.2991277873516083,
+  "singles_pass": 0,
+  "singles_fail": {
+   "clean": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "swap head 0 0": [
+    0.271,
+    0.0,
+    "structural",
+    0.2723,
+    0.009
+   ],
+   "swap head 0 1": [
+    0.296,
+    0.0,
+    "structural",
+    0.2956,
+    0.0
+   ],
+   "swap head 0 2": [
+    0.298,
+    0.0,
+    "structural",
+    0.2982,
+    0.0
+   ],
+   "swap head 0 3": [
+    0.308,
+    0.0,
+    "structural",
+    0.3083,
+    0.0
+   ],
+   "swap head 1 0": [
+    0.292,
+    0.0,
+    "structural",
+    0.2923,
+    0.0
+   ],
+   "swap head 1 1": [
+    0.287,
+    0.0,
+    "structural",
+    0.2867,
+    0.0
+   ],
+   "swap head 1 2": [
+    0.3,
+    0.0,
+    "structural",
+    0.2999,
+    0.0
+   ],
+   "swap head 1 3": [
+    0.289,
+    0.0,
+    "structural",
+    0.2889,
+    0.0
+   ],
+   "swap head 2 0": [
+    0.3,
+    0.0,
+    "structural",
+    0.3001,
+    0.0
+   ],
+   "swap head 2 1": [
+    0.296,
+    0.0,
+    "structural",
+    0.2956,
+    0.0
+   ],
+   "swap head 2 2": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "swap head 2 3": [
+    0.295,
+    0.0,
+    "structural",
+    0.2953,
+    0.0
+   ],
+   "swap mlp 0": [
+    0.318,
+    0.0,
+    "structural",
+    0.3181,
+    0.0008
+   ],
+   "swap mlp 1": [
+    0.275,
+    0.0,
+    "structural",
+    0.2746,
+    0.0003
+   ],
+   "swap mlp 2": [
+    0.299,
+    0.0,
+    "structural",
+    0.299,
+    0.0001
+   ],
+   "delete head 0 0": [
+    0.369,
+    0.0,
+    "structural",
+    0.3691,
+    0.0
+   ],
+   "delete head 0 1": [
+    0.304,
+    0.0,
+    "structural",
+    0.3037,
+    0.0
+   ],
+   "delete head 0 2": [
+    0.307,
+    0.0,
+    "structural",
+    0.307,
+    0.0
+   ],
+   "delete head 0 3": [
+    0.318,
+    0.0,
+    "structural",
+    0.3182,
+    0.0
+   ],
+   "delete head 1 0": [
+    0.292,
+    0.0,
+    "structural",
+    0.2922,
+    0.0
+   ],
+   "delete head 1 1": [
+    0.287,
+    0.0,
+    "structural",
+    0.2868,
+    0.0
+   ],
+   "delete head 1 2": [
+    0.302,
+    0.0,
+    "structural",
+    0.3021,
+    0.0
+   ],
+   "delete head 1 3": [
+    0.291,
+    0.0,
+    "structural",
+    0.2906,
+    0.0
+   ],
+   "delete head 2 0": [
+    0.184,
+    0.0,
+    "structural",
+    0.1889,
+    0.6823
+   ],
+   "delete head 2 1": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "delete head 2 2": [
+    0.296,
+    0.0,
+    "structural",
+    0.2957,
+    0.0
+   ],
+   "delete head 2 3": [
+    0.294,
+    0.0,
+    "structural",
+    0.2943,
+    0.0
+   ],
+   "delete mlp 0": [
+    0.49,
+    0.003,
+    "structural",
+    0.4899,
+    0.0
+   ],
+   "delete mlp 1": [
+    0.429,
+    0.0,
+    "structural",
+    0.4294,
+    0.0
+   ],
+   "delete mlp 2": [
+    0.299,
+    0.0,
+    "structural",
+    0.2994,
+    0.0
+   ],
+   "gdelete head 0 0": [
+    0.314,
+    0.0,
+    "structural",
+    0.314,
+    0.0
+   ],
+   "gdelete head 0 1": [
+    0.297,
+    0.0,
+    "structural",
+    0.2966,
+    0.0
+   ],
+   "gdelete head 0 2": [
+    0.3,
+    0.0,
+    "structural",
+    0.2997,
+    0.0
+   ],
+   "gdelete head 0 3": [
+    0.311,
+    0.0,
+    "structural",
+    0.3114,
+    0.0
+   ],
+   "gdelete head 1 0": [
+    0.296,
+    0.0,
+    "structural",
+    0.2961,
+    0.0
+   ],
+   "gdelete head 1 1": [
+    0.283,
+    0.0,
+    "structural",
+    0.2827,
+    0.0
+   ],
+   "gdelete head 1 2": [
+    0.294,
+    0.0,
+    "structural",
+    0.2938,
+    0.0
+   ],
+   "gdelete head 1 3": [
+    0.289,
+    0.0,
+    "structural",
+    0.2894,
+    0.0
+   ],
+   "gdelete head 2 0": [
+    0.292,
+    0.0,
+    "structural",
+    0.3774,
+    0.6234
+   ],
+   "gdelete head 2 1": [
+    0.295,
+    0.0,
+    "structural",
+    0.2954,
+    0.0
+   ],
+   "gdelete head 2 2": [
+    0.295,
+    0.0,
+    "structural",
+    0.2952,
+    0.0
+   ],
+   "gdelete head 2 3": [
+    0.295,
+    0.0,
+    "structural",
+    0.2954,
+    0.0
+   ],
+   "gdelete mlp 0": [
+    0.882,
+    0.326,
+    "structural",
+    0.932,
+    0.1062
+   ],
+   "gdelete mlp 1": [
+    0.235,
+    0.0,
+    "structural",
+    0.239,
+    0.061
+   ],
+   "gdelete mlp 2": [
+    0.297,
+    0.0,
+    "structural",
+    0.2974,
+    0.0
+   ],
+   "value 0 0 0": [
+    0.322,
+    0.0,
+    "structural",
+    0.3218,
+    0.0
+   ],
+   "value 0 0 1": [
+    0.305,
+    0.0,
+    "structural",
+    0.3051,
+    0.0004
+   ],
+   "value 0 0 2": [
+    0.218,
+    0.0,
+    "structural",
+    0.2185,
+    0.0018
+   ],
+   "value 0 0 3": [
+    0.29,
+    0.0,
+    "structural",
+    0.2903,
+    0.0
+   ],
+   "value 0 0 4": [
+    0.247,
+    0.0,
+    "structural",
+    0.2527,
+    0.0313
+   ],
+   "value 0 0 5": [
+    0.225,
+    0.0,
+    "structural",
+    0.2249,
+    0.0016
+   ],
+   "value 0 0 6": [
+    0.342,
+    0.0,
+    "structural",
+    0.3422,
+    0.0
+   ],
+   "value 0 0 7": [
+    0.337,
+    0.0,
+    "structural",
+    0.3383,
+    0.0063
+   ],
+   "value 0 0 8": [
+    0.26,
+    0.0,
+    "structural",
+    0.2601,
+    0.0094
+   ],
+   "value 0 0 9": [
+    0.323,
+    0.0,
+    "structural",
+    0.3228,
+    0.0003
+   ],
+   "value 0 0 10": [
+    0.309,
+    0.0,
+    "structural",
+    0.309,
+    0.0
+   ],
+   "value 0 1 0": [
+    0.298,
+    0.0,
+    "structural",
+    0.2983,
+    0.0
+   ],
+   "value 0 1 1": [
+    0.283,
+    0.0,
+    "structural",
+    0.2834,
+    0.0
+   ],
+   "value 0 1 2": [
+    0.292,
+    0.0,
+    "structural",
+    0.2921,
+    0.0
+   ],
+   "value 0 1 3": [
+    0.297,
+    0.0,
+    "structural",
+    0.2968,
+    0.0
+   ],
+   "value 0 1 4": [
+    0.296,
+    0.0,
+    "structural",
+    0.2958,
+    0.0
+   ],
+   "value 0 1 5": [
+    0.301,
+    0.0,
+    "structural",
+    0.3014,
+    0.0
+   ],
+   "value 0 1 6": [
+    0.307,
+    0.0,
+    "structural",
+    0.307,
+    0.0
+   ],
+   "value 0 1 7": [
+    0.294,
+    0.0,
+    "structural",
+    0.294,
+    0.0
+   ],
+   "value 0 1 8": [
+    0.294,
+    0.0,
+    "structural",
+    0.2942,
+    0.0
+   ],
+   "value 0 1 9": [
+    0.299,
+    0.0,
+    "structural",
+    0.2989,
+    0.0
+   ],
+   "value 0 1 10": [
+    0.299,
+    0.0,
+    "structural",
+    0.2987,
+    0.0
+   ],
+   "value 0 2 0": [
+    0.298,
+    0.0,
+    "structural",
+    0.298,
+    0.0
+   ],
+   "value 0 2 1": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "value 0 2 2": [
+    0.296,
+    0.0,
+    "structural",
+    0.2957,
+    0.0
+   ],
+   "value 0 2 3": [
+    0.309,
+    0.0,
+    "structural",
+    0.3093,
+    0.0
+   ],
+   "value 0 2 4": [
+    0.291,
+    0.0,
+    "structural",
+    0.2909,
+    0.0
+   ],
+   "value 0 2 5": [
+    0.302,
+    0.0,
+    "structural",
+    0.3019,
+    0.0
+   ],
+   "value 0 2 6": [
+    0.305,
+    0.0,
+    "structural",
+    0.305,
+    0.0
+   ],
+   "value 0 2 7": [
+    0.293,
+    0.0,
+    "structural",
+    0.2932,
+    0.0
+   ],
+   "value 0 2 8": [
+    0.307,
+    0.0,
+    "structural",
+    0.307,
+    0.0
+   ],
+   "value 0 2 9": [
+    0.296,
+    0.0,
+    "structural",
+    0.2964,
+    0.0
+   ],
+   "value 0 2 10": [
+    0.291,
+    0.0,
+    "structural",
+    0.2906,
+    0.0
+   ],
+   "value 0 3 0": [
+    0.288,
+    0.0,
+    "structural",
+    0.2879,
+    0.0
+   ],
+   "value 0 3 1": [
+    0.282,
+    0.0,
+    "structural",
+    0.2819,
+    0.0
+   ],
+   "value 0 3 2": [
+    0.286,
+    0.0,
+    "structural",
+    0.2859,
+    0.0
+   ],
+   "value 0 3 3": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "value 0 3 4": [
+    0.304,
+    0.0,
+    "structural",
+    0.3041,
+    0.0
+   ],
+   "value 0 3 5": [
+    0.306,
+    0.0,
+    "structural",
+    0.3057,
+    0.0
+   ],
+   "value 0 3 6": [
+    0.319,
+    0.0,
+    "structural",
+    0.3194,
+    0.0
+   ],
+   "value 0 3 7": [
+    0.295,
+    0.0,
+    "structural",
+    0.2948,
+    0.0
+   ],
+   "value 0 3 8": [
+    0.3,
+    0.0,
+    "structural",
+    0.3002,
+    0.0
+   ],
+   "value 0 3 9": [
+    0.311,
+    0.0,
+    "structural",
+    0.3113,
+    0.0
+   ],
+   "value 0 3 10": [
+    0.287,
+    0.0,
+    "structural",
+    0.2872,
+    0.0
+   ],
+   "qk q 0 0 wte": [
+    0.369,
+    0.0,
+    "structural",
+    0.3693,
+    0.0001
+   ],
+   "qk q 0 0 wpe": [
+    0.282,
+    0.0,
+    "structural",
+    0.282,
+    0.0
+   ],
+   "qk k 0 0 wte": [
+    0.334,
+    0.0,
+    "structural",
+    0.3344,
+    0.0
+   ],
+   "qk k 0 0 wpe": [
+    0.29,
+    0.0,
+    "structural",
+    0.29,
+    0.0
+   ],
+   "qk q 0 1 wte": [
+    0.309,
+    0.0,
+    "structural",
+    0.3088,
+    0.0
+   ],
+   "qk q 0 1 wpe": [
+    0.282,
+    0.0,
+    "structural",
+    0.2819,
+    0.0
+   ],
+   "qk k 0 1 wte": [
+    0.292,
+    0.0,
+    "structural",
+    0.2918,
+    0.0
+   ],
+   "qk k 0 1 wpe": [
+    0.293,
+    0.0,
+    "structural",
+    0.2931,
+    0.0
+   ],
+   "qk q 0 2 wte": [
+    0.313,
+    0.0,
+    "structural",
+    0.3131,
+    0.0
+   ],
+   "qk q 0 2 wpe": [
+    0.282,
+    0.0,
+    "structural",
+    0.2816,
+    0.0
+   ],
+   "qk k 0 2 wte": [
+    0.297,
+    0.0,
+    "structural",
+    0.2968,
+    0.0
+   ],
+   "qk k 0 2 wpe": [
+    0.306,
+    0.0,
+    "structural",
+    0.3064,
+    0.0
+   ],
+   "qk q 0 3 wte": [
+    0.31,
+    0.0,
+    "structural",
+    0.3101,
+    0.0
+   ],
+   "qk q 0 3 wpe": [
+    0.287,
+    0.0,
+    "structural",
+    0.2874,
+    0.0
+   ],
+   "qk k 0 3 wte": [
+    0.296,
+    0.0,
+    "structural",
+    0.2961,
+    0.0
+   ],
+   "qk k 0 3 wpe": [
+    0.302,
+    0.0,
+    "structural",
+    0.3024,
+    0.0
+   ],
+   "qk q 1 0 wte": [
+    0.288,
+    0.0,
+    "structural",
+    0.288,
+    0.0
+   ],
+   "qk q 1 0 wpe": [
+    0.293,
+    0.0,
+    "structural",
+    0.2929,
+    0.0
+   ],
+   "qk q 1 0 head00": [
+    0.29,
+    0.0,
+    "structural",
+    0.2903,
+    0.0
+   ],
+   "qk q 1 0 head01": [
+    0.295,
+    0.0,
+    "structural",
+    0.2953,
+    0.0
+   ],
+   "qk q 1 0 head02": [
+    0.298,
+    0.0,
+    "structural",
+    0.2977,
+    0.0
+   ],
+   "qk q 1 0 head03": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk q 1 0 mlp0": [
+    0.305,
+    0.0,
+    "structural",
+    0.3046,
+    0.0
+   ],
+   "qk k 1 0 wte": [
+    0.294,
+    0.0,
+    "structural",
+    0.2938,
+    0.0
+   ],
+   "qk k 1 0 wpe": [
+    0.295,
+    0.0,
+    "structural",
+    0.295,
+    0.0
+   ],
+   "qk k 1 0 head00": [
+    0.293,
+    0.0,
+    "structural",
+    0.2933,
+    0.0
+   ],
+   "qk k 1 0 head01": [
+    0.297,
+    0.0,
+    "structural",
+    0.2971,
+    0.0
+   ],
+   "qk k 1 0 head02": [
+    0.295,
+    0.0,
+    "structural",
+    0.295,
+    0.0
+   ],
+   "qk k 1 0 head03": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk k 1 0 mlp0": [
+    0.297,
+    0.0,
+    "structural",
+    0.2968,
+    0.0
+   ],
+   "qk q 1 1 wte": [
+    0.289,
+    0.0,
+    "structural",
+    0.2893,
+    0.0
+   ],
+   "qk q 1 1 wpe": [
+    0.293,
+    0.0,
+    "structural",
+    0.2934,
+    0.0
+   ],
+   "qk q 1 1 head00": [
+    0.295,
+    0.0,
+    "structural",
+    0.2948,
+    0.0
+   ],
+   "qk q 1 1 head01": [
+    0.294,
+    0.0,
+    "structural",
+    0.2943,
+    0.0
+   ],
+   "qk q 1 1 head02": [
+    0.295,
+    0.0,
+    "structural",
+    0.2954,
+    0.0
+   ],
+   "qk q 1 1 head03": [
+    0.297,
+    0.0,
+    "structural",
+    0.2974,
+    0.0
+   ],
+   "qk q 1 1 mlp0": [
+    0.294,
+    0.0,
+    "structural",
+    0.2943,
+    0.0
+   ],
+   "qk k 1 1 wte": [
+    0.297,
+    0.0,
+    "structural",
+    0.2968,
+    0.0
+   ],
+   "qk k 1 1 wpe": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "qk k 1 1 head00": [
+    0.295,
+    0.0,
+    "structural",
+    0.2952,
+    0.0
+   ],
+   "qk k 1 1 head01": [
+    0.295,
+    0.0,
+    "structural",
+    0.2947,
+    0.0
+   ],
+   "qk k 1 1 head02": [
+    0.295,
+    0.0,
+    "structural",
+    0.2953,
+    0.0
+   ],
+   "qk k 1 1 head03": [
+    0.295,
+    0.0,
+    "structural",
+    0.2952,
+    0.0
+   ],
+   "qk k 1 1 mlp0": [
+    0.291,
+    0.0,
+    "structural",
+    0.2907,
+    0.0
+   ],
+   "qk q 1 2 wte": [
+    0.295,
+    0.0,
+    "structural",
+    0.2948,
+    0.0
+   ],
+   "qk q 1 2 wpe": [
+    0.293,
+    0.0,
+    "structural",
+    0.2928,
+    0.0
+   ],
+   "qk q 1 2 head00": [
+    0.297,
+    0.0,
+    "structural",
+    0.2966,
+    0.0
+   ],
+   "qk q 1 2 head01": [
+    0.294,
+    0.0,
+    "structural",
+    0.2939,
+    0.0
+   ],
+   "qk q 1 2 head02": [
+    0.295,
+    0.0,
+    "structural",
+    0.2954,
+    0.0
+   ],
+   "qk q 1 2 head03": [
+    0.296,
+    0.0,
+    "structural",
+    0.2956,
+    0.0
+   ],
+   "qk q 1 2 mlp0": [
+    0.298,
+    0.0,
+    "structural",
+    0.298,
+    0.0
+   ],
+   "qk k 1 2 wte": [
+    0.293,
+    0.0,
+    "structural",
+    0.2933,
+    0.0
+   ],
+   "qk k 1 2 wpe": [
+    0.296,
+    0.0,
+    "structural",
+    0.2958,
+    0.0
+   ],
+   "qk k 1 2 head00": [
+    0.295,
+    0.0,
+    "structural",
+    0.2953,
+    0.0
+   ],
+   "qk k 1 2 head01": [
+    0.296,
+    0.0,
+    "structural",
+    0.2956,
+    0.0
+   ],
+   "qk k 1 2 head02": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "qk k 1 2 head03": [
+    0.294,
+    0.0,
+    "structural",
+    0.2942,
+    0.0
+   ],
+   "qk k 1 2 mlp0": [
+    0.3,
+    0.0,
+    "structural",
+    0.3001,
+    0.0
+   ],
+   "qk q 1 3 wte": [
+    0.292,
+    0.0,
+    "structural",
+    0.2921,
+    0.0
+   ],
+   "qk q 1 3 wpe": [
+    0.295,
+    0.0,
+    "structural",
+    0.295,
+    0.0
+   ],
+   "qk q 1 3 head00": [
+    0.292,
+    0.0,
+    "structural",
+    0.2921,
+    0.0
+   ],
+   "qk q 1 3 head01": [
+    0.295,
+    0.0,
+    "structural",
+    0.2946,
+    0.0
+   ],
+   "qk q 1 3 head02": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "qk q 1 3 head03": [
+    0.295,
+    0.0,
+    "structural",
+    0.2946,
+    0.0
+   ],
+   "qk q 1 3 mlp0": [
+    0.295,
+    0.0,
+    "structural",
+    0.2953,
+    0.0
+   ],
+   "qk k 1 3 wte": [
+    0.296,
+    0.0,
+    "structural",
+    0.2963,
+    0.0
+   ],
+   "qk k 1 3 wpe": [
+    0.294,
+    0.0,
+    "structural",
+    0.2941,
+    0.0
+   ],
+   "qk k 1 3 head00": [
+    0.291,
+    0.0,
+    "structural",
+    0.2908,
+    0.0
+   ],
+   "qk k 1 3 head01": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk k 1 3 head02": [
+    0.296,
+    0.0,
+    "structural",
+    0.296,
+    0.0
+   ],
+   "qk k 1 3 head03": [
+    0.296,
+    0.0,
+    "structural",
+    0.2957,
+    0.0
+   ],
+   "qk k 1 3 mlp0": [
+    0.294,
+    0.0,
+    "structural",
+    0.294,
+    0.0
+   ],
+   "qk q 2 0 wte": [
+    0.291,
+    0.0,
+    "structural",
+    0.2913,
+    0.0
+   ],
+   "qk q 2 0 wpe": [
+    0.269,
+    0.0,
+    "structural",
+    0.2687,
+    0.0
+   ],
+   "qk q 2 0 head00": [
+    0.291,
+    0.0,
+    "structural",
+    0.2912,
+    0.0
+   ],
+   "qk q 2 0 head01": [
+    0.295,
+    0.0,
+    "structural",
+    0.2954,
+    0.0
+   ],
+   "qk q 2 0 head02": [
+    0.292,
+    0.0,
+    "structural",
+    0.2921,
+    0.0
+   ],
+   "qk q 2 0 head03": [
+    0.29,
+    0.0,
+    "structural",
+    0.2904,
+    0.0
+   ],
+   "qk q 2 0 head10": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "qk q 2 0 head11": [
+    0.292,
+    0.0,
+    "structural",
+    0.2924,
+    0.0
+   ],
+   "qk q 2 0 head12": [
+    0.295,
+    0.0,
+    "structural",
+    0.2952,
+    0.0
+   ],
+   "qk q 2 0 head13": [
+    0.296,
+    0.0,
+    "structural",
+    0.2959,
+    0.0
+   ],
+   "qk q 2 0 mlp0": [
+    0.322,
+    0.0,
+    "structural",
+    0.3224,
+    0.0
+   ],
+   "qk q 2 0 mlp1": [
+    0.283,
+    0.0,
+    "structural",
+    0.2833,
+    0.008
+   ],
+   "qk k 2 0 wte": [
+    0.299,
+    0.0,
+    "structural",
+    0.2991,
+    0.0
+   ],
+   "qk k 2 0 wpe": [
+    0.272,
+    0.0,
+    "structural",
+    0.2722,
+    0.0
+   ],
+   "qk k 2 0 head00": [
+    0.291,
+    0.0,
+    "structural",
+    0.2908,
+    0.0
+   ],
+   "qk k 2 0 head01": [
+    0.297,
+    0.0,
+    "structural",
+    0.2969,
+    0.0
+   ],
+   "qk k 2 0 head02": [
+    0.297,
+    0.0,
+    "structural",
+    0.2966,
+    0.0
+   ],
+   "qk k 2 0 head03": [
+    0.29,
+    0.0,
+    "structural",
+    0.2897,
+    0.0
+   ],
+   "qk k 2 0 head10": [
+    0.298,
+    0.0,
+    "structural",
+    0.2984,
+    0.0
+   ],
+   "qk k 2 0 head11": [
+    0.297,
+    0.0,
+    "structural",
+    0.2972,
+    0.0
+   ],
+   "qk k 2 0 head12": [
+    0.299,
+    0.0,
+    "structural",
+    0.2992,
+    0.0
+   ],
+   "qk k 2 0 head13": [
+    0.294,
+    0.0,
+    "structural",
+    0.294,
+    0.0
+   ],
+   "qk k 2 0 mlp0": [
+    0.333,
+    0.0,
+    "structural",
+    0.3328,
+    0.0
+   ],
+   "qk k 2 0 mlp1": [
+    0.237,
+    0.0,
+    "structural",
+    0.2374,
+    0.0049
+   ],
+   "qk q 2 1 wte": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk q 2 1 wpe": [
+    0.295,
+    0.0,
+    "structural",
+    0.295,
+    0.0
+   ],
+   "qk q 2 1 head00": [
+    0.295,
+    0.0,
+    "structural",
+    0.2947,
+    0.0
+   ],
+   "qk q 2 1 head01": [
+    0.295,
+    0.0,
+    "structural",
+    0.2948,
+    0.0
+   ],
+   "qk q 2 1 head02": [
+    0.295,
+    0.0,
+    "structural",
+    0.2948,
+    0.0
+   ],
+   "qk q 2 1 head03": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk q 2 1 head10": [
+    0.295,
+    0.0,
+    "structural",
+    0.2947,
+    0.0
+   ],
+   "qk q 2 1 head11": [
+    0.295,
+    0.0,
+    "structural",
+    0.295,
+    0.0
+   ],
+   "qk q 2 1 head12": [
+    0.295,
+    0.0,
+    "structural",
+    0.295,
+    0.0
+   ],
+   "qk q 2 1 head13": [
+    0.295,
+    0.0,
+    "structural",
+    0.2948,
+    0.0
+   ],
+   "qk q 2 1 mlp0": [
+    0.295,
+    0.0,
+    "structural",
+    0.2952,
+    0.0
+   ],
+   "qk q 2 1 mlp1": [
+    0.295,
+    0.0,
+    "structural",
+    0.2952,
+    0.0
+   ],
+   "qk k 2 1 wte": [
+    0.295,
+    0.0,
+    "structural",
+    0.2947,
+    0.0
+   ],
+   "qk k 2 1 wpe": [
+    0.294,
+    0.0,
+    "structural",
+    0.2941,
+    0.0
+   ],
+   "qk k 2 1 head00": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk k 2 1 head01": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk k 2 1 head02": [
+    0.295,
+    0.0,
+    "structural",
+    0.2948,
+    0.0
+   ],
+   "qk k 2 1 head03": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk k 2 1 head10": [
+    0.295,
+    0.0,
+    "structural",
+    0.2948,
+    0.0
+   ],
+   "qk k 2 1 head11": [
+    0.295,
+    0.0,
+    "structural",
+    0.2948,
+    0.0
+   ],
+   "qk k 2 1 head12": [
+    0.295,
+    0.0,
+    "structural",
+    0.295,
+    0.0
+   ],
+   "qk k 2 1 head13": [
+    0.295,
+    0.0,
+    "structural",
+    0.295,
+    0.0
+   ],
+   "qk k 2 1 mlp0": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "qk k 2 1 mlp1": [
+    0.295,
+    0.0,
+    "structural",
+    0.2954,
+    0.0
+   ],
+   "qk q 2 2 wte": [
+    0.295,
+    0.0,
+    "structural",
+    0.2948,
+    0.0
+   ],
+   "qk q 2 2 wpe": [
+    0.295,
+    0.0,
+    "structural",
+    0.2947,
+    0.0
+   ],
+   "qk q 2 2 head00": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk q 2 2 head01": [
+    0.295,
+    0.0,
+    "structural",
+    0.2947,
+    0.0
+   ],
+   "qk q 2 2 head02": [
+    0.295,
+    0.0,
+    "structural",
+    0.2948,
+    0.0
+   ],
+   "qk q 2 2 head03": [
+    0.295,
+    0.0,
+    "structural",
+    0.2947,
+    0.0
+   ],
+   "qk q 2 2 head10": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "qk q 2 2 head11": [
+    0.294,
+    0.0,
+    "structural",
+    0.2944,
+    0.0
+   ],
+   "qk q 2 2 head12": [
+    0.295,
+    0.0,
+    "structural",
+    0.2947,
+    0.0
+   ],
+   "qk q 2 2 head13": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk q 2 2 mlp0": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "qk q 2 2 mlp1": [
+    0.295,
+    0.0,
+    "structural",
+    0.2952,
+    0.0
+   ],
+   "qk k 2 2 wte": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "qk k 2 2 wpe": [
+    0.295,
+    0.0,
+    "structural",
+    0.2947,
+    0.0
+   ],
+   "qk k 2 2 head00": [
+    0.295,
+    0.0,
+    "structural",
+    0.295,
+    0.0
+   ],
+   "qk k 2 2 head01": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk k 2 2 head02": [
+    0.295,
+    0.0,
+    "structural",
+    0.295,
+    0.0
+   ],
+   "qk k 2 2 head03": [
+    0.295,
+    0.0,
+    "structural",
+    0.2948,
+    0.0
+   ],
+   "qk k 2 2 head10": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk k 2 2 head11": [
+    0.295,
+    0.0,
+    "structural",
+    0.2947,
+    0.0
+   ],
+   "qk k 2 2 head12": [
+    0.295,
+    0.0,
+    "structural",
+    0.2947,
+    0.0
+   ],
+   "qk k 2 2 head13": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk k 2 2 mlp0": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "qk k 2 2 mlp1": [
+    0.295,
+    0.0,
+    "structural",
+    0.2946,
+    0.0
+   ],
+   "qk q 2 3 wte": [
+    0.295,
+    0.0,
+    "structural",
+    0.2948,
+    0.0
+   ],
+   "qk q 2 3 wpe": [
+    0.295,
+    0.0,
+    "structural",
+    0.2946,
+    0.0
+   ],
+   "qk q 2 3 head00": [
+    0.295,
+    0.0,
+    "structural",
+    0.2946,
+    0.0
+   ],
+   "qk q 2 3 head01": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "qk q 2 3 head02": [
+    0.295,
+    0.0,
+    "structural",
+    0.295,
+    0.0
+   ],
+   "qk q 2 3 head03": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk q 2 3 head10": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk q 2 3 head11": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk q 2 3 head12": [
+    0.295,
+    0.0,
+    "structural",
+    0.2948,
+    0.0
+   ],
+   "qk q 2 3 head13": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk q 2 3 mlp0": [
+    0.295,
+    0.0,
+    "structural",
+    0.2952,
+    0.0
+   ],
+   "qk q 2 3 mlp1": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "qk k 2 3 wte": [
+    0.295,
+    0.0,
+    "structural",
+    0.2947,
+    0.0
+   ],
+   "qk k 2 3 wpe": [
+    0.295,
+    0.0,
+    "structural",
+    0.295,
+    0.0
+   ],
+   "qk k 2 3 head00": [
+    0.295,
+    0.0,
+    "structural",
+    0.295,
+    0.0
+   ],
+   "qk k 2 3 head01": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk k 2 3 head02": [
+    0.295,
+    0.0,
+    "structural",
+    0.2952,
+    0.0
+   ],
+   "qk k 2 3 head03": [
+    0.295,
+    0.0,
+    "structural",
+    0.295,
+    0.0
+   ],
+   "qk k 2 3 head10": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "qk k 2 3 head11": [
+    0.295,
+    0.0,
+    "structural",
+    0.2948,
+    0.0
+   ],
+   "qk k 2 3 head12": [
+    0.295,
+    0.0,
+    "structural",
+    0.2951,
+    0.0
+   ],
+   "qk k 2 3 head13": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ],
+   "qk k 2 3 mlp0": [
+    0.296,
+    0.0,
+    "structural",
+    0.2963,
+    0.0
+   ],
+   "qk k 2 3 mlp1": [
+    0.295,
+    0.0,
+    "structural",
+    0.2949,
+    0.0
+   ]
+  },
+  "pairs_pass": 0,
+  "pairs_n": 945,
+  "pairs_cp99": 0.0,
+  "pair_fail_structural": 944,
+  "pair_fail_precision": 1,
+  "worst": [
+   [
+    0.153,
+    "delete head 0 2 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.155,
+    "delete head 2 0 + gdelete mlp 2",
+    "structural"
+   ],
+   [
+    0.156,
+    "gdelete head 0 0 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.158,
+    "gdelete head 1 3 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.164,
+    "gdelete head 0 2 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.166,
+    "delete head 0 0 + delete head 2 0",
+    "structural"
+   ]
+  ]
+ },
+ "4": {
+  "clean": 0.3075888752937317,
+  "singles_pass": 1,
+  "singles_fail": {
+   "clean": [
+    0.307,
+    0.0,
+    "structural",
+    0.3072,
+    0.0
+   ],
+   "swap head 0 0": [
+    0.271,
+    0.0,
+    "structural",
+    0.2722,
+    0.009
+   ],
+   "swap head 0 1": [
+    0.313,
+    0.0,
+    "structural",
+    0.3134,
+    0.0
+   ],
+   "swap head 0 2": [
+    0.304,
+    0.0,
+    "structural",
+    0.3039,
+    0.0
+   ],
+   "swap head 0 3": [
+    0.307,
+    0.0,
+    "structural",
+    0.3072,
+    0.0
+   ],
+   "swap head 1 0": [
+    0.299,
+    0.0,
+    "structural",
+    0.2989,
+    0.0
+   ],
+   "swap head 1 1": [
+    0.301,
+    0.0,
+    "structural",
+    0.3012,
+    0.0
+   ],
+   "swap head 1 2": [
+    0.312,
+    0.0,
+    "structural",
+    0.3118,
+    0.0
+   ],
+   "swap head 1 3": [
+    0.307,
+    0.0,
+    "structural",
+    0.307,
+    0.0
+   ],
+   "swap head 2 0": [
+    0.311,
+    0.0,
+    "structural",
+    0.311,
+    0.0
+   ],
+   "swap head 2 1": [
+    0.308,
+    0.0,
+    "structural",
+    0.3083,
+    0.0
+   ],
+   "swap head 2 2": [
+    0.309,
+    0.0,
+    "structural",
+    0.3087,
+    0.0
+   ],
+   "swap head 2 3": [
+    0.307,
+    0.0,
+    "structural",
+    0.3068,
+    0.0
+   ],
+   "swap mlp 0": [
+    0.321,
+    0.0,
+    "structural",
+    0.3211,
+    0.0008
+   ],
+   "swap mlp 1": [
+    0.325,
+    0.0,
+    "structural",
+    0.3254,
+    0.0003
+   ],
+   "swap mlp 2": [
+    0.309,
+    0.0,
+    "structural",
+    0.3086,
+    0.0001
+   ],
+   "delete head 0 0": [
+    0.372,
+    0.0,
+    "structural",
+    0.3716,
+    0.0
+   ],
+   "delete head 0 1": [
+    0.318,
+    0.0,
+    "structural",
+    0.3179,
+    0.0
+   ],
+   "delete head 0 2": [
+    0.326,
+    0.0,
+    "structural",
+    0.3257,
+    0.0
+   ],
+   "delete head 0 3": [
+    0.323,
+    0.0,
+    "structural",
+    0.3228,
+    0.0
+   ],
+   "delete head 1 0": [
+    0.3,
+    0.0,
+    "structural",
+    0.3002,
+    0.0
+   ],
+   "delete head 1 1": [
+    0.305,
+    0.0,
+    "structural",
+    0.3046,
+    0.0
+   ],
+   "delete head 1 2": [
+    0.316,
+    0.0,
+    "structural",
+    0.3157,
+    0.0
+   ],
+   "delete head 1 3": [
+    0.306,
+    0.0,
+    "structural",
+    0.3063,
+    0.0
+   ],
+   "delete head 2 0": [
+    0.182,
+    0.0,
+    "structural",
+    0.1987,
+    0.6823
+   ],
+   "delete head 2 1": [
+    0.308,
+    0.0,
+    "structural",
+    0.308,
+    0.0
+   ],
+   "delete head 2 2": [
+    0.308,
+    0.0,
+    "structural",
+    0.3077,
+    0.0
+   ],
+   "delete head 2 3": [
+    0.308,
+    0.0,
+    "structural",
+    0.3078,
+    0.0
+   ],
+   "delete mlp 0": [
+    0.524,
+    0.004,
+    "structural",
+    0.5241,
+    0.0
+   ],
+   "delete mlp 1": [
+    0.499,
+    0.001,
+    "structural",
+    0.4994,
+    0.0
+   ],
+   "delete mlp 2": [
+    0.311,
+    0.0,
+    "structural",
+    0.3107,
+    0.0
+   ],
+   "gdelete head 0 0": [
+    0.309,
+    0.0,
+    "structural",
+    0.3094,
+    0.0
+   ],
+   "gdelete head 0 1": [
+    0.313,
+    0.0,
+    "structural",
+    0.3132,
+    0.0
+   ],
+   "gdelete head 0 2": [
+    0.311,
+    0.0,
+    "structural",
+    0.3108,
+    0.0
+   ],
+   "gdelete head 0 3": [
+    0.313,
+    0.0,
+    "structural",
+    0.3134,
+    0.0
+   ],
+   "gdelete head 1 0": [
+    0.303,
+    0.0,
+    "structural",
+    0.3029,
+    0.0
+   ],
+   "gdelete head 1 1": [
+    0.297,
+    0.0,
+    "structural",
+    0.2972,
+    0.0
+   ],
+   "gdelete head 1 2": [
+    0.306,
+    0.0,
+    "structural",
+    0.3064,
+    0.0
+   ],
+   "gdelete head 1 3": [
+    0.304,
+    0.0,
+    "structural",
+    0.3039,
+    0.0
+   ],
+   "gdelete head 2 0": [
+    0.272,
+    0.0,
+    "structural",
+    0.3476,
+    0.6234
+   ],
+   "gdelete head 2 1": [
+    0.308,
+    0.0,
+    "structural",
+    0.3077,
+    0.0
+   ],
+   "gdelete head 2 2": [
+    0.308,
+    0.0,
+    "structural",
+    0.3078,
+    0.0
+   ],
+   "gdelete head 2 3": [
+    0.308,
+    0.0,
+    "structural",
+    0.3082,
+    0.0
+   ],
+   "gdelete mlp 1": [
+    0.249,
+    0.0,
+    "structural",
+    0.2532,
+    0.061
+   ],
+   "gdelete mlp 2": [
+    0.309,
+    0.0,
+    "structural",
+    0.3087,
+    0.0
+   ],
+   "value 0 0 0": [
+    0.347,
+    0.0,
+    "structural",
+    0.3466,
+    0.0
+   ],
+   "value 0 0 1": [
+    0.293,
+    0.0,
+    "structural",
+    0.2931,
+    0.0004
+   ],
+   "value 0 0 2": [
+    0.192,
+    0.0,
+    "structural",
+    0.1921,
+    0.0018
+   ],
+   "value 0 0 3": [
+    0.286,
+    0.0,
+    "structural",
+    0.2861,
+    0.0
+   ],
+   "value 0 0 4": [
+    0.236,
+    0.0,
+    "structural",
+    0.2419,
+    0.0313
+   ],
+   "value 0 0 5": [
+    0.237,
+    0.0,
+    "structural",
+    0.237,
+    0.0016
+   ],
+   "value 0 0 6": [
+    0.331,
+    0.0,
+    "structural",
+    0.331,
+    0.0
+   ],
+   "value 0 0 7": [
+    0.307,
+    0.0,
+    "structural",
+    0.3077,
+    0.0063
+   ],
+   "value 0 0 8": [
+    0.267,
+    0.0,
+    "structural",
+    0.2678,
+    0.0094
+   ],
+   "value 0 0 9": [
+    0.312,
+    0.0,
+    "structural",
+    0.312,
+    0.0003
+   ],
+   "value 0 0 10": [
+    0.327,
+    0.0,
+    "structural",
+    0.3269,
+    0.0
+   ],
+   "value 0 1 0": [
+    0.311,
+    0.0,
+    "structural",
+    0.3107,
+    0.0
+   ],
+   "value 0 1 1": [
+    0.291,
+    0.0,
+    "structural",
+    0.2907,
+    0.0
+   ],
+   "value 0 1 2": [
+    0.304,
+    0.0,
+    "structural",
+    0.3037,
+    0.0
+   ],
+   "value 0 1 3": [
+    0.309,
+    0.0,
+    "structural",
+    0.3086,
+    0.0
+   ],
+   "value 0 1 4": [
+    0.299,
+    0.0,
+    "structural",
+    0.2991,
+    0.0
+   ],
+   "value 0 1 5": [
+    0.308,
+    0.0,
+    "structural",
+    0.3082,
+    0.0
+   ],
+   "value 0 1 6": [
+    0.309,
+    0.0,
+    "structural",
+    0.309,
+    0.0
+   ],
+   "value 0 1 7": [
+    0.306,
+    0.0,
+    "structural",
+    0.3061,
+    0.0
+   ],
+   "value 0 1 8": [
+    0.305,
+    0.0,
+    "structural",
+    0.3053,
+    0.0
+   ],
+   "value 0 1 9": [
+    0.306,
+    0.0,
+    "structural",
+    0.3061,
+    0.0
+   ],
+   "value 0 1 10": [
+    0.31,
+    0.0,
+    "structural",
+    0.3096,
+    0.0
+   ],
+   "value 0 2 0": [
+    0.305,
+    0.0,
+    "structural",
+    0.3053,
+    0.0
+   ],
+   "value 0 2 1": [
+    0.306,
+    0.0,
+    "structural",
+    0.3059,
+    0.0
+   ],
+   "value 0 2 2": [
+    0.311,
+    0.0,
+    "structural",
+    0.3114,
+    0.0
+   ],
+   "value 0 2 3": [
+    0.318,
+    0.0,
+    "structural",
+    0.3181,
+    0.0
+   ],
+   "value 0 2 4": [
+    0.308,
+    0.0,
+    "structural",
+    0.3077,
+    0.0
+   ],
+   "value 0 2 5": [
+    0.314,
+    0.0,
+    "structural",
+    0.3144,
+    0.0
+   ],
+   "value 0 2 6": [
+    0.317,
+    0.0,
+    "structural",
+    0.3167,
+    0.0
+   ],
+   "value 0 2 7": [
+    0.302,
+    0.0,
+    "structural",
+    0.3016,
+    0.0
+   ],
+   "value 0 2 8": [
+    0.319,
+    0.0,
+    "structural",
+    0.3186,
+    0.0
+   ],
+   "value 0 2 9": [
+    0.308,
+    0.0,
+    "structural",
+    0.3077,
+    0.0
+   ],
+   "value 0 2 10": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "value 0 3 0": [
+    0.304,
+    0.0,
+    "structural",
+    0.3042,
+    0.0
+   ],
+   "value 0 3 1": [
+    0.299,
+    0.0,
+    "structural",
+    0.2992,
+    0.0
+   ],
+   "value 0 3 2": [
+    0.301,
+    0.0,
+    "structural",
+    0.3011,
+    0.0
+   ],
+   "value 0 3 3": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "value 0 3 4": [
+    0.309,
+    0.0,
+    "structural",
+    0.3089,
+    0.0
+   ],
+   "value 0 3 5": [
+    0.313,
+    0.0,
+    "structural",
+    0.3128,
+    0.0
+   ],
+   "value 0 3 6": [
+    0.311,
+    0.0,
+    "structural",
+    0.3107,
+    0.0
+   ],
+   "value 0 3 7": [
+    0.308,
+    0.0,
+    "structural",
+    0.3083,
+    0.0
+   ],
+   "value 0 3 8": [
+    0.309,
+    0.0,
+    "structural",
+    0.3088,
+    0.0
+   ],
+   "value 0 3 9": [
+    0.314,
+    0.0,
+    "structural",
+    0.3138,
+    0.0
+   ],
+   "value 0 3 10": [
+    0.305,
+    0.0,
+    "structural",
+    0.3047,
+    0.0
+   ],
+   "qk q 0 0 wte": [
+    0.363,
+    0.0,
+    "structural",
+    0.3628,
+    0.0001
+   ],
+   "qk q 0 0 wpe": [
+    0.296,
+    0.0,
+    "structural",
+    0.2961,
+    0.0
+   ],
+   "qk k 0 0 wte": [
+    0.324,
+    0.0,
+    "structural",
+    0.3239,
+    0.0
+   ],
+   "qk k 0 0 wpe": [
+    0.293,
+    0.0,
+    "structural",
+    0.2931,
+    0.0
+   ],
+   "qk q 0 1 wte": [
+    0.32,
+    0.001,
+    "structural",
+    0.3198,
+    0.0
+   ],
+   "qk q 0 1 wpe": [
+    0.298,
+    0.0,
+    "structural",
+    0.2979,
+    0.0
+   ],
+   "qk k 0 1 wte": [
+    0.306,
+    0.0,
+    "structural",
+    0.3063,
+    0.0
+   ],
+   "qk k 0 1 wpe": [
+    0.307,
+    0.0,
+    "structural",
+    0.3072,
+    0.0
+   ],
+   "qk q 0 2 wte": [
+    0.33,
+    0.0,
+    "structural",
+    0.33,
+    0.0
+   ],
+   "qk q 0 2 wpe": [
+    0.29,
+    0.0,
+    "structural",
+    0.2903,
+    0.0
+   ],
+   "qk k 0 2 wte": [
+    0.309,
+    0.0,
+    "structural",
+    0.3093,
+    0.0
+   ],
+   "qk k 0 2 wpe": [
+    0.319,
+    0.0,
+    "structural",
+    0.3192,
+    0.0
+   ],
+   "qk q 0 3 wte": [
+    0.321,
+    0.0,
+    "structural",
+    0.3214,
+    0.0
+   ],
+   "qk q 0 3 wpe": [
+    0.297,
+    0.0,
+    "structural",
+    0.2972,
+    0.0
+   ],
+   "qk k 0 3 wte": [
+    0.309,
+    0.0,
+    "structural",
+    0.3089,
+    0.0
+   ],
+   "qk k 0 3 wpe": [
+    0.312,
+    0.0,
+    "structural",
+    0.3123,
+    0.0
+   ],
+   "qk q 1 0 wte": [
+    0.301,
+    0.0,
+    "structural",
+    0.3008,
+    0.0
+   ],
+   "qk q 1 0 wpe": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk q 1 0 head00": [
+    0.304,
+    0.0,
+    "structural",
+    0.3042,
+    0.0
+   ],
+   "qk q 1 0 head01": [
+    0.308,
+    0.0,
+    "structural",
+    0.3081,
+    0.0
+   ],
+   "qk q 1 0 head02": [
+    0.306,
+    0.0,
+    "structural",
+    0.3064,
+    0.0
+   ],
+   "qk q 1 0 head03": [
+    0.308,
+    0.0,
+    "structural",
+    0.3077,
+    0.0
+   ],
+   "qk q 1 0 mlp0": [
+    0.309,
+    0.0,
+    "structural",
+    0.3088,
+    0.0
+   ],
+   "qk k 1 0 wte": [
+    0.306,
+    0.0,
+    "structural",
+    0.306,
+    0.0
+   ],
+   "qk k 1 0 wpe": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk k 1 0 head00": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk k 1 0 head01": [
+    0.308,
+    0.0,
+    "structural",
+    0.3084,
+    0.0
+   ],
+   "qk k 1 0 head02": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk k 1 0 head03": [
+    0.308,
+    0.0,
+    "structural",
+    0.3078,
+    0.0
+   ],
+   "qk k 1 0 mlp0": [
+    0.307,
+    0.0,
+    "structural",
+    0.3067,
+    0.0
+   ],
+   "qk q 1 1 wte": [
+    0.304,
+    0.0,
+    "structural",
+    0.3043,
+    0.0
+   ],
+   "qk q 1 1 wpe": [
+    0.306,
+    0.0,
+    "structural",
+    0.3056,
+    0.0
+   ],
+   "qk q 1 1 head00": [
+    0.305,
+    0.0,
+    "structural",
+    0.3051,
+    0.0
+   ],
+   "qk q 1 1 head01": [
+    0.308,
+    0.0,
+    "structural",
+    0.3078,
+    0.0
+   ],
+   "qk q 1 1 head02": [
+    0.305,
+    0.0,
+    "structural",
+    0.305,
+    0.0
+   ],
+   "qk q 1 1 head03": [
+    0.311,
+    0.0,
+    "structural",
+    0.3112,
+    0.0
+   ],
+   "qk q 1 1 mlp0": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk k 1 1 wte": [
+    0.308,
+    0.0,
+    "structural",
+    0.3077,
+    0.0
+   ],
+   "qk k 1 1 wpe": [
+    0.307,
+    0.0,
+    "structural",
+    0.3067,
+    0.0
+   ],
+   "qk k 1 1 head00": [
+    0.308,
+    0.0,
+    "structural",
+    0.3076,
+    0.0
+   ],
+   "qk k 1 1 head01": [
+    0.306,
+    0.0,
+    "structural",
+    0.3064,
+    0.0
+   ],
+   "qk k 1 1 head02": [
+    0.308,
+    0.0,
+    "structural",
+    0.3078,
+    0.0
+   ],
+   "qk k 1 1 head03": [
+    0.307,
+    0.0,
+    "structural",
+    0.307,
+    0.0
+   ],
+   "qk k 1 1 mlp0": [
+    0.305,
+    0.0,
+    "structural",
+    0.3051,
+    0.0
+   ],
+   "qk q 1 2 wte": [
+    0.308,
+    0.0,
+    "structural",
+    0.3077,
+    0.0
+   ],
+   "qk q 1 2 wpe": [
+    0.306,
+    0.0,
+    "structural",
+    0.3064,
+    0.0
+   ],
+   "qk q 1 2 head00": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk q 1 2 head01": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk q 1 2 head02": [
+    0.309,
+    0.0,
+    "structural",
+    0.3092,
+    0.0
+   ],
+   "qk q 1 2 head03": [
+    0.305,
+    0.0,
+    "structural",
+    0.3048,
+    0.0
+   ],
+   "qk q 1 2 mlp0": [
+    0.311,
+    0.0,
+    "structural",
+    0.3113,
+    0.0
+   ],
+   "qk k 1 2 wte": [
+    0.308,
+    0.0,
+    "structural",
+    0.3079,
+    0.0
+   ],
+   "qk k 1 2 wpe": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk k 1 2 head00": [
+    0.309,
+    0.0,
+    "structural",
+    0.3087,
+    0.0
+   ],
+   "qk k 1 2 head01": [
+    0.308,
+    0.0,
+    "structural",
+    0.3083,
+    0.0
+   ],
+   "qk k 1 2 head02": [
+    0.308,
+    0.0,
+    "structural",
+    0.3081,
+    0.0
+   ],
+   "qk k 1 2 head03": [
+    0.309,
+    0.0,
+    "structural",
+    0.3086,
+    0.0
+   ],
+   "qk k 1 2 mlp0": [
+    0.313,
+    0.0,
+    "structural",
+    0.3127,
+    0.0
+   ],
+   "qk q 1 3 wte": [
+    0.305,
+    0.0,
+    "structural",
+    0.3053,
+    0.0
+   ],
+   "qk q 1 3 wpe": [
+    0.307,
+    0.0,
+    "structural",
+    0.3069,
+    0.0
+   ],
+   "qk q 1 3 head00": [
+    0.303,
+    0.0,
+    "structural",
+    0.3029,
+    0.0
+   ],
+   "qk q 1 3 head01": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk q 1 3 head02": [
+    0.308,
+    0.0,
+    "structural",
+    0.3079,
+    0.0
+   ],
+   "qk q 1 3 head03": [
+    0.309,
+    0.0,
+    "structural",
+    0.3087,
+    0.0
+   ],
+   "qk q 1 3 mlp0": [
+    0.31,
+    0.0,
+    "structural",
+    0.3097,
+    0.0
+   ],
+   "qk k 1 3 wte": [
+    0.308,
+    0.0,
+    "structural",
+    0.308,
+    0.0
+   ],
+   "qk k 1 3 wpe": [
+    0.308,
+    0.0,
+    "structural",
+    0.3081,
+    0.0
+   ],
+   "qk k 1 3 head00": [
+    0.307,
+    0.0,
+    "structural",
+    0.3071,
+    0.0
+   ],
+   "qk k 1 3 head01": [
+    0.308,
+    0.0,
+    "structural",
+    0.3081,
+    0.0
+   ],
+   "qk k 1 3 head02": [
+    0.308,
+    0.0,
+    "structural",
+    0.3082,
+    0.0
+   ],
+   "qk k 1 3 head03": [
+    0.309,
+    0.0,
+    "structural",
+    0.3087,
+    0.0
+   ],
+   "qk k 1 3 mlp0": [
+    0.306,
+    0.0,
+    "structural",
+    0.3059,
+    0.0
+   ],
+   "qk q 2 0 wte": [
+    0.303,
+    0.0,
+    "structural",
+    0.303,
+    0.0
+   ],
+   "qk q 2 0 wpe": [
+    0.28,
+    0.0,
+    "structural",
+    0.2803,
+    0.0
+   ],
+   "qk q 2 0 head00": [
+    0.3,
+    0.0,
+    "structural",
+    0.3004,
+    0.0
+   ],
+   "qk q 2 0 head01": [
+    0.308,
+    0.0,
+    "structural",
+    0.3078,
+    0.0
+   ],
+   "qk q 2 0 head02": [
+    0.309,
+    0.0,
+    "structural",
+    0.3093,
+    0.0
+   ],
+   "qk q 2 0 head03": [
+    0.303,
+    0.0,
+    "structural",
+    0.3032,
+    0.0
+   ],
+   "qk q 2 0 head10": [
+    0.308,
+    0.0,
+    "structural",
+    0.3076,
+    0.0
+   ],
+   "qk q 2 0 head11": [
+    0.305,
+    0.0,
+    "structural",
+    0.3052,
+    0.0
+   ],
+   "qk q 2 0 head12": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk q 2 0 head13": [
+    0.308,
+    0.0,
+    "structural",
+    0.3076,
+    0.0
+   ],
+   "qk q 2 0 mlp0": [
+    0.333,
+    0.0,
+    "structural",
+    0.333,
+    0.0
+   ],
+   "qk q 2 0 mlp1": [
+    0.298,
+    0.0,
+    "structural",
+    0.2983,
+    0.008
+   ],
+   "qk k 2 0 wte": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk k 2 0 wpe": [
+    0.283,
+    0.0,
+    "structural",
+    0.2831,
+    0.0
+   ],
+   "qk k 2 0 head00": [
+    0.299,
+    0.0,
+    "structural",
+    0.2987,
+    0.0
+   ],
+   "qk k 2 0 head01": [
+    0.304,
+    0.0,
+    "structural",
+    0.3039,
+    0.0
+   ],
+   "qk k 2 0 head02": [
+    0.307,
+    0.0,
+    "structural",
+    0.3071,
+    0.0
+   ],
+   "qk k 2 0 head03": [
+    0.306,
+    0.0,
+    "structural",
+    0.3061,
+    0.0
+   ],
+   "qk k 2 0 head10": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk k 2 0 head11": [
+    0.307,
+    0.0,
+    "structural",
+    0.3067,
+    0.0
+   ],
+   "qk k 2 0 head12": [
+    0.311,
+    0.0,
+    "structural",
+    0.3112,
+    0.0
+   ],
+   "qk k 2 0 head13": [
+    0.307,
+    0.0,
+    "structural",
+    0.3068,
+    0.0
+   ],
+   "qk k 2 0 mlp0": [
+    0.332,
+    0.0,
+    "structural",
+    0.3324,
+    0.0
+   ],
+   "qk k 2 0 mlp1": [
+    0.259,
+    0.0,
+    "structural",
+    0.2596,
+    0.0049
+   ],
+   "qk q 2 1 wte": [
+    0.307,
+    0.0,
+    "structural",
+    0.3072,
+    0.0
+   ],
+   "qk q 2 1 wpe": [
+    0.308,
+    0.0,
+    "structural",
+    0.3076,
+    0.0
+   ],
+   "qk q 2 1 head00": [
+    0.307,
+    0.0,
+    "structural",
+    0.3071,
+    0.0
+   ],
+   "qk q 2 1 head01": [
+    0.307,
+    0.0,
+    "structural",
+    0.3071,
+    0.0
+   ],
+   "qk q 2 1 head02": [
+    0.307,
+    0.0,
+    "structural",
+    0.3071,
+    0.0
+   ],
+   "qk q 2 1 head03": [
+    0.307,
+    0.0,
+    "structural",
+    0.3072,
+    0.0
+   ],
+   "qk q 2 1 head10": [
+    0.307,
+    0.0,
+    "structural",
+    0.3072,
+    0.0
+   ],
+   "qk q 2 1 head11": [
+    0.307,
+    0.0,
+    "structural",
+    0.3071,
+    0.0
+   ],
+   "qk q 2 1 head12": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk q 2 1 head13": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk q 2 1 mlp0": [
+    0.307,
+    0.0,
+    "structural",
+    0.3072,
+    0.0
+   ],
+   "qk q 2 1 mlp1": [
+    0.308,
+    0.0,
+    "structural",
+    0.3084,
+    0.0
+   ],
+   "qk k 2 1 wte": [
+    0.308,
+    0.0,
+    "structural",
+    0.3077,
+    0.0
+   ],
+   "qk k 2 1 wpe": [
+    0.307,
+    0.0,
+    "structural",
+    0.3071,
+    0.0
+   ],
+   "qk k 2 1 head00": [
+    0.308,
+    0.0,
+    "structural",
+    0.3078,
+    0.0
+   ],
+   "qk k 2 1 head01": [
+    0.307,
+    0.0,
+    "structural",
+    0.307,
+    0.0
+   ],
+   "qk k 2 1 head02": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk k 2 1 head03": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk k 2 1 head10": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk k 2 1 head11": [
+    0.307,
+    0.0,
+    "structural",
+    0.3072,
+    0.0
+   ],
+   "qk k 2 1 head12": [
+    0.308,
+    0.0,
+    "structural",
+    0.3077,
+    0.0
+   ],
+   "qk k 2 1 head13": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk k 2 1 mlp0": [
+    0.308,
+    0.0,
+    "structural",
+    0.3082,
+    0.0
+   ],
+   "qk k 2 1 mlp1": [
+    0.307,
+    0.0,
+    "structural",
+    0.3069,
+    0.0
+   ],
+   "qk q 2 2 wte": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk q 2 2 wpe": [
+    0.307,
+    0.0,
+    "structural",
+    0.3069,
+    0.0
+   ],
+   "qk q 2 2 head00": [
+    0.307,
+    0.0,
+    "structural",
+    0.3072,
+    0.0
+   ],
+   "qk q 2 2 head01": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk q 2 2 head02": [
+    0.307,
+    0.0,
+    "structural",
+    0.3071,
+    0.0
+   ],
+   "qk q 2 2 head03": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk q 2 2 head10": [
+    0.307,
+    0.0,
+    "structural",
+    0.3072,
+    0.0
+   ],
+   "qk q 2 2 head11": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk q 2 2 head12": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk q 2 2 head13": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk q 2 2 mlp0": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk q 2 2 mlp1": [
+    0.308,
+    0.0,
+    "structural",
+    0.3078,
+    0.0
+   ],
+   "qk k 2 2 wte": [
+    0.307,
+    0.0,
+    "structural",
+    0.3071,
+    0.0
+   ],
+   "qk k 2 2 wpe": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk k 2 2 head00": [
+    0.307,
+    0.0,
+    "structural",
+    0.307,
+    0.0
+   ],
+   "qk k 2 2 head01": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk k 2 2 head02": [
+    0.307,
+    0.0,
+    "structural",
+    0.3071,
+    0.0
+   ],
+   "qk k 2 2 head03": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk k 2 2 head10": [
+    0.307,
+    0.0,
+    "structural",
+    0.3072,
+    0.0
+   ],
+   "qk k 2 2 head11": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk k 2 2 head12": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk k 2 2 head13": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk k 2 2 mlp0": [
+    0.308,
+    0.0,
+    "structural",
+    0.3078,
+    0.0
+   ],
+   "qk k 2 2 mlp1": [
+    0.308,
+    0.0,
+    "structural",
+    0.3082,
+    0.0
+   ],
+   "qk q 2 3 wte": [
+    0.307,
+    0.0,
+    "structural",
+    0.3072,
+    0.0
+   ],
+   "qk q 2 3 wpe": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk q 2 3 head00": [
+    0.307,
+    0.0,
+    "structural",
+    0.3072,
+    0.0
+   ],
+   "qk q 2 3 head01": [
+    0.307,
+    0.0,
+    "structural",
+    0.3071,
+    0.0
+   ],
+   "qk q 2 3 head02": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk q 2 3 head03": [
+    0.307,
+    0.0,
+    "structural",
+    0.3072,
+    0.0
+   ],
+   "qk q 2 3 head10": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk q 2 3 head11": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk q 2 3 head12": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk q 2 3 head13": [
+    0.308,
+    0.0,
+    "structural",
+    0.3076,
+    0.0
+   ],
+   "qk q 2 3 mlp0": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk q 2 3 mlp1": [
+    0.307,
+    0.0,
+    "structural",
+    0.3071,
+    0.0
+   ],
+   "qk k 2 3 wte": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk k 2 3 wpe": [
+    0.307,
+    0.0,
+    "structural",
+    0.3068,
+    0.0
+   ],
+   "qk k 2 3 head00": [
+    0.307,
+    0.0,
+    "structural",
+    0.3071,
+    0.0
+   ],
+   "qk k 2 3 head01": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk k 2 3 head02": [
+    0.307,
+    0.0,
+    "structural",
+    0.3071,
+    0.0
+   ],
+   "qk k 2 3 head03": [
+    0.307,
+    0.0,
+    "structural",
+    0.307,
+    0.0
+   ],
+   "qk k 2 3 head10": [
+    0.307,
+    0.0,
+    "structural",
+    0.3074,
+    0.0
+   ],
+   "qk k 2 3 head11": [
+    0.307,
+    0.0,
+    "structural",
+    0.3072,
+    0.0
+   ],
+   "qk k 2 3 head12": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk k 2 3 head13": [
+    0.307,
+    0.0,
+    "structural",
+    0.3073,
+    0.0
+   ],
+   "qk k 2 3 mlp0": [
+    0.307,
+    0.0,
+    "structural",
+    0.3067,
+    0.0
+   ],
+   "qk k 2 3 mlp1": [
+    0.308,
+    0.0,
+    "structural",
+    0.3077,
+    0.0
+   ]
+  },
+  "pairs_pass": 18,
+  "pairs_n": 945,
+  "pairs_cp99": 0.0102,
+  "pair_fail_structural": 927,
+  "pair_fail_precision": 0,
+  "worst": [
+   [
+    0.15,
+    "gdelete head 1 3 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.154,
+    "delete head 0 2 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.169,
+    "delete head 2 0 + delete head 2 1",
+    "structural"
+   ],
+   [
+    0.17,
+    "swap head 0 2 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.171,
+    "delete head 2 0 + gdelete head 2 2",
+    "structural"
+   ],
+   [
+    0.171,
+    "swap head 0 1 + delete head 2 0",
+    "structural"
+   ]
+  ]
+ },
+ "6": {
+  "clean": 0.3202666640281677,
+  "singles_pass": 1,
+  "singles_fail": {
+   "clean": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "swap head 0 0": [
+    0.293,
+    0.0,
+    "structural",
+    0.2947,
+    0.009
+   ],
+   "swap head 0 1": [
+    0.304,
+    0.0,
+    "structural",
+    0.3037,
+    0.0
+   ],
+   "swap head 0 2": [
+    0.31,
+    0.0,
+    "structural",
+    0.3098,
+    0.0
+   ],
+   "swap head 0 3": [
+    0.312,
+    0.0,
+    "structural",
+    0.312,
+    0.0
+   ],
+   "swap head 1 0": [
+    0.319,
+    0.0,
+    "structural",
+    0.3187,
+    0.0
+   ],
+   "swap head 1 1": [
+    0.32,
+    0.0,
+    "structural",
+    0.3204,
+    0.0
+   ],
+   "swap head 1 2": [
+    0.323,
+    0.0,
+    "structural",
+    0.3231,
+    0.0
+   ],
+   "swap head 1 3": [
+    0.322,
+    0.0,
+    "structural",
+    0.3217,
+    0.0
+   ],
+   "swap head 2 0": [
+    0.317,
+    0.0,
+    "structural",
+    0.3172,
+    0.0
+   ],
+   "swap head 2 1": [
+    0.322,
+    0.0,
+    "structural",
+    0.3223,
+    0.0
+   ],
+   "swap head 2 2": [
+    0.321,
+    0.0,
+    "structural",
+    0.3214,
+    0.0
+   ],
+   "swap head 2 3": [
+    0.322,
+    0.0,
+    "structural",
+    0.3222,
+    0.0
+   ],
+   "swap mlp 0": [
+    0.333,
+    0.001,
+    "structural",
+    0.3335,
+    0.0008
+   ],
+   "swap mlp 1": [
+    0.351,
+    0.0,
+    "structural",
+    0.351,
+    0.0003
+   ],
+   "swap mlp 2": [
+    0.321,
+    0.0,
+    "structural",
+    0.321,
+    0.0001
+   ],
+   "delete head 0 0": [
+    0.363,
+    0.0,
+    "structural",
+    0.3632,
+    0.0
+   ],
+   "delete head 0 1": [
+    0.311,
+    0.0,
+    "structural",
+    0.3108,
+    0.0
+   ],
+   "delete head 0 2": [
+    0.346,
+    0.001,
+    "structural",
+    0.3462,
+    0.0
+   ],
+   "delete head 0 3": [
+    0.328,
+    0.0,
+    "structural",
+    0.3283,
+    0.0
+   ],
+   "delete head 1 0": [
+    0.32,
+    0.0,
+    "structural",
+    0.32,
+    0.0
+   ],
+   "delete head 1 1": [
+    0.321,
+    0.0,
+    "structural",
+    0.3208,
+    0.0
+   ],
+   "delete head 1 2": [
+    0.324,
+    0.0,
+    "structural",
+    0.3241,
+    0.0
+   ],
+   "delete head 1 3": [
+    0.327,
+    0.0,
+    "structural",
+    0.3274,
+    0.0
+   ],
+   "delete head 2 0": [
+    0.193,
+    0.0,
+    "structural",
+    0.2361,
+    0.6823
+   ],
+   "delete head 2 1": [
+    0.322,
+    0.0,
+    "structural",
+    0.3222,
+    0.0
+   ],
+   "delete head 2 2": [
+    0.321,
+    0.0,
+    "structural",
+    0.3209,
+    0.0
+   ],
+   "delete head 2 3": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "delete mlp 0": [
+    0.534,
+    0.002,
+    "structural",
+    0.5336,
+    0.0
+   ],
+   "delete mlp 1": [
+    0.508,
+    0.0,
+    "structural",
+    0.5084,
+    0.0
+   ],
+   "delete mlp 2": [
+    0.322,
+    0.0,
+    "structural",
+    0.3216,
+    0.0
+   ],
+   "gdelete head 0 0": [
+    0.321,
+    0.0,
+    "structural",
+    0.3214,
+    0.0
+   ],
+   "gdelete head 0 1": [
+    0.301,
+    0.0,
+    "structural",
+    0.3008,
+    0.0
+   ],
+   "gdelete head 0 2": [
+    0.336,
+    0.001,
+    "structural",
+    0.3357,
+    0.0
+   ],
+   "gdelete head 0 3": [
+    0.319,
+    0.0,
+    "structural",
+    0.319,
+    0.0
+   ],
+   "gdelete head 1 0": [
+    0.32,
+    0.0,
+    "structural",
+    0.3199,
+    0.0
+   ],
+   "gdelete head 1 1": [
+    0.317,
+    0.0,
+    "structural",
+    0.3171,
+    0.0
+   ],
+   "gdelete head 1 2": [
+    0.322,
+    0.0,
+    "structural",
+    0.3223,
+    0.0
+   ],
+   "gdelete head 1 3": [
+    0.327,
+    0.0,
+    "structural",
+    0.3273,
+    0.0
+   ],
+   "gdelete head 2 0": [
+    0.289,
+    0.0,
+    "structural",
+    0.3278,
+    0.6234
+   ],
+   "gdelete head 2 1": [
+    0.323,
+    0.0,
+    "structural",
+    0.3227,
+    0.0
+   ],
+   "gdelete head 2 2": [
+    0.321,
+    0.0,
+    "structural",
+    0.3211,
+    0.0
+   ],
+   "gdelete head 2 3": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "gdelete mlp 1": [
+    0.312,
+    0.0,
+    "structural",
+    0.3204,
+    0.061
+   ],
+   "gdelete mlp 2": [
+    0.321,
+    0.0,
+    "structural",
+    0.321,
+    0.0
+   ],
+   "value 0 0 0": [
+    0.358,
+    0.0,
+    "structural",
+    0.358,
+    0.0
+   ],
+   "value 0 0 1": [
+    0.326,
+    0.0,
+    "structural",
+    0.3257,
+    0.0004
+   ],
+   "value 0 0 2": [
+    0.244,
+    0.0,
+    "structural",
+    0.2441,
+    0.0018
+   ],
+   "value 0 0 3": [
+    0.311,
+    0.0,
+    "structural",
+    0.3114,
+    0.0
+   ],
+   "value 0 0 4": [
+    0.257,
+    0.0,
+    "structural",
+    0.2632,
+    0.0313
+   ],
+   "value 0 0 5": [
+    0.267,
+    0.0,
+    "structural",
+    0.2673,
+    0.0016
+   ],
+   "value 0 0 6": [
+    0.336,
+    0.0,
+    "structural",
+    0.3358,
+    0.0
+   ],
+   "value 0 0 7": [
+    0.337,
+    0.0,
+    "structural",
+    0.3384,
+    0.0063
+   ],
+   "value 0 0 8": [
+    0.31,
+    0.0,
+    "structural",
+    0.3113,
+    0.0094
+   ],
+   "value 0 0 9": [
+    0.331,
+    0.0,
+    "structural",
+    0.3316,
+    0.0003
+   ],
+   "value 0 0 10": [
+    0.286,
+    0.0,
+    "structural",
+    0.2864,
+    0.0
+   ],
+   "value 0 1 0": [
+    0.333,
+    0.0,
+    "structural",
+    0.3328,
+    0.0
+   ],
+   "value 0 1 1": [
+    0.331,
+    0.0,
+    "structural",
+    0.3307,
+    0.0
+   ],
+   "value 0 1 2": [
+    0.327,
+    0.0,
+    "structural",
+    0.3266,
+    0.0
+   ],
+   "value 0 1 3": [
+    0.324,
+    0.0,
+    "structural",
+    0.3237,
+    0.0
+   ],
+   "value 0 1 4": [
+    0.299,
+    0.0,
+    "structural",
+    0.299,
+    0.0
+   ],
+   "value 0 1 5": [
+    0.316,
+    0.0,
+    "structural",
+    0.3161,
+    0.0
+   ],
+   "value 0 1 6": [
+    0.314,
+    0.0,
+    "structural",
+    0.3139,
+    0.0
+   ],
+   "value 0 1 7": [
+    0.319,
+    0.0,
+    "structural",
+    0.3188,
+    0.0
+   ],
+   "value 0 1 8": [
+    0.323,
+    0.0,
+    "structural",
+    0.3226,
+    0.0
+   ],
+   "value 0 1 9": [
+    0.315,
+    0.0,
+    "structural",
+    0.3149,
+    0.0
+   ],
+   "value 0 1 10": [
+    0.331,
+    0.0,
+    "structural",
+    0.3311,
+    0.0
+   ],
+   "value 0 2 0": [
+    0.332,
+    0.0,
+    "structural",
+    0.3317,
+    0.0
+   ],
+   "value 0 2 1": [
+    0.323,
+    0.0,
+    "structural",
+    0.323,
+    0.0
+   ],
+   "value 0 2 2": [
+    0.326,
+    0.0,
+    "structural",
+    0.3263,
+    0.0
+   ],
+   "value 0 2 3": [
+    0.343,
+    0.001,
+    "structural",
+    0.3429,
+    0.0
+   ],
+   "value 0 2 4": [
+    0.322,
+    0.001,
+    "structural",
+    0.3224,
+    0.0
+   ],
+   "value 0 2 5": [
+    0.333,
+    0.001,
+    "structural",
+    0.3326,
+    0.0
+   ],
+   "value 0 2 6": [
+    0.335,
+    0.0,
+    "structural",
+    0.3348,
+    0.0
+   ],
+   "value 0 2 7": [
+    0.32,
+    0.0,
+    "structural",
+    0.3202,
+    0.0
+   ],
+   "value 0 2 8": [
+    0.337,
+    0.0,
+    "structural",
+    0.3368,
+    0.0
+   ],
+   "value 0 2 9": [
+    0.328,
+    0.001,
+    "structural",
+    0.3284,
+    0.0
+   ],
+   "value 0 2 10": [
+    0.325,
+    0.0,
+    "structural",
+    0.3246,
+    0.0
+   ],
+   "value 0 3 0": [
+    0.325,
+    0.0,
+    "structural",
+    0.3254,
+    0.0
+   ],
+   "value 0 3 1": [
+    0.323,
+    0.0,
+    "structural",
+    0.3234,
+    0.0
+   ],
+   "value 0 3 2": [
+    0.321,
+    0.0,
+    "structural",
+    0.3214,
+    0.0
+   ],
+   "value 0 3 3": [
+    0.322,
+    0.0,
+    "structural",
+    0.3222,
+    0.0
+   ],
+   "value 0 3 4": [
+    0.319,
+    0.0,
+    "structural",
+    0.3189,
+    0.0
+   ],
+   "value 0 3 5": [
+    0.323,
+    0.0,
+    "structural",
+    0.3232,
+    0.0
+   ],
+   "value 0 3 6": [
+    0.315,
+    0.0,
+    "structural",
+    0.315,
+    0.0
+   ],
+   "value 0 3 7": [
+    0.323,
+    0.0,
+    "structural",
+    0.3234,
+    0.0
+   ],
+   "value 0 3 8": [
+    0.325,
+    0.0,
+    "structural",
+    0.3253,
+    0.0
+   ],
+   "value 0 3 9": [
+    0.321,
+    0.0,
+    "structural",
+    0.3212,
+    0.0
+   ],
+   "value 0 3 10": [
+    0.317,
+    0.0,
+    "structural",
+    0.3173,
+    0.0
+   ],
+   "qk q 0 0 wte": [
+    0.363,
+    0.0,
+    "structural",
+    0.3635,
+    0.0001
+   ],
+   "qk q 0 0 wpe": [
+    0.32,
+    0.0,
+    "structural",
+    0.3197,
+    0.0
+   ],
+   "qk k 0 0 wte": [
+    0.333,
+    0.0,
+    "structural",
+    0.3326,
+    0.0
+   ],
+   "qk k 0 0 wpe": [
+    0.317,
+    0.0,
+    "structural",
+    0.3171,
+    0.0
+   ],
+   "qk q 0 1 wte": [
+    0.31,
+    0.0,
+    "structural",
+    0.3104,
+    0.0
+   ],
+   "qk q 0 1 wpe": [
+    0.317,
+    0.0,
+    "structural",
+    0.3172,
+    0.0
+   ],
+   "qk k 0 1 wte": [
+    0.311,
+    0.0,
+    "structural",
+    0.3106,
+    0.0
+   ],
+   "qk k 0 1 wpe": [
+    0.317,
+    0.0,
+    "structural",
+    0.3174,
+    0.0
+   ],
+   "qk q 0 2 wte": [
+    0.342,
+    0.001,
+    "structural",
+    0.3417,
+    0.0
+   ],
+   "qk q 0 2 wpe": [
+    0.31,
+    0.0,
+    "structural",
+    0.3103,
+    0.0
+   ],
+   "qk k 0 2 wte": [
+    0.345,
+    0.0,
+    "structural",
+    0.3448,
+    0.0
+   ],
+   "qk k 0 2 wpe": [
+    0.353,
+    0.0,
+    "structural",
+    0.3529,
+    0.0
+   ],
+   "qk q 0 3 wte": [
+    0.327,
+    0.0,
+    "structural",
+    0.3268,
+    0.0
+   ],
+   "qk q 0 3 wpe": [
+    0.318,
+    0.0,
+    "structural",
+    0.3181,
+    0.0
+   ],
+   "qk k 0 3 wte": [
+    0.323,
+    0.0,
+    "structural",
+    0.3226,
+    0.0
+   ],
+   "qk k 0 3 wpe": [
+    0.32,
+    0.0,
+    "structural",
+    0.3201,
+    0.0
+   ],
+   "qk q 1 0 wte": [
+    0.317,
+    0.0,
+    "structural",
+    0.3173,
+    0.0
+   ],
+   "qk q 1 0 wpe": [
+    0.323,
+    0.0,
+    "structural",
+    0.3226,
+    0.0
+   ],
+   "qk q 1 0 head00": [
+    0.318,
+    0.0,
+    "structural",
+    0.3183,
+    0.0
+   ],
+   "qk q 1 0 head01": [
+    0.323,
+    0.0,
+    "structural",
+    0.3229,
+    0.0
+   ],
+   "qk q 1 0 head02": [
+    0.318,
+    0.0,
+    "structural",
+    0.3181,
+    0.0
+   ],
+   "qk q 1 0 head03": [
+    0.321,
+    0.0,
+    "structural",
+    0.3212,
+    0.0
+   ],
+   "qk q 1 0 mlp0": [
+    0.327,
+    0.0,
+    "structural",
+    0.327,
+    0.0
+   ],
+   "qk k 1 0 wte": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk k 1 0 wpe": [
+    0.32,
+    0.0,
+    "structural",
+    0.3202,
+    0.0
+   ],
+   "qk k 1 0 head00": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk k 1 0 head01": [
+    0.321,
+    0.0,
+    "structural",
+    0.3211,
+    0.0
+   ],
+   "qk k 1 0 head02": [
+    0.321,
+    0.0,
+    "structural",
+    0.3214,
+    0.0
+   ],
+   "qk k 1 0 head03": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk k 1 0 mlp0": [
+    0.32,
+    0.0,
+    "structural",
+    0.3203,
+    0.0
+   ],
+   "qk q 1 1 wte": [
+    0.321,
+    0.0,
+    "structural",
+    0.3209,
+    0.0
+   ],
+   "qk q 1 1 wpe": [
+    0.321,
+    0.0,
+    "structural",
+    0.321,
+    0.0
+   ],
+   "qk q 1 1 head00": [
+    0.32,
+    0.0,
+    "structural",
+    0.3203,
+    0.0
+   ],
+   "qk q 1 1 head01": [
+    0.324,
+    0.0,
+    "structural",
+    0.3241,
+    0.0
+   ],
+   "qk q 1 1 head02": [
+    0.32,
+    0.0,
+    "structural",
+    0.3204,
+    0.0
+   ],
+   "qk q 1 1 head03": [
+    0.322,
+    0.0,
+    "structural",
+    0.3223,
+    0.0
+   ],
+   "qk q 1 1 mlp0": [
+    0.32,
+    0.0,
+    "structural",
+    0.32,
+    0.0
+   ],
+   "qk k 1 1 wte": [
+    0.321,
+    0.0,
+    "structural",
+    0.3214,
+    0.0
+   ],
+   "qk k 1 1 wpe": [
+    0.321,
+    0.0,
+    "structural",
+    0.3207,
+    0.0
+   ],
+   "qk k 1 1 head00": [
+    0.323,
+    0.0,
+    "structural",
+    0.3231,
+    0.0
+   ],
+   "qk k 1 1 head01": [
+    0.322,
+    0.0,
+    "structural",
+    0.3217,
+    0.0
+   ],
+   "qk k 1 1 head02": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk k 1 1 head03": [
+    0.322,
+    0.0,
+    "structural",
+    0.3216,
+    0.0
+   ],
+   "qk k 1 1 mlp0": [
+    0.32,
+    0.0,
+    "structural",
+    0.3201,
+    0.0
+   ],
+   "qk q 1 2 wte": [
+    0.321,
+    0.0,
+    "structural",
+    0.3212,
+    0.0
+   ],
+   "qk q 1 2 wpe": [
+    0.321,
+    0.0,
+    "structural",
+    0.3213,
+    0.0
+   ],
+   "qk q 1 2 head00": [
+    0.321,
+    0.0,
+    "structural",
+    0.3211,
+    0.0
+   ],
+   "qk q 1 2 head01": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk q 1 2 head02": [
+    0.321,
+    0.0,
+    "structural",
+    0.3206,
+    0.0
+   ],
+   "qk q 1 2 head03": [
+    0.32,
+    0.0,
+    "structural",
+    0.3199,
+    0.0
+   ],
+   "qk q 1 2 mlp0": [
+    0.332,
+    0.0,
+    "structural",
+    0.3319,
+    0.0
+   ],
+   "qk k 1 2 wte": [
+    0.323,
+    0.0,
+    "structural",
+    0.3234,
+    0.0
+   ],
+   "qk k 1 2 wpe": [
+    0.323,
+    0.0,
+    "structural",
+    0.323,
+    0.0
+   ],
+   "qk k 1 2 head00": [
+    0.322,
+    0.0,
+    "structural",
+    0.3217,
+    0.0
+   ],
+   "qk k 1 2 head01": [
+    0.321,
+    0.0,
+    "structural",
+    0.321,
+    0.0
+   ],
+   "qk k 1 2 head02": [
+    0.323,
+    0.0,
+    "structural",
+    0.3228,
+    0.0
+   ],
+   "qk k 1 2 head03": [
+    0.321,
+    0.0,
+    "structural",
+    0.3214,
+    0.0
+   ],
+   "qk k 1 2 mlp0": [
+    0.324,
+    0.0,
+    "structural",
+    0.324,
+    0.0
+   ],
+   "qk q 1 3 wte": [
+    0.324,
+    0.0,
+    "structural",
+    0.3243,
+    0.0
+   ],
+   "qk q 1 3 wpe": [
+    0.322,
+    0.0,
+    "structural",
+    0.3222,
+    0.0
+   ],
+   "qk q 1 3 head00": [
+    0.323,
+    0.0,
+    "structural",
+    0.3227,
+    0.0
+   ],
+   "qk q 1 3 head01": [
+    0.323,
+    0.0,
+    "structural",
+    0.3229,
+    0.0
+   ],
+   "qk q 1 3 head02": [
+    0.321,
+    0.0,
+    "structural",
+    0.321,
+    0.0
+   ],
+   "qk q 1 3 head03": [
+    0.321,
+    0.0,
+    "structural",
+    0.3206,
+    0.0
+   ],
+   "qk q 1 3 mlp0": [
+    0.324,
+    0.0,
+    "structural",
+    0.324,
+    0.0
+   ],
+   "qk k 1 3 wte": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk k 1 3 wpe": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk k 1 3 head00": [
+    0.319,
+    0.0,
+    "structural",
+    0.319,
+    0.0
+   ],
+   "qk k 1 3 head01": [
+    0.323,
+    0.0,
+    "structural",
+    0.3227,
+    0.0
+   ],
+   "qk k 1 3 head02": [
+    0.323,
+    0.0,
+    "structural",
+    0.323,
+    0.0
+   ],
+   "qk k 1 3 head03": [
+    0.322,
+    0.0,
+    "structural",
+    0.3217,
+    0.0
+   ],
+   "qk k 1 3 mlp0": [
+    0.327,
+    0.0,
+    "structural",
+    0.3272,
+    0.0
+   ],
+   "qk q 2 0 wte": [
+    0.321,
+    0.0,
+    "structural",
+    0.3207,
+    0.0
+   ],
+   "qk q 2 0 wpe": [
+    0.304,
+    0.0,
+    "structural",
+    0.304,
+    0.0
+   ],
+   "qk q 2 0 head00": [
+    0.321,
+    0.0,
+    "structural",
+    0.321,
+    0.0
+   ],
+   "qk q 2 0 head01": [
+    0.321,
+    0.0,
+    "structural",
+    0.3206,
+    0.0
+   ],
+   "qk q 2 0 head02": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk q 2 0 head03": [
+    0.321,
+    0.0,
+    "structural",
+    0.3214,
+    0.0
+   ],
+   "qk q 2 0 head10": [
+    0.321,
+    0.0,
+    "structural",
+    0.3213,
+    0.0
+   ],
+   "qk q 2 0 head11": [
+    0.321,
+    0.0,
+    "structural",
+    0.3211,
+    0.0
+   ],
+   "qk q 2 0 head12": [
+    0.328,
+    0.0,
+    "structural",
+    0.3279,
+    0.0
+   ],
+   "qk q 2 0 head13": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk q 2 0 mlp0": [
+    0.365,
+    0.001,
+    "structural",
+    0.3654,
+    0.0
+   ],
+   "qk q 2 0 mlp1": [
+    0.315,
+    0.0,
+    "structural",
+    0.3156,
+    0.008
+   ],
+   "qk k 2 0 wte": [
+    0.322,
+    0.0,
+    "structural",
+    0.3216,
+    0.0
+   ],
+   "qk k 2 0 wpe": [
+    0.295,
+    0.0,
+    "structural",
+    0.2954,
+    0.0
+   ],
+   "qk k 2 0 head00": [
+    0.318,
+    0.0,
+    "structural",
+    0.3184,
+    0.0
+   ],
+   "qk k 2 0 head01": [
+    0.319,
+    0.0,
+    "structural",
+    0.3187,
+    0.0
+   ],
+   "qk k 2 0 head02": [
+    0.322,
+    0.0,
+    "structural",
+    0.3223,
+    0.0
+   ],
+   "qk k 2 0 head03": [
+    0.326,
+    0.0,
+    "structural",
+    0.3256,
+    0.0
+   ],
+   "qk k 2 0 head10": [
+    0.323,
+    0.0,
+    "structural",
+    0.3233,
+    0.0
+   ],
+   "qk k 2 0 head11": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk k 2 0 head12": [
+    0.323,
+    0.0,
+    "structural",
+    0.3234,
+    0.0
+   ],
+   "qk k 2 0 head13": [
+    0.322,
+    0.0,
+    "structural",
+    0.3218,
+    0.0
+   ],
+   "qk k 2 0 mlp0": [
+    0.36,
+    0.0,
+    "structural",
+    0.3596,
+    0.0
+   ],
+   "qk k 2 0 mlp1": [
+    0.285,
+    0.0,
+    "structural",
+    0.2856,
+    0.0049
+   ],
+   "qk q 2 1 wte": [
+    0.322,
+    0.0,
+    "structural",
+    0.3218,
+    0.0
+   ],
+   "qk q 2 1 wpe": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk q 2 1 head00": [
+    0.322,
+    0.0,
+    "structural",
+    0.3218,
+    0.0
+   ],
+   "qk q 2 1 head01": [
+    0.322,
+    0.0,
+    "structural",
+    0.3222,
+    0.0
+   ],
+   "qk q 2 1 head02": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk q 2 1 head03": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk q 2 1 head10": [
+    0.322,
+    0.0,
+    "structural",
+    0.3218,
+    0.0
+   ],
+   "qk q 2 1 head11": [
+    0.322,
+    0.0,
+    "structural",
+    0.3222,
+    0.0
+   ],
+   "qk q 2 1 head12": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk q 2 1 head13": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk q 2 1 mlp0": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk q 2 1 mlp1": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk k 2 1 wte": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk k 2 1 wpe": [
+    0.322,
+    0.0,
+    "structural",
+    0.3216,
+    0.0
+   ],
+   "qk k 2 1 head00": [
+    0.322,
+    0.0,
+    "structural",
+    0.3217,
+    0.0
+   ],
+   "qk k 2 1 head01": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk k 2 1 head02": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk k 2 1 head03": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk k 2 1 head10": [
+    0.322,
+    0.0,
+    "structural",
+    0.3218,
+    0.0
+   ],
+   "qk k 2 1 head11": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk k 2 1 head12": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk k 2 1 head13": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk k 2 1 mlp0": [
+    0.322,
+    0.0,
+    "structural",
+    0.3224,
+    0.0
+   ],
+   "qk k 2 1 mlp1": [
+    0.322,
+    0.0,
+    "structural",
+    0.3222,
+    0.0
+   ],
+   "qk q 2 2 wte": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk q 2 2 wpe": [
+    0.322,
+    0.0,
+    "structural",
+    0.3218,
+    0.0
+   ],
+   "qk q 2 2 head00": [
+    0.322,
+    0.0,
+    "structural",
+    0.3222,
+    0.0
+   ],
+   "qk q 2 2 head01": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk q 2 2 head02": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk q 2 2 head03": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk q 2 2 head10": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk q 2 2 head11": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk q 2 2 head12": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk q 2 2 head13": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk q 2 2 mlp0": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk q 2 2 mlp1": [
+    0.322,
+    0.0,
+    "structural",
+    0.3223,
+    0.0
+   ],
+   "qk k 2 2 wte": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk k 2 2 wpe": [
+    0.322,
+    0.0,
+    "structural",
+    0.3218,
+    0.0
+   ],
+   "qk k 2 2 head00": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk k 2 2 head01": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk k 2 2 head02": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk k 2 2 head03": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk k 2 2 head10": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk k 2 2 head11": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk k 2 2 head12": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk k 2 2 head13": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk k 2 2 mlp0": [
+    0.322,
+    0.0,
+    "structural",
+    0.3218,
+    0.0
+   ],
+   "qk k 2 2 mlp1": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk q 2 3 wte": [
+    0.322,
+    0.0,
+    "structural",
+    0.3218,
+    0.0
+   ],
+   "qk q 2 3 wpe": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk q 2 3 head00": [
+    0.322,
+    0.0,
+    "structural",
+    0.3217,
+    0.0
+   ],
+   "qk q 2 3 head01": [
+    0.322,
+    0.0,
+    "structural",
+    0.3217,
+    0.0
+   ],
+   "qk q 2 3 head02": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk q 2 3 head03": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk q 2 3 head10": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk q 2 3 head11": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk q 2 3 head12": [
+    0.322,
+    0.0,
+    "structural",
+    0.3217,
+    0.0
+   ],
+   "qk q 2 3 head13": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk q 2 3 mlp0": [
+    0.322,
+    0.0,
+    "structural",
+    0.3222,
+    0.0
+   ],
+   "qk q 2 3 mlp1": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk k 2 3 wte": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk k 2 3 wpe": [
+    0.321,
+    0.0,
+    "structural",
+    0.3213,
+    0.0
+   ],
+   "qk k 2 3 head00": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk k 2 3 head01": [
+    0.322,
+    0.0,
+    "structural",
+    0.3218,
+    0.0
+   ],
+   "qk k 2 3 head02": [
+    0.322,
+    0.0,
+    "structural",
+    0.3221,
+    0.0
+   ],
+   "qk k 2 3 head03": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk k 2 3 head10": [
+    0.322,
+    0.0,
+    "structural",
+    0.3218,
+    0.0
+   ],
+   "qk k 2 3 head11": [
+    0.322,
+    0.0,
+    "structural",
+    0.322,
+    0.0
+   ],
+   "qk k 2 3 head12": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk k 2 3 head13": [
+    0.322,
+    0.0,
+    "structural",
+    0.3219,
+    0.0
+   ],
+   "qk k 2 3 mlp0": [
+    0.322,
+    0.0,
+    "structural",
+    0.3224,
+    0.0
+   ],
+   "qk k 2 3 mlp1": [
+    0.321,
+    0.0,
+    "structural",
+    0.3214,
+    0.0
+   ]
+  },
+  "pairs_pass": 27,
+  "pairs_n": 945,
+  "pairs_cp99": 0.0174,
+  "pair_fail_structural": 917,
+  "pair_fail_precision": 1,
+  "worst": [
+   [
+    0.16,
+    "gdelete head 0 0 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.167,
+    "delete head 0 0 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.169,
+    "gdelete head 0 2 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.17,
+    "delete head 0 2 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.173,
+    "gdelete head 1 3 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.175,
+    "swap head 0 0 + delete head 2 0",
+    "structural"
+   ]
+  ]
+ },
+ "8": {
+  "clean": 0.6994333267211914,
+  "singles_pass": 1,
+  "singles_fail": {
+   "clean": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "swap head 0 0": [
+    0.602,
+    0.011,
+    "structural",
+    0.6054,
+    0.009
+   ],
+   "swap head 0 1": [
+    0.674,
+    0.031,
+    "structural",
+    0.6738,
+    0.0
+   ],
+   "swap head 0 2": [
+    0.655,
+    0.027,
+    "structural",
+    0.6554,
+    0.0
+   ],
+   "swap head 0 3": [
+    0.63,
+    0.016,
+    "structural",
+    0.6297,
+    0.0
+   ],
+   "swap head 1 0": [
+    0.696,
+    0.036,
+    "structural",
+    0.6964,
+    0.0
+   ],
+   "swap head 1 1": [
+    0.688,
+    0.047,
+    "structural",
+    0.6884,
+    0.0
+   ],
+   "swap head 1 2": [
+    0.698,
+    0.041,
+    "structural",
+    0.698,
+    0.0
+   ],
+   "swap head 1 3": [
+    0.697,
+    0.048,
+    "structural",
+    0.6969,
+    0.0
+   ],
+   "swap head 2 0": [
+    0.697,
+    0.05,
+    "structural",
+    0.6966,
+    0.0
+   ],
+   "swap head 2 1": [
+    0.693,
+    0.042,
+    "structural",
+    0.6928,
+    0.0
+   ],
+   "swap head 2 2": [
+    0.692,
+    0.041,
+    "structural",
+    0.6923,
+    0.0
+   ],
+   "swap head 2 3": [
+    0.693,
+    0.041,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "swap mlp 0": [
+    0.697,
+    0.033,
+    "structural",
+    0.6971,
+    0.0008
+   ],
+   "swap mlp 1": [
+    0.716,
+    0.037,
+    "structural",
+    0.7156,
+    0.0003
+   ],
+   "swap mlp 2": [
+    0.692,
+    0.04,
+    "structural",
+    0.6915,
+    0.0001
+   ],
+   "delete head 0 0": [
+    0.718,
+    0.047,
+    "structural",
+    0.7184,
+    0.0
+   ],
+   "delete head 0 1": [
+    0.688,
+    0.041,
+    "structural",
+    0.6879,
+    0.0
+   ],
+   "delete head 0 2": [
+    0.707,
+    0.036,
+    "structural",
+    0.7069,
+    0.0
+   ],
+   "delete head 0 3": [
+    0.655,
+    0.025,
+    "structural",
+    0.6553,
+    0.0
+   ],
+   "delete head 1 0": [
+    0.697,
+    0.039,
+    "structural",
+    0.6968,
+    0.0
+   ],
+   "delete head 1 1": [
+    0.693,
+    0.041,
+    "structural",
+    0.6934,
+    0.0
+   ],
+   "delete head 1 2": [
+    0.699,
+    0.041,
+    "structural",
+    0.699,
+    0.0
+   ],
+   "delete head 1 3": [
+    0.7,
+    0.049,
+    "structural",
+    0.7,
+    0.0
+   ],
+   "delete head 2 0": [
+    0.445,
+    0.0,
+    "structural",
+    0.6156,
+    0.6823
+   ],
+   "delete head 2 1": [
+    0.693,
+    0.042,
+    "structural",
+    0.6929,
+    0.0
+   ],
+   "delete head 2 2": [
+    0.692,
+    0.043,
+    "structural",
+    0.692,
+    0.0
+   ],
+   "delete head 2 3": [
+    0.693,
+    0.042,
+    "structural",
+    0.693,
+    0.0
+   ],
+   "delete mlp 0": [
+    0.77,
+    0.026,
+    "structural",
+    0.7697,
+    0.0
+   ],
+   "delete mlp 1": [
+    0.781,
+    0.059,
+    "structural",
+    0.7811,
+    0.0
+   ],
+   "delete mlp 2": [
+    0.694,
+    0.043,
+    "structural",
+    0.6938,
+    0.0
+   ],
+   "gdelete head 0 0": [
+    0.668,
+    0.029,
+    "structural",
+    0.6676,
+    0.0
+   ],
+   "gdelete head 0 1": [
+    0.675,
+    0.032,
+    "structural",
+    0.6746,
+    0.0
+   ],
+   "gdelete head 0 2": [
+    0.689,
+    0.038,
+    "structural",
+    0.6889,
+    0.0
+   ],
+   "gdelete head 0 3": [
+    0.655,
+    0.027,
+    "structural",
+    0.6551,
+    0.0
+   ],
+   "gdelete head 1 0": [
+    0.692,
+    0.039,
+    "structural",
+    0.6916,
+    0.0
+   ],
+   "gdelete head 1 1": [
+    0.681,
+    0.035,
+    "structural",
+    0.6808,
+    0.0
+   ],
+   "gdelete head 1 2": [
+    0.694,
+    0.047,
+    "structural",
+    0.6939,
+    0.0
+   ],
+   "gdelete head 1 3": [
+    0.69,
+    0.044,
+    "structural",
+    0.6902,
+    0.0
+   ],
+   "gdelete head 2 0": [
+    0.539,
+    0.001,
+    "structural",
+    0.7014,
+    0.6234
+   ],
+   "gdelete head 2 1": [
+    0.693,
+    0.042,
+    "structural",
+    0.6927,
+    0.0
+   ],
+   "gdelete head 2 2": [
+    0.691,
+    0.041,
+    "structural",
+    0.6913,
+    0.0
+   ],
+   "gdelete head 2 3": [
+    0.693,
+    0.042,
+    "structural",
+    0.6928,
+    0.0
+   ],
+   "gdelete mlp 1": [
+    0.548,
+    0.002,
+    "structural",
+    0.5657,
+    0.061
+   ],
+   "gdelete mlp 2": [
+    0.694,
+    0.042,
+    "structural",
+    0.6938,
+    0.0
+   ],
+   "value 0 0 0": [
+    0.683,
+    0.029,
+    "structural",
+    0.6833,
+    0.0
+   ],
+   "value 0 0 1": [
+    0.658,
+    0.017,
+    "structural",
+    0.6582,
+    0.0004
+   ],
+   "value 0 0 2": [
+    0.575,
+    0.011,
+    "structural",
+    0.5758,
+    0.0018
+   ],
+   "value 0 0 3": [
+    0.672,
+    0.017,
+    "structural",
+    0.6722,
+    0.0
+   ],
+   "value 0 0 4": [
+    0.545,
+    0.003,
+    "structural",
+    0.556,
+    0.0313
+   ],
+   "value 0 0 5": [
+    0.57,
+    0.003,
+    "structural",
+    0.5713,
+    0.0016
+   ],
+   "value 0 0 6": [
+    0.664,
+    0.021,
+    "structural",
+    0.6637,
+    0.0
+   ],
+   "value 0 0 7": [
+    0.652,
+    0.013,
+    "structural",
+    0.6503,
+    0.0063
+   ],
+   "value 0 0 8": [
+    0.583,
+    0.003,
+    "structural",
+    0.5853,
+    0.0094
+   ],
+   "value 0 0 9": [
+    0.641,
+    0.008,
+    "structural",
+    0.641,
+    0.0003
+   ],
+   "value 0 0 10": [
+    0.646,
+    0.019,
+    "structural",
+    0.6463,
+    0.0
+   ],
+   "value 0 1 0": [
+    0.688,
+    0.034,
+    "structural",
+    0.6882,
+    0.0
+   ],
+   "value 0 1 1": [
+    0.691,
+    0.038,
+    "structural",
+    0.6906,
+    0.0
+   ],
+   "value 0 1 2": [
+    0.693,
+    0.039,
+    "structural",
+    0.6929,
+    0.0
+   ],
+   "value 0 1 3": [
+    0.698,
+    0.046,
+    "structural",
+    0.698,
+    0.0
+   ],
+   "value 0 1 4": [
+    0.681,
+    0.033,
+    "structural",
+    0.6809,
+    0.0
+   ],
+   "value 0 1 5": [
+    0.69,
+    0.029,
+    "structural",
+    0.6903,
+    0.0
+   ],
+   "value 0 1 6": [
+    0.688,
+    0.033,
+    "structural",
+    0.6882,
+    0.0
+   ],
+   "value 0 1 7": [
+    0.694,
+    0.038,
+    "structural",
+    0.6938,
+    0.0
+   ],
+   "value 0 1 8": [
+    0.697,
+    0.045,
+    "structural",
+    0.6969,
+    0.0
+   ],
+   "value 0 1 9": [
+    0.695,
+    0.041,
+    "structural",
+    0.695,
+    0.0
+   ],
+   "value 0 1 10": [
+    0.695,
+    0.035,
+    "structural",
+    0.6951,
+    0.0
+   ],
+   "value 0 2 0": [
+    0.693,
+    0.034,
+    "structural",
+    0.6931,
+    0.0
+   ],
+   "value 0 2 1": [
+    0.685,
+    0.032,
+    "structural",
+    0.6847,
+    0.0
+   ],
+   "value 0 2 2": [
+    0.692,
+    0.037,
+    "structural",
+    0.6921,
+    0.0
+   ],
+   "value 0 2 3": [
+    0.71,
+    0.046,
+    "structural",
+    0.7102,
+    0.0
+   ],
+   "value 0 2 4": [
+    0.697,
+    0.049,
+    "structural",
+    0.6969,
+    0.0
+   ],
+   "value 0 2 5": [
+    0.713,
+    0.051,
+    "structural",
+    0.7134,
+    0.0
+   ],
+   "value 0 2 6": [
+    0.702,
+    0.043,
+    "structural",
+    0.7016,
+    0.0
+   ],
+   "value 0 2 7": [
+    0.691,
+    0.037,
+    "structural",
+    0.6907,
+    0.0
+   ],
+   "value 0 2 8": [
+    0.7,
+    0.042,
+    "structural",
+    0.6998,
+    0.0
+   ],
+   "value 0 2 9": [
+    0.698,
+    0.048,
+    "structural",
+    0.6978,
+    0.0
+   ],
+   "value 0 2 10": [
+    0.703,
+    0.047,
+    "structural",
+    0.7027,
+    0.0
+   ],
+   "value 0 3 0": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "value 0 3 1": [
+    0.693,
+    0.046,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "value 0 3 2": [
+    0.688,
+    0.042,
+    "structural",
+    0.6884,
+    0.0
+   ],
+   "value 0 3 3": [
+    0.688,
+    0.041,
+    "structural",
+    0.6882,
+    0.0
+   ],
+   "value 0 3 4": [
+    0.68,
+    0.042,
+    "structural",
+    0.6803,
+    0.0
+   ],
+   "value 0 3 5": [
+    0.689,
+    0.037,
+    "structural",
+    0.6886,
+    0.0
+   ],
+   "value 0 3 6": [
+    0.669,
+    0.029,
+    "structural",
+    0.6693,
+    0.0
+   ],
+   "value 0 3 7": [
+    0.691,
+    0.043,
+    "structural",
+    0.6909,
+    0.0
+   ],
+   "value 0 3 8": [
+    0.689,
+    0.039,
+    "structural",
+    0.6892,
+    0.0
+   ],
+   "value 0 3 9": [
+    0.683,
+    0.036,
+    "structural",
+    0.6829,
+    0.0
+   ],
+   "value 0 3 10": [
+    0.683,
+    0.041,
+    "structural",
+    0.6829,
+    0.0
+   ],
+   "qk q 0 0 wte": [
+    0.697,
+    0.03,
+    "structural",
+    0.6974,
+    0.0001
+   ],
+   "qk q 0 0 wpe": [
+    0.682,
+    0.035,
+    "structural",
+    0.6822,
+    0.0
+   ],
+   "qk k 0 0 wte": [
+    0.693,
+    0.029,
+    "structural",
+    0.6929,
+    0.0
+   ],
+   "qk k 0 0 wpe": [
+    0.687,
+    0.039,
+    "structural",
+    0.6867,
+    0.0
+   ],
+   "qk q 0 1 wte": [
+    0.692,
+    0.037,
+    "structural",
+    0.6924,
+    0.0
+   ],
+   "qk q 0 1 wpe": [
+    0.677,
+    0.034,
+    "structural",
+    0.6767,
+    0.0
+   ],
+   "qk k 0 1 wte": [
+    0.69,
+    0.038,
+    "structural",
+    0.6899,
+    0.0
+   ],
+   "qk k 0 1 wpe": [
+    0.687,
+    0.036,
+    "structural",
+    0.6872,
+    0.0
+   ],
+   "qk q 0 2 wte": [
+    0.708,
+    0.032,
+    "structural",
+    0.7082,
+    0.0
+   ],
+   "qk q 0 2 wpe": [
+    0.674,
+    0.037,
+    "structural",
+    0.6736,
+    0.0
+   ],
+   "qk k 0 2 wte": [
+    0.694,
+    0.04,
+    "structural",
+    0.6939,
+    0.0
+   ],
+   "qk k 0 2 wpe": [
+    0.694,
+    0.028,
+    "structural",
+    0.6936,
+    0.0
+   ],
+   "qk q 0 3 wte": [
+    0.662,
+    0.025,
+    "structural",
+    0.6623,
+    0.0
+   ],
+   "qk q 0 3 wpe": [
+    0.689,
+    0.039,
+    "structural",
+    0.689,
+    0.0
+   ],
+   "qk k 0 3 wte": [
+    0.681,
+    0.04,
+    "structural",
+    0.681,
+    0.0
+   ],
+   "qk k 0 3 wpe": [
+    0.679,
+    0.04,
+    "structural",
+    0.6794,
+    0.0
+   ],
+   "qk q 1 0 wte": [
+    0.689,
+    0.041,
+    "structural",
+    0.6889,
+    0.0
+   ],
+   "qk q 1 0 wpe": [
+    0.689,
+    0.038,
+    "structural",
+    0.6888,
+    0.0
+   ],
+   "qk q 1 0 head00": [
+    0.694,
+    0.045,
+    "structural",
+    0.694,
+    0.0
+   ],
+   "qk q 1 0 head01": [
+    0.693,
+    0.04,
+    "structural",
+    0.6926,
+    0.0
+   ],
+   "qk q 1 0 head02": [
+    0.69,
+    0.036,
+    "structural",
+    0.6896,
+    0.0
+   ],
+   "qk q 1 0 head03": [
+    0.694,
+    0.044,
+    "structural",
+    0.6936,
+    0.0
+   ],
+   "qk q 1 0 mlp0": [
+    0.694,
+    0.038,
+    "structural",
+    0.6936,
+    0.0
+   ],
+   "qk k 1 0 wte": [
+    0.692,
+    0.037,
+    "structural",
+    0.6923,
+    0.0
+   ],
+   "qk k 1 0 wpe": [
+    0.692,
+    0.04,
+    "structural",
+    0.6921,
+    0.0
+   ],
+   "qk k 1 0 head00": [
+    0.694,
+    0.04,
+    "structural",
+    0.6943,
+    0.0
+   ],
+   "qk k 1 0 head01": [
+    0.693,
+    0.039,
+    "structural",
+    0.6929,
+    0.0
+   ],
+   "qk k 1 0 head02": [
+    0.693,
+    0.041,
+    "structural",
+    0.6926,
+    0.0
+   ],
+   "qk k 1 0 head03": [
+    0.692,
+    0.042,
+    "structural",
+    0.6923,
+    0.0
+   ],
+   "qk k 1 0 mlp0": [
+    0.694,
+    0.036,
+    "structural",
+    0.6937,
+    0.0
+   ],
+   "qk q 1 1 wte": [
+    0.696,
+    0.04,
+    "structural",
+    0.6958,
+    0.0
+   ],
+   "qk q 1 1 wpe": [
+    0.683,
+    0.037,
+    "structural",
+    0.6826,
+    0.0
+   ],
+   "qk q 1 1 head00": [
+    0.691,
+    0.042,
+    "structural",
+    0.6911,
+    0.0
+   ],
+   "qk q 1 1 head01": [
+    0.693,
+    0.043,
+    "structural",
+    0.6928,
+    0.0
+   ],
+   "qk q 1 1 head02": [
+    0.688,
+    0.041,
+    "structural",
+    0.6876,
+    0.0
+   ],
+   "qk q 1 1 head03": [
+    0.696,
+    0.043,
+    "structural",
+    0.6962,
+    0.0
+   ],
+   "qk q 1 1 mlp0": [
+    0.688,
+    0.039,
+    "structural",
+    0.6884,
+    0.0
+   ],
+   "qk k 1 1 wte": [
+    0.691,
+    0.039,
+    "structural",
+    0.6913,
+    0.0
+   ],
+   "qk k 1 1 wpe": [
+    0.691,
+    0.037,
+    "structural",
+    0.6911,
+    0.0
+   ],
+   "qk k 1 1 head00": [
+    0.693,
+    0.042,
+    "structural",
+    0.6929,
+    0.0
+   ],
+   "qk k 1 1 head01": [
+    0.692,
+    0.04,
+    "structural",
+    0.6919,
+    0.0
+   ],
+   "qk k 1 1 head02": [
+    0.692,
+    0.042,
+    "structural",
+    0.6923,
+    0.0
+   ],
+   "qk k 1 1 head03": [
+    0.693,
+    0.042,
+    "structural",
+    0.6929,
+    0.0
+   ],
+   "qk k 1 1 mlp0": [
+    0.687,
+    0.037,
+    "structural",
+    0.6874,
+    0.0
+   ],
+   "qk q 1 2 wte": [
+    0.694,
+    0.045,
+    "structural",
+    0.6944,
+    0.0
+   ],
+   "qk q 1 2 wpe": [
+    0.689,
+    0.039,
+    "structural",
+    0.6894,
+    0.0
+   ],
+   "qk q 1 2 head00": [
+    0.695,
+    0.046,
+    "structural",
+    0.6949,
+    0.0
+   ],
+   "qk q 1 2 head01": [
+    0.692,
+    0.044,
+    "structural",
+    0.6923,
+    0.0
+   ],
+   "qk q 1 2 head02": [
+    0.693,
+    0.041,
+    "structural",
+    0.6927,
+    0.0
+   ],
+   "qk q 1 2 head03": [
+    0.694,
+    0.042,
+    "structural",
+    0.6942,
+    0.0
+   ],
+   "qk q 1 2 mlp0": [
+    0.695,
+    0.047,
+    "structural",
+    0.6948,
+    0.0
+   ],
+   "qk k 1 2 wte": [
+    0.692,
+    0.044,
+    "structural",
+    0.692,
+    0.0
+   ],
+   "qk k 1 2 wpe": [
+    0.693,
+    0.039,
+    "structural",
+    0.6927,
+    0.0
+   ],
+   "qk k 1 2 head00": [
+    0.691,
+    0.041,
+    "structural",
+    0.6912,
+    0.0
+   ],
+   "qk k 1 2 head01": [
+    0.693,
+    0.043,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk k 1 2 head02": [
+    0.693,
+    0.041,
+    "structural",
+    0.6928,
+    0.0
+   ],
+   "qk k 1 2 head03": [
+    0.693,
+    0.041,
+    "structural",
+    0.693,
+    0.0
+   ],
+   "qk k 1 2 mlp0": [
+    0.693,
+    0.048,
+    "structural",
+    0.6929,
+    0.0
+   ],
+   "qk q 1 3 wte": [
+    0.692,
+    0.042,
+    "structural",
+    0.6919,
+    0.0
+   ],
+   "qk q 1 3 wpe": [
+    0.684,
+    0.035,
+    "structural",
+    0.6841,
+    0.0
+   ],
+   "qk q 1 3 head00": [
+    0.695,
+    0.04,
+    "structural",
+    0.695,
+    0.0
+   ],
+   "qk q 1 3 head01": [
+    0.693,
+    0.041,
+    "structural",
+    0.6929,
+    0.0
+   ],
+   "qk q 1 3 head02": [
+    0.693,
+    0.042,
+    "structural",
+    0.6929,
+    0.0
+   ],
+   "qk q 1 3 head03": [
+    0.691,
+    0.04,
+    "structural",
+    0.6914,
+    0.0
+   ],
+   "qk q 1 3 mlp0": [
+    0.699,
+    0.044,
+    "structural",
+    0.6987,
+    0.0
+   ],
+   "qk k 1 3 wte": [
+    0.692,
+    0.039,
+    "structural",
+    0.6919,
+    0.0
+   ],
+   "qk k 1 3 wpe": [
+    0.694,
+    0.042,
+    "structural",
+    0.6942,
+    0.0
+   ],
+   "qk k 1 3 head00": [
+    0.693,
+    0.038,
+    "structural",
+    0.6926,
+    0.0
+   ],
+   "qk k 1 3 head01": [
+    0.693,
+    0.043,
+    "structural",
+    0.6928,
+    0.0
+   ],
+   "qk k 1 3 head02": [
+    0.693,
+    0.041,
+    "structural",
+    0.693,
+    0.0
+   ],
+   "qk k 1 3 head03": [
+    0.694,
+    0.039,
+    "structural",
+    0.6938,
+    0.0
+   ],
+   "qk k 1 3 mlp0": [
+    0.691,
+    0.04,
+    "structural",
+    0.6907,
+    0.0
+   ],
+   "qk q 2 0 wte": [
+    0.689,
+    0.043,
+    "structural",
+    0.6886,
+    0.0
+   ],
+   "qk q 2 0 wpe": [
+    0.669,
+    0.026,
+    "structural",
+    0.6689,
+    0.0
+   ],
+   "qk q 2 0 head00": [
+    0.683,
+    0.036,
+    "structural",
+    0.6828,
+    0.0
+   ],
+   "qk q 2 0 head01": [
+    0.692,
+    0.044,
+    "structural",
+    0.6924,
+    0.0
+   ],
+   "qk q 2 0 head02": [
+    0.691,
+    0.041,
+    "structural",
+    0.691,
+    0.0
+   ],
+   "qk q 2 0 head03": [
+    0.69,
+    0.041,
+    "structural",
+    0.69,
+    0.0
+   ],
+   "qk q 2 0 head10": [
+    0.692,
+    0.036,
+    "structural",
+    0.6922,
+    0.0
+   ],
+   "qk q 2 0 head11": [
+    0.691,
+    0.035,
+    "structural",
+    0.6914,
+    0.0
+   ],
+   "qk q 2 0 head12": [
+    0.693,
+    0.046,
+    "structural",
+    0.6931,
+    0.0
+   ],
+   "qk q 2 0 head13": [
+    0.691,
+    0.041,
+    "structural",
+    0.6911,
+    0.0
+   ],
+   "qk q 2 0 mlp0": [
+    0.725,
+    0.064,
+    "structural",
+    0.7251,
+    0.0
+   ],
+   "qk q 2 0 mlp1": [
+    0.623,
+    0.003,
+    "structural",
+    0.6251,
+    0.008
+   ],
+   "qk k 2 0 wte": [
+    0.696,
+    0.041,
+    "structural",
+    0.6964,
+    0.0
+   ],
+   "qk k 2 0 wpe": [
+    0.66,
+    0.025,
+    "structural",
+    0.6599,
+    0.0
+   ],
+   "qk k 2 0 head00": [
+    0.691,
+    0.038,
+    "structural",
+    0.6908,
+    0.0
+   ],
+   "qk k 2 0 head01": [
+    0.692,
+    0.037,
+    "structural",
+    0.6917,
+    0.0
+   ],
+   "qk k 2 0 head02": [
+    0.694,
+    0.038,
+    "structural",
+    0.6938,
+    0.0
+   ],
+   "qk k 2 0 head03": [
+    0.69,
+    0.042,
+    "structural",
+    0.6902,
+    0.0
+   ],
+   "qk k 2 0 head10": [
+    0.696,
+    0.044,
+    "structural",
+    0.6956,
+    0.0
+   ],
+   "qk k 2 0 head11": [
+    0.689,
+    0.033,
+    "structural",
+    0.6888,
+    0.0
+   ],
+   "qk k 2 0 head12": [
+    0.692,
+    0.039,
+    "structural",
+    0.6922,
+    0.0
+   ],
+   "qk k 2 0 head13": [
+    0.692,
+    0.039,
+    "structural",
+    0.6917,
+    0.0
+   ],
+   "qk k 2 0 mlp0": [
+    0.718,
+    0.052,
+    "structural",
+    0.7181,
+    0.0
+   ],
+   "qk k 2 0 mlp1": [
+    0.597,
+    0.003,
+    "structural",
+    0.5988,
+    0.0049
+   ],
+   "qk q 2 1 wte": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 1 wpe": [
+    0.693,
+    0.042,
+    "structural",
+    0.6934,
+    0.0
+   ],
+   "qk q 2 1 head00": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk q 2 1 head01": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 1 head02": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 1 head03": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 1 head10": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 1 head11": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk q 2 1 head12": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 1 head13": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 1 mlp0": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 1 mlp1": [
+    0.693,
+    0.042,
+    "structural",
+    0.6931,
+    0.0
+   ],
+   "qk k 2 1 wte": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk k 2 1 wpe": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk k 2 1 head00": [
+    0.693,
+    0.042,
+    "structural",
+    0.6934,
+    0.0
+   ],
+   "qk k 2 1 head01": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk k 2 1 head02": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk k 2 1 head03": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk k 2 1 head10": [
+    0.693,
+    0.042,
+    "structural",
+    0.6934,
+    0.0
+   ],
+   "qk k 2 1 head11": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk k 2 1 head12": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk k 2 1 head13": [
+    0.694,
+    0.042,
+    "structural",
+    0.6936,
+    0.0
+   ],
+   "qk k 2 1 mlp0": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk k 2 1 mlp1": [
+    0.693,
+    0.042,
+    "structural",
+    0.6929,
+    0.0
+   ],
+   "qk q 2 2 wte": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk q 2 2 wpe": [
+    0.693,
+    0.042,
+    "structural",
+    0.6931,
+    0.0
+   ],
+   "qk q 2 2 head00": [
+    0.693,
+    0.042,
+    "structural",
+    0.693,
+    0.0
+   ],
+   "qk q 2 2 head01": [
+    0.693,
+    0.042,
+    "structural",
+    0.6934,
+    0.0
+   ],
+   "qk q 2 2 head02": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 2 head03": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 2 head10": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 2 head11": [
+    0.693,
+    0.042,
+    "structural",
+    0.6931,
+    0.0
+   ],
+   "qk q 2 2 head12": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 2 head13": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk q 2 2 mlp0": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 2 mlp1": [
+    0.693,
+    0.042,
+    "structural",
+    0.6928,
+    0.0
+   ],
+   "qk k 2 2 wte": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk k 2 2 wpe": [
+    0.693,
+    0.042,
+    "structural",
+    0.6931,
+    0.0
+   ],
+   "qk k 2 2 head00": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk k 2 2 head01": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk k 2 2 head02": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk k 2 2 head03": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk k 2 2 head10": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk k 2 2 head11": [
+    0.694,
+    0.042,
+    "structural",
+    0.6936,
+    0.0
+   ],
+   "qk k 2 2 head12": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk k 2 2 head13": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk k 2 2 mlp0": [
+    0.693,
+    0.042,
+    "structural",
+    0.6928,
+    0.0
+   ],
+   "qk k 2 2 mlp1": [
+    0.693,
+    0.043,
+    "structural",
+    0.693,
+    0.0
+   ],
+   "qk q 2 3 wte": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 3 wpe": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 3 head00": [
+    0.693,
+    0.042,
+    "structural",
+    0.6931,
+    0.0
+   ],
+   "qk q 2 3 head01": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 3 head02": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 3 head03": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 3 head10": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 3 head11": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk q 2 3 head12": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 3 head13": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk q 2 3 mlp0": [
+    0.693,
+    0.042,
+    "structural",
+    0.6934,
+    0.0
+   ],
+   "qk q 2 3 mlp1": [
+    0.693,
+    0.042,
+    "structural",
+    0.6928,
+    0.0
+   ],
+   "qk k 2 3 wte": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk k 2 3 wpe": [
+    0.693,
+    0.042,
+    "structural",
+    0.6931,
+    0.0
+   ],
+   "qk k 2 3 head00": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk k 2 3 head01": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk k 2 3 head02": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk k 2 3 head03": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk k 2 3 head10": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk k 2 3 head11": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk k 2 3 head12": [
+    0.693,
+    0.042,
+    "structural",
+    0.6932,
+    0.0
+   ],
+   "qk k 2 3 head13": [
+    0.693,
+    0.042,
+    "structural",
+    0.6933,
+    0.0
+   ],
+   "qk k 2 3 mlp0": [
+    0.693,
+    0.042,
+    "structural",
+    0.693,
+    0.0
+   ],
+   "qk k 2 3 mlp1": [
+    0.693,
+    0.042,
+    "structural",
+    0.6934,
+    0.0
+   ]
+  },
+  "pairs_pass": 31,
+  "pairs_n": 945,
+  "pairs_cp99": 0.0208,
+  "pair_fail_structural": 912,
+  "pair_fail_precision": 2,
+  "worst": [
+   [
+    0.37,
+    "gdelete head 0 0 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.38,
+    "swap head 0 0 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.387,
+    "swap head 0 2 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.389,
+    "swap head 0 3 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.404,
+    "delete head 0 2 + delete head 2 0",
+    "structural"
+   ],
+   [
+    0.405,
+    "delete head 0 0 + delete head 2 0",
+    "structural"
+   ]
+  ]
+ }
+}

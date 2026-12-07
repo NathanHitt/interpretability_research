@@ -1,0 +1,88 @@
+{
+ "1": {
+  "clean": 1.0,
+  "singles_pass": 115,
+  "singles_fail": {},
+  "pairs_pass": 393,
+  "pairs_n": 405,
+  "pairs_cp99": 0.9444,
+  "pair_fail_structural": 10,
+  "pair_fail_precision": 2,
+  "worst": [
+   [
+    0.004,
+    "gdelete head 1 2 + gdelete mlp 0",
+    "precision"
+   ],
+   [
+    0.126,
+    "delete head 1 2 + gdelete mlp 0",
+    "precision"
+   ],
+   [
+    0.804,
+    "swap head 1 0 + delete mlp 0",
+    "structural"
+   ],
+   [
+    0.817,
+    "swap head 1 0 + swap head 1 3",
+    "structural"
+   ],
+   [
+    0.858,
+    "swap head 1 0 + swap head 1 2",
+    "structural"
+   ],
+   [
+    0.881,
+    "swap head 0 1 + swap head 1 0",
+    "structural"
+   ]
+  ],
+  "pieces_on_clean_range": 113,
+  "distinct_clean_t": 19455
+ },
+ "2": {
+  "clean": 1.0,
+  "singles_pass": 115,
+  "singles_fail": {},
+  "pairs_pass": 396,
+  "pairs_n": 405,
+  "pairs_cp99": 0.9542,
+  "pair_fail_structural": 7,
+  "pair_fail_precision": 2,
+  "worst": [
+   [
+    0.004,
+    "gdelete head 1 2 + gdelete mlp 0",
+    "precision"
+   ],
+   [
+    0.126,
+    "delete head 1 2 + gdelete mlp 0",
+    "precision"
+   ],
+   [
+    0.804,
+    "swap head 1 0 + delete mlp 0",
+    "structural"
+   ],
+   [
+    0.859,
+    "swap head 1 0 + swap head 1 3",
+    "structural"
+   ],
+   [
+    0.874,
+    "swap head 1 0 + swap head 1 2",
+    "structural"
+   ],
+   [
+    0.891,
+    "swap head 1 1 + gdelete head 1 2",
+    "structural"
+   ]
+  ]
+ }
+}

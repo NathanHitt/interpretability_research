@@ -2560,3 +2560,46 @@ algorithm. Plan in `experiments/mlp_transcoder/PLAN.md`; not started. M14 prunin
 - Neurons: one ramp feature copied over 32 neurons (12 carry 90% of output).
 - m8: callable MLP replacements accepted in `tabs`. Bug fixed on the way: clean rows repeat, NN spacing = 0.
 Next: check the low-dimensional-curve picture on 14 MLP1, 103's MLPs (and Tomita 7) before Stage B1.
+
+## MLP-T A4d plan: name the low-rank input directions (2026-12-06) — `experiments/mlp_transcoder/a4d_named_directions.py`
+Question (user): 19n MLP0 passes as a function of 4 input directions (A4b rank 4: 115/115, pairs 396/405, CP99 0.9542).
+Are those 4 numbers program variables? Two parts, generic in model / layer / rank:
+1. Naming: z = top-r clean input coordinates. Share of the variance of z explained by cell means of discrete program
+   variables (tok, pos, ptr0, counts, and joint keys); number of cells; how well separated the cells are (share of
+   clean rows whose nearest cell centre is their own cell).
+2. Forms, tested in the network with only this MLP replaced (diagnostic, same suite as A4b: all singles + all pairs):
+   - snap: z -> nearest cell centre c(z); f = mlp(mu + c V). A table with one row per cell, key read from the input.
+   - snap + slope: f = (affine piece of the MLP at the cell centre) applied to mu + P_r (x - mu). One affine map per cell.
+   - unlabelled baseline: k-means centres, same number of cells.
+Pass = all singles >= TOL and pairs CP99 >= 0.95. Prediction: tok,ptr0 explains most of z; snap alone fails the qk
+L0H0 wpe tests (inputs between cells), snap + slope is close to the rank-4 curve.
+
+## MLP-T A4b / A4d results so far: other MLPs, and naming 19n MLP0's directions (2026-12-06)
+A4b (curve on top-r clean input directions, network with only that MLP replaced; singles / pairs CP99):
+| MLP | clean input rank99 | lowest passing r | at that r | below it |
+|---|---|---|---|---|
+| 14 MLP0 | 1 | 1 | 115/115, 405/405 (0.9887) | - |
+| 14 MLP1 | 2 | 6 | 115/115, 405/405 (0.9887) | r 1-4: 109-110 singles, CP99 0.84-0.86 |
+| 19n MLP0 | 11 | 4 | 115/115, 396/405 (0.9542) | r 1-3: clean 0.66-0.85 |
+| 19n MLP1 | - | 2 | 115/115, 396/405 (0.9542) | r 1: 115/115, 393/405 (0.9444) |
+| 103 MLP0 | 10 | none up to 8 | - | r 8: clean 0.70; r <= 6: clean ~0.3 |
+103 MLP1 / MLP2 still running.
+A4d, 19n MLP0, r = 4 (`A4d_named_19n_mlp0.json`). Naming: variance of the 4 coordinates explained by cell means:
+tok 0.72, ptr0 0.68, pos 0.55, tok+ptr0 0.928 (10 cells), tok+ptr0+pos 0.997 (121 cells); counts <= 0.38 each.
+| form | cells | singles | pairs | CP99 |
+|---|---|---|---|---|
+| snap[tok,ptr0] | 10 | 114/115 | 372/405 | 0.881 |
+| snap+slope[tok,ptr0] | 10 | 114/115 | 378/405 | 0.899 |
+| snap[tok,ptr0,pos] | 121 | 115/115 | 393/405 | 0.944 |
+| snap+slope[tok,ptr0,pos] | 121 | 115/115 | 395/405 | **0.951** |
+| snap[kmeans 10] | 10 | 111/115 | 313/405 | 0.721 |
+| snap+slope[kmeans 10] | 10 | 114/115 | 376/405 | 0.893 |
+- 10-cell forms fail the single `delete head 0 0` (0.854, structural). All pair failures of every form contain
+  `delete head 0 0` paired with L0H1 / L0H3 interventions, the same pairs the rank-4 curve fails -> inherited from the
+  4-direction truncation, not from the table.
+- Labelled cells beat unlabelled k-means at equal size for the plain table (0.881 vs 0.721); with slopes they tie.
+- Prediction check: wrong about which test breaks the plain table (predicted qk L0H0 wpe; it is delete L0H0).
+- Caveats: key is read from the MLP input by nearest cell centre (own cell is nearest for 94.6% of clean rows at 121
+  cells), not from program variables; tested in the network only (no pruned 19n program yet); 0.951 is at the gate.
+M14 103: one-at-a-time entry pass too slow (3/1178 in 35 min) -> `m14_prune.py --batch` (bisection), `--n_screen`,
+`--pairs_screen` (search on a sample, final check full), `--skip_components`. Restarted; no result yet.
